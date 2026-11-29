@@ -21,7 +21,7 @@ const ROADMAP_UPDATES = [
     status: 'LANÇADO',
     statusColor: '#10d876',
     statusText: '#05150e',
-    title: 'Becos e Brumas (10 Heróis)',
+    title: 'Londres Meia-Noite (10 Heróis)',
     icon: Swords,
     items: [
       '4 novos heróis jogáveis: Drácula, Sherlock Holmes, Homem Invisível e Jekyll & Hyde.',
@@ -145,7 +145,7 @@ export default function NewsSection({ posts = [], onOpenPost }) {
               </h3>
 
               <p style={{ margin: '0 0 1.2rem', color: 'var(--text-soft)', lineHeight: 1.65, fontSize: '0.98rem' }}>
-                Com a chegada do <strong style={{ color: '#10d876' }}>Beta 3.0 (Becos e Brumas)</strong> —
+                Com a chegada do <strong style={{ color: '#10d876' }}>Beta 3.0 (Londres Meia-Noite)</strong> —
                 trazendo 10 heróis jogáveis, Soho e Mansão Baskerville com passagens secretas — já confirmamos
                 que <strong style={{ color: '#f5c542' }}>em breve teremos o Beta 4.0</strong>! A próxima grande
                 atualização gratuita vai trazer <strong style={{ color: '#f5c542' }}>Beowulf</strong>,{' '}

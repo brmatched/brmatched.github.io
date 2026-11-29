@@ -6,7 +6,7 @@ const ARENAS = [
   {
     id: 'soho',
     name: 'SOHO',
-    collection: 'Beta 3.0 • Becos e Brumas',
+    collection: 'Beta 3.0 • Londres Meia-Noite',
     image: assetUrl('/images/arenas/soho.jpg'),
     color: '#f5c542',
     zones: '6 Zonas',
@@ -18,7 +18,7 @@ const ARENAS = [
   {
     id: 'mansao_baskerville',
     name: 'MANSÃO BASKERVILLE',
-    collection: 'Beta 3.0 • Becos e Brumas',
+    collection: 'Beta 3.0 • Londres Meia-Noite',
     image: assetUrl('/images/arenas/mansao-baskerville.jpg'),
     color: '#a855f7',
     zones: '6 Zonas + 4 Passagens Secretas',

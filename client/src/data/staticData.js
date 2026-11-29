@@ -7,19 +7,19 @@ export const STATIC_POSTS = [
     summary:
       'Em breve vamos ter o Beta 4.0! Prepare-se para Beowulf, Chapeuzinho Vermelho, a nova arena Heorot e mecânicas inéditas de combate.',
     content:
-      'Temos uma grande novidade para a comunidade de duelistas: em breve vamos ter o BRMatched Beta 4.0!\n\nLogo após o lançamento do Beta 3.0 (Becos e Brumas), já iniciamos a produção da próxima grande atualização gratuita do jogo. O Beta 4.0 vai expandir ainda mais a arena com a chegada de Beowulf (acompanhado por Wiglaf e sua mecânica de pontos de Fúria) e Chapeuzinho Vermelho (ao lado do Caçador e os combos táticos da Cesta de cartas).\n\nAlém dos novos lutadores e seus baralhos completos em português, o Beta 4.0 também trará a nova arena ilustrada Heorot (com portas táticas!), trilha sonora dedicada, aprimoramentos na IA e efeitos visuais inéditos.\n\nConfira as prévias oficiais de Beowulf, Chapeuzinho Vermelho, cartas e do mapa Heorot logo acima e fique ligado para a data de lançamento!',
+      'Temos uma grande novidade para a comunidade de duelistas: em breve vamos ter o BRMatched Beta 4.0!\n\nLogo após o lançamento do Beta 3.0 (Londres Meia-Noite), já iniciamos a produção da próxima grande atualização gratuita do jogo. O Beta 4.0 vai expandir ainda mais a arena com a chegada de Beowulf (acompanhado por Wiglaf e sua mecânica de pontos de Fúria) e Chapeuzinho Vermelho (ao lado do Caçador e os combos táticos da Cesta de cartas).\n\nAlém dos novos lutadores e seus baralhos completos em português, o Beta 4.0 também trará a nova arena ilustrada Heorot (com portas táticas!), trilha sonora dedicada, aprimoramentos na IA e efeitos visuais inéditos.\n\nConfira as prévias oficiais de Beowulf, Chapeuzinho Vermelho, cartas e do mapa Heorot logo acima e fique ligado para a data de lançamento!',
     author: 'DevBRMatched',
     created_at: '2026-11-27 11:45:00',
   },
   {
     id: 4,
     issue_number: 4,
-    title: 'BETA 3.0 NO AR: BECOS E BRUMAS TRAZ 10 HERÓIS E 6 ARENAS!',
+    title: 'BETA 3.0 NO AR: LONDRES MEIA-NOITE TRAZ 10 HERÓIS E 6 ARENAS!',
     tag: 'BETA 3.0',
     summary:
       'Drácula, Sherlock Holmes, Homem Invisível e Jekyll & Hyde chegaram junto com Soho, Mansão Baskerville (com Passagens Secretas) e novos efeitos!',
     content:
-      'O BRMatched Beta 3.0 — Becos e Brumas chegou trazendo a maior atualização do jogo até agora!\n\nO elenco agora conta com 10 heróis lendários jogáveis (300 cartas oficiais em PT-BR), incluindo Drácula (com suas 3 Irmãs), Sherlock Holmes (com Dr. Watson), Homem Invisível (com 3 fichas de névoa controláveis diretamente no mapa) e Dr. Jekyll & Sr. Hyde (com transformação 3D entre formas).\n\nDuas novas arenas londrinas entraram em jogo: Soho e Mansão Baskerville — que estreia as Passagens Secretas conectando salas distantes do tabuleiro! O Beta 3.0 também inclui descarte direto clicando nas cartas da mão, trilha sonora e sons de ataque exclusivos para os novos personagens, e um pacote completo de novos efeitos visuais.',
+      'O BRMatched Beta 3.0 — Londres Meia-Noite chegou trazendo a maior atualização do jogo até agora!\n\nO elenco agora conta com 10 heróis lendários jogáveis (300 cartas oficiais em PT-BR), incluindo Drácula (com suas 3 Irmãs), Sherlock Holmes (com Dr. Watson), Homem Invisível (com 3 fichas de névoa controláveis diretamente no mapa) e Dr. Jekyll & Sr. Hyde (com transformação 3D entre formas).\n\nDuas novas arenas londrinas entraram em jogo: Soho e Mansão Baskerville — que estreia as Passagens Secretas conectando salas distantes do tabuleiro! O Beta 3.0 também inclui descarte direto clicando nas cartas da mão, trilha sonora e sons de ataque exclusivos para os novos personagens, e um pacote completo de novos efeitos visuais.',
     author: 'DevBRMatched',
     created_at: '2026-11-27 09:00:00',
   },
@@ -65,7 +65,7 @@ export const FALLBACK_RELEASES = [
   {
     id: 'beta-3.0',
     version: 'v3.0-beta',
-    title: 'Beta 3.0 — Becos e Brumas (10 Heróis & 6 Arenas)',
+    title: 'Beta 3.0 — Londres Meia-Noite (10 Heróis & 6 Arenas)',
     channel: 'beta',
     platform: 'Windows 10/11 (x64)',
     file_name: 'BRMATCHED-Beta-3.0-Setup-Windows-x64.exe',
