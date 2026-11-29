@@ -1,6 +1,6 @@
 ﻿import { assetUrl } from '../utils/assets';
 
-// Baralhos oficiais do BRMatched (Beta 3.0 — 10 Heróis) com rótulos em PT-BR
+// Baralhos oficiais do BRMatched (Beta 4.0 — 12 Heróis) com rótulos em PT-BR
 const RAW_HERO_DECKS = {
   arthur: [
     { label: 'Auxílio ao Escolhido', id: 'arthur-aid-the-chosen-one', image: '/images/decks/arthur/aid-the-chosen-one.jpg' },
@@ -154,6 +154,34 @@ const RAW_HERO_DECKS = {
     { label: 'Pesquisa Calmante', id: 'jekyll-calming-research', image: '/images/decks/jekyll/calming-research.png' },
     { label: 'Maldade Pura', id: 'jekyll-pure-evil', image: '/images/decks/jekyll/pure-evil.png' },
     { label: 'Caso Estranho', id: 'jekyll-strange-case', image: '/images/decks/jekyll/strange-case.png' },
+  ],
+  beowulf: [
+    { label: 'A Antiga Herança', id: 'beowulf-ancient-heirloom', image: '/images/decks/beowulf/the-ancient-heirloom.png' },
+    { label: 'O Igual de Grendel', id: 'beowulf-equal-of-grendel', image: '/images/decks/beowulf/the-equel-of-grendel.png' },
+    { label: 'O Rei da Guerra', id: 'beowulf-war-king', image: '/images/decks/beowulf/the-war-king.png' },
+    { label: 'Poema Épico', id: 'beowulf-epic-poem', image: '/images/decks/beowulf/epic-poem.png' },
+    { label: 'Luta Final', id: 'beowulf-fatal-struggle', image: '/images/decks/beowulf/fatal-struggle.png' },
+    { label: 'Chifre Dourado', id: 'beowulf-golden-drinking-horn', image: '/images/decks/beowulf/golden-drinking-horn.png' },
+    { label: 'Pronto para a Batalha', id: 'beowulf-hot-for-battle', image: '/images/decks/beowulf/hot-fot-the-battle.png' },
+    { label: 'Sem Contestação', id: 'beowulf-no-contest-expecteth', image: '/images/decks/beowulf/no-contest-expecteth.png' },
+    { label: 'Vestígio de Valor', id: 'beowulf-remnant-of-valor', image: '/images/decks/beowulf/remnant-of-valor.png' },
+    { label: 'Vigor e Coragem', id: 'beowulf-vigor-and-courage', image: '/images/decks/beowulf/vigor-and-courage.png' },
+    { label: 'Escaramuça', id: 'beowulf-skirmish', image: '/images/decks/beowulf/skirmish.png' },
+    { label: 'Finta', id: 'beowulf-feint', image: '/images/decks/beowulf/feint.png' },
+  ],
+  littlered: [
+    { label: 'Era Uma Vez', id: 'littlered-once-upon-a-time', image: '/images/decks/littlered/once-upon-a-time.png' },
+    { label: 'Que Boca Grande Você Tem', id: 'littlered-big-mouth', image: '/images/decks/littlered/what-a-terrible-big-mouth-you-have.png' },
+    { label: 'A Pele do Lobo', id: 'littlered-wolfs-skin', image: '/images/decks/littlered/the-wolf-s-skin.png' },
+    { label: 'Que Orelhas Grandes Você Tem', id: 'littlered-big-ears', image: '/images/decks/littlered/what-big-ears-you-have.png' },
+    { label: 'Que Olhos Grandes Você Tem', id: 'littlered-big-eyes', image: '/images/decks/littlered/what-big-eyes-you-have.png' },
+    { label: 'Que Mãos Grandes Você Tem', id: 'littlered-large-hands', image: '/images/decks/littlered/what-large-hands-you-have.png' },
+    { label: 'O Que Tem Na Minha Cesta?', id: 'littlered-basket', image: '/images/decks/littlered/what-s-that-in-my-bastket.png' },
+    { label: 'Pedras no Estômago', id: 'littlered-stones-in-belly', image: '/images/decks/littlered/stones-in-the-belly.png' },
+    { label: 'Há Muito Procurei Você', id: 'littlered-long-sought', image: '/images/decks/littlered/long-have-i-sought-you.png' },
+    { label: 'Um Conto Sombrio', id: 'littlered-grimm-tale', image: '/images/decks/littlered/a-grimm-tale.png' },
+    { label: 'Para a Floresta', id: 'littlered-into-woods', image: '/images/decks/littlered/into-the-woods.png' },
+    { label: 'Nunca Saia do Caminho', id: 'littlered-never-leave-path', image: '/images/decks/littlered/never-leave-the-path.png' },
   ],
 };
 

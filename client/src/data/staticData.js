@@ -2,26 +2,14 @@ export const STATIC_POSTS = [
   {
     id: 6,
     issue_number: 6,
-    title: 'BETA 3.1 NO AR: SALAS ONLINE 24H PARA JOGAR COM AMIGOS!',
-    tag: 'BETA 3.1 • ONLINE',
+    title: 'BETA 4.0 NO AR: BEOWULF, CHAPEUZINHO, HEOROT E SALAS ONLINE 24H!',
+    tag: 'BETA 4.0 • ONLINE',
     summary:
-      'O aguardado Multiplayer Online chegou! Crie salas privadas com código de 6 caracteres no servidor oficial 24h e duele à distância com privacidade total da mão.',
+      'A maior atualização do BRMatched chegou! Duele nas novas Salas Online 24h com Beowulf & Wiglaf (Fúria), Chapeuzinho Vermelho & Caçador (Cesta) e a Arena Heorot com Portas Táticas!',
     content:
-      'O BRMatched Beta 3.1 já está disponível para download gratuito no Windows PC trazendo o novo modo 🌐 SALAS ONLINE (24H)!\n\nAgora você pode criar uma sala com um clique, enviar o código de 6 caracteres para um amigo e duelar em tempo real pela internet — com chat na sala e durante a partida, escolha de qualquer um dos 10 heróis e 6 arenas, botão de revanche e privacidade total das cartas na mão.\n\nO servidor oficial já vem configurado por padrão no instalador, sem precisar abrir nada à parte. Baixe o Beta 3.1 agora mesmo!',
+      'O BRMatched Beta 4.0 já está disponível para download gratuito no Windows PC reunindo a nova expansão Beowulf vs Chapeuzinho Vermelho e a estreia oficial das 🌐 SALAS ONLINE (24H)!\n\nAgora você pode criar uma sala privada com 1 clique, enviar o código de 6 caracteres para um amigo e duelar em tempo real pela internet — com chat, revanche e privacidade total das cartas na mão.\n\nO elenco subiu para 12 heróis lendários (360 cartas oficiais em PT-BR) com a chegada de Beowulf & Wiglaf (pontos de Fúria) e Chapeuzinho Vermelho & Caçador (combos da Cesta de símbolos), além da 7ª arena ilustrada: Heorot, com 5 Portas Táticas fecháveis que bloqueiam movimento e dividem zonas!\n\nBaixe agora o BRMatched Beta 4.0 gratuitamente para Windows 10/11!',
     author: 'DevBRMatched',
-    created_at: '2026-11-29 12:00:00',
-  },
-  {
-    id: 5,
-    issue_number: 5,
-    title: 'EM BREVE: BRMATCHED BETA 4.0 JÁ ESTÁ EM PRODUÇÃO!',
-    tag: 'EM BREVE • 4.0',
-    summary:
-      'Em breve vamos ter o Beta 4.0! Prepare-se para Beowulf, Chapeuzinho Vermelho, a nova arena Heorot e mecânicas inéditas de combate.',
-    content:
-      'Temos uma grande novidade para a comunidade de duelistas: em breve vamos ter o BRMatched Beta 4.0!\n\nLogo após o lançamento do Beta 3.0 (Londres Meia-Noite), já iniciamos a produção da próxima grande atualização gratuita do jogo. O Beta 4.0 vai expandir ainda mais a arena com a chegada de Beowulf (acompanhado por Wiglaf e sua mecânica de pontos de Fúria) e Chapeuzinho Vermelho (ao lado do Caçador e os combos táticos da Cesta de cartas).\n\nAlém dos novos lutadores e seus baralhos completos em português, o Beta 4.0 também trará a nova arena ilustrada Heorot (com portas táticas!), trilha sonora dedicada, aprimoramentos na IA e efeitos visuais inéditos.\n\nConfira as prévias oficiais de Beowulf, Chapeuzinho Vermelho, cartas e do mapa Heorot logo acima e fique ligado para a data de lançamento!',
-    author: 'DevBRMatched',
-    created_at: '2026-11-27 11:45:00',
+    created_at: '2026-11-29 12:45:00',
   },
   {
     id: 4,
@@ -75,24 +63,25 @@ export const STATIC_POSTS = [
 
 export const FALLBACK_RELEASES = [
   {
-    id: 'beta-3.1',
-    version: 'v3.1-beta',
-    title: 'Beta 3.1 — Salas Online 24h + Londres Meia-Noite (10 Heróis & 6 Arenas)',
+    id: 'beta-4.0',
+    version: 'v4.0-beta',
+    title: 'Beta 4.0 — Beowulf, Chapeuzinho, Arena Heorot + Salas Online 24h (12 Heróis & 7 Arenas)',
     channel: 'beta',
     platform: 'Windows 10/11 (x64)',
-    file_name: 'BRMATCHED-Beta-3.1-Setup-Windows-x64.exe',
-    file_size: 813432970,
-    sha256: '32dced0c11089f60db785b8fb9be1a36d6ed311c046901dd655deb792b376afb',
+    file_name: 'BRMATCHED-Beta-4.0-Setup-Windows-x64.exe',
+    file_size: 813445043,
+    sha256: '91f223de85129ec924da684575cf8447ef648c95d9b7acd73a44ca5e6c02b952',
     changelog: [
       'NOVO — SALAS ONLINE 24H: Crie salas privadas com código de 6 caracteres e jogue contra amigos à distância em tempo real, com chat, revanche e privacidade total da mão!',
-      'COMPLETO: Todos os 10 heróis jogáveis (300 cartas oficiais em PT-BR), incluindo Sherlock Holmes, Drácula, Homem Invisível e Dr. Jekyll & Sr. Hyde.',
-      'COMPLETO: 6 arenas ilustradas incluindo Soho e Mansão Baskerville (com 4 Passagens Secretas!) + efeitos visuais de ataque e defesa para todos os personagens.',
-      'MODOS: Solo contra IA, 2 Jogadores no mesmo PC e Salas Online 24h (servidor oficial já configurado).',
+      'NOVO — BEOWULF & WIGLAF: Novo herói (17 PV) com mecânica de Fúria (0–3 pontos), ajudante Wiglaf (9 PV) e 30 cartas ilustradas em PT-BR!',
+      'NOVO — CHAPEUZINHO VERMELHO & CAÇADOR: Nova heroína (14 PV) com mecânica da Cesta de símbolos (Lobo, Flor, Lâminas e Coringa), Caçador à distância (9 PV) e 30 cartas em PT-BR!',
+      'NOVO — ARENA HEOROT: Salão de Hidromel com 30 espaços calibrados e 5 Portas Táticas fecháveis (bloqueiam rotas e dividem zonas — sincronizadas também no Online)!',
+      'COMPLETO: 12 heróis jogáveis, 360 cartas em PT-BR, 7 arenas ilustradas, modo Solo vs IA, 2 Jogadores no mesmo PC e Salas Online 24h.',
     ].join('\n'),
     download_count: 0,
     is_latest: 1,
-    external_url: 'https://github.com/brmatched/brmatched.github.io/releases/download/v3.1-beta/BRMATCHED-Beta-3.1-Setup-Windows-x64.exe',
-    created_at: '2026-11-29 12:15:00',
+    external_url: 'https://github.com/brmatched/brmatched.github.io/releases/download/v4.0-beta/BRMATCHED-Beta-4.0-Setup-Windows-x64.exe',
+    created_at: '2026-11-29 12:45:00',
   },
   {
     id: 'beta-3.0',

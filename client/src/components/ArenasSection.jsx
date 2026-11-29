@@ -4,6 +4,18 @@ import { assetUrl } from '../utils/assets';
 
 const ARENAS = [
   {
+    id: 'heorot',
+    name: 'HEOROT',
+    collection: 'Beta 4.0 • Beowulf vs Chapeuzinho',
+    image: assetUrl('/images/news/heorot-40-preview.png'),
+    color: '#F59E0B',
+    zones: '7 Zonas + 5 Portas Táticas',
+    players: '2 Jogadores',
+    style: 'Salão de Hidromel & Portas Fecháveis',
+    description:
+      'O lendário salão de hidromel nórdico estreia as Portas Táticas! Feche até 3 portas simultaneamente sem gastar movimento para bloquear rotas e cortar linhas de visão — ou gaste 1 movimento para abri-las e invadir a sala!',
+  },
+  {
     id: 'soho',
     name: 'SOHO',
     collection: 'Beta 3.0 • Londres Meia-Noite',
@@ -87,7 +99,7 @@ export default function ArenasSection() {
         <div className="section-header" data-reveal="">
           <div>
             <span className="eyebrow" style={{ color: '#24d1ff' }}>
-              <Compass size={13} /> Tabuleiros Oficiais • Beta 3.0
+              <Compass size={13} /> Tabuleiros Oficiais • Beta 4.0 (7 Arenas)
             </span>
             <h2 className="comic-title section-heading">ARENAS DE BATALHA ILUSTRADAS</h2>
           </div>
@@ -272,7 +284,7 @@ export default function ArenasSection() {
                 }}
               >
                 <Shield size={15} color="#10d876" style={{ flexShrink: 0 }} />
-                Todas as 6 arenas (incluindo Soho e Mansão Baskerville) já vêm desbloqueadas gratuitamente no Beta 3.0!
+                Todas as 7 arenas (incluindo Heorot com Portas Táticas, Soho e Mansão Baskerville) já vêm desbloqueadas gratuitamente no Beta 4.0!
               </div>
             </div>
           </div>

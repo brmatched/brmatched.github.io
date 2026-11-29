@@ -17,29 +17,29 @@ import { assetUrl } from '../utils/assets';
 
 const ROADMAP_UPDATES = [
   {
-    version: 'BETA 3.1 • NO AR',
+    version: 'BETA 4.0 • NO AR',
     status: 'LANÇADO',
     statusColor: '#10d876',
     statusText: '#05150e',
-    title: 'Salas Online 24h + Londres Meia-Noite',
-    icon: Swords,
+    title: 'Beta 4.0 + Salas Online 24h!',
+    icon: Flame,
     items: [
-      'NOVO: 🌐 Salas Online 24h com código de 6 letras, chat, revanche e privacidade total das cartas na mão!',
-      '10 heróis jogáveis (incluindo Drácula, Sherlock Holmes, Homem Invisível e Jekyll & Hyde) e 300 cartas PT-BR.',
-      '6 arenas ilustradas incluindo Soho e Mansão Baskerville (com Passagens Secretas) + efeitos de ataque/defesa.',
+      'NOVO: Beowulf (com Wiglaf e pontos de Fúria) e Chapeuzinho Vermelho (com Caçador e mecânica da Cesta) — 60 novas cartas em PT-BR!',
+      'NOVO: Arena Heorot (Salão de Hidromel) com 5 Portas Táticas fecháveis que bloqueiam movimento e dividem zonas!',
+      'NOVO: 🌐 Salas Online 24h com código de 6 caracteres, chat, revanche e privacidade total das cartas na mão!',
     ],
   },
   {
-    version: 'BETA 4.0 • EM BREVE',
-    status: 'EM PRODUÇÃO',
+    version: 'BETA 3.0 • INCLUSO',
+    status: 'COMPLETO',
     statusColor: '#f5c542',
     statusText: '#08101a',
-    title: 'Chegada do Beta 4.0!',
-    icon: Flame,
+    title: 'Londres Meia-Noite (10 → 12 Heróis)',
+    icon: Swords,
     items: [
-      'Novos lutadores lendários em preparo: Beowulf (com Wiglaf) e Chapeuzinho Vermelho (com Caçador)!',
-      'Mecânicas inéditas de Fúria e Cesta de Cartas, além de novas arenas exclusivas.',
-      'Mais efeitos cinematográficos, polimento visual e novas trilhas temáticas.',
+      'Todos os heróis anteriores já desbloqueados: Sherlock Holmes, Drácula, Homem Invisível, Jekyll & Hyde, Robin Hood, Pé-Grande, Medusa, Rei Arthur, Alice e Sinbad.',
+      '7 arenas ilustradas gratuitas: Heorot, Soho, Mansão Baskerville (Passagens Secretas), Sherwood, Yukon, Marmoreal e Sarpedon.',
+      '360 cartas oficiais em PT-BR com efeitos visuais e trilhas sonoras exclusivas.',
     ],
   },
   {
@@ -50,8 +50,8 @@ const ROADMAP_UPDATES = [
     title: 'Evolução Contínua',
     icon: Rocket,
     items: [
-      'Expansões gratuitas com novos heróis mitológicos e literários em PT-BR.',
-      'Aprimoramentos contínuos na IA tática, animações de cartas e efeitos de impacto.',
+      'Novas expansões gratuitas com mais heróis mitológicos e literários em PT-BR.',
+      'Aprimoramentos contínuos nas Salas Online 24h, na IA tática e nos efeitos de combate.',
       'Ajustes de balanceamento guiados diretamente pelo feedback da comunidade.',
     ],
   },
@@ -132,29 +132,30 @@ export default function NewsSection({ posts = [], onOpenPost }) {
           >
             <div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.85rem' }}>
-                <span className="comic-tag" style={{ background: '#e62429', color: '#ffffff' }}>
-                  <Flame size={13} /> EM BREVE • BETA 4.0
+                <span className="comic-tag" style={{ background: '#10d876', color: '#05150e' }}>
+                  <Flame size={13} /> NO AR • BETA 4.0 + ONLINE 24H
                 </span>
                 <span className="stat-pill" style={{ color: '#f5c542', borderColor: 'rgba(245, 197, 66, 0.4)' }}>
-                  EM PRODUÇÃO ATIVA
+                  DISPONÍVEL PARA DOWNLOAD
                 </span>
               </div>
 
               <h3 className="comic-title" style={{ fontSize: 'clamp(2rem, 3.6vw, 2.9rem)', margin: '0 0 0.7rem' }}>
-                BETA 4.0 EM BREVE: <span style={{ color: '#f5c542' }}>NOVAS LENDAS A CAMINHO!</span>
+                BETA 4.0 LANÇADO: <span style={{ color: '#f5c542' }}>BEOWULF, CHAPEUZINHO &amp; ONLINE 24H!</span>
               </h3>
 
               <p style={{ margin: '0 0 1.2rem', color: 'var(--text-soft)', lineHeight: 1.65, fontSize: '0.98rem' }}>
-                Com a chegada do <strong style={{ color: '#10d876' }}>Beta 3.0 (Londres Meia-Noite)</strong> —
-                trazendo 10 heróis jogáveis, Soho e Mansão Baskerville com passagens secretas — já confirmamos
-                que <strong style={{ color: '#f5c542' }}>em breve teremos o Beta 4.0</strong>! A próxima grande
-                atualização gratuita vai trazer <strong style={{ color: '#f5c542' }}>Beowulf</strong>,{' '}
-                <strong style={{ color: '#ef4444' }}>Chapeuzinho Vermelho</strong>, mecânicas inéditas de
-                Fúria e Cesta, novas arenas e ainda mais efeitos visuais!
+                A maior atualização do <strong style={{ color: '#10d876' }}>BRMatched</strong> chegou! O{' '}
+                <strong style={{ color: '#f5c542' }}>Beta 4.0</strong> traz{' '}
+                <strong style={{ color: '#f5c542' }}>Beowulf &amp; Wiglaf</strong> (Fúria),{' '}
+                <strong style={{ color: '#ef4444' }}>Chapeuzinho Vermelho &amp; Caçador</strong> (Cesta), a
+                nova arena <strong style={{ color: '#24d1ff' }}>Heorot</strong> com 5 Portas Táticas e a
+                estreia das <strong style={{ color: '#38bdf8' }}>Salas Online 24h</strong> para duelar com
+                amigos pela internet!
               </p>
 
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.55rem' }}>
-                {['Beta 4.0 Em Breve', 'Beowulf & Wiglaf', 'Chapeuzinho Vermelho', 'Arena Heorot', 'Mecânica de Fúria', 'Mecânica da Cesta'].map(
+                {['Beta 4.0 No Ar', 'Salas Online 24h', 'Beowulf & Wiglaf', 'Chapeuzinho Vermelho', 'Arena Heorot (Portas)', '12 Heróis • 360 Cartas'].map(
                   (tag) => (
                     <span
                       key={tag}
@@ -174,13 +175,13 @@ export default function NewsSection({ posts = [], onOpenPost }) {
                 {[
                   {
                     name: 'BEOWULF (4.0)',
-                    subtitle: 'Fúria & Wiglaf • Em Breve',
+                    subtitle: 'Fúria & Wiglaf • Já Jogável!',
                     image: assetUrl('/images/news/beowulf-40-preview.png'),
                     color: '#f5c542',
                   },
                   {
                     name: 'CHAPEUZINHO (4.0)',
-                    subtitle: 'Cesta & Caçador • Em Breve',
+                    subtitle: 'Cesta & Caçador • Já Jogável!',
                     image: assetUrl('/images/news/chapeuzinho-40-preview.png'),
                     color: '#ef4444',
                   },
@@ -295,10 +296,10 @@ export default function NewsSection({ posts = [], onOpenPost }) {
                 </div>
                 <div style={{ padding: '0.6rem 0.85rem', background: 'rgba(10, 16, 28, 0.96)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
                   <div className="comic-title" style={{ fontSize: '1.15rem', color: '#24d1ff' }}>
-                    ARENA HEOROT (EM BREVE)
+                    ARENA HEOROT (NO AR!)
                   </div>
                   <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
-                    Salão de Hidromel • Estreia no Beta 4.0
+                    Salão de Hidromel • 5 Portas Táticas
                   </div>
                 </div>
               </button>

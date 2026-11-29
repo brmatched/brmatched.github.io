@@ -249,14 +249,71 @@ const RAW_FIGHTERS = [
       { name: 'A DUALIDADE DO HOMEM', image: '/images/decks/jekyll/duality-of-man.png' },
     ],
   },
+  {
+    id: 'beowulf',
+    name: 'BEOWULF',
+    subtitle: 'O Rei Guerreiro dos Geatas',
+    collection: 'Beta 4.0 • Beowulf vs Chapeuzinho',
+    image: '/images/news/beowulf-40-preview.png',
+    cardPosition: '50% top',
+    dossierPosition: 'center 15%',
+    color: '#F59E0B',
+    accentSoft: 'rgba(245, 158, 11, 0.22)',
+    accentGlow: 'rgba(245, 158, 11, 0.46)',
+    textColor: '#1a1002',
+    hp: 17,
+    move: 2,
+    range: 'Corpo a Corpo',
+    sidekick: 'Wiglaf (9 de Vida • Corpo a Corpo)',
+    abilityTitle: 'FÚRIA DE GUERRA (ATÉ 3 PONTOS)',
+    abilityText:
+      'Começa com 1 ponto de Fúria e ganha +1 Fúria sempre que Beowulf sofre dano (máximo 3). Gaste Fúria para liberar golpes devastadores, cancelar defesas ou curar vida com o Chifre Dourado!',
+    quote: '"Cada ferida apenas alimenta minha Fúria — prepare-se para enfrentar o Rei Guerreiro!"',
+    cards: [
+      { name: 'A ANTIGA HERANÇA', image: '/images/decks/beowulf/the-ancient-heirloom.png' },
+      { name: 'O IGUAL DE GRENDEL', image: '/images/decks/beowulf/the-equel-of-grendel.png' },
+      { name: 'O REI DA GUERRA', image: '/images/decks/beowulf/the-war-king.png' },
+    ],
+  },
+  {
+    id: 'littlered',
+    name: 'CHAPEUZINHO VERMELHO',
+    subtitle: 'A Caçadora da Floresta Sombria',
+    collection: 'Beta 4.0 • Beowulf vs Chapeuzinho',
+    image: '/images/news/chapeuzinho-40-preview.png',
+    cardPosition: '50% top',
+    dossierPosition: 'center 15%',
+    color: '#EF4444',
+    accentSoft: 'rgba(239, 68, 68, 0.22)',
+    accentGlow: 'rgba(239, 68, 68, 0.46)',
+    textColor: '#ffffff',
+    hp: 14,
+    move: 2,
+    range: 'Corpo a Corpo',
+    sidekick: 'Caçador (9 de Vida • À Distância)',
+    abilityTitle: 'A CESTA DE SÍMBOLOS',
+    abilityText:
+      'Começa com a Cesta Inicial (Coringa). O símbolo da carta no topo do seu descarte (Lobo, Flor ou Lâminas) ativa efeitos poderosos de combo na próxima carta jogada!',
+    quote: '"Nunca saia do caminho... a menos que queira descobrir o que eu carrego na minha cesta!"',
+    cards: [
+      { name: 'ERA UMA VEZ', image: '/images/decks/littlered/once-upon-a-time.png' },
+      { name: 'QUE BOCA GRANDE VOCÊ TEM', image: '/images/decks/littlered/what-a-terrible-big-mouth-you-have.png' },
+      { name: 'A PELE DO LOBO', image: '/images/decks/littlered/the-wolf-s-skin.png' },
+    ],
+  },
 ];
 
 export const FIGHTERS = RAW_FIGHTERS.map((f) => {
   let editionKey = 'lendas-vol-1';
   let editionShort = 'Lendas Vol. 1';
   let isNewBeta3 = false;
+  let isNewBeta4 = false;
 
-  if (f.collection.includes('Londres Meia-Noite')) {
+  if (f.collection.includes('Beta 4.0')) {
+    editionKey = 'beta-4-0';
+    editionShort = 'Beta 4.0';
+    isNewBeta4 = true;
+  } else if (f.collection.includes('Londres Meia-Noite')) {
     editionKey = 'londres-meia-noite';
     editionShort = 'Beta 3.0';
     isNewBeta3 = true;
@@ -270,6 +327,7 @@ export const FIGHTERS = RAW_FIGHTERS.map((f) => {
     editionKey,
     editionShort,
     isNewBeta3,
+    isNewBeta4,
     image: assetUrl(f.image),
     cards: f.cards.map((c) => ({ ...c, image: assetUrl(c.image) })),
   };
@@ -278,10 +336,15 @@ export const FIGHTERS = RAW_FIGHTERS.map((f) => {
 export const FIGHTER_EDITIONS = [
   { id: 'all', label: 'Todos os Heróis', count: FIGHTERS.length },
   {
+    id: 'beta-4-0',
+    label: 'Beowulf vs Chapeuzinho • Beta 4.0',
+    count: FIGHTERS.filter((f) => f.editionKey === 'beta-4-0').length,
+    highlight: true,
+  },
+  {
     id: 'londres-meia-noite',
     label: 'Londres Meia-Noite • Beta 3.0',
     count: FIGHTERS.filter((f) => f.editionKey === 'londres-meia-noite').length,
-    highlight: true,
   },
   {
     id: 'robin-pegrande',

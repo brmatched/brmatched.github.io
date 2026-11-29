@@ -106,17 +106,17 @@ const ACTION_STEPS = [
   },
 ];
 
-const HERO_SLICE_GROUP_SIZE = 5;
+const HERO_SLICE_GROUP_SIZE = 6;
 
 export default function Home() {
   const { user } = useAuth();
   const location = useLocation();
   const [stats, setStats] = useState(null);
   const [posts, setPosts] = useState([]);
-  const [heroActiveIdx, setHeroActiveIdx] = useState(6); // Sherlock Holmes (Beta 3.0) spotlight by default
+  const [heroActiveIdx, setHeroActiveIdx] = useState(10); // Beowulf (Beta 4.0) spotlight by default
   const [heroPaused, setHeroPaused] = useState(false);
   const [rosterEdition, setRosterEdition] = useState('all');
-  const [selectedFighter, setSelectedFighter] = useState(FIGHTERS[6] || FIGHTERS[0]);
+  const [selectedFighter, setSelectedFighter] = useState(FIGHTERS[10] || FIGHTERS[0]);
   const [showFullDeck, setShowFullDeck] = useState(false);
   const [activePost, setActivePost] = useState(null);
   const [lightboxState, setLightboxState] = useState(null);
@@ -283,8 +283,8 @@ export default function Home() {
                 <strong style={{ color: '#10d876' }}>100% gratuito para PC Windows</strong> de{' '}
                 <strong>Deck-Building com Tabuleiro (Sistema DBT)</strong>, com artes em estilo{' '}
                 <em>graphic novel</em> e baralhos assimétricos em português. Jogue agora o{' '}
-                <strong>Beta 3.1 — Londres Meia-Noite</strong> com{' '}
-                <strong style={{ color: '#38bdf8' }}>Salas Online 24h</strong>, 10 heróis e 6 arenas!
+                <strong>Beta 4.0 — Beowulf vs Chapeuzinho Vermelho</strong> com{' '}
+                <strong style={{ color: '#38bdf8' }}>Salas Online 24h</strong>, 12 heróis e 7 arenas!
               </p>
 
               <div className="hero-cta-row">
@@ -333,11 +333,11 @@ export default function Home() {
                   <div className="hero-stat-label">Downloads PC</div>
                 </div>
                 <div className="hero-stat-card" style={{ '--stat-color': '#24d1ff' }}>
-                  <div className="hero-stat-value">10 HERÓIS</div>
-                  <div className="hero-stat-label">No Beta 3.0</div>
+                  <div className="hero-stat-value">12 HERÓIS</div>
+                  <div className="hero-stat-label">No Beta 4.0</div>
                 </div>
                 <div className="hero-stat-card" style={{ '--stat-color': '#10d876' }}>
-                  <div className="hero-stat-value">300</div>
+                  <div className="hero-stat-value">360</div>
                   <div className="hero-stat-label">Cartas PT-BR</div>
                 </div>
               </div>
@@ -365,7 +365,7 @@ export default function Home() {
               }}
             >
               <div className="sfx-badge hero-float-badge">
-                <Sparkles size={14} /> 10 HERÓIS • ARTES OFICIAIS!
+                <Sparkles size={14} /> 12 HERÓIS • BETA 4.0 NO AR!
               </div>
 
               <div className="hero-slash-frame" style={{ '--active-color': heroSpotlight.color }}>
@@ -474,8 +474,8 @@ export default function Home() {
                   })}
                 </div>
 
-                {/* 10-HERO QUICK-SELECT PORTRAIT STRIP */}
-                <div className="hero-slash-roster" role="tablist" aria-label="Selecionar qualquer um dos 10 heróis">
+                {/* 12-HERO QUICK-SELECT PORTRAIT STRIP */}
+                <div className="hero-slash-roster" role="tablist" aria-label="Selecionar qualquer um dos 12 heróis">
                   {FIGHTERS.map((f, idx) => {
                     const isActive = idx === heroActiveIdx;
                     return (
@@ -539,9 +539,9 @@ export default function Home() {
         <div className="marquee-track">
           <span>EM BATALHA, NÃO HÁ IGUAIS</span>
           <span className="marquee-sep" />
-          <span style={{ color: '#f5c542' }}>SISTEMA DBT — BETA 3.0 NO AR • EM BREVE BETA 4.0</span>
+          <span style={{ color: '#f5c542' }}>BETA 4.0 NO AR • BEOWULF × CHAPEUZINHO VERMELHO × HEOROT • SALAS ONLINE 24H</span>
           <span className="marquee-sep" />
-          <span>MEDUSA × REI ARTHUR × ALICE × SINBAD × PÉ-GRANDE × ROBIN HOOD × SHERLOCK × DRÁCULA × HOMEM INVISÍVEL × JEKYLL &amp; HYDE</span>
+          <span>MEDUSA × REI ARTHUR × ALICE × SINBAD × PÉ-GRANDE × ROBIN HOOD × SHERLOCK × DRÁCULA × HOMEM INVISÍVEL × JEKYLL &amp; HYDE × BEOWULF × CHAPEUZINHO</span>
           <span className="marquee-sep" />
           <span style={{ color: '#10d876' }}>BARALHOS ASSIMÉTRICOS DE 30 CARTAS</span>
           <span className="marquee-sep" />
@@ -549,9 +549,9 @@ export default function Home() {
           <span className="marquee-sep" />
           <span>EM BATALHA, NÃO HÁ IGUAIS</span>
           <span className="marquee-sep" />
-          <span style={{ color: '#f5c542' }}>SISTEMA DBT — BETA 3.0 NO AR • EM BREVE BETA 4.0</span>
+          <span style={{ color: '#f5c542' }}>BETA 4.0 NO AR • BEOWULF × CHAPEUZINHO VERMELHO × HEOROT • SALAS ONLINE 24H</span>
           <span className="marquee-sep" />
-          <span>MEDUSA × REI ARTHUR × ALICE × SINBAD × PÉ-GRANDE × ROBIN HOOD × SHERLOCK × DRÁCULA × HOMEM INVISÍVEL × JEKYLL &amp; HYDE</span>
+          <span>MEDUSA × REI ARTHUR × ALICE × SINBAD × PÉ-GRANDE × ROBIN HOOD × SHERLOCK × DRÁCULA × HOMEM INVISÍVEL × JEKYLL &amp; HYDE × BEOWULF × CHAPEUZINHO</span>
         </div>
       </div>
 
@@ -564,14 +564,15 @@ export default function Home() {
           <div className="section-header" data-reveal="">
             <div>
               <span className="eyebrow" style={{ color: '#e63946' }}>
-                Catálogo Oficial • Beta 3.0 (10 Heróis Jogáveis)
+                Catálogo Oficial • Beta 4.0 (12 Heróis Jogáveis)
               </span>
-              <h2 className="comic-title section-heading">OS 10 LUTADORES DO BETA 3.0</h2>
+              <h2 className="comic-title section-heading">OS 12 LUTADORES DO BETA 4.0</h2>
             </div>
             <p className="section-subtitle">
-              De <strong style={{ color: 'var(--text-main)' }}>Lendas Vol. 1</strong> a{' '}
-              <strong style={{ color: '#10d876' }}>Londres Meia-Noite</strong>: cada um dos 10
-              heróis traz estilo próprio, ajudantes e um baralho completo de{' '}
+              De <strong style={{ color: 'var(--text-main)' }}>Lendas Vol. 1</strong> e{' '}
+              <strong style={{ color: '#10d876' }}>Londres Meia-Noite</strong> até{' '}
+              <strong style={{ color: '#f5c542' }}>Beowulf vs Chapeuzinho Vermelho</strong>: cada um
+              dos 12 heróis traz estilo próprio, ajudantes e um baralho completo de{' '}
               <strong style={{ color: 'var(--text-main)' }}>30 cartas oficiais em PT-BR</strong>.
               Selecione qualquer cartão para abrir a ficha tática e o baralho completo.
             </p>
@@ -618,7 +619,7 @@ export default function Home() {
                       style={fighter.cardPosition ? { objectPosition: fighter.cardPosition } : undefined}
                     />
                     <span
-                      className={`fighter-select-edition ${fighter.isNewBeta3 ? 'is-beta3' : ''}`}
+                      className={`fighter-select-edition ${fighter.isNewBeta4 ? 'is-beta4' : fighter.isNewBeta3 ? 'is-beta3' : ''}`}
                       title={fighter.collection}
                     >
                       {fighter.editionShort}
@@ -1028,8 +1029,8 @@ export default function Home() {
                 PRONTO PARA TESTAR ESSAS ESTRATÉGIAS NA ARENA?
               </div>
               <p style={{ margin: 0, color: 'var(--text-soft)', fontSize: '0.94rem' }}>
-                Baixe o <strong style={{ color: '#f5c542' }}>BRMatched Beta 3.0</strong> grátis para
-                Windows PC e jogue partidas completas com os 10 heróis, 6 mapas oficiais e trilha sonora!
+                Baixe o <strong style={{ color: '#f5c542' }}>BRMatched Beta 4.0</strong> grátis para
+                Windows PC e jogue com os 12 heróis, 7 arenas oficiais (incl. Heorot) e Salas Online 24h!
               </p>
             </div>
             {latest ? (
@@ -1072,7 +1073,7 @@ export default function Home() {
                 </h2>
                 <p style={{ fontSize: '1.03rem', lineHeight: 1.65, color: 'var(--text-soft)', margin: '0 0 1.6rem' }}>
                   {latest
-                    ? `Versão atual: ${latest.version} — "${latest.title}". Todos os 10 heróis jogáveis (incluindo Sherlock Holmes, Drácula, Homem Invisível e Jekyll & Hyde) e 6 arenas em PT-BR prontos para Windows 10 e 11.`
+                    ? `Versão atual: ${latest.version} — "${latest.title}". Todos os 12 heróis jogáveis (incluindo Beowulf, Chapeuzinho Vermelho, Sherlock, Drácula, Homem Invisível e Jekyll & Hyde), 7 arenas e Salas Online 24h prontos para Windows 10 e 11.`
                     : 'Baixe a build mais recente do BRMatched para Windows PC com atualizações diretas pelo portal.'}
                 </p>
 
