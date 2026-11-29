@@ -30,6 +30,10 @@ const FIGHTERS = [
   'Sinbad',
   'Pé-Grande',
   'Robin Hood',
+  'Sherlock Holmes',
+  'Drácula',
+  'Homem Invisível',
+  'Jekyll & Hyde',
 ];
 
 const STATUS_BADGES = {

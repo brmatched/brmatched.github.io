@@ -1345,10 +1345,67 @@ div[id] {
 }
 
 /* ---------- FIGHTER ROSTER & DYNAMIC DOSSIER ---------- */
+.roster-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 1.35rem;
+}
+
+.roster-filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.48rem 0.9rem;
+  border-radius: 999px;
+  border: 1.5px solid rgba(244, 241, 234, 0.16);
+  background: rgba(12, 20, 34, 0.78);
+  color: var(--text-soft);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease, transform 0.18s ease;
+}
+
+.roster-filter-pill:hover {
+  transform: translateY(-1px);
+  border-color: rgba(244, 241, 234, 0.42);
+  color: #f4f1ea;
+}
+
+.roster-filter-pill.is-highlight {
+  border-color: rgba(16, 216, 118, 0.42);
+  color: #86efac;
+}
+
+.roster-filter-pill.is-active {
+  background: rgba(245, 197, 66, 0.16);
+  border-color: #f5c542;
+  color: #f5c542;
+  box-shadow: 0 0 18px -6px rgba(245, 197, 66, 0.5);
+}
+
+.roster-filter-pill.is-highlight.is-active {
+  background: rgba(16, 216, 118, 0.18);
+  border-color: #10d876;
+  color: #5effb0;
+  box-shadow: 0 0 18px -6px rgba(16, 216, 118, 0.55);
+}
+
+.roster-filter-count {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 0.1rem 0.42rem;
+  border-radius: 999px;
+  background: rgba(4, 7, 13, 0.65);
+  border: 1px solid rgba(244, 241, 234, 0.14);
+}
+
 .fighters-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 0.9rem;
+  gap: 0.95rem;
 }
 
 .fighter-select-card {
@@ -1366,6 +1423,7 @@ div[id] {
     box-shadow 0.28s ease;
   display: flex;
   flex-direction: column;
+  height: 100%;
 }
 
 .fighter-select-card:hover {
@@ -1381,7 +1439,7 @@ div[id] {
 
 .fighter-select-art {
   position: relative;
-  aspect-ratio: 4 / 4.8;
+  aspect-ratio: 4 / 4.2;
   overflow: hidden;
   background: #05080f;
 }
@@ -1400,6 +1458,30 @@ div[id] {
 .fighter-select-card.selected .fighter-select-art img {
   transform: scale(1.08);
   filter: saturate(1.1);
+}
+
+.fighter-select-edition {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 0.18rem 0.48rem;
+  border-radius: 6px;
+  background: rgba(6, 10, 17, 0.82);
+  border: 1px solid rgba(244, 241, 234, 0.2);
+  backdrop-filter: blur(6px);
+  color: rgba(244, 241, 234, 0.9);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.fighter-select-edition.is-beta3 {
+  background: rgba(16, 216, 118, 0.92);
+  border-color: #86efac;
+  color: #04190e;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
 }
 
 .fighter-select-hp {
@@ -1421,29 +1503,69 @@ div[id] {
 }
 
 .fighter-select-meta {
-  padding: 0.72rem 0.78rem 0.82rem;
+  padding: 0.72rem 0.78rem 0.78rem;
   background: linear-gradient(180deg, rgba(16, 25, 41, 0.96) 0%, #0b121e 100%);
   border-top: 3px solid var(--f-color, var(--gold));
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
+  gap: 0.28rem;
 }
 
 .fighter-select-name {
   font-family: var(--font-display);
   font-weight: 900;
   font-style: italic;
-  font-size: 1.32rem;
+  font-size: 1.28rem;
   letter-spacing: 0.02em;
   color: var(--text-main);
-  line-height: 1;
+  line-height: 1.02;
 }
 
-.fighter-select-sub {
+.fighter-select-subtitle {
   font-size: 0.72rem;
-  color: var(--text-muted);
+  color: var(--text-soft);
   font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fighter-select-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 0.22rem;
+}
+
+.fighter-stat-chip {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: rgba(244, 241, 234, 0.86);
+  background: rgba(4, 7, 13, 0.68);
+  border: 1px solid rgba(244, 241, 234, 0.14);
+  padding: 0.14rem 0.42rem;
+  border-radius: 5px;
+}
+
+.fighter-select-footer {
+  margin-top: auto;
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(244, 241, 234, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+  font-size: 0.69rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.fighter-select-action {
+  color: var(--f-color, var(--gold));
+  font-weight: 800;
 }
 
 /* Dynamic Fighter Dossier */

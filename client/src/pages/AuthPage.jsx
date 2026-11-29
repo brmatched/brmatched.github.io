@@ -10,6 +10,10 @@ const FIGHTER_OPTIONS = [
   'Sinbad',
   'Pé-Grande',
   'Robin Hood',
+  'Sherlock Holmes',
+  'Drácula',
+  'Homem Invisível',
+  'Jekyll & Hyde',
 ];
 
 export default function AuthPage({ mode = 'login' }) {

@@ -27,7 +27,7 @@ import DonateSection from '../components/DonateSection';
 import NewsSection from '../components/NewsSection';
 import TiltCard from '../components/TiltCard';
 import { useAuth } from '../context/AuthContext';
-import { FIGHTERS } from '../data/fighters';
+import { FIGHTER_EDITIONS, FIGHTERS } from '../data/fighters';
 import { HERO_DECKS } from '../data/heroDecks';
 import { FALLBACK_RELEASES } from '../data/staticData';
 import { useScrollReveal } from '../hooks/useReveal';
@@ -115,13 +115,18 @@ export default function Home() {
   const [posts, setPosts] = useState([]);
   const [heroActiveIdx, setHeroActiveIdx] = useState(6); // Sherlock Holmes (Beta 3.0) spotlight by default
   const [heroPaused, setHeroPaused] = useState(false);
-  const [selectedFighter, setSelectedFighter] = useState(FIGHTERS[0]);
+  const [rosterEdition, setRosterEdition] = useState('all');
+  const [selectedFighter, setSelectedFighter] = useState(FIGHTERS[6] || FIGHTERS[0]);
   const [showFullDeck, setShowFullDeck] = useState(false);
   const [activePost, setActivePost] = useState(null);
   const [lightboxState, setLightboxState] = useState(null);
 
   useScrollReveal();
 
+  const filteredFighters =
+    rosterEdition === 'all'
+      ? FIGHTERS
+      : FIGHTERS.filter((f) => f.editionKey === rosterEdition);
   const fullDeck = HERO_DECKS[selectedFighter.id] || [];
   const heroSpotlight = FIGHTERS[heroActiveIdx] || FIGHTERS[6] || FIGHTERS[0];
   const heroGroupStart =
@@ -204,6 +209,9 @@ export default function Home() {
   }
 
   function handleSelectHero(fighter, openAll = false, scrollToDossier = false) {
+    if (rosterEdition !== 'all' && fighter.editionKey !== rosterEdition) {
+      setRosterEdition('all');
+    }
     setSelectedFighter(fighter);
     if (openAll) setShowFullDeck(true);
     if (scrollToDossier) {
@@ -211,6 +219,17 @@ export default function Home() {
         const el = document.getElementById('ficha-lutador');
         if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }, 45);
+    }
+  }
+
+  function handleRosterEditionChange(editionId) {
+    setRosterEdition(editionId);
+    const matching =
+      editionId === 'all'
+        ? FIGHTERS
+        : FIGHTERS.filter((f) => f.editionKey === editionId);
+    if (matching.length > 0 && !matching.some((f) => f.id === selectedFighter.id)) {
+      setSelectedFighter(matching[0]);
     }
   }
 
@@ -544,25 +563,49 @@ export default function Home() {
           <div className="section-header" data-reveal="">
             <div>
               <span className="eyebrow" style={{ color: '#e63946' }}>
-                Elenco Completo • Beta 3.0 (10 Heróis Jogáveis)
+                Catálogo Oficial • Beta 3.0 (10 Heróis Jogáveis)
               </span>
-              <h2 className="comic-title section-heading">ESCOLHA SEU LUTADOR LENDÁRIO</h2>
+              <h2 className="comic-title section-heading">OS 10 LUTADORES DO BETA 3.0</h2>
             </div>
             <p className="section-subtitle">
-              Cada personagem possui estilo de combate único, ajudantes na arena e um baralho completo
-              com <strong style={{ color: 'var(--text-main)' }}>cartas oficiais em PT-BR</strong>.
-              Passe o mouse sobre as cartas para ver o efeito 3D!
+              De <strong style={{ color: 'var(--text-main)' }}>Lendas Vol. 1</strong> a{' '}
+              <strong style={{ color: '#10d876' }}>Londres Meia-Noite</strong>: cada um dos 10
+              heróis traz estilo próprio, ajudantes e um baralho completo de{' '}
+              <strong style={{ color: 'var(--text-main)' }}>30 cartas oficiais em PT-BR</strong>.
+              Selecione qualquer cartão para abrir a ficha tática e o baralho completo.
             </p>
           </div>
 
-          {/* 6-Hero Character Select Strip */}
+          {/* Expansion Filter Bar */}
+          <div className="roster-filter-bar" role="tablist" aria-label="Filtrar heróis por expansão" data-reveal="delay-1">
+            {FIGHTER_EDITIONS.map((ed) => {
+              const active = rosterEdition === ed.id;
+              return (
+                <button
+                  key={ed.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => handleRosterEditionChange(ed.id)}
+                  className={`roster-filter-pill ${active ? 'is-active' : ''} ${ed.highlight ? 'is-highlight' : ''}`}
+                >
+                  <span>{ed.label}</span>
+                  <span className="roster-filter-count">{ed.count}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Standardized 10-Hero Character Cards Grid */}
           <div className="fighters-grid" style={{ marginBottom: '2.2rem' }} data-reveal="delay-1">
-            {FIGHTERS.map((fighter) => {
+            {filteredFighters.map((fighter) => {
               const active = selectedFighter.id === fighter.id;
+              const deckCount = (HERO_DECKS[fighter.id] || []).length || 30;
               return (
                 <button
                   key={fighter.id}
                   type="button"
+                  aria-pressed={active}
                   onClick={() => handleSelectHero(fighter, false, false)}
                   className={`fighter-select-card ${active ? 'selected' : ''}`}
                   style={{ '--f-color': fighter.color, '--f-glow': fighter.accentGlow }}
@@ -573,14 +616,30 @@ export default function Home() {
                       alt={`Retrato oficial de ${fighter.name}`}
                       style={fighter.cardPosition ? { objectPosition: fighter.cardPosition } : undefined}
                     />
-                    <span className="fighter-select-hp" title="Vida Inicial">
+                    <span
+                      className={`fighter-select-edition ${fighter.isNewBeta3 ? 'is-beta3' : ''}`}
+                      title={fighter.collection}
+                    >
+                      {fighter.editionShort}
+                    </span>
+                    <span className="fighter-select-hp" title={`Vida Inicial: ${fighter.hp}`}>
                       {fighter.hp}
                     </span>
                   </div>
                   <div className="fighter-select-meta">
                     <div className="fighter-select-name">{fighter.name}</div>
-                    <div className="fighter-select-sub">
-                      {fighter.range} • MOV {fighter.move}
+                    <div className="fighter-select-subtitle" title={fighter.subtitle}>
+                      {fighter.subtitle}
+                    </div>
+                    <div className="fighter-select-chips">
+                      <span className="fighter-stat-chip">MOV {fighter.move}</span>
+                      <span className="fighter-stat-chip">{fighter.range}</span>
+                    </div>
+                    <div className="fighter-select-footer">
+                      <span>{deckCount} cartas</span>
+                      <span className="fighter-select-action">
+                        {active ? 'Em exibição' : 'Ver ficha →'}
+                      </span>
                     </div>
                   </div>
                 </button>

@@ -251,11 +251,49 @@ const RAW_FIGHTERS = [
   },
 ];
 
-export const FIGHTERS = RAW_FIGHTERS.map((f) => ({
-  ...f,
-  image: assetUrl(f.image),
-  cards: f.cards.map((c) => ({ ...c, image: assetUrl(c.image) })),
-}));
+export const FIGHTERS = RAW_FIGHTERS.map((f) => {
+  let editionKey = 'lendas-vol-1';
+  let editionShort = 'Lendas Vol. 1';
+  let isNewBeta3 = false;
+
+  if (f.collection.includes('Londres Meia-Noite')) {
+    editionKey = 'londres-meia-noite';
+    editionShort = 'Beta 3.0';
+    isNewBeta3 = true;
+  } else if (f.collection.includes('Robin Hood')) {
+    editionKey = 'robin-pegrande';
+    editionShort = 'Sherwood';
+  }
+
+  return {
+    ...f,
+    editionKey,
+    editionShort,
+    isNewBeta3,
+    image: assetUrl(f.image),
+    cards: f.cards.map((c) => ({ ...c, image: assetUrl(c.image) })),
+  };
+});
+
+export const FIGHTER_EDITIONS = [
+  { id: 'all', label: 'Todos os Heróis', count: FIGHTERS.length },
+  {
+    id: 'londres-meia-noite',
+    label: 'Londres Meia-Noite • Beta 3.0',
+    count: FIGHTERS.filter((f) => f.editionKey === 'londres-meia-noite').length,
+    highlight: true,
+  },
+  {
+    id: 'robin-pegrande',
+    label: 'Robin Hood vs Pé-Grande',
+    count: FIGHTERS.filter((f) => f.editionKey === 'robin-pegrande').length,
+  },
+  {
+    id: 'lendas-vol-1',
+    label: 'Lendas Vol. 1',
+    count: FIGHTERS.filter((f) => f.editionKey === 'lendas-vol-1').length,
+  },
+];
 
 export function findFighterByName(name) {
   if (!name) return FIGHTERS[1];
