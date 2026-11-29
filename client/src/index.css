@@ -1949,6 +1949,238 @@ div[id] {
   transform: translateX(3px);
 }
 
+/* ---------- SIMPLIFIED DOWNLOADS HUB ---------- */
+.dl-featured-card {
+  padding: clamp(1.4rem, 3vw, 2.25rem);
+  margin-bottom: 2.5rem;
+  border-color: rgba(16, 216, 118, 0.35);
+}
+
+.dl-featured-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.dl-specs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin-bottom: 1.3rem;
+}
+
+.dl-spec-tile {
+  padding: 0.72rem 0.9rem;
+  border-radius: 12px;
+  background: rgba(6, 10, 18, 0.76);
+  border: 1px solid rgba(244, 241, 234, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  min-width: 0;
+}
+
+.dl-spec-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.dl-spec-value {
+  font-size: 0.92rem;
+  color: var(--text-main);
+  font-weight: 700;
+}
+
+.dl-spec-filename {
+  font-size: 0.78rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dl-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  align-items: center;
+  margin-bottom: 1.35rem;
+}
+
+.dl-notes-box {
+  padding: 1rem 1.2rem;
+  border-radius: 14px;
+  background: rgba(6, 10, 18, 0.72);
+  border: 1px solid var(--border-subtle);
+}
+
+.dl-notes-title {
+  font-weight: 700;
+  font-size: 0.74rem;
+  margin-bottom: 0.55rem;
+  letter-spacing: 0.08em;
+  color: #24d1ff;
+}
+
+.dl-notes-list {
+  margin: 0;
+  padding-left: 1.15rem;
+  line-height: 1.62;
+  color: var(--text-soft);
+  font-size: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+}
+
+.dl-install-box {
+  padding: 1.4rem;
+  border-radius: 14px;
+  background: rgba(6, 10, 18, 0.78);
+  border: 1px solid var(--border-subtle);
+}
+
+.dl-steps-list {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  color: var(--text-soft);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.dl-steps-list strong {
+  color: var(--text-main);
+}
+
+.dl-security-box {
+  margin-top: 1.2rem;
+  padding: 0.95rem 1rem;
+  border-radius: 12px;
+  background: rgba(16, 216, 118, 0.09);
+  border: 1px solid rgba(16, 216, 118, 0.32);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.dl-security-title {
+  display: flex;
+  align-items: center;
+  gap: 0.48rem;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #10d876;
+}
+
+.dl-history-section {
+  margin-bottom: 1.5rem;
+}
+
+.dl-history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.15rem;
+}
+
+.dl-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.dl-history-row {
+  padding: 1.15rem 1.35rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.dl-history-row.is-current {
+  border-color: rgba(16, 216, 118, 0.35);
+}
+
+.dl-history-main {
+  flex: 1;
+  min-width: 240px;
+}
+
+.dl-history-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+  margin-bottom: 0.4rem;
+}
+
+.dl-history-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.dl-history-title {
+  font-size: 1.55rem;
+  margin: 0 0 0.25rem;
+}
+
+.dl-history-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.dl-history-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-shrink: 0;
+}
+
+.dl-history-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.45rem 0.78rem;
+  border-radius: 9px;
+  background: rgba(12, 20, 34, 0.85);
+  border: 1px solid rgba(244, 241, 234, 0.18);
+  color: var(--text-soft);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.dl-history-toggle:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.dl-history-notes {
+  width: 100%;
+  padding-top: 0.85rem;
+  margin-top: 0.25rem;
+  border-top: 1px solid rgba(244, 241, 234, 0.1);
+}
+
 /* ---------- ALERTS & CODE ---------- */
 .comic-alert {
   padding: 0.9rem 1.15rem;
@@ -1997,7 +2229,8 @@ code {
   .hero-slash-deck {
     height: 360px;
   }
-  .dossier-body {
+  .dossier-body,
+  .dl-featured-grid {
     grid-template-columns: 1fr;
   }
   .cards-grid,
@@ -2053,6 +2286,9 @@ code {
   }
   .duel-arena {
     padding: 1.2rem;
+  }
+  .dl-specs-grid {
+    grid-template-columns: 1fr;
   }
 }
 
