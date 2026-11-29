@@ -259,7 +259,7 @@ export default function Home() {
                   <Monitor size={14} /> 100% GRATUITO • PC WINDOWS
                 </span>
                 <span className="comic-tag mono" style={{ background: '#f5c542', color: '#08101a' }}>
-                  {activeRelease.version} • BETA 3.0
+                  {activeRelease.version} • ONLINE 24H
                 </span>
                 <span className="pill-ghost">PT-BR • Sistema DBT</span>
               </div>
@@ -283,7 +283,8 @@ export default function Home() {
                 <strong style={{ color: '#10d876' }}>100% gratuito para PC Windows</strong> de{' '}
                 <strong>Deck-Building com Tabuleiro (Sistema DBT)</strong>, com artes em estilo{' '}
                 <em>graphic novel</em> e baralhos assimétricos em português. Jogue agora o{' '}
-                <strong>Beta 3.0 — Londres Meia-Noite</strong> com 10 heróis e 6 arenas!
+                <strong>Beta 3.1 — Londres Meia-Noite</strong> com{' '}
+                <strong style={{ color: '#38bdf8' }}>Salas Online 24h</strong>, 10 heróis e 6 arenas!
               </p>
 
               <div className="hero-cta-row">

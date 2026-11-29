@@ -17,16 +17,16 @@ import { assetUrl } from '../utils/assets';
 
 const ROADMAP_UPDATES = [
   {
-    version: 'BETA 3.0 • NO AR',
+    version: 'BETA 3.1 • NO AR',
     status: 'LANÇADO',
     statusColor: '#10d876',
     statusText: '#05150e',
-    title: 'Londres Meia-Noite (10 Heróis)',
+    title: 'Salas Online 24h + Londres Meia-Noite',
     icon: Swords,
     items: [
-      '4 novos heróis jogáveis: Drácula, Sherlock Holmes, Homem Invisível e Jekyll & Hyde.',
-      '120 novas cartas ilustradas em PT-BR (total de 300 cartas) com seleção e descarte direto.',
-      'Arenas Soho e Mansão Baskerville (com Passagens Secretas) + novos efeitos visuais e sonoros.',
+      'NOVO: 🌐 Salas Online 24h com código de 6 letras, chat, revanche e privacidade total das cartas na mão!',
+      '10 heróis jogáveis (incluindo Drácula, Sherlock Holmes, Homem Invisível e Jekyll & Hyde) e 300 cartas PT-BR.',
+      '6 arenas ilustradas incluindo Soho e Mansão Baskerville (com Passagens Secretas) + efeitos de ataque/defesa.',
     ],
   },
   {
