@@ -105,12 +105,15 @@ const ACTION_STEPS = [
   },
 ];
 
+const HERO_SLICE_GROUP_SIZE = 5;
+
 export default function Home() {
   const { user } = useAuth();
   const location = useLocation();
   const [stats, setStats] = useState(null);
   const [posts, setPosts] = useState([]);
-  const [heroActiveIdx, setHeroActiveIdx] = useState(1); // Rei Arthur spotlight by default
+  const [heroActiveIdx, setHeroActiveIdx] = useState(6); // Sherlock Holmes (Beta 3.0) spotlight by default
+  const [heroPaused, setHeroPaused] = useState(false);
   const [selectedFighter, setSelectedFighter] = useState(FIGHTERS[0]);
   const [showFullDeck, setShowFullDeck] = useState(false);
   const [activePost, setActivePost] = useState(null);
@@ -119,7 +122,32 @@ export default function Home() {
   useScrollReveal();
 
   const fullDeck = HERO_DECKS[selectedFighter.id] || [];
-  const heroSpotlight = FIGHTERS[heroActiveIdx] || FIGHTERS[1];
+  const heroSpotlight = FIGHTERS[heroActiveIdx] || FIGHTERS[6] || FIGHTERS[0];
+  const heroGroupStart =
+    Math.floor(heroActiveIdx / HERO_SLICE_GROUP_SIZE) * HERO_SLICE_GROUP_SIZE;
+  const visibleHeroSlices = FIGHTERS.slice(
+    heroGroupStart,
+    heroGroupStart + HERO_SLICE_GROUP_SIZE
+  );
+
+  function stepHero(delta) {
+    setHeroActiveIdx((prev) => (prev + delta + FIGHTERS.length) % FIGHTERS.length);
+  }
+
+  useEffect(() => {
+    if (heroPaused || activePost || lightboxState) return undefined;
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return undefined;
+    }
+    const timer = setInterval(() => {
+      setHeroActiveIdx((prev) => (prev + 1) % FIGHTERS.length);
+    }, 5500);
+    return () => clearInterval(timer);
+  }, [heroPaused, activePost, lightboxState]);
 
   useEffect(() => {
     api.getStats().then(setStats).catch(() => {});
@@ -278,15 +306,73 @@ export default function Home() {
               </div>
             </div>
 
-            {/* INTERACTIVE 6-HERO COMIC SLASH SHOWCASE */}
-            <div className="hero-showcase-wrap">
+            {/* INTERACTIVE 10-HERO COMIC SLASH SHOWCASE */}
+            <div
+              className="hero-showcase-wrap"
+              onMouseEnter={() => setHeroPaused(true)}
+              onMouseLeave={() => setHeroPaused(false)}
+              onFocus={() => setHeroPaused(true)}
+              onBlur={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget)) {
+                  setHeroPaused(false);
+                }
+              }}
+              onKeyDown={(e) => {
+                if (e.key === 'ArrowLeft') {
+                  e.preventDefault();
+                  stepHero(-1);
+                } else if (e.key === 'ArrowRight') {
+                  e.preventDefault();
+                  stepHero(1);
+                }
+              }}
+            >
               <div className="sfx-badge hero-float-badge">
-                <Sparkles size={14} /> ARTES OFICIAIS DO JOGO!
+                <Sparkles size={14} /> 10 HERÓIS • ARTES OFICIAIS!
               </div>
 
-              <div className="hero-slash-frame">
+              <div className="hero-slash-frame" style={{ '--active-color': heroSpotlight.color }}>
+                <div className="hero-slash-topbar">
+                  <div className="hero-slash-meta">
+                    <span className="hero-slash-counter">
+                      {String(heroActiveIdx + 1).padStart(2, '0')} / {String(FIGHTERS.length).padStart(2, '0')}
+                    </span>
+                    <span
+                      className="hero-slash-collection"
+                      style={{
+                        borderColor: `${heroSpotlight.color}66`,
+                        color: heroSpotlight.color,
+                      }}
+                    >
+                      {heroSpotlight.collection}
+                    </span>
+                  </div>
+
+                  <div className="hero-slash-nav">
+                    <button
+                      type="button"
+                      className="hero-slash-nav-btn"
+                      onClick={() => stepHero(-1)}
+                      aria-label="Herói anterior"
+                      title="Herói anterior"
+                    >
+                      <ChevronLeft size={16} />
+                    </button>
+                    <button
+                      type="button"
+                      className="hero-slash-nav-btn"
+                      onClick={() => stepHero(1)}
+                      aria-label="Próximo herói"
+                      title="Próximo herói"
+                    >
+                      <ChevronRight size={16} />
+                    </button>
+                  </div>
+                </div>
+
                 <div className="hero-slash-deck" role="list" aria-label="Galeria interativa de heróis">
-                  {FIGHTERS.map((f, idx) => {
+                  {visibleHeroSlices.map((f, sliceOffset) => {
+                    const idx = heroGroupStart + sliceOffset;
                     const isActive = idx === heroActiveIdx;
                     return (
                       <button
@@ -351,11 +437,39 @@ export default function Home() {
                   })}
                 </div>
 
+                {/* 10-HERO QUICK-SELECT PORTRAIT STRIP */}
+                <div className="hero-slash-roster" role="tablist" aria-label="Selecionar qualquer um dos 10 heróis">
+                  {FIGHTERS.map((f, idx) => {
+                    const isActive = idx === heroActiveIdx;
+                    return (
+                      <button
+                        key={f.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={isActive}
+                        aria-label={`${f.name} (${f.collection})`}
+                        title={`${f.name} — ${f.collection}`}
+                        className={`hero-slash-thumb ${isActive ? 'is-active' : ''}`}
+                        style={{ '--thumb-color': f.color }}
+                        onClick={() => setHeroActiveIdx(idx)}
+                      >
+                        <img
+                          src={f.image}
+                          alt={f.name}
+                          style={f.cardPosition ? { objectPosition: f.cardPosition } : undefined}
+                        />
+                      </button>
+                    );
+                  })}
+                </div>
+
                 <div className="hero-slash-footer">
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}>
-                    <Swords size={15} color={heroSpotlight.color} />
-                    Em destaque: <strong style={{ color: '#f4f1ea' }}>{heroSpotlight.name}</strong> —{' '}
-                    {heroSpotlight.subtitle}
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', minWidth: 0 }}>
+                    <Swords size={15} color={heroSpotlight.color} style={{ flexShrink: 0 }} />
+                    <span className="hero-slash-footer-text">
+                      Em destaque: <strong style={{ color: '#f4f1ea' }}>{heroSpotlight.name}</strong> —{' '}
+                      {heroSpotlight.subtitle}
+                    </span>
                   </span>
                   <button
                     type="button"
@@ -371,6 +485,7 @@ export default function Home() {
                       gap: '0.3rem',
                       padding: 0,
                       fontSize: '0.82rem',
+                      flexShrink: 0,
                     }}
                   >
                     Ver Cartas <ArrowRight size={14} />

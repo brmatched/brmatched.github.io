@@ -18,14 +18,22 @@ export default function Navbar() {
 
   useEffect(() => {
     if (location.pathname !== '/') return undefined;
-    const sectionIds = ['lutadores', 'arenas', 'regras', 'noticias', 'apoiar'];
+    const sectionIds = ['noticias', 'lutadores', 'arenas', 'regras', 'apoiar'];
 
     function onScroll() {
       const scrollY = window.scrollY;
-      if (scrollY < 320) {
+      if (scrollY < 280) {
         setActiveHash('');
         return;
       }
+
+      const nearBottom =
+        window.innerHeight + scrollY >= document.documentElement.scrollHeight - 40;
+      if (nearBottom) {
+        setActiveHash(`#${sectionIds[sectionIds.length - 1]}`);
+        return;
+      }
+
       let current = '';
       for (const id of sectionIds) {
         const el = document.getElementById(id);
@@ -37,6 +45,7 @@ export default function Navbar() {
       setActiveHash(current);
     }
 
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, [location.pathname]);
