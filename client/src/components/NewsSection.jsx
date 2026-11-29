@@ -176,13 +176,13 @@ export default function NewsSection({ posts = [], onOpenPost }) {
                   {
                     name: 'BEOWULF (4.0)',
                     subtitle: 'Fúria & Wiglaf • Já Jogável!',
-                    image: assetUrl('/images/news/beowulf-40-preview.png'),
+                    image: assetUrl('/images/fighter-beowulf.jpg?v=401'),
                     color: '#f5c542',
                   },
                   {
                     name: 'CHAPEUZINHO (4.0)',
                     subtitle: 'Cesta & Caçador • Já Jogável!',
-                    image: assetUrl('/images/news/chapeuzinho-40-preview.png'),
+                    image: assetUrl('/images/fighter-littlered.jpg?v=401'),
                     color: '#ef4444',
                   },
                 ].map((item) => (
