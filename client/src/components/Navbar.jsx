@@ -179,7 +179,7 @@ export default function Navbar() {
               )}
               <Link to="/downloads" className="comic-btn comic-btn-sm comic-btn-emerald">
                 <Download size={15} />
-                Baixar PC
+                Baixar Grátis
               </Link>
             </>
           )}
@@ -269,7 +269,7 @@ export default function Navbar() {
                   onClick={() => setMenuOpen(false)}
                 >
                   <Download size={15} />
-                  Baixar Beta 3.0 (PC)
+                  Baixar Grátis • Beta 3.0 (PC)
                 </Link>
               )}
             </div>

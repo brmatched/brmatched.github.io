@@ -29,6 +29,7 @@ import TiltCard from '../components/TiltCard';
 import { useAuth } from '../context/AuthContext';
 import { FIGHTERS } from '../data/fighters';
 import { HERO_DECKS } from '../data/heroDecks';
+import { FALLBACK_RELEASES } from '../data/staticData';
 import { useScrollReveal } from '../hooks/useReveal';
 import { api, formatBytes, formatDateBR, getGitHubIssuesUrl, IS_STATIC_SITE } from '../services/api';
 import { assetUrl } from '../utils/assets';
@@ -190,11 +191,13 @@ export default function Home() {
   }, [activePost, lightboxState]);
 
   const latest = stats?.latestRelease;
+  const activeRelease = latest || FALLBACK_RELEASES[0];
   const issuesUrl = getGitHubIssuesUrl();
 
   function handleQuickDownload() {
-    if (!latest) return;
-    window.location.href = api.getDownloadUrl(latest);
+    const target = activeRelease;
+    if (!target) return;
+    window.location.href = api.getDownloadUrl(target);
     setTimeout(() => {
       api.getStats().then(setStats).catch(() => {});
     }, 800);
@@ -232,16 +235,14 @@ export default function Home() {
         <div className="container">
           <div className="hero-grid">
             <div>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.55rem', alignItems: 'center' }}>
-                <span className="pill-ghost" style={{ color: '#10d876', borderColor: 'rgba(16, 216, 118, 0.35)' }}>
-                  <Monitor size={13} /> Windows PC (x64)
+              <div className="hero-eyebrow-row">
+                <span className="hero-free-pill">
+                  <Monitor size={14} /> 100% GRATUITO • PC WINDOWS
                 </span>
-                <span className="pill-ghost">Sistema DBT • PT-BR</span>
-                {latest && (
-                  <span className="comic-tag mono" style={{ background: '#f5c542', color: '#08101a' }}>
-                    {latest.version}
-                  </span>
-                )}
+                <span className="comic-tag mono" style={{ background: '#f5c542', color: '#08101a' }}>
+                  {activeRelease.version} • BETA 3.0
+                </span>
+                <span className="pill-ghost">PT-BR • Sistema DBT</span>
               </div>
 
               <div className="hero-logo-wrap">
@@ -259,34 +260,50 @@ export default function Home() {
               </div>
 
               <p className="hero-lead">
-                <strong>BRMatched</strong> é um jogo brasileiro de{' '}
-                <strong>Deck-Building com Tabuleiro (Sistema DBT)</strong> com artes oficiais em
-                estilo <em>graphic novel</em> e baralhos assimétricos 100% em português. Comande 10
-                heróis lendários no <strong>Beta 3.0</strong> (e prepare-se: <strong>Beta 4.0 em breve</strong>!)
-                — baixe grátis para Windows PC.
+                <strong>BRMatched</strong> é um jogo brasileiro{' '}
+                <strong style={{ color: '#10d876' }}>100% gratuito para PC Windows</strong> de{' '}
+                <strong>Deck-Building com Tabuleiro (Sistema DBT)</strong>, com artes em estilo{' '}
+                <em>graphic novel</em> e baralhos assimétricos em português. Jogue agora o{' '}
+                <strong>Beta 3.0 — Londres Meia-Noite</strong> com 10 heróis e 6 arenas!
               </p>
 
               <div className="hero-cta-row">
-                {latest ? (
-                  <button
-                    type="button"
-                    onClick={handleQuickDownload}
-                    className="comic-btn comic-btn-lg comic-btn-emerald"
-                  >
-                    <Download size={22} strokeWidth={2.75} />
-                    BAIXAR PARA WINDOWS
-                  </button>
-                ) : (
-                  <Link to="/downloads" className="comic-btn comic-btn-lg comic-btn-emerald">
-                    <Download size={22} strokeWidth={2.75} />
-                    BAIXAR PARA WINDOWS
-                  </Link>
-                )}
+                <button
+                  type="button"
+                  onClick={handleQuickDownload}
+                  className="comic-btn comic-btn-lg comic-btn-emerald hero-btn-download"
+                >
+                  <Download size={23} strokeWidth={2.8} />
+                  <span className="hero-btn-download-copy">
+                    <span className="hero-btn-download-main">BAIXAR GRÁTIS</span>
+                    <span className="hero-btn-download-sub">
+                      {activeRelease.version} • Windows PC (x64)
+                    </span>
+                  </span>
+                </button>
 
-                <a href="#lutadores" className="comic-btn comic-btn-lg comic-btn-white">
-                  <Swords size={20} />
+                <a href="#lutadores" className="comic-btn comic-btn-white hero-btn-secondary">
+                  <Swords size={18} />
                   VER HERÓIS &amp; CARTAS
                 </a>
+              </div>
+
+              <div className="hero-download-meta">
+                <span className="hero-download-meta-item">
+                  <CheckCircle2 size={14} color="#10d876" /> Grátis para sempre
+                </span>
+                <span className="hero-download-meta-sep" aria-hidden="true">•</span>
+                <span className="hero-download-meta-item">
+                  {activeRelease.platform || 'Windows 10/11 (x64)'}
+                </span>
+                <span className="hero-download-meta-sep" aria-hidden="true">•</span>
+                <span className="hero-download-meta-item mono">
+                  {formatBytes(activeRelease.file_size)}
+                </span>
+                <span className="hero-download-meta-sep" aria-hidden="true">•</span>
+                <Link to="/downloads" className="hero-download-meta-link">
+                  Notas da versão &amp; guia <ArrowRight size={13} />
+                </Link>
               </div>
 
               {/* LIVE STATS RIBBON */}
