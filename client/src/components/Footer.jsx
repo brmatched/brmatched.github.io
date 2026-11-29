@@ -75,6 +75,9 @@ export default function Footer() {
               <a href="#apoiar" onClick={(e) => goToSection(e, 'apoiar')} className="footer-link">
                 <ChevronRight size={15} /> Apoiar o Jogo (PIX)
               </a>
+              <a href={assetUrl('/privacy/')} className="footer-link">
+                <ChevronRight size={15} /> Política de Privacidade
+              </a>
               {!IS_STATIC_SITE ? (
                 <Link to="/dashboard" className="footer-link">
                   <ChevronRight size={15} /> Área de Membros
