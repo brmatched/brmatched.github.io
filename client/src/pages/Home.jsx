@@ -899,6 +899,45 @@ export default function Home() {
                     TODAS AS VERSÕES &amp; PATCH NOTES
                   </Link>
                 </div>
+
+                {/* Safe Install / SmartScreen Reassurance Box */}
+                <div
+                  style={{
+                    marginTop: '1.25rem',
+                    padding: '0.95rem 1.15rem',
+                    borderRadius: '12px',
+                    background: 'rgba(16, 216, 118, 0.08)',
+                    border: '1px solid rgba(16, 216, 118, 0.3)',
+                    fontSize: '0.85rem',
+                    lineHeight: 1.55,
+                    color: 'var(--text-soft)',
+                  }}
+                >
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '0.45rem',
+                      color: '#10d876',
+                      fontWeight: 800,
+                      marginBottom: '0.35rem',
+                    }}
+                  >
+                    <Shield size={16} /> INSTALAÇÃO SEGURA • CÓDIGO ABERTO (GPL-3.0)
+                  </div>
+                  Se o Windows mostrar a tela azul de <em>"Fornecedor desconhecido"</em>, clique em{' '}
+                  <strong style={{ color: '#f4f1ea' }}>Mais informações → Executar assim mesmo</strong>. Isso
+                  acontece em jogos indie brasileiros enquanto a assinatura oficial (SignPath Foundation) é
+                  liberada.{' '}
+                  <a
+                    href="https://github.com/brmatched/brmatched-game"
+                    target="_blank"
+                    rel="noreferrer"
+                    style={{ color: '#24d1ff', fontWeight: 700, textDecoration: 'underline' }}
+                  >
+                    Confira o código no GitHub →
+                  </a>
+                </div>
               </div>
 
               <div

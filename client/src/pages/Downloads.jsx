@@ -198,21 +198,47 @@ export default function Downloads() {
                 </ol>
                 <div
                   style={{
-                    marginTop: '1.3rem',
-                    padding: '0.85rem 1rem',
-                    borderRadius: '10px',
-                    background: 'rgba(16, 216, 118, 0.1)',
+                    marginTop: '1.25rem',
+                    padding: '1rem 1.05rem',
+                    borderRadius: '12px',
+                    background: 'rgba(16, 216, 118, 0.09)',
                     border: '1px solid rgba(16, 216, 118, 0.35)',
                     display: 'flex',
-                    alignItems: 'center',
-                    gap: '0.6rem',
+                    flexDirection: 'column',
+                    gap: '0.55rem',
                     fontSize: '0.84rem',
-                    fontWeight: 600,
-                    color: '#b7ffda',
+                    lineHeight: 1.5,
+                    color: '#d8ffea',
                   }}
                 >
-                  <ShieldCheck size={20} color="#10d876" style={{ flexShrink: 0 }} />
-                  Integridade garantida por hash SHA-256 gerado automaticamente no upload.
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: 800, color: '#10d876' }}>
+                    <ShieldCheck size={19} color="#10d876" style={{ flexShrink: 0 }} />
+                    100% SEGURO &amp; CÓDIGO ABERTO (GPL-3.0)
+                  </div>
+                  <p style={{ margin: 0, color: 'var(--text-soft)', fontSize: '0.83rem' }}>
+                    O aviso azul do Windows (<em>"Fornecedor desconhecido"</em>) é normal em jogos indie
+                    gratuitos que ainda aguardam certificado digital. O jogo não coleta dados e todo o
+                    código-fonte é aberto para conferência no GitHub.
+                  </p>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', fontSize: '0.8rem', fontWeight: 700 }}>
+                    <a
+                      href="https://github.com/brmatched/brmatched-game"
+                      target="_blank"
+                      rel="noreferrer"
+                      style={{ color: '#24d1ff', textDecoration: 'underline' }}
+                    >
+                      Ver código-fonte aberto (GitHub)
+                    </a>
+                    <span style={{ color: 'rgba(255,255,255,0.28)' }}>•</span>
+                    <a
+                      href="https://www.virustotal.com/gui/home/url"
+                      target="_blank"
+                      rel="noreferrer"
+                      style={{ color: '#f5c542', textDecoration: 'underline' }}
+                    >
+                      Verificar no VirusTotal
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
