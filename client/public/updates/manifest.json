@@ -1,11 +1,12 @@
 {
   "baseVersion": "4.0.0",
-  "patchVersion": "4.0.2",
-  "publishedAt": "2026-11-30T02:16:22.670Z",
+  "patchVersion": "4.0.3",
+  "publishedAt": "2026-11-30T22:51:55.122Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "Novo layout da Coleção de Baralhos (filtros por tipo, ordenação, ficha clicável e cartas maiores) + organizador de pilha de descarte."
+    "Novas artes remasterizadas nas 15 cartas da Alice!",
+    "Inclui novo layout da Coleção de Baralhos e organizador da pilha de descarte."
   ],
   "files": {
     "index.html": {
@@ -202,6 +203,81 @@
       "url": "files/animacoes_v96_11.js",
       "sha256": "5fdcb618e9e60706782cbb4e74e5322bca76e1d19692467cd3c32dba067d68f0",
       "size": 3023
+    },
+    "BARALHOS/alice/claws that catch.png": {
+      "url": "files/BARALHOS/alice/claws%20that%20catch.png",
+      "sha256": "87c572314c52ccab7c09f527768513833cf4e1ee2648f80a06b96d0054242f26",
+      "size": 2430929
+    },
+    "BARALHOS/alice/drink me.png": {
+      "url": "files/BARALHOS/alice/drink%20me.png",
+      "sha256": "afd9c887dc5bf695d76ec35fcb9690e36c6e7384ec7db58d955f683018f7cf6a",
+      "size": 1933646
+    },
+    "BARALHOS/alice/eat me.png": {
+      "url": "files/BARALHOS/alice/eat%20me.png",
+      "sha256": "7ef5e0169c6fe6a44bf5c42161a03041fdf6225603010be28d03eb32133ea524",
+      "size": 2146949
+    },
+    "BARALHOS/alice/feint.png": {
+      "url": "files/BARALHOS/alice/feint.png",
+      "sha256": "f8284257b5c24b5672b1ae162739f442e573f2ed3a4c5f18b917b1bacb26cb62",
+      "size": 2390933
+    },
+    "BARALHOS/alice/im late im late.png": {
+      "url": "files/BARALHOS/alice/im%20late%20im%20late.png",
+      "sha256": "091efcdad45a7e36c6ea4b092358f72823d9c760bd70cea3fb39993f36b3cf8f",
+      "size": 2494809
+    },
+    "BARALHOS/alice/jaws that bite.png": {
+      "url": "files/BARALHOS/alice/jaws%20that%20bite.png",
+      "sha256": "477efabf1ab5c1fd4f4079b109ca1e0bc718044ee1981da07eddb0bb3ff50208",
+      "size": 2266598
+    },
+    "BARALHOS/alice/looking glass.png": {
+      "url": "files/BARALHOS/alice/looking%20glass.png",
+      "sha256": "294e603c872c41f0d4feb4112b4ef31bc84fcc0bc0ee8ddb674b2354aa81b660",
+      "size": 2273819
+    },
+    "BARALHOS/alice/mad as a hatter.png": {
+      "url": "files/BARALHOS/alice/mad%20as%20a%20hatter.png",
+      "sha256": "126dc69e2764ae131609761a6e6a6e27364f5f227951a8c535a57261666dba71",
+      "size": 2413398
+    },
+    "BARALHOS/alice/manxome foe.png": {
+      "url": "files/BARALHOS/alice/manxome%20foe.png",
+      "sha256": "e7436e0f6d5480c2ad9c39669a6f101b36f48f9a7a4d1cd18bb6bad6c973d977",
+      "size": 2185259
+    },
+    "BARALHOS/alice/momentous shift.png": {
+      "url": "files/BARALHOS/alice/momentous%20shift.png",
+      "sha256": "07ab22d6464570615a0d1ede06b65dbdd900112dbb7b2ef3598708a148bf2df3",
+      "size": 2344520
+    },
+    "BARALHOS/alice/o frabjous day.png": {
+      "url": "files/BARALHOS/alice/o%20frabjous%20day.png",
+      "sha256": "7ac293211b5dcf93db9a638d182c888a2fd35cadd698e5d1e003d54d02276458",
+      "size": 2221615
+    },
+    "BARALHOS/alice/regroup.png": {
+      "url": "files/BARALHOS/alice/regroup.png",
+      "sha256": "d12f0fc96ed4eb923ae874a1ceda663dc117b010185ab09b354bbc8c91b9794d",
+      "size": 2178754
+    },
+    "BARALHOS/alice/skirmish.png": {
+      "url": "files/BARALHOS/alice/skirmish.png",
+      "sha256": "66bee4c9c3dd40c64e25af6765ab60f0a0f4e73f96c15bcf9bb90e1f3f1a53fb",
+      "size": 2278017
+    },
+    "BARALHOS/alice/snicker-snack.png": {
+      "url": "files/BARALHOS/alice/snicker-snack.png",
+      "sha256": "fcf133f0b2cb00c674bde8b4e7feef113ea35e6e64ee50fa510a7bfb9e61815f",
+      "size": 2220865
+    },
+    "BARALHOS/alice/the other side of the mushroom.png": {
+      "url": "files/BARALHOS/alice/the%20other%20side%20of%20the%20mushroom.png",
+      "sha256": "e3081b8224c239a3daf834a24c46c11fa5354c2e4ea2352c0f999cfda21c2234",
+      "size": 2260259
     }
   }
 }
