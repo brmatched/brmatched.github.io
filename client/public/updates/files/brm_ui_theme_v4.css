@@ -1,0 +1,1163 @@
+/* ==========================================================================
+   BRMATCHED — PADRÃO VISUAL OFICIAL (Beta 4.0)
+   Sistema unificado de janelas douradas chanfradas, abas trapezoidais,
+   botões pílula metálicos (Ouro, Ciano, Aço, Rubi, Esmeralda), divisores
+   com losango dourado e sub-cartões escovados em todo o jogo.
+   ========================================================================== */
+
+:root {
+  --brm-gold-1: #fff3b0;
+  --brm-gold-2: #facc15;
+  --brm-gold-3: #d99b16;
+  --brm-gold-4: #8c5c07;
+  --brm-navy-1: #0d1d34;
+  --brm-navy-2: #07101f;
+  --brm-navy-3: #040912;
+  --brm-steel-1: #3b4a5e;
+  --brm-steel-2: #1f2a38;
+  --brm-steel-3: #101722;
+}
+
+/* ---------- 1. JANELA PADRÃO COM MOLDURA DOURADA + EMBLEMA 3 CARTAS ---------- */
+.brm-std-window {
+  position: relative;
+  width: min(940px, 95vw);
+  margin: auto;
+  padding: 26px 28px 20px;
+  border-radius: 14px;
+  background:
+    repeating-linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.018) 0px,
+      rgba(255, 255, 255, 0.018) 2px,
+      transparent 2px,
+      transparent 7px
+    ),
+    radial-gradient(circle at 50% 0%, rgba(30, 58, 95, 0.45), transparent 60%),
+    linear-gradient(180deg, var(--brm-navy-1) 0%, var(--brm-navy-2) 55%, var(--brm-navy-3) 100%);
+  border: 2.5px solid var(--brm-gold-2);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.88),
+    0 0 28px rgba(250, 204, 21, 0.22),
+    inset 0 0 0 2px rgba(250, 204, 21, 0.22),
+    inset 0 1px 18px rgba(250, 204, 21, 0.12);
+  color: #f1f5f9;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Cantoneiras greco-nórdicas douradas internas */
+.brm-win-key {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0.92;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23facc15' stroke-width='2.1'%3E%3Cpath d='M2 22V2h20M7 17V7h10v6h-5v-2'/%3E%3C/svg%3E");
+}
+.brm-win-key.tl { top: 6px; left: 6px; }
+.brm-win-key.bl { bottom: 6px; left: 6px; transform: scaleY(-1); }
+.brm-win-key.br { bottom: 6px; right: 6px; transform: scale(-1); }
+
+/* Emblema das 3 cartas douradas no topo central */
+.brm-win-crest {
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 68px;
+  height: 36px;
+  z-index: 6;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 8px rgba(250, 204, 21, 0.45));
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 76 42'%3E%3Cg stroke='%23fde047' stroke-width='2.2' fill='%230b1526'%3E%3Crect x='10' y='8' width='18' height='26' rx='3' transform='rotate(-16 19 21)'/%3E%3Crect x='48' y='8' width='18' height='26' rx='3' transform='rotate(16 57 21)'/%3E%3Crect x='29' y='4' width='18' height='28' rx='3' fill='%2316243d'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Botão circular vermelho brilhante X no canto superior direito */
+.brm-win-close {
+  position: absolute;
+  top: -15px;
+  right: -15px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2.5px solid #fde047;
+  background:
+    radial-gradient(circle at 35% 28%, rgba(255, 255, 255, 0.52) 0%, transparent 48%),
+    linear-gradient(180deg, #ef4444 0%, #b91c1c 58%, #7f1d1d 100%);
+  color: #ffffff;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  z-index: 10;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.82), 0 0 14px rgba(239, 68, 68, 0.55);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+.brm-win-close:hover {
+  transform: scale(1.1) rotate(90deg);
+  filter: brightness(1.14);
+}
+
+/* Linha de título da janela: ——— TÍTULO DA JANELA ——— */
+.brm-win-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 2px;
+}
+.brm-win-title {
+  margin: 0;
+  padding: 2px 14px 2px 8px;
+  font-family: 'Bangers', system-ui, sans-serif;
+  font-style: italic;
+  font-size: clamp(28px, 3vw, 38px);
+  letter-spacing: 2.2px;
+  line-height: 1.12;
+  white-space: nowrap;
+  background: linear-gradient(180deg, #fff6c2 0%, #facc15 55%, #ca8a04 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.92));
+}
+
+/* ---------- 2. ABAS TRAPEZOIDAIS (ABA ATIVA DOURADA / INATIVA AÇO) ---------- */
+.brm-std-tabs {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  border-bottom: 2px solid rgba(250, 204, 21, 0.55);
+  padding: 0 6px;
+  margin-top: 2px;
+}
+.brm-std-tab {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  padding: 11px 14px 10px;
+  border: 1.5px solid rgba(148, 163, 184, 0.45);
+  border-bottom: none;
+  border-radius: 12px 12px 0 0;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, transparent 45%),
+    linear-gradient(180deg, #2b384a 0%, #17202e 65%, #101722 100%);
+  color: #cbd5e1;
+  font-family: 'Bangers', system-ui, sans-serif;
+  font-style: italic;
+  font-size: clamp(18px, 1.7vw, 22px);
+  letter-spacing: 1.4px;
+  cursor: pointer;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+  transition: filter 0.16s ease, transform 0.16s ease, color 0.16s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+.brm-std-tab:hover:not(.is-active) {
+  color: #f8fafc;
+  filter: brightness(1.18);
+}
+.brm-std-tab.is-active {
+  border-color: #fde047;
+  border-width: 2px 2px 0 2px;
+  background:
+    linear-gradient(180deg, rgba(255, 248, 196, 0.42) 0%, transparent 42%),
+    linear-gradient(180deg, #ca8a04 0%, #854d0e 58%, #3a2206 100%);
+  color: #ffffff;
+  box-shadow:
+    0 -4px 18px rgba(250, 204, 21, 0.35),
+    inset 0 2px 0 rgba(255, 251, 214, 0.85);
+  transform: translateY(1px);
+  z-index: 2;
+}
+.brm-std-tab-pane {
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+  padding: 6px 4px 2px;
+  min-height: 310px;
+}
+.brm-std-tab-pane.is-active {
+  display: flex;
+}
+
+/* ---------- 3. DIVISOR COM LOSANGO DOURADO (───◆───) ---------- */
+.brm-section-title {
+  margin: 0;
+  padding-right: 10px;
+  font-family: 'Bangers', system-ui, sans-serif;
+  font-style: italic;
+  font-size: 24px;
+  letter-spacing: 1.6px;
+  background: linear-gradient(180deg, #fff3b0 0%, #facc15 60%, #ca8a04 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.9));
+}
+.brm-diamond-divider {
+  position: relative;
+  height: 12px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 2px 0 6px;
+}
+.brm-diamond-divider::before {
+  content: "";
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, rgba(250, 204, 21, 0.78) 28%, #fef08a 50%, rgba(250, 204, 21, 0.78) 72%, transparent 100%);
+}
+.brm-diamond-divider::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  transform: rotate(45deg);
+  background: linear-gradient(135deg, #fff7c2 0%, #facc15 65%, #b45309 100%);
+  box-shadow: 0 0 10px rgba(250, 204, 21, 0.85);
+}
+
+/* Rodapé interno da janela: ——— RODAPÉ ——— */
+.brm-win-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 6px;
+  padding-top: 4px;
+  font-family: 'Bangers', system-ui, sans-serif;
+  font-style: italic;
+  font-size: 16px;
+  letter-spacing: 1.8px;
+  color: #fde047;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+}
+
+/* ---------- 4. SUB-CARTÕES ESCOVADOS (AZUL, OURO, AÇO) ---------- */
+.brm-subcard {
+  padding: 14px 16px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.brm-subcard-navy {
+  background:
+    repeating-linear-gradient(130deg, rgba(255, 255, 255, 0.025) 0 2px, transparent 2px 6px),
+    linear-gradient(160deg, #0d223d 0%, #071324 100%);
+  border: 1.5px solid rgba(250, 204, 21, 0.55);
+  box-shadow: inset 0 1px 10px rgba(56, 189, 248, 0.08);
+}
+.brm-subcard-steel {
+  background:
+    repeating-linear-gradient(130deg, rgba(255, 255, 255, 0.03) 0 2px, transparent 2px 6px),
+    linear-gradient(160deg, #273240 0%, #151c26 100%);
+  border: 1.5px solid rgba(148, 163, 184, 0.48);
+}
+.brm-subcard-gold {
+  background:
+    repeating-linear-gradient(130deg, rgba(255, 255, 255, 0.08) 0 2px, transparent 2px 6px),
+    linear-gradient(160deg, #ca8a04 0%, #713f12 100%);
+  border: 1.5px solid #fef08a;
+  color: #fffbeb;
+}
+
+.brm-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+/* ---------- 5. OS 5 BOTÕES PÍLULA METÁLICOS OFICIAIS ---------- */
+.brm-btn,
+.ol-pill-btn {
+  position: relative;
+  overflow: hidden;
+  padding: 11px 24px;
+  border-radius: 999px;
+  font-family: 'Bangers', system-ui, sans-serif;
+  font-style: italic;
+  font-size: 22px;
+  letter-spacing: 1.6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.82);
+  transition: transform 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease;
+}
+.brm-btn::before,
+.ol-pill-btn::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 10px;
+  right: 10px;
+  height: 44%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none;
+}
+.brm-btn:hover:not(:disabled),
+.ol-pill-btn:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.018);
+  filter: brightness(1.1);
+}
+.brm-btn:active:not(:disabled),
+.ol-pill-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+.brm-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Ouro — CONFIRMAR */
+.brm-btn-gold,
+.ol-pill-gold {
+  background: linear-gradient(180deg, #facc15 0%, #ca8a04 56%, #854d0e 100%) !important;
+  color: #ffffff !important;
+  border: 2px solid #fef08a !important;
+  box-shadow: 0 8px 20px rgba(202, 138, 4, 0.45), inset 0 -2px 6px rgba(66, 32, 6, 0.55) !important;
+}
+/* Ciano — CONTINUAR */
+.brm-btn-cyan,
+.ol-pill-cyan {
+  background: linear-gradient(180deg, #22d3ee 0%, #0284c7 56%, #0c4a6e 100%) !important;
+  color: #ffffff !important;
+  border: 2px solid #bae6fd !important;
+  box-shadow: 0 8px 20px rgba(2, 132, 199, 0.45), inset 0 -2px 6px rgba(8, 47, 73, 0.6) !important;
+}
+/* Aço — CANCELAR */
+.brm-btn-steel,
+.ol-pill-dark {
+  background: linear-gradient(180deg, #475569 0%, #273446 56%, #111827 100%) !important;
+  color: #f1f5f9 !important;
+  border: 2px solid #cbd5e1 !important;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.55), inset 0 -2px 6px rgba(2, 6, 23, 0.65) !important;
+}
+/* Rubi — SAIR */
+.brm-btn-red {
+  background: linear-gradient(180deg, #ef4444 0%, #b91c1c 56%, #7f1d1d 100%) !important;
+  color: #ffffff !important;
+  border: 2px solid #fde047 !important;
+  box-shadow: 0 8px 20px rgba(185, 28, 28, 0.48), inset 0 -2px 6px rgba(69, 10, 10, 0.65) !important;
+}
+/* Esmeralda — CONCLUÍDO */
+.brm-btn-green {
+  background: linear-gradient(180deg, #22c55e 0%, #15803d 56%, #052e16 100%) !important;
+  color: #ffffff !important;
+  border: 2px solid #fde047 !important;
+  box-shadow: 0 8px 20px rgba(21, 128, 61, 0.48), inset 0 -2px 6px rgba(5, 46, 22, 0.65) !important;
+}
+.brm-btn-sm {
+  padding: 8px 18px !important;
+  font-size: 18px !important;
+}
+
+/* Botões do Menu Principal com acabamento metálico polido */
+#main-menu .btn-menu-exit {
+  background: linear-gradient(180deg, #dc2626 0%, #991b1b 58%, #450a0a 100%) !important;
+  color: #ffffff !important;
+  border: 2px solid #fde047 !important;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.85) !important;
+  box-shadow: 0 6px 18px rgba(185, 28, 28, 0.42), inset 0 2px 0 rgba(255, 255, 255, 0.35) !important;
+}
+
+/* ---------- 6. APLICAR PADRÃO VISUAL NAS 10 SUPERFÍCIES OFICIAIS ---------- */
+/* Modais de combate, descarte, efeitos de cartas, seleção de alvos e confirmação */
+.modal-overlay .decision-modal-content,
+.modal-overlay .discard-modal-content,
+.v59-choice-overlay .v59-choice-panel,
+.local-hand-pass-overlay .local-hand-pass-panel,
+#maneuver-options,
+#online-lobby-screen .ol-card,
+#online-arena-chat {
+  background:
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.018) 0 2px, transparent 2px 7px),
+    linear-gradient(180deg, var(--brm-navy-1) 0%, var(--brm-navy-2) 60%, var(--brm-navy-3) 100%) !important;
+  border: 2.5px solid var(--brm-gold-2) !important;
+  border-radius: 14px !important;
+  box-shadow:
+    0 20px 52px rgba(0, 0, 0, 0.86),
+    0 0 24px rgba(250, 204, 21, 0.2),
+    inset 0 0 0 1.5px rgba(250, 204, 21, 0.18) !important;
+}
+
+/* Títulos padronizados em todos os modais e painéis (quadrinhos, dourado, itálico, maiúsculas) */
+.modal-overlay .decision-modal-content h2,
+.v59-choice-overlay .v59-choice-title,
+.local-hand-pass-overlay #local-hand-pass-title,
+#maneuver-options .maneuver-options-heading,
+#combat-help-modal #combat-help-title,
+#ability-modal-title {
+  font-family: 'Bangers', system-ui, sans-serif !important;
+  font-style: italic !important;
+  text-transform: uppercase !important;
+  letter-spacing: 2px !important;
+  color: #fde047 !important;
+  text-shadow: 0 3px 8px rgba(0, 0, 0, 0.92) !important;
+}
+
+/* Botão circular vermelho com X branco em todos os modais */
+.modal-overlay .btn-close-modal {
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 50% !important;
+  border: 2.5px solid #fde047 !important;
+  background:
+    radial-gradient(circle at 35% 28%, rgba(255, 255, 255, 0.45) 0%, transparent 48%),
+    linear-gradient(180deg, #ef4444 0%, #b91c1c 60%, #7f1d1d 100%) !important;
+  color: #ffffff !important;
+  font-weight: 900 !important;
+  font-size: 18px !important;
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.8), 0 0 12px rgba(239, 68, 68, 0.45) !important;
+}
+
+/* Abas da Pilha de Descarte (Dourada ativa / Cinza-escuro com borda prata inativa) */
+.modal-overlay .discard-tab {
+  border-radius: 10px 10px 0 0 !important;
+  border: 1.5px solid rgba(203, 213, 225, 0.48) !important;
+  background: linear-gradient(180deg, #2b384a 0%, #141c28 100%) !important;
+  color: #cbd5e1 !important;
+  font-family: 'Bangers', system-ui, sans-serif !important;
+  font-style: italic !important;
+  text-transform: uppercase !important;
+  letter-spacing: 1.4px !important;
+}
+.modal-overlay .discard-tab.active {
+  border-color: #fde047 !important;
+  background:
+    linear-gradient(180deg, rgba(255, 248, 196, 0.35) 0%, transparent 45%),
+    linear-gradient(180deg, #ca8a04 0%, #713f12 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 16px rgba(250, 204, 21, 0.38) !important;
+}
+
+/* Zoom de Habilidades Especiais (#ability-modal) com moldura dourada */
+#ability-modal #ability-modal-img {
+  border: 3px solid var(--brm-gold-2) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.92), 0 0 28px rgba(250, 204, 21, 0.32) !important;
+}
+
+/* Cores semânticas oficiais nos botões de confirmação, seleção, conclusão, saída e cancelamento */
+/* 🟡 Dourado = Confirmar e selecionar */
+.v59-choice-overlay .v59-choice-confirm,
+.local-hand-pass-overlay #local-hand-pass-confirm,
+#btn-confirm-lg,
+#ol-btn-confirm-p1:not(.confirmed),
+#ol-btn-confirm-p2:not(.confirmed) {
+  border-radius: 999px !important;
+  border: 2px solid #fef08a !important;
+  background: linear-gradient(180deg, #facc15 0%, #ca8a04 58%, #854d0e 100%) !important;
+  color: #ffffff !important;
+  font-family: 'Bangers', system-ui, sans-serif !important;
+  font-style: italic !important;
+  letter-spacing: 1.5px !important;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.85) !important;
+}
+
+/* 🟢 Verde = Concluir e salvar */
+#btn-save-game,
+#btn-end-hand-pick,
+#ol-btn-start,
+#btn-game-over-rematch {
+  border-radius: 999px !important;
+  border: 2px solid #fde047 !important;
+  background: linear-gradient(180deg, #22c55e 0%, #15803d 58%, #052e16 100%) !important;
+  color: #ffffff !important;
+  font-family: 'Bangers', system-ui, sans-serif !important;
+  font-style: italic !important;
+  letter-spacing: 1.4px !important;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.85) !important;
+}
+
+/* 🔴 Vermelho = Sair e desistir */
+#arena-screen .btn-sys-danger,
+#online-lobby-screen .ol-btn-red {
+  border-radius: 999px !important;
+  border: 2px solid #fde047 !important;
+  background: linear-gradient(180deg, #ef4444 0%, #b91c1c 58%, #7f1d1d 100%) !important;
+  color: #ffffff !important;
+  font-family: 'Bangers', system-ui, sans-serif !important;
+  font-style: italic !important;
+  letter-spacing: 1.4px !important;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.85) !important;
+}
+
+/* ⚫ Cinza = Cancelar e voltar */
+#combat-help-modal .combat-help-close,
+#btn-cancel-attack-select,
+.game-over-cta-secondary,
+#online-lobby-screen .ol-back-pill {
+  border-radius: 999px !important;
+  border: 2px solid #cbd5e1 !important;
+  background: linear-gradient(180deg, #475569 0%, #273446 58%, #111827 100%) !important;
+  color: #f8fafc !important;
+  font-family: 'Bangers', system-ui, sans-serif !important;
+  font-style: italic !important;
+  letter-spacing: 1.6px !important;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.85) !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.65) !important;
+}
+#online-lobby-screen .ol-back-pill:hover,
+.game-over-cta-secondary:hover {
+  border-color: #fde047 !important;
+  color: #ffffff !important;
+}
+
+/* Opções da Manobra na Arena (cores semânticas: Azul avançar, Dourado reforçar, Cinza pular) */
+#maneuver-options #btn-move-now {
+  border-radius: 999px !important;
+  border: 2px solid #bae6fd !important;
+  background: linear-gradient(180deg, #22d3ee 0%, #0284c7 60%, #0c4a6e 100%) !important;
+  color: #ffffff !important;
+  font-family: 'Bangers', system-ui, sans-serif !important;
+  font-style: italic !important;
+  letter-spacing: 1.3px !important;
+}
+#maneuver-options #btn-boost-maneuver {
+  border-radius: 999px !important;
+  border: 2px solid #fef08a !important;
+  background: linear-gradient(180deg, #facc15 0%, #ca8a04 60%, #854d0e 100%) !important;
+  color: #ffffff !important;
+  font-family: 'Bangers', system-ui, sans-serif !important;
+  font-style: italic !important;
+  letter-spacing: 1.3px !important;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.85) !important;
+}
+#maneuver-options #btn-skip-move {
+  border-radius: 999px !important;
+  border: 2px solid #cbd5e1 !important;
+  background: linear-gradient(180deg, #475569 0%, #273446 60%, #111827 100%) !important;
+  color: #f1f5f9 !important;
+  font-family: 'Bangers', system-ui, sans-serif !important;
+  font-style: italic !important;
+  letter-spacing: 1.3px !important;
+}
+
+/* ---------- 10. HISTÓRICO DA PARTIDA (#battle-log-container) NO PADRÃO VISUAL ---------- */
+#battle-log-container.battle-log-panel {
+  background:
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.016) 0 2px, transparent 2px 7px),
+    linear-gradient(180deg, rgba(13, 29, 52, 0.95) 0%, rgba(4, 9, 18, 0.97) 100%) !important;
+  border: 2px solid var(--brm-gold-2) !important;
+  border-right: none !important;
+  border-radius: 14px 0 0 14px !important;
+  box-shadow: -10px 0 32px rgba(0, 0, 0, 0.78), 0 0 18px rgba(250, 204, 21, 0.16) !important;
+}
+#battle-log-container .log-header {
+  background: linear-gradient(180deg, rgba(202, 138, 4, 0.34) 0%, rgba(13, 29, 52, 0.85) 100%) !important;
+  border-bottom: 1.5px solid rgba(250, 204, 21, 0.65) !important;
+  color: #fde047 !important;
+  font-family: 'Bangers', system-ui, sans-serif !important;
+  font-style: italic !important;
+  letter-spacing: 1.6px !important;
+  font-size: 18px !important;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9) !important;
+}
+#battle-log-container .log-toggle-tab {
+  background: linear-gradient(180deg, #ca8a04 0%, #713f12 100%) !important;
+  border: 2px solid #fde047 !important;
+  border-right: none !important;
+  color: #ffffff !important;
+}
+#battle-log-container .brm-history-tools input,
+#battle-log-container .brm-history-tools select {
+  background: rgba(3, 8, 17, 0.9) !important;
+  border: 1.5px solid rgba(203, 213, 225, 0.38) !important;
+  color: #f8fafc !important;
+  border-radius: 8px !important;
+}
+#battle-log-container #brm-history-export {
+  border-radius: 999px !important;
+  border: 1.5px solid #bae6fd !important;
+  background: linear-gradient(180deg, #22d3ee 0%, #0284c7 100%) !important;
+  color: #ffffff !important;
+  font-weight: 800 !important;
+}
+
+/* Salas Online: moldura padronizada no banner do código e na barra flutuante */
+#online-lobby-screen .ol-code-banner {
+  background:
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.018) 0 2px, transparent 2px 7px),
+    linear-gradient(180deg, var(--brm-navy-1) 0%, var(--brm-navy-2) 100%) !important;
+  border: 2.5px solid var(--brm-gold-2) !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72), 0 0 20px rgba(250, 204, 21, 0.2) !important;
+}
+#online-arena-bar {
+  background: linear-gradient(180deg, var(--brm-navy-1) 0%, var(--brm-navy-3) 100%) !important;
+  border: 2px solid var(--brm-gold-2) !important;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.75), 0 0 16px rgba(250, 204, 21, 0.22) !important;
+}
+
+/* ---------- 7. COLEÇÃO DE BARALHOS (#library-screen) NO PADRÃO VISUAL ---------- */
+#library-screen {
+  background-color: #070e1c !important;
+  background-image:
+    radial-gradient(circle at 50% 45%, rgba(6, 12, 26, 0.35) 0%, rgba(4, 9, 20, 0.85) 100%),
+    url("LAYOUT/fundo_seleção4.png"),
+    url("LAYOUT/fundo_sele%C3%A7%C3%A3o4.png"),
+    url("LAYOUT/fundo_seleção.png") !important;
+  background-size: cover !important;
+  background-position: center !important;
+}
+#library-screen .btn-back {
+  border-radius: 999px !important;
+  border: 2px solid #cbd5e1 !important;
+  background: linear-gradient(180deg, #475569 0%, #273446 58%, #111827 100%) !important;
+  color: #f8fafc !important;
+  font-family: 'Bangers', system-ui, sans-serif !important;
+  font-style: italic !important;
+  font-size: 20px !important;
+  letter-spacing: 1.5px !important;
+  padding: 8px 26px !important;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.85) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65) !important;
+}
+#library-screen .library-sidebar,
+#library-screen .library-content {
+  background:
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.015) 0 2px, transparent 2px 7px),
+    linear-gradient(180deg, rgba(13, 29, 52, 0.92) 0%, rgba(6, 12, 24, 0.95) 100%) !important;
+  border: 2px solid rgba(250, 204, 21, 0.72) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.75), 0 0 20px rgba(250, 204, 21, 0.14) !important;
+}
+#library-screen .lib-hero-btn.active {
+  border-color: #fde047 !important;
+  background: linear-gradient(90deg, rgba(202, 138, 4, 0.42), rgba(133, 77, 14, 0.28)) !important;
+  box-shadow: 0 0 14px rgba(250, 204, 21, 0.3) !important;
+}
+#library-screen .lib-stat-box {
+  background: linear-gradient(160deg, #0d223d 0%, #071324 100%) !important;
+  border: 1.5px solid rgba(250, 204, 21, 0.45) !important;
+  border-radius: 10px !important;
+}
+
+/* ---------- 8. CAMPOS RECUADOS & RESPONSIVIDADE ---------- */
+.brm-std-window input[type="text"],
+.brm-std-window select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 13px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(203, 213, 225, 0.45);
+  background: rgba(3, 8, 17, 0.88);
+  color: #f8fafc;
+  font-size: 14px;
+  font-weight: 700;
+}
+.brm-std-window input[type="text"]:focus,
+.brm-std-window select:focus {
+  outline: none;
+  border-color: #fde047;
+  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.22);
+}
+.brm-std-window .graphics-tabs {
+  display: flex;
+  gap: 8px;
+}
+.brm-std-window .graphics-tab {
+  flex: 1;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(148, 163, 184, 0.45);
+  background: linear-gradient(180deg, #2b384a 0%, #141c28 100%);
+  color: #cbd5e1;
+  font-family: 'Bangers', system-ui, sans-serif;
+  font-style: italic;
+  font-size: 17px;
+  letter-spacing: 1.2px;
+  cursor: pointer;
+}
+.brm-std-window .graphics-tab.active {
+  border-color: #bae6fd;
+  background: linear-gradient(180deg, #22d3ee 0%, #0284c7 65%, #0c4a6e 100%);
+  color: #ffffff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+}
+
+@media (max-width: 780px) {
+  .brm-std-window { padding: 22px 16px 16px; }
+  .brm-std-tabs { flex-wrap: wrap; }
+  .brm-std-tab { font-size: 16px; padding: 8px 10px; }
+  .brm-two-col { grid-template-columns: 1fr; }
+}
+
+/* ==========================================================================
+   11. NOVO LAYOUT DA TELA DE SELEÇÃO (VS BOT, 1V1 LOCAL E SALAS ONLINE)
+   Três painéis simétricos com moldura dourada + fundo azul-marinho escuro +
+   floresta nevada ao fundo, preservando 100% das cartas e mapas originais.
+   ========================================================================== */
+#hero-select-screen {
+  background-color: #070e1c !important;
+  background-image:
+    radial-gradient(circle at 50% 45%, rgba(6, 12, 26, 0.22) 0%, rgba(4, 9, 20, 0.72) 100%),
+    url("LAYOUT/fundo_seleção4.png"),
+    url("LAYOUT/fundo_sele%C3%A7%C3%A3o4.png"),
+    url("LAYOUT/fundo_selecao4.png"),
+    url("LAYOUT/fundo_seleção.png") !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+}
+
+#hero-select-screen .select-top-bar {
+  background: linear-gradient(180deg, rgba(6, 12, 24, 0.88) 0%, rgba(6, 12, 24, 0.4) 100%) !important;
+  border-bottom: 1.5px solid rgba(250, 204, 21, 0.42) !important;
+}
+#hero-select-screen .btn-top-menu {
+  border-radius: 999px !important;
+  border: 2px solid #cbd5e1 !important;
+  background: linear-gradient(180deg, #475569 0%, #273446 60%, #111827 100%) !important;
+  color: #f8fafc !important;
+  font-family: 'Bangers', system-ui, sans-serif !important;
+  font-style: italic !important;
+  letter-spacing: 1.4px !important;
+  padding: 6px 18px !important;
+}
+
+/* Três painéis simétricos: moldura dourada metálica + fundo azul-marinho escuro */
+#hero-select-screen .select-col,
+#hero-select-screen .select-col-center,
+#online-lobby-screen .ol-select-stage .select-col,
+#online-lobby-screen .ol-select-stage .select-col-center {
+  position: relative;
+  padding: 14px 14px 12px !important;
+  border-radius: 16px !important;
+  background:
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.018) 0 2px, transparent 2px 7px),
+    linear-gradient(180deg, rgba(13, 29, 52, 0.92) 0%, rgba(7, 16, 31, 0.94) 60%, rgba(4, 9, 18, 0.96) 100%) !important;
+  border: 2.5px solid var(--brm-gold-2) !important;
+  box-shadow:
+    0 20px 46px rgba(0, 0, 0, 0.8),
+    0 0 24px rgba(250, 204, 21, 0.2),
+    inset 0 0 0 1.5px rgba(250, 204, 21, 0.16) !important;
+  box-sizing: border-box !important;
+  align-self: stretch !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+}
+
+#online-lobby-screen .ol-select-stage {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  padding: 4px 0 8px !important;
+}
+
+/* Identificação por cor: Jogador 1 (Vermelho), Arena (Dourado), Adversário (Azul) */
+#hero-select-screen .ribbon-banner.red,
+#online-lobby-screen .ribbon-banner.red {
+  width: 100% !important;
+  box-sizing: border-box !important;
+  text-align: center !important;
+  border-radius: 10px !important;
+  border: 2px solid #fde047 !important;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, transparent 45%),
+    linear-gradient(180deg, #dc2626 0%, #991b1b 62%, #5c0f0f 100%) !important;
+  color: #ffffff !important;
+  font-family: 'Bangers', system-ui, sans-serif !important;
+  font-style: italic !important;
+  letter-spacing: 2px !important;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9) !important;
+  box-shadow: 0 6px 16px rgba(185, 28, 28, 0.45) !important;
+}
+#hero-select-screen .ribbon-banner.blue,
+#online-lobby-screen .ribbon-banner.blue {
+  width: 100% !important;
+  box-sizing: border-box !important;
+  text-align: center !important;
+  border-radius: 10px !important;
+  border: 2px solid #fde047 !important;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, transparent 45%),
+    linear-gradient(180deg, #0284c7 0%, #075985 62%, #082f49 100%) !important;
+  color: #ffffff !important;
+  font-family: 'Bangers', system-ui, sans-serif !important;
+  font-style: italic !important;
+  letter-spacing: 2px !important;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9) !important;
+  box-shadow: 0 6px 16px rgba(2, 132, 199, 0.45) !important;
+}
+#hero-select-screen .mode-badge,
+#online-lobby-screen .mode-badge {
+  width: 100% !important;
+  box-sizing: border-box !important;
+  text-align: center !important;
+  border-radius: 10px !important;
+  border: 2px solid #fef08a !important;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, transparent 45%),
+    linear-gradient(180deg, #facc15 0%, #ca8a04 62%, #713f12 100%) !important;
+  color: #ffffff !important;
+  font-family: 'Bangers', system-ui, sans-serif !important;
+  font-style: italic !important;
+  letter-spacing: 2px !important;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.92) !important;
+  box-shadow: 0 6px 16px rgba(202, 138, 4, 0.42) !important;
+}
+#hero-select-screen .arena-badge,
+#online-lobby-screen .arena-badge {
+  background: linear-gradient(180deg, #fef08a 0%, #facc15 55%, #ca8a04 100%) !important;
+  color: #0b1120 !important;
+  border: 2px solid #fff7c2 !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.82) !important;
+  font-style: italic !important;
+}
+
+/* Molduras internas dos cards de herói e prévia do mapa (preservando 100% das imagens) */
+#hero-select-screen .arena-picker,
+#online-lobby-screen .arena-picker {
+  width: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  box-sizing: border-box !important;
+}
+#hero-select-screen .arena-picker .arena-preview-box,
+#online-lobby-screen .arena-picker .arena-preview-box {
+  flex: 1 1 100% !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+#hero-select-screen .arena-picker .map-mini-board,
+#online-lobby-screen .arena-picker .map-mini-board {
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+}
+#hero-select-screen .hero-frame.gold-frame,
+#online-lobby-screen .hero-frame.gold-frame,
+#hero-select-screen .arena-preview-box,
+#online-lobby-screen .arena-preview-box {
+  border: 2px solid rgba(250, 204, 21, 0.72) !important;
+  border-radius: 12px !important;
+  background: rgba(3, 8, 17, 0.72) !important;
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.72) !important;
+}
+
+/* Setas de navegação padronizadas nos 3 painéis */
+#hero-select-screen .btn-arrow,
+#online-lobby-screen .btn-arrow {
+  width: 40px !important;
+  height: 46px !important;
+  border-radius: 10px !important;
+  border: 2px solid #fde047 !important;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, transparent 45%),
+    linear-gradient(180deg, #163055 0%, #091529 100%) !important;
+  color: #fde047 !important;
+  font-size: 20px !important;
+  font-weight: 900 !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.8), 0 0 10px rgba(250, 204, 21, 0.28) !important;
+  transition: transform 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease !important;
+}
+#hero-select-screen .btn-arrow:hover,
+#online-lobby-screen .btn-arrow:hover {
+  transform: scale(1.08) !important;
+  filter: brightness(1.18) !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.88), 0 0 16px rgba(250, 204, 21, 0.55) !important;
+}
+
+/* Botões de prontidão: verdes com acabamento metálico */
+#hero-select-screen .btn-confirm,
+#online-lobby-screen .btn-confirm {
+  width: 100% !important;
+  border-radius: 999px !important;
+  border: 2px solid #fde047 !important;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, transparent 46%),
+    linear-gradient(180deg, #22c55e 0%, #15803d 58%, #052e16 100%) !important;
+  color: #ffffff !important;
+  font-family: 'Bangers', system-ui, sans-serif !important;
+  font-style: italic !important;
+  letter-spacing: 1.6px !important;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.9) !important;
+  box-shadow: 0 8px 20px rgba(21, 128, 61, 0.45), inset 0 -2px 6px rgba(5, 46, 22, 0.65) !important;
+}
+#hero-select-screen .btn-confirm:not(.confirmed),
+#online-lobby-screen .btn-confirm:not(.confirmed):not(.ol-waiting-opp) {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, transparent 46%),
+    linear-gradient(180deg, #16a34a 0%, #166534 58%, #052e16 100%) !important;
+  opacity: 0.92;
+}
+#online-lobby-screen .btn-confirm.ol-waiting-opp {
+  background: linear-gradient(180deg, #334155 0%, #1e293b 65%, #0f172a 100%) !important;
+  border-color: rgba(203, 213, 225, 0.45) !important;
+  color: #cbd5e1 !important;
+  box-shadow: none !important;
+}
+
+/* Botões de sorteio: azul-escuro com bordas douradas */
+#hero-select-screen .btn-random-select,
+#online-lobby-screen .btn-random-select {
+  border-radius: 999px !important;
+  border: 2px solid var(--brm-gold-2) !important;
+  background:
+    linear-gradient(180deg, rgba(56, 189, 248, 0.16) 0%, transparent 48%),
+    linear-gradient(180deg, #122a4d 0%, #081529 68%, #040b17 100%) !important;
+  color: #fef3c7 !important;
+  font-family: 'Bangers', system-ui, sans-serif !important;
+  font-style: italic !important;
+  font-size: 16px !important;
+  letter-spacing: 1.2px !important;
+  padding: 8px 12px !important;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.9) !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(250, 204, 21, 0.25) !important;
+}
+#hero-select-screen .btn-random-select:hover,
+#online-lobby-screen .btn-random-select:hover {
+  filter: brightness(1.16) !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.72), 0 0 14px rgba(250, 204, 21, 0.42) !important;
+}
+#online-lobby-screen .btn-random-select.is-random-active {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.25) 0%, transparent 45%),
+    linear-gradient(180deg, #0284c7 0%, #075985 65%, #082f49 100%) !important;
+  border-color: #fef08a !important;
+  color: #ffffff !important;
+}
+
+/* Iniciar batalha: botão verde centralizado e destacado */
+#hero-select-screen .btn-start,
+#online-lobby-screen .btn-start {
+  width: 100% !important;
+  border-radius: 999px !important;
+  border: 2.5px solid #fef08a !important;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.38) 0%, transparent 46%),
+    linear-gradient(180deg, #22c55e 0%, #15803d 55%, #052e16 100%) !important;
+  color: #ffffff !important;
+  font-family: 'Bangers', system-ui, sans-serif !important;
+  font-style: italic !important;
+  letter-spacing: 2px !important;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.92) !important;
+  box-shadow:
+    0 10px 26px rgba(21, 128, 61, 0.58),
+    0 0 22px rgba(34, 197, 94, 0.35),
+    inset 0 -2px 8px rgba(5, 46, 22, 0.7) !important;
+}
+
+/* Legendas dos atributos integradas aos painéis dos heróis */
+#hero-select-screen .stats-legend-bar,
+#online-lobby-screen .stats-legend-bar {
+  width: 100% !important;
+  box-sizing: border-box !important;
+  border-radius: 10px !important;
+  background: rgba(3, 8, 17, 0.82) !important;
+  border: 1.5px solid rgba(250, 204, 21, 0.42) !important;
+  padding: 6px 8px !important;
+  margin-top: 2px !important;
+  color: #cbd5e1 !important;
+}
+#hero-select-screen .stats-legend-bar b,
+#online-lobby-screen .stats-legend-bar b {
+  color: #fde047 !important;
+}
+
+/* Marcadores de vida na arena: somente o disco com moldura (sem rótulo de nome acima) */
+#arena-screen .hero-side-card .life-dials {
+  align-items: center !important;
+  margin-top: 6px;
+}
+#arena-screen .life-dial-label {
+  display: none !important;
+}
+
+/* Mão de cartas: todas as cartas sempre visíveis em cores reais (sem filtro cinza/escuro) */
+#arena-screen #cards-hand-rack {
+  padding-bottom: 14px !important;
+}
+#arena-screen #cards-hand-rack > .deck-card.locked {
+  filter: none !important;
+  opacity: 1 !important;
+  cursor: default;
+}
+#arena-screen #cards-hand-rack > .deck-card.locked:hover {
+  transform: translateY(-42px) scale(1.22) rotate(0deg) !important;
+  z-index: 150 !important;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.92) !important;
+}
+#arena-screen #cards-hand-rack > .deck-card.not-defense-card {
+  filter: none !important;
+  opacity: 0.82 !important;
+  cursor: not-allowed;
+}
+#arena-screen #cards-hand-rack > .deck-card.not-defense-card:hover {
+  transform: translateY(-32px) scale(1.15) rotate(0deg) !important;
+  z-index: 140 !important;
+}
+
+/* ============================================================================
+   12. AUTO-AJUSTE DE VÍDEO PARA MONITORES MENORES / NOTEBOOKS (1366x768, 125-150% DPI)
+   Impede sobreposição entre fichas laterais, painel de manobra, tabuleiro e leque.
+   ============================================================================ */
+body.brm-viewport-compact #arena-screen .hero-side-card {
+  width: clamp(148px, 12.6vw, 210px) !important;
+  gap: 5px !important;
+}
+body.brm-viewport-compact #arena-screen .hero-side-card.side-p1 {
+  left: clamp(8px, 1vw, 18px) !important;
+}
+body.brm-viewport-compact #arena-screen .hero-side-card.side-p2 {
+  right: clamp(8px, 1vw, 18px) !important;
+}
+body.brm-viewport-compact #arena-screen .hero-side-card img {
+  max-height: min(44vh, 330px) !important;
+}
+body.brm-viewport-compact #arena-screen .hero-side-card .life-dial {
+  width: clamp(54px, 4.4vw, 76px) !important;
+  height: clamp(54px, 4.4vw, 76px) !important;
+}
+body.brm-viewport-compact #arena-screen .maneuver-options {
+  width: min(275px, 22vw) !important;
+  left: clamp(8px, 0.9vw, 14px) !important;
+  bottom: calc(var(--gfx-combat-hud-height, 175px) + 8px) !important;
+  padding: 9px 10px !important;
+}
+body.brm-viewport-compact #arena-screen .maneuver-options-heading {
+  font-size: 19px !important;
+}
+body.brm-viewport-compact #arena-screen .maneuver-options p {
+  font-size: 11px !important;
+  margin: 4px 0 8px !important;
+}
+body.brm-viewport-compact #arena-screen .maneuver-options-buttons {
+  gap: 5px !important;
+}
+body.brm-viewport-compact #arena-screen .maneuver-options-buttons .btn-action {
+  font-size: 14px !important;
+  min-height: 32px !important;
+  padding: 5px 10px !important;
+}
+body.brm-viewport-compact #arena-screen .hud-bottom {
+  height: clamp(150px, 21vh, 184px) !important;
+}
+
+/* ============================================================================
+   13. AVISO DE ATUALIZAÇÃO INTELIGENTE (LIVE PATCH — PADRÃO VISUAL DOURADO)
+   ============================================================================ */
+.brm-update-banner[hidden] {
+  display: none !important;
+}
+.brm-update-banner {
+  margin: 12px auto 0;
+  width: min(500px, 94vw);
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 2.5px solid #facc15;
+  background:
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.02) 0 2px, transparent 2px 6px),
+    linear-gradient(180deg, rgba(13, 28, 52, 0.97) 0%, rgba(5, 12, 26, 0.98) 100%);
+  box-shadow:
+    0 14px 34px rgba(0, 0, 0, 0.85),
+    0 0 24px rgba(250, 204, 21, 0.25),
+    inset 0 1px 0 rgba(255, 243, 184, 0.35);
+  color: #e2e8f0;
+  text-align: left;
+  box-sizing: border-box;
+}
+.brm-upd-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.brm-upd-title {
+  font-family: 'Bangers', system-ui, sans-serif;
+  font-size: 22px;
+  font-style: italic;
+  letter-spacing: 1.5px;
+  color: #fde047;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+  padding-right: 6px;
+}
+.brm-upd-close {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid #fde047;
+  background: linear-gradient(180deg, #ef4444 0%, #991b1b 100%);
+  color: #ffffff;
+  font-weight: 900;
+  font-size: 13px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.brm-upd-sub {
+  margin: 6px 0 8px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #cbd5e1;
+}
+.brm-upd-notes {
+  margin: 0 0 10px;
+  padding-left: 18px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #fef08a;
+}
+.brm-upd-progress-wrap {
+  margin: 8px 0 10px;
+}
+.brm-upd-progress-track {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.95);
+  border: 1px solid rgba(250, 204, 21, 0.45);
+  overflow: hidden;
+}
+.brm-upd-progress-bar {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #facc15 0%, #22c55e 100%);
+  transition: width 0.2s ease;
+}
+.brm-upd-progress-text {
+  margin-top: 5px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #fde047;
+}
+.brm-upd-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.brm-upd-actions .brm-btn {
+  flex: 1 1 auto;
+}
+
+
+
+
+

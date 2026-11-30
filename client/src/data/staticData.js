@@ -69,9 +69,10 @@ export const FALLBACK_RELEASES = [
     channel: 'beta',
     platform: 'Windows 10/11 (x64)',
     file_name: 'BRMATCHED-Beta-4.0-Setup-Windows-x64.exe',
-    file_size: 823397108,
-    sha256: 'c2180c26dda639ad6de67cfa1196f30511edcac3f6011eb3545e23152f0f58b4',
+    file_size: 823087876,
+    sha256: 'edeeed93a87bb468e815397b2b6a8f0e947f36a97536b2efd15af7946fc12d8d',
     changelog: [
+      'NOVO — ATUALIZAÇÃO INTELIGENTE (LIVE PATCH): Agora o jogo baixa apenas os arquivos alterados (~KB em segundos) com verificação SHA-256, sem precisar baixar 785 MB de novo a cada correção!',
       'NOVO — SALAS ONLINE 24H: Tela nevada oficial, seleção de heróis e arenas no estilo VS Bot com opção 🎲 Aleatório (Random), sincronização reforçada para J1/J2, chat, revanche e privacidade total da mão!',
       'NOVO — BEOWULF & WIGLAF: Novo herói (17 PV) com mecânica de Fúria (0–3 pontos), medalhão lateral, marcador ilustrado, som próprio e 30 cartas em PT-BR!',
       'NOVO — CHAPEUZINHO VERMELHO & CAÇADOR: Nova heroína (14 PV) com mecânica da Cesta de símbolos, medalhão lateral, marcadores ilustrados, som próprio e 30 cartas em PT-BR!',

@@ -1,0 +1,1008 @@
+/* ==========================================================================
+   BRMATCHED — Cliente Multiplayer Online (v4.0 Arena Oficial)
+   Conecta a Arena oficial do Beta 4.0 (12 heróis, 7 arenas, 360 cartas)
+   ao servidor de salas via REST + SSE, mantendo a mão de cada jogador privada.
+   ========================================================================== */
+(() => {
+  'use strict';
+
+  const STORAGE_SERVER_KEY = 'brmatched_online_server_v3';
+  const STORAGE_NAME_KEY = 'brmatched_online_name_v3';
+  const SESSION_ROOM_KEY = 'brmatched_online_session_v3';
+  const OFFICIAL_SERVER_URL = 'https://brmatched-online.onrender.com';
+
+  function defaultServerUrl() {
+    try {
+      const saved = localStorage.getItem(STORAGE_SERVER_KEY);
+      if (saved && /^https?:\/\//i.test(saved) && !/^http:\/\/localhost:8787\/?$/i.test(saved)) {
+        return saved.replace(/\/+$/, '');
+      }
+    } catch {}
+    if (typeof window !== 'undefined' && /^https?:$/i.test(window.location.protocol)) {
+      return window.location.origin.replace(/\/+$/, '');
+    }
+    return OFFICIAL_SERVER_URL;
+  }
+
+  const state = {
+    serverUrl: defaultServerUrl(),
+    playerName: '',
+    roomCode: '',
+    seat: 0,
+    token: '',
+    revision: 0,
+    room: null,
+    es: null,
+    applyingRemote: false,
+    syncTimer: null,
+    lastSyncHash: '',
+    pingMs: null,
+    pingTimer: null,
+    pollTimer: null,
+    inMatch: false,
+    chatOpen: false,
+    unreadChat: 0,
+  };
+
+  try {
+    state.playerName = localStorage.getItem(STORAGE_NAME_KEY) || '';
+  } catch {}
+
+  const $ = (id) => document.getElementById(id);
+
+  function normalizeServerUrl(raw) {
+    const trimmed = String(raw || '').trim().replace(/\/+$/, '');
+    if (!trimmed) return defaultServerUrl();
+    if (!/^https?:\/\//i.test(trimmed)) return 'http://' + trimmed;
+    return trimmed;
+  }
+
+  function saveSession() {
+    try {
+      if (state.roomCode && state.token) {
+        sessionStorage.setItem(SESSION_ROOM_KEY, JSON.stringify({
+          serverUrl: state.serverUrl,
+          roomCode: state.roomCode,
+          seat: state.seat,
+          token: state.token,
+          playerName: state.playerName,
+        }));
+      } else {
+        sessionStorage.removeItem(SESSION_ROOM_KEY);
+      }
+    } catch {}
+  }
+
+  async function api(method, endpoint, body = null) {
+    const url = `${state.serverUrl}${endpoint}`;
+    const headers = {};
+    if (state.token) headers.Authorization = `Bearer ${state.token}`;
+    if (body !== null) headers['Content-Type'] = 'application/json';
+    const res = await fetch(url, {
+      method,
+      headers,
+      body: body !== null ? JSON.stringify(body) : undefined,
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      const err = new Error(data.error || `Erro HTTP ${res.status}`);
+      err.status = res.status;
+      err.data = data;
+      throw err;
+    }
+    return data;
+  }
+
+  function setStatus(msg, kind = 'info') {
+    const el = $('ol-status-msg');
+    if (el) {
+      el.textContent = msg;
+      el.dataset.kind = kind;
+      el.hidden = !msg;
+    }
+  }
+
+  async function checkServerHealth(silent = false) {
+    const badge = $('ol-server-health');
+    const urlInput = $('ol-server-url');
+    if (urlInput && urlInput.value.trim()) {
+      state.serverUrl = normalizeServerUrl(urlInput.value);
+      try { localStorage.setItem(STORAGE_SERVER_KEY, state.serverUrl); } catch {}
+    }
+    const t0 = performance.now();
+    if (badge) {
+      badge.innerHTML = '<span class="ol-health-dot"></span> CONECTANDO...';
+      badge.dataset.state = 'wait';
+    }
+    if (!silent) setStatus('Conectando ao servidor oficial (na primeira conexão do dia pode levar até ~20s)...', 'info');
+    try {
+      const info = await api('GET', '/api/health');
+      const ms = Math.max(1, Math.round(performance.now() - t0));
+      state.pingMs = ms;
+      if (badge) {
+        const roomsTxt = info.roomsActive > 0 ? ` · ${info.roomsActive} SALA(S)` : '';
+        badge.innerHTML = `<span class="ol-health-dot"></span> SERVIDOR ONLINE${roomsTxt}`;
+        badge.title = `Servidor oficial conectado (${ms}ms)`;
+        badge.dataset.state = 'ok';
+      }
+      const hudPing = $('ol-hud-ping');
+      if (hudPing) hudPing.textContent = `🟢 ${ms}ms`;
+      if (!silent) setStatus('Servidor oficial pronto! Crie uma sala ou entre com um código de 6 letras.', 'ok');
+      return true;
+    } catch {
+      state.pingMs = null;
+      if (badge) {
+        badge.innerHTML = '<span class="ol-health-dot"></span> SERVIDOR OFFLINE';
+        badge.title = 'Sem conexão — clique em Servidor / avançado → Testar Conexão';
+        badge.dataset.state = 'err';
+      }
+      const hudPing = $('ol-hud-ping');
+      if (hudPing) hudPing.textContent = '🔴 Reconectando';
+      if (!silent) setStatus('Não foi possível conectar ao servidor. Aguarde alguns segundos e clique em Testar Conexão.', 'err');
+      return false;
+    }
+  }
+
+  function closeStream() {
+    if (state.es) {
+      try { state.es.close(); } catch {}
+      state.es = null;
+    }
+    if (state.pingTimer) {
+      clearInterval(state.pingTimer);
+      state.pingTimer = null;
+    }
+    if (state.pollTimer) {
+      clearInterval(state.pollTimer);
+      state.pollTimer = null;
+    }
+  }
+
+  let pollInFlight = false;
+  async function pollRoomState() {
+    if (pollInFlight || !state.roomCode || !state.token) return;
+    pollInFlight = true;
+    try {
+      const res = await api('GET', `/api/rooms/${encodeURIComponent(state.roomCode)}`);
+      if (res?.room) onRoomUpdate(res.room, 'poll');
+    } catch (err) {
+      if (err?.status === 404) {
+        leaveLocalState();
+        setStatus('A sala foi encerrada pelo anfitrião.', 'err');
+        if (typeof showScreen === 'function') showScreen('online-lobby-screen');
+      }
+    } finally {
+      pollInFlight = false;
+    }
+  }
+
+  function connectStream() {
+    closeStream();
+    if (!state.roomCode || !state.token) return;
+    const url = `${state.serverUrl}/api/rooms/${encodeURIComponent(state.roomCode)}/events?token=${encodeURIComponent(state.token)}`;
+    const es = new EventSource(url);
+    state.es = es;
+
+    const handleRoomEvent = (ev, kind) => {
+      let room = null;
+      try {
+        room = JSON.parse(ev.data);
+      } catch (parseErr) {
+        console.warn('[BRMATCHED Online] SSE JSON inválido:', parseErr);
+        return;
+      }
+      try {
+        onRoomUpdate(room, kind);
+      } catch (err) {
+        console.error('[BRMATCHED Online] Erro ao processar evento', kind, err);
+        setStatus(`Erro ao atualizar sala (${kind}): ${err?.message || err}`, 'err');
+      }
+    };
+
+    es.addEventListener('room', (ev) => handleRoomEvent(ev, 'room'));
+    es.addEventListener('peer', (ev) => handleRoomEvent(ev, 'peer'));
+    es.addEventListener('start', (ev) => handleRoomEvent(ev, 'start'));
+    es.addEventListener('state', (ev) => handleRoomEvent(ev, 'state'));
+    es.addEventListener('chat', (ev) => handleRoomEvent(ev, 'chat'));
+    es.addEventListener('closed', (ev) => {
+      let reason = 'A sala foi encerrada.';
+      try { reason = JSON.parse(ev.data).reason || reason; } catch {}
+      leaveLocalState();
+      setStatus(reason, 'err');
+      if (typeof showScreen === 'function') showScreen('online-lobby-screen');
+    });
+    es.onerror = () => {
+      const hudPing = $('ol-hud-ping');
+      if (hudPing) hudPing.textContent = '🟡 Reconectando...';
+    };
+
+    state.pingTimer = setInterval(() => checkServerHealth(true), 15000);
+    // Polling de segurança a cada 2,5s para garantir início/sincronia mesmo se SSE for bloqueado por antivírus/proxy
+    state.pollTimer = setInterval(pollRoomState, 2500);
+  }
+
+  function leaveLocalState() {
+    closeStream();
+    clearTimeout(state.syncTimer);
+    state.roomCode = '';
+    state.seat = 0;
+    state.token = '';
+    state.room = null;
+    state.revision = 0;
+    state.inMatch = false;
+    state.lastSyncHash = '';
+    saveSession();
+    if (typeof window.onlineMySeat !== 'undefined') window.onlineMySeat = 0;
+    const bar = $('online-arena-bar');
+    if (bar) bar.hidden = true;
+    const chatBox = $('online-arena-chat');
+    if (chatBox) chatBox.hidden = true;
+    renderLobbyUI();
+  }
+
+  function onRoomUpdate(room, kind) {
+    if (!room) return;
+    const prevRev = state.revision || 0;
+    const prevBoth = hasBothPlayers(state.room);
+    const prevChatLen = state.room?.chat?.length || 0;
+    state.room = room;
+    state.seat = room.yourSeat || state.seat;
+    state.revision = room.revision || state.revision;
+
+    if (!prevBoth && hasBothPlayers(room) && room.phase === 'LOBBY') {
+      setStatus('🎉 Os dois jogadores estão na sala! Escolham seus heróis (ou 🎲 Aleatório), a arena e cliquem em CONFIRMAR PRONTO.', 'ok');
+    }
+
+    if ((kind === 'chat' || kind === 'poll') && state.inMatch && !state.chatOpen && (room.chat?.length || 0) > prevChatLen) {
+      state.unreadChat += ((room.chat?.length || 0) - prevChatLen);
+    }
+
+    renderLobbyUI();
+    renderArenaBar();
+    renderChatMessages();
+
+    if (room.phase === 'LOBBY' && state.inMatch) {
+      // Voltou para o lobby (ex.: revanche aceita ou convidado saiu)
+      state.inMatch = false;
+      const bar = $('online-arena-bar');
+      if (bar) bar.hidden = true;
+      if (typeof showScreen === 'function') showScreen('online-lobby-screen');
+      setStatus('De volta ao lobby da sala!', 'ok');
+      return;
+    }
+
+    if ((room.phase === 'PLAYING' || room.phase === 'FINISHED') && room.gameState) {
+      const needEnterArena = !state.inMatch || !$('arena-screen')?.classList.contains('active');
+      if (needEnterArena) {
+        enterOnlineArenaFromRoom(room);
+      } else if (kind === 'start') {
+        applyRemoteState(room.gameState);
+      } else if (kind === 'poll') {
+        if ((room.revision || 0) > prevRev && room.gameState.lastActorSeat !== state.seat) {
+          applyRemoteState(room.gameState);
+        }
+      } else if (room.gameState.lastActorSeat !== state.seat) {
+        applyRemoteState(room.gameState);
+      }
+    }
+  }
+
+  function enterOnlineArenaFromRoom(room) {
+    state.applyingRemote = true;
+    try {
+      if (typeof window.onlineStartFromServer === 'function') {
+        window.onlineStartFromServer(room, state.seat);
+      }
+      state.inMatch = true;
+      renderArenaBar();
+    } catch (err) {
+      state.inMatch = false;
+      console.error('[BRMATCHED Online] Falha ao iniciar arena online:', err);
+      setStatus(`Erro ao iniciar partida online: ${err?.message || err}`, 'err');
+    } finally {
+      state.applyingRemote = false;
+    }
+  }
+
+  function applyRemoteState(remoteState) {
+    if (!remoteState || typeof window.onlineApplyServerState !== 'function') return;
+    state.applyingRemote = true;
+    try {
+      window.onlineApplyServerState(remoteState, state.seat);
+    } finally {
+      state.applyingRemote = false;
+    }
+  }
+
+  function scheduleSync(eventLabel = '', opponentOps = []) {
+    if (!state.inMatch || state.applyingRemote || !state.roomCode || !state.token) return;
+    if (typeof window.onlineExportLocalState !== 'function') return;
+    clearTimeout(state.syncTimer);
+    state.syncTimer = setTimeout(() => pushStateNow(eventLabel, opponentOps), 75);
+  }
+
+  async function pushStateNow(eventLabel = '', opponentOps = []) {
+    if (!state.inMatch || state.applyingRemote || !state.roomCode || !state.token) return;
+    if (typeof window.onlineExportLocalState !== 'function') return;
+    const exported = window.onlineExportLocalState();
+    if (!exported) return;
+    const hash = JSON.stringify({
+      ap: exported.activePlayer, al: exported.actionsLeft, is: exported.interactionState,
+      cd: exported.closedDoors || [],
+      f1: [exported.fighter1?.hp, exported.fighter1?.pos, exported.fighter1?.form, exported.fighter1?.rage, exported.fighter1?.hand?.length, exported.fighter1?.discard?.length, exported.fighter1?.discard?.slice(-1)?.[0]?.name || null, exported.fighter1?.fogNodes],
+      f2: [exported.fighter2?.hp, exported.fighter2?.pos, exported.fighter2?.form, exported.fighter2?.rage, exported.fighter2?.hand?.length, exported.fighter2?.discard?.length, exported.fighter2?.discard?.slice(-1)?.[0]?.name || null, exported.fighter2?.fogNodes],
+      sk1: (exported.fighter1?.sidekicks || []).map(s => [s.hp, s.pos]),
+      sk2: (exported.fighter2?.sidekicks || []).map(s => [s.hp, s.pos]),
+      pa: exported.pendingAttackCard?.name || null,
+      sq: exported.setupQueue?.length || 0,
+      pq: exported.postCombatQueue?.length || 0,
+      go: exported.isGameOver,
+      ev: eventLabel,
+      ops: opponentOps.length,
+    });
+    if (hash === state.lastSyncHash && !eventLabel && !opponentOps.length) return;
+    state.lastSyncHash = hash;
+    try {
+      const res = await api('POST', `/api/rooms/${encodeURIComponent(state.roomCode)}/sync`, {
+        baseRevision: state.revision,
+        eventLabel,
+        opponentOps,
+        state: exported,
+      });
+      if (res && Number.isInteger(res.revision)) state.revision = res.revision;
+      if (res?.room) state.room = res.room;
+    } catch (err) {
+      if (err.status === 409 && err.data?.room) {
+        state.room = err.data.room;
+        state.revision = err.data.room.revision || state.revision;
+        if (err.data.room.gameState) applyRemoteState(err.data.room.gameState);
+      } else {
+        console.warn('[BRMATCHED Online] Falha ao sincronizar:', err.message);
+      }
+    }
+  }
+
+  // ==================== AÇÕES DO LOBBY ====================
+  async function openLobby() {
+    if (typeof showScreen === 'function') showScreen('online-lobby-screen');
+    const urlInput = $('ol-server-url');
+    if (urlInput) urlInput.value = state.serverUrl;
+    const nameInput = $('ol-player-name');
+    if (nameInput && !nameInput.value) nameInput.value = state.playerName || '';
+    renderHeroAndMapPickers();
+    renderLobbyUI();
+    await checkServerHealth(true);
+
+    // Tenta restaurar sessão ativa caso o jogador tenha voltado ao lobby
+    if (!state.roomCode) {
+      try {
+        const saved = JSON.parse(sessionStorage.getItem(SESSION_ROOM_KEY) || 'null');
+        if (saved?.roomCode && saved?.token && saved?.serverUrl === state.serverUrl) {
+          state.roomCode = saved.roomCode;
+          state.seat = saved.seat;
+          state.token = saved.token;
+          const res = await api('GET', `/api/rooms/${encodeURIComponent(state.roomCode)}`);
+          if (res?.room) {
+            connectStream();
+            onRoomUpdate(res.room, 'room');
+          } else {
+            leaveLocalState();
+          }
+        }
+      } catch {
+        leaveLocalState();
+      }
+    }
+  }
+
+  async function createRoom() {
+    const urlInput = $('ol-server-url');
+    const nameInput = $('ol-player-name');
+    state.serverUrl = normalizeServerUrl(urlInput?.value || state.serverUrl);
+    state.playerName = String(nameInput?.value || '').trim() || 'Jogador 1';
+    try {
+      localStorage.setItem(STORAGE_SERVER_KEY, state.serverUrl);
+      localStorage.setItem(STORAGE_NAME_KEY, state.playerName);
+    } catch {}
+    setStatus('Criando sala online...', 'info');
+    try {
+      const res = await api('POST', '/api/rooms', { playerName: state.playerName });
+      state.roomCode = res.roomCode;
+      state.seat = res.seat;
+      state.token = res.token;
+      state.room = res.room;
+      state.revision = res.room.revision || 0;
+      saveSession();
+      connectStream();
+      renderLobbyUI();
+      setStatus(`Sala ${state.roomCode} criada! Envie este código para seu amigo entrar.`, 'ok');
+    } catch (err) {
+      setStatus(`Erro ao criar sala: ${err.message}`, 'err');
+    }
+  }
+
+  async function joinRoom() {
+    const urlInput = $('ol-server-url');
+    const nameInput = $('ol-player-name');
+    const codeInput = $('ol-room-code');
+    state.serverUrl = normalizeServerUrl(urlInput?.value || state.serverUrl);
+    state.playerName = String(nameInput?.value || '').trim() || 'Jogador 2';
+    const code = String(codeInput?.value || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (code.length !== 6) {
+      setStatus('Digite um código de sala válido com 6 letras/números.', 'err');
+      return;
+    }
+    try {
+      localStorage.setItem(STORAGE_SERVER_KEY, state.serverUrl);
+      localStorage.setItem(STORAGE_NAME_KEY, state.playerName);
+    } catch {}
+    setStatus(`Entrando na sala ${code}...`, 'info');
+    try {
+      const res = await api('POST', '/api/rooms/join', { roomCode: code, playerName: state.playerName });
+      state.roomCode = res.roomCode;
+      state.seat = res.seat;
+      state.token = res.token;
+      state.room = res.room;
+      state.revision = res.room.revision || 0;
+      saveSession();
+      connectStream();
+      renderLobbyUI();
+      setStatus(`Conectado na sala ${state.roomCode} como Jogador 2! Escolha seu herói e clique em PRONTO.`, 'ok');
+    } catch (err) {
+      setStatus(`Não foi possível entrar: ${err.message}`, 'err');
+    }
+  }
+
+  function hasBothPlayers(room = state.room) {
+    return !!(room?.players?.[0] && room?.players?.[1]);
+  }
+
+  function pickRandomItem(list, excludeId = null) {
+    const filtered = excludeId ? list.filter((x) => x !== excludeId) : list;
+    const pool = filtered.length ? filtered : list;
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
+
+  async function selectHero(heroId) {
+    if (!state.roomCode || !state.token || !hasBothPlayers()) return;
+    try {
+      const res = await api('POST', `/api/rooms/${encodeURIComponent(state.roomCode)}/lobby`, { heroId });
+      if (res?.room) onRoomUpdate(res.room, 'room');
+    } catch (err) {
+      setStatus(err.message, 'err');
+    }
+  }
+
+  async function selectMap(mapId) {
+    if (!state.roomCode || !state.token || state.seat !== 1 || !hasBothPlayers()) return;
+    try {
+      const res = await api('POST', `/api/rooms/${encodeURIComponent(state.roomCode)}/lobby`, { mapId });
+      if (res?.room) onRoomUpdate(res.room, 'room');
+    } catch (err) {
+      setStatus(err.message, 'err');
+    }
+  }
+
+  function getHeroPoolWithRandom() {
+    const ids = typeof HEROES_DATA !== 'undefined' ? HEROES_DATA.map((h) => h.id) : [];
+    return [...ids, 'random'];
+  }
+
+  function getMapPoolWithRandom() {
+    const ids = typeof ARENAS_DATA !== 'undefined'
+      ? Object.values(ARENAS_DATA).filter((m) => m && m.ready !== false).map((m) => m.id)
+      : ['soho'];
+    return [...ids, 'random'];
+  }
+
+  function cycleHero(dir) {
+    if (!state.roomCode || !state.token || !hasBothPlayers()) return;
+    const pool = getHeroPoolWithRandom();
+    if (!pool.length) return;
+    const me = state.room?.players?.[state.seat - 1];
+    const currIdx = Math.max(0, pool.indexOf(me?.heroId));
+    const nextId = pool[(currIdx + (dir < 0 ? -1 : 1) + pool.length) % pool.length];
+    if (typeof playSoundEffect === 'function') playSoundEffect('click.mp3', 450, 'triangle', 0.08);
+    selectHero(nextId);
+  }
+
+  function cycleMap(dir) {
+    if (!state.roomCode || !state.token || state.seat !== 1 || !hasBothPlayers()) return;
+    const pool = getMapPoolWithRandom();
+    if (!pool.length) return;
+    const currIdx = Math.max(0, pool.indexOf(state.room?.mapId));
+    const nextId = pool[(currIdx + (dir < 0 ? -1 : 1) + pool.length) % pool.length];
+    if (typeof playSoundEffect === 'function') playSoundEffect('click.mp3', 500, 'sine', 0.09);
+    selectMap(nextId);
+  }
+
+  function toggleRandomHero() {
+    if (!state.roomCode || !state.token || !hasBothPlayers()) return;
+    const me = state.room?.players?.[state.seat - 1];
+    if (typeof playSoundEffect === 'function') playSoundEffect('confirm.mp3', 550, 'triangle', 0.12);
+    if (me?.heroId === 'random') {
+      const ids = typeof HEROES_DATA !== 'undefined' ? HEROES_DATA.map((h) => h.id) : ['sherlock'];
+      selectHero(pickRandomItem(ids));
+    } else {
+      selectHero('random');
+    }
+  }
+
+  function toggleRandomMap() {
+    if (!state.roomCode || !state.token || state.seat !== 1 || !hasBothPlayers()) return;
+    if (typeof playSoundEffect === 'function') playSoundEffect('click.mp3', 550, 'sine', 0.1);
+    if (state.room?.mapId === 'random') {
+      const ids = typeof ARENAS_DATA !== 'undefined'
+        ? Object.values(ARENAS_DATA).filter((m) => m && m.ready !== false).map((m) => m.id)
+        : ['soho'];
+      selectMap(pickRandomItem(ids));
+    } else {
+      selectMap('random');
+    }
+  }
+
+  function toggleReadyForSeat(seatNum) {
+    if (seatNum !== state.seat) return;
+    if (typeof playSoundEffect === 'function') playSoundEffect('confirm.mp3', 550, 'sine', 0.15);
+    toggleReady();
+  }
+
+  function inspectHero(seatNum) {
+    const p = state.room?.players?.[seatNum - 1];
+    if (!p || !p.heroId || p.heroId === 'random') return;
+    if (typeof openAbilityModal === 'function') openAbilityModal(p.heroId);
+  }
+
+  async function toggleReady() {
+    if (!state.roomCode || !state.token || !state.room || !hasBothPlayers()) return;
+    const me = state.room.players[state.seat - 1];
+    const nextReady = !me?.ready;
+    try {
+      const res = await api('POST', `/api/rooms/${encodeURIComponent(state.roomCode)}/lobby`, { ready: nextReady });
+      if (res?.room) onRoomUpdate(res.room, 'room');
+    } catch (err) {
+      setStatus(err.message, 'err');
+    }
+  }
+
+  async function startMatch() {
+    if (!state.roomCode || !state.token || state.seat !== 1 || !state.room) return;
+    if (typeof window.onlineBuildInitialMatchState !== 'function') {
+      setStatus('Motor de partida online não carregado.', 'err');
+      return;
+    }
+    setStatus('Preparando partida online...', 'info');
+    try {
+      const allHeroIds = typeof HEROES_DATA !== 'undefined' ? HEROES_DATA.map((h) => h.id) : ['sherlock', 'dracula'];
+      const allMapIds = typeof ARENAS_DATA !== 'undefined'
+        ? Object.values(ARENAS_DATA).filter((m) => m && m.ready !== false).map((m) => m.id)
+        : ['soho'];
+
+      let p1Hero = state.room.players?.[0]?.heroId || 'sherlock';
+      let p2Hero = state.room.players?.[1]?.heroId || 'dracula';
+      let chosenMap = state.room.mapId || 'soho';
+
+      if (p1Hero === 'random' || !allHeroIds.includes(p1Hero)) {
+        p1Hero = pickRandomItem(allHeroIds, p2Hero !== 'random' ? p2Hero : null);
+      }
+      if (p2Hero === 'random' || !allHeroIds.includes(p2Hero)) {
+        p2Hero = pickRandomItem(allHeroIds, p1Hero);
+      }
+      if (chosenMap === 'random' || !allMapIds.includes(chosenMap)) {
+        chosenMap = pickRandomItem(allMapIds);
+      }
+
+      const resolvedRoom = {
+        ...state.room,
+        mapId: chosenMap,
+        players: [
+          { ...(state.room.players?.[0] || {}), heroId: p1Hero },
+          { ...(state.room.players?.[1] || {}), heroId: p2Hero },
+        ],
+      };
+
+      const initialState = window.onlineBuildInitialMatchState(resolvedRoom);
+      const res = await api('POST', `/api/rooms/${encodeURIComponent(state.roomCode)}/lobby`, {
+        type: 'start',
+        initialState,
+        resolvedMapId: chosenMap,
+        resolvedHeroes: { 1: p1Hero, 2: p2Hero },
+      });
+      if (res?.room) onRoomUpdate(res.room, 'start');
+    } catch (err) {
+      state.inMatch = false;
+      if (typeof showScreen === 'function') showScreen('online-lobby-screen');
+      setStatus(`Não foi possível iniciar a partida online: ${err.message}`, 'err');
+    }
+  }
+
+  async function sendChat(fromArena = false) {
+    const input = $(fromArena ? 'ol-arena-chat-input' : 'ol-chat-input');
+    const text = String(input?.value || '').trim();
+    if (!text || !state.roomCode || !state.token) return;
+    input.value = '';
+    try {
+      await api('POST', `/api/rooms/${encodeURIComponent(state.roomCode)}/chat`, { text });
+    } catch {}
+  }
+
+  async function requestRematch() {
+    if (!state.roomCode || !state.token) return;
+    try {
+      const res = await api('POST', `/api/rooms/${encodeURIComponent(state.roomCode)}/rematch`, {});
+      if (res?.room) onRoomUpdate(res.room, 'room');
+    } catch {}
+  }
+
+  async function leaveRoom(goMenu = false) {
+    if (state.roomCode && state.token) {
+      try { await api('POST', `/api/rooms/${encodeURIComponent(state.roomCode)}/leave`, {}); } catch {}
+    }
+    leaveLocalState();
+    if (goMenu && typeof showScreen === 'function') showScreen('main-menu');
+  }
+
+  function copyRoomCode() {
+    if (!state.roomCode) return;
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(state.roomCode).then(() => setStatus(`Código ${state.roomCode} copiado!`, 'ok')).catch(() => {});
+    }
+  }
+
+  function toggleArenaChat() {
+    state.chatOpen = !state.chatOpen;
+    if (state.chatOpen) state.unreadChat = 0;
+    const panel = $('online-arena-chat');
+    if (panel) panel.hidden = !state.chatOpen;
+    renderArenaBar();
+    renderChatMessages();
+  }
+
+  // ==================== RENDERIZAÇÃO DO LOBBY ====================
+  let lastPreviewMapId = null;
+
+  function renderHeroAndMapPickers() {
+    // Mantido por compatibilidade; o palco estilo VS Bot renderiza diretamente em renderLobbyUI()
+  }
+
+  function heroNameById(id) {
+    if (id === 'random') return '🎲 Aleatório (Surpresa)';
+    if (typeof HEROES_DATA === 'undefined') return id || '—';
+    return HEROES_DATA.find((h) => h.id === id)?.name || id || '—';
+  }
+
+  function renderOnlineHeroColumn(seatNum, p) {
+    const prefix = seatNum === 1 ? 'ol-p1' : 'ol-p2';
+    const isMe = seatNum === state.seat;
+    const banner = $(`${prefix}-banner`);
+    const plate = $(`${prefix}-top-plate`);
+    const cardArt = $(`${prefix}-card-display`);
+    const prevBtn = $(`${prefix}-prev`);
+    const nextBtn = $(`${prefix}-next`);
+    const confirmBtn = $(`ol-btn-confirm-p${seatNum}`);
+
+    if (banner) {
+      const connDot = p?.connected ? '🟢' : '🟡';
+      const youTag = isMe ? ' (VOCÊ)' : '';
+      banner.textContent = `${connDot} J${seatNum} · ${(p?.name || `JOGADOR ${seatNum}`).toUpperCase()}${youTag}`;
+    }
+    if (prevBtn) prevBtn.hidden = !isMe;
+    if (nextBtn) nextBtn.hidden = !isMe;
+
+    const isRandom = p?.heroId === 'random';
+    const hero = !isRandom && typeof HEROES_DATA !== 'undefined'
+      ? (HEROES_DATA.find((h) => h.id === p?.heroId) || HEROES_DATA[0])
+      : null;
+
+    if (plate) {
+      if (isRandom) {
+        plate.innerHTML = `<span class="plate-ico">🎲</span> <span class="plate-name">HERÓI ALEATÓRIO</span>`;
+      } else if (hero) {
+        plate.innerHTML = `<span class="plate-ico">${hero.iconFallback || '⚔️'}</span> <span class="plate-name">${hero.name.toUpperCase()}</span>`;
+      }
+    }
+
+    if (cardArt) {
+      if (isRandom) {
+        cardArt.style.backgroundImage = 'none';
+        cardArt.style.cursor = 'default';
+        cardArt.innerHTML =
+          `<div class="ol-random-art-card">` +
+            `<div class="ol-random-dice">🎲</div>` +
+            `<div class="ol-random-title">ALEATÓRIO</div>` +
+            `<div class="ol-random-sub">Um dos 12 heróis será sorteado automaticamente ao iniciar a batalha!</div>` +
+          `</div>`;
+      } else if (hero) {
+        cardArt.innerHTML = '';
+        cardArt.style.cursor = 'pointer';
+        cardArt.title = `Clique para ver a habilidade de ${hero.name}`;
+        cardArt.style.backgroundImage = typeof formatCardUrl === 'function'
+          ? formatCardUrl(hero.abilityCard)
+          : `url("${encodeURI(hero.abilityCard)}")`;
+      }
+    }
+
+    if (confirmBtn) {
+      confirmBtn.disabled = !isMe;
+      confirmBtn.classList.toggle('confirmed', !!p?.ready);
+      confirmBtn.classList.toggle('ol-waiting-opp', !isMe && !p?.ready);
+      if (isMe) {
+        confirmBtn.textContent = p?.ready ? `✓ JOGADOR ${seatNum} PRONTO!` : 'CONFIRMAR HERÓI';
+      } else {
+        confirmBtn.textContent = p?.ready ? `✓ JOGADOR ${seatNum} PRONTO!` : `⏳ JOGADOR ${seatNum} ESCOLHENDO...`;
+      }
+    }
+  }
+
+  function renderOnlineArenaPreview(mapId) {
+    const isHost = state.seat === 1;
+    const prevBtn = $('ol-map-prev');
+    const nextBtn = $('ol-map-next');
+    const badge = $('ol-selected-arena-badge');
+    const preview = $('ol-arena-preview');
+    if (prevBtn) prevBtn.hidden = !isHost;
+    if (nextBtn) nextBtn.hidden = !isHost;
+
+    const effectiveMap = mapId || 'soho';
+    if (effectiveMap === 'random') {
+      if (badge) badge.textContent = '🎲 ALEATÓRIA';
+      if (preview && lastPreviewMapId !== 'random') {
+        lastPreviewMapId = 'random';
+        preview.style.removeProperty('--brm-preview-map-image');
+        preview.style.backgroundImage = 'none';
+        preview.innerHTML =
+          `<div class="ol-random-art-card">` +
+            `<div class="ol-random-dice">🎲</div>` +
+            `<div class="ol-random-title">MAPA ALEATÓRIO</div>` +
+            `<div class="ol-random-sub">Uma das 7 arenas será sorteada ao iniciar a partida!</div>` +
+          `</div>`;
+      }
+      return;
+    }
+
+    const arena = typeof ARENAS_DATA !== 'undefined' ? (ARENAS_DATA[effectiveMap] || ARENAS_DATA.soho) : null;
+    if (badge) badge.textContent = arena ? arena.name.toUpperCase() : effectiveMap.toUpperCase();
+    if (!preview || !arena || lastPreviewMapId === effectiveMap) return;
+
+    lastPreviewMapId = effectiveMap;
+    preview.innerHTML = '';
+    preview.setAttribute('aria-label', `Prévia da arena ${arena.name}`);
+    const stem = String(arena.image || '').replace(/\.(png|jpe?g|webp)$/i, '');
+    const candidates = ['.png', '.jpg', '.jpeg', '.webp'].map((ext) => stem + ext);
+    let idx = 0;
+    const probeNext = () => {
+      if (lastPreviewMapId !== effectiveMap) return;
+      if (idx >= candidates.length) {
+        preview.style.removeProperty('--brm-preview-map-image');
+        return;
+      }
+      const path = candidates[idx++];
+      const img = new Image();
+      img.onload = () => {
+        if (lastPreviewMapId !== effectiveMap) return;
+        preview.style.setProperty('--brm-preview-map-image', `url("${encodeURI(path)}")`);
+      };
+      img.onerror = probeNext;
+      img.src = encodeURI(path);
+    };
+    preview.style.removeProperty('--brm-preview-map-image');
+    probeNext();
+  }
+
+  function renderLobbyUI() {
+    const entryHero = $('ol-entry-hero');
+    const entry = $('ol-entry-panel');
+    const entryFooter = $('ol-entry-footer');
+    const roomPanel = $('ol-room-panel');
+    const inRoom = !!(state.roomCode && state.room);
+    if (entryHero) entryHero.hidden = inRoom;
+    if (entry) entry.hidden = inRoom;
+    if (entryFooter) entryFooter.hidden = inRoom;
+    if (roomPanel) roomPanel.hidden = !inRoom;
+    if (!inRoom) {
+      lastPreviewMapId = null;
+      return;
+    }
+
+    const codeEl = $('ol-display-code');
+    if (codeEl) codeEl.textContent = state.room.code;
+    const seatEl = $('ol-display-seat');
+    if (seatEl) seatEl.textContent = state.seat === 1 ? 'Jogador 1 (Anfitrião)' : 'Jogador 2 (Convidado)';
+
+    const [p1, p2] = state.room.players || [null, null];
+    const bothJoined = !!(p1 && p2);
+
+    const slotsRow = $('ol-slots-row');
+    const waitingCard = $('ol-waiting-p2-card');
+    const selectionCard = $('ol-selection-card');
+    if (slotsRow) slotsRow.hidden = bothJoined;
+    if (waitingCard) waitingCard.hidden = bothJoined;
+    if (selectionCard) selectionCard.hidden = !bothJoined;
+
+    if (!bothJoined) {
+      const renderSlot = (slotEl, p, num) => {
+        if (!slotEl) return;
+        if (!p) {
+          slotEl.innerHTML = `<div class="ol-slot-title">JOGADOR ${num}</div><div class="ol-slot-wait">⏳ Aguardando amigo entrar com o código <strong>${state.room.code}</strong>...</div>`;
+          slotEl.classList.remove('is-ready');
+          return;
+        }
+        slotEl.classList.remove('is-ready');
+        slotEl.innerHTML =
+          `<div class="ol-slot-title">JOGADOR ${num} ${p.seat === state.seat ? '(VOCÊ)' : ''} · ${p.connected ? '🟢 Online' : '🟡 Offline'}</div>` +
+          `<div class="ol-slot-name">${p.name}</div>` +
+          `<div class="ol-slot-hero" style="color:#94a3b8;">Aguardando o 2º jogador para escolher heróis...</div>`;
+      };
+      renderSlot($('ol-slot-p1'), p1, 1);
+      renderSlot($('ol-slot-p2'), p2, 2);
+      renderChatMessages();
+      return;
+    }
+
+    // Ambos os jogadores na sala: renderiza o palco VS estilo seleção contra o Bot!
+    const modeBadge = $('ol-mode-badge');
+    if (modeBadge) modeBadge.textContent = `🌐 SALA ${state.room.code} · ONLINE`;
+
+    renderOnlineHeroColumn(1, p1);
+    renderOnlineHeroColumn(2, p2);
+    renderOnlineArenaPreview(state.room.mapId);
+
+    const me = state.seat === 1 ? p1 : p2;
+    const randHeroBtn = $('ol-btn-random-hero');
+    if (randHeroBtn) {
+      const heroIsRandom = me?.heroId === 'random';
+      randHeroBtn.classList.toggle('is-random-active', heroIsRandom);
+      randHeroBtn.textContent = heroIsRandom ? '🎲 HERÓI: ALEATÓRIO ✓' : '🎲 HERÓI ALEATÓRIO';
+    }
+    const randMapBtn = $('ol-btn-random-map');
+    if (randMapBtn) {
+      const mapIsRandom = state.room.mapId === 'random';
+      randMapBtn.hidden = state.seat !== 1;
+      randMapBtn.classList.toggle('is-random-active', mapIsRandom);
+      randMapBtn.textContent = mapIsRandom ? '🎲 MAPA: ALEATÓRIO ✓' : '🎲 MAPA ALEATÓRIO';
+    }
+
+    const randStatus = $('ol-random-status');
+    if (randStatus) {
+      const notes = [];
+      if (me?.heroId === 'random') notes.push('Seu herói será sorteado ao iniciar');
+      if (state.room.mapId === 'random') notes.push('Arena será sorteada ao iniciar');
+      randStatus.textContent = notes.length ? `🎲 ${notes.join(' · ')}.` : 'Use ◀ ▶ (ou A/D) para escolher seu herói.';
+    }
+
+    const startBtn = $('ol-btn-start');
+    const bothReady = !!(p1?.ready && p2?.ready);
+    if (startBtn) {
+      const canStart = state.seat === 1 && bothReady;
+      startBtn.hidden = state.seat !== 1;
+      startBtn.disabled = !canStart;
+    }
+    const readyHint = $('ol-ready-hint');
+    if (readyHint) {
+      if (bothReady) {
+        readyHint.textContent = state.seat === 1
+          ? '✓ Ambos prontos! Clique em INICIAR BATALHA!'
+          : '✓ Ambos prontos! Aguardando o anfitrião iniciar a batalha...';
+      } else {
+        readyHint.textContent = 'Confirme os dois heróis para liberar a batalha online.';
+      }
+    }
+
+    renderChatMessages();
+  }
+
+  window.addEventListener('keydown', (e) => {
+    const screen = $('online-lobby-screen');
+    if (!screen || !screen.classList.contains('active') || !hasBothPlayers() || state.inMatch) return;
+    const tag = (document.activeElement?.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+    if (e.key === 'a' || e.key === 'A' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      cycleHero(-1);
+    } else if (e.key === 'd' || e.key === 'D' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      cycleHero(1);
+    }
+  });
+
+  function renderChatMessages() {
+    const msgs = state.room?.chat || [];
+    for (const id of ['ol-chat-list', 'ol-arena-chat-list']) {
+      const box = $(id);
+      if (!box) continue;
+      box.innerHTML = '';
+      msgs.forEach((m) => {
+        const div = document.createElement('div');
+        div.className = `ol-chat-msg seat-${m.seat}`;
+        div.innerHTML = `<strong>${m.author}:</strong> `;
+        const txt = document.createElement('span');
+        txt.textContent = m.text;
+        div.appendChild(txt);
+        box.appendChild(div);
+      });
+      box.scrollTop = box.scrollHeight;
+    }
+  }
+
+  function renderArenaBar() {
+    const bar = $('online-arena-bar');
+    if (!bar) return;
+    bar.hidden = !state.inMatch;
+    if (!state.inMatch || !state.room) return;
+    const codeSpan = $('ol-hud-room');
+    if (codeSpan) codeSpan.textContent = `SALA ${state.room.code} · J${state.seat}`;
+    const chatBtn = $('ol-hud-chat-btn');
+    if (chatBtn) chatBtn.textContent = state.unreadChat > 0 ? `💬 Chat (${state.unreadChat})` : '💬 Chat';
+    const rematchBtn = $('ol-hud-rematch-btn');
+    if (rematchBtn) {
+      const over = state.room.phase === 'FINISHED' || (typeof isGameOver !== 'undefined' && isGameOver);
+      rematchBtn.hidden = !over;
+    }
+  }
+
+  window.brmSelectSettingsTab = function brmSelectSettingsTab(tabKey) {
+    if (typeof playSoundEffect === 'function') playSoundEffect('click.mp3', 520, 'sine', 0.08);
+    document.querySelectorAll('#settings-modal [data-settings-tab]').forEach((btn) => {
+      const active = btn.dataset.settingsTab === tabKey;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+    ['audio', 'gameplay', 'graphics', 'arena'].forEach((k) => {
+      const pane = document.getElementById(`brm-settings-pane-${k}`);
+      if (pane) pane.classList.toggle('is-active', k === tabKey);
+    });
+  };
+
+  window.brmSelectRulesTab = function brmSelectRulesTab(tabKey) {
+    if (typeof playSoundEffect === 'function') playSoundEffect('click.mp3', 520, 'sine', 0.08);
+    document.querySelectorAll('#rules-modal [data-rules-tab]').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.rulesTab === tabKey);
+    });
+    ['turno', 'combate'].forEach((k) => {
+      const pane = document.getElementById(`brm-rules-pane-${k}`);
+      if (pane) pane.classList.toggle('is-active', k === tabKey);
+    });
+  };
+
+  window.brmExitGameApp = function brmExitGameApp() {
+    if (typeof playSoundEffect === 'function') playSoundEffect('click.mp3', 280, 'triangle', 0.12);
+    if (!window.confirm('Deseja sair do BRMATCHED?')) return;
+    if (window.BRMatchedDesktop && typeof window.BRMatchedDesktop.quit === 'function') {
+      window.BRMatchedDesktop.quit();
+      return;
+    }
+    try { window.close(); } catch {}
+    const meta = document.getElementById('save-menu-meta');
+    if (meta) {
+      meta.textContent = 'No navegador, feche esta aba (Ctrl + W) para sair. No app Windows (.exe), o botão fecha o jogo automaticamente.';
+    }
+  };
+
+  window.BRMatchedOnline = {
+    openLobby,
+    checkServerHealth,
+    createRoom,
+    joinRoom,
+    selectHero,
+    selectMap,
+    cycleHero,
+    cycleMap,
+    toggleRandomHero,
+    toggleRandomMap,
+    toggleReady,
+    toggleReadyForSeat,
+    inspectHero,
+    startMatch,
+    sendChat,
+    requestRematch,
+    leaveRoom,
+    copyRoomCode,
+    toggleArenaChat,
+    scheduleSync,
+    pushStateNow,
+    isActive: () => state.inMatch && !!state.roomCode,
+    getSeat: () => state.seat,
+    isApplyingRemote: () => state.applyingRemote,
+    getRoom: () => state.room,
+  };
+})();

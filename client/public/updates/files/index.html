@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BRMATCHED — Beta 4.0 (Salas Online 24h)</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="interface_v62.css">
+  <link rel="stylesheet" href="interface_v94.css">
+  <link rel="stylesheet" href="animacoes_v96_4.css">
+  <link rel="stylesheet" href="animacoes_v96_5.css">
+  <link rel="stylesheet" href="animacoes_v96_7.css">
+  <link rel="stylesheet" href="animacoes_v96_8.css">
+  <link rel="stylesheet" href="animacoes_v96_9.css">
+  <link rel="stylesheet" href="animacoes_v96_10.css"><link rel="stylesheet" href="animacoes_v96_11.css">
+  <link rel="stylesheet" href="animacoes_beta3.css">
+  <link rel="stylesheet" href="online_multiplayer.css">
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="audio_v96_12.css">
+  <link rel="stylesheet" href="brm_ui_theme_v4.css">
+</head>
+<body>
+
+  <!-- ÁUDIO BACKGROUND -->
+  <audio id="bgm-menu" src="SONS/BGM/menu_theme.mp3" loop></audio>
+  <audio id="bgm-battle" src="SONS/BGM/battle_theme.mp3" loop></audio>
+
+  <!-- ECRÃ 1: MENU PRINCIPAL (MODELO CLÁSSICO ORIGINAL + COLEÇÃO DE BARALHOS) -->
+  <div id="main-menu" class="screen active">
+    <!-- Ornamentos dourados nos cantos superiores -->
+    <div class="menu-corner top-left"></div>
+    <div class="menu-corner top-right"></div>
+
+    <div class="menu-box">
+      <img src="LAYOUT/titulo_menu.png" alt="BRMatched - A Batalha de Mitos" class="menu-logo-img" onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='LAYOUT/titulo_menu.jpg';}else{this.hidden=true;document.getElementById('fallback-menu-title').style.display='block';}">
+      <div id="fallback-menu-title" class="menu-title" style="display:none;">BRMATCHED<br><span>A BATALHA DE MITOS</span></div>
+      
+      <div class="menu-buttons-list">
+        <button type="button" class="btn-menu btn-menu-resume" id="btn-resume-game" onclick="BRMatchedSaves.resume()" hidden>
+          <span class="btn-ico">💾</span> CONTINUAR PARTIDA
+        </button>
+        <button type="button" class="btn-menu btn-menu-red" onclick="openHeroSelect('solo')">
+          <span class="btn-ico">⚔️</span> MODO SOLO (VS IA)
+        </button>
+        <button type="button" class="btn-menu btn-menu-blue" onclick="openHeroSelect('multi')">
+          <span class="btn-ico">👥</span> 2 JOGADORES (MESMO COMPUTADOR)
+        </button>
+        <button type="button" class="btn-menu btn-menu-online" id="btn-online-rooms" onclick="BRMatchedOnline.openLobby()">
+          <span class="btn-ico">🌐</span> SALAS ONLINE (24H)
+        </button>
+        <button type="button" class="btn-menu btn-menu-cream" id="btn-start-tutorial" onclick="BRMatchedTutorial.open()">
+          <span class="btn-ico">🎓</span> APRENDER A JOGAR (TUTORIAL)
+        </button>
+        <button type="button" class="btn-menu btn-menu-cream" onclick="openLibraryScreen()">
+          <span class="btn-ico">🃏</span> COLEÇÃO DE BARALHOS
+        </button>
+        <button type="button" class="btn-menu btn-menu-cream" onclick="document.getElementById('settings-modal').classList.add('active')">
+          <span class="btn-ico">⚙️</span> CONFIGURAÇÕES
+        </button>
+        <button type="button" class="btn-menu btn-menu-exit" id="btn-exit-game" onclick="brmExitGameApp()">
+          <span class="btn-ico">🚪</span> SAIR DO JOGO
+        </button>
+      </div>
+      <div class="save-menu-meta" id="save-menu-meta" aria-live="polite"></div>
+
+      <!-- AVISO DE ATUALIZAÇÃO INTELIGENTE (LIVE PATCH — PADRÃO VISUAL DOURADO) -->
+      <div id="brm-update-banner" class="brm-update-banner" hidden role="region" aria-label="Atualização disponível">
+        <div class="brm-upd-header">
+          <div class="brm-upd-title" id="brm-upd-title">✨ ATUALIZAÇÃO DISPONÍVEL</div>
+          <button type="button" class="brm-upd-close" onclick="BRMatchedUpdater.dismiss()" aria-label="Fechar aviso">✕</button>
+        </div>
+        <p class="brm-upd-sub" id="brm-upd-sub"></p>
+        <ul class="brm-upd-notes" id="brm-upd-notes" hidden></ul>
+        <div class="brm-upd-progress-wrap" id="brm-upd-progress-wrap" hidden>
+          <div class="brm-upd-progress-track"><div class="brm-upd-progress-bar" id="brm-upd-progress-bar"></div></div>
+          <div class="brm-upd-progress-text" id="brm-upd-progress-text">Preparando...</div>
+        </div>
+        <div class="brm-upd-actions">
+          <button type="button" id="brm-upd-apply-btn" class="brm-btn brm-btn-green brm-btn-sm" onclick="BRMatchedUpdater.apply()">⬇️ ATUALIZAR AGORA</button>
+          <button type="button" id="brm-upd-installer-btn" class="brm-btn brm-btn-blue brm-btn-sm" onclick="BRMatchedUpdater.openInstaller()" hidden>🌐 BAIXAR NOVO INSTALADOR</button>
+          <button type="button" id="brm-upd-dismiss-btn" class="brm-btn brm-btn-steel brm-btn-sm" onclick="BRMatchedUpdater.dismiss()">DEPOIS</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE REGRAS DO JOGO (PADRÃO VISUAL BRMATCHED) -->
+  <div id="rules-modal" class="modal-overlay brm-theme-modal" onclick="if(event.target===this) this.classList.remove('active')">
+    <div class="ol-frame-corner top-left" aria-hidden="true"></div>
+    <div class="ol-frame-corner top-right" aria-hidden="true"></div>
+    <div class="ol-frame-corner bottom-left" aria-hidden="true"></div>
+    <div class="ol-frame-corner bottom-right" aria-hidden="true"></div>
+    <div class="ol-version-badge" aria-hidden="true">BETA 4.0</div>
+
+    <div class="brm-theme-shell" onclick="event.stopPropagation()">
+      <div class="brm-std-window">
+        <div class="brm-win-crest" aria-hidden="true"></div>
+        <div class="brm-win-key tl" aria-hidden="true"></div>
+        <div class="brm-win-key bl" aria-hidden="true"></div>
+        <div class="brm-win-key br" aria-hidden="true"></div>
+        <button type="button" class="brm-win-close" onclick="document.getElementById('rules-modal').classList.remove('active')" aria-label="Fechar regras">✕</button>
+
+        <div class="brm-win-title-row">
+          <span class="ol-gold-flare left" aria-hidden="true"></span>
+          <h2 class="brm-win-title">REGRAS DO JOGO</h2>
+          <span class="ol-gold-flare right" aria-hidden="true"></span>
+        </div>
+
+        <div class="brm-std-tabs" role="tablist" aria-label="Abas de Regras">
+          <button type="button" class="brm-std-tab is-active" data-rules-tab="turno" onclick="brmSelectRulesTab('turno')">⚔️ OBJETIVO &amp; TURNO</button>
+          <button type="button" class="brm-std-tab" data-rules-tab="combate" onclick="brmSelectRulesTab('combate')">🛡️ COMBATE &amp; ARENAS</button>
+        </div>
+
+        <div class="brm-std-tab-pane is-active" id="brm-rules-pane-turno">
+          <div class="brm-subcard brm-subcard-navy brm-rules-copy">
+            <h3 class="brm-section-title">OBJETIVO &amp; AÇÕES DO TURNO</h3>
+            <div class="brm-diamond-divider" aria-hidden="true"></div>
+            <p><b>🎯 OBJETIVO:</b> Reduzir os pontos de vida do <b>Herói</b> oponente a zero (mesmo que restem ajudantes).</p>
+            <p><b>⚡ 2 AÇÕES POR TURNO:</b> Realize exatamente <b>2 Ações</b> (podendo repetir a mesma ação):</p>
+            <ul>
+              <li><b>1. MANOBRA:</b> Compre 1 carta obrigatória do baralho e mova cada combatente até seu valor de movimento. Você pode descartar 1 carta para <i>Reforçar (Boost)</i> o movimento.</li>
+              <li><b>2. ESQUEMA (Carta Amarela ⚡):</b> Jogue uma carta de Esquema para ativar seu efeito especial imediato.</li>
+              <li><b>3. ATAQUE (Vermelha ⚔️ ou Roxa 🟪):</b> Escolha um combatente válido e ataque um inimigo adjacente (Corpo a Corpo) ou na mesma Zona (À Distância).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="brm-std-tab-pane" id="brm-rules-pane-combate">
+          <div class="brm-subcard brm-subcard-navy brm-rules-copy">
+            <h3 class="brm-section-title">COMBATE, MÃO &amp; ARENAS ESPECIAIS</h3>
+            <div class="brm-diamond-divider" aria-hidden="true"></div>
+            <p><b>⏱️ ORDEM DO COMBATE:</b> Cartas reveladas juntas → <b>Imediatamente → Durante o Combate → Dano → Após o Combate</b> (defensor resolve primeiro em cada etapa).</p>
+            <p><b>⚖️ LIMITE DE MÃO:</b> Ao encerrar o turno com mais de <b>7 cartas</b>, escolha e descarte o excesso.</p>
+            <p><b>💀 EXAUSTÃO:</b> Compra exigida com o baralho vazio causa <b>2 de dano</b> em cada combatente vivo.</p>
+            <p><b>🚪 HEOROT &amp; BASKERVILLE:</b> Em Heorot, feche até 3 portas (0 mov.) ou abra (1 mov.) durante a Manobra; em Baskerville, use as 4 Passagens Secretas!</p>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:center; gap:12px;">
+          <button type="button" class="brm-btn brm-btn-green brm-btn-sm" onclick="document.getElementById('rules-modal').classList.remove('active')">✓ CONCLUÍDO</button>
+        </div>
+
+        <div class="brm-win-footer">
+          <span class="ol-gold-flare left" aria-hidden="true"></span>
+          <span>SISTEMA DBT · 12 HERÓIS · 7 ARENAS</span>
+          <span class="ol-gold-flare right" aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE CONFIGURAÇÕES — JANELA DOURADA ÚNICA COM 4 ABAS (PADRÃO VISUAL BRMATCHED) -->
+  <div id="settings-modal" class="modal-overlay brm-theme-modal" onclick="if(event.target===this) this.classList.remove('active')">
+    <div class="ol-frame-corner top-left" aria-hidden="true"></div>
+    <div class="ol-frame-corner top-right" aria-hidden="true"></div>
+    <div class="ol-frame-corner bottom-left" aria-hidden="true"></div>
+    <div class="ol-frame-corner bottom-right" aria-hidden="true"></div>
+    <div class="ol-version-badge" aria-hidden="true">BETA 4.0</div>
+
+    <div class="brm-theme-shell" onclick="event.stopPropagation()">
+      <img src="LAYOUT/titulo_menu.png" alt="BRMatched" class="ol-hero-logo brm-modal-logo" onerror="this.hidden=true;">
+
+      <div class="brm-std-window">
+        <div class="brm-win-crest" aria-hidden="true"></div>
+        <div class="brm-win-key tl" aria-hidden="true"></div>
+        <div class="brm-win-key bl" aria-hidden="true"></div>
+        <div class="brm-win-key br" aria-hidden="true"></div>
+        <button type="button" class="brm-win-close" onclick="document.getElementById('settings-modal').classList.remove('active')" aria-label="Fechar configurações">✕</button>
+
+        <div class="brm-win-title-row">
+          <span class="ol-gold-flare left" aria-hidden="true"></span>
+          <h2 class="brm-win-title">CONFIGURAÇÕES</h2>
+          <span class="ol-gold-flare right" aria-hidden="true"></span>
+        </div>
+
+        <!-- 4 ABAS TRAPEZOIDAIS OFICIAIS -->
+        <div class="brm-std-tabs" role="tablist" aria-label="Abas de Configurações">
+          <button type="button" class="brm-std-tab is-active" data-settings-tab="audio" role="tab" aria-selected="true" onclick="brmSelectSettingsTab('audio')">🔊 ÁUDIO</button>
+          <button type="button" class="brm-std-tab" data-settings-tab="gameplay" role="tab" aria-selected="false" onclick="brmSelectSettingsTab('gameplay')">🎮 JOGABILIDADE</button>
+          <button type="button" class="brm-std-tab" data-settings-tab="graphics" role="tab" aria-selected="false" onclick="brmSelectSettingsTab('graphics')">🖥️ GRÁFICOS</button>
+          <button type="button" class="brm-std-tab" data-settings-tab="arena" role="tab" aria-selected="false" onclick="brmSelectSettingsTab('arena')">🗺️ ARENA</button>
+        </div>
+
+        <!-- ABA 1: ÁUDIO -->
+        <div class="brm-std-tab-pane is-active" id="brm-settings-pane-audio">
+          <div class="brm-two-col">
+            <div class="brm-subcard brm-subcard-navy">
+              <h3 class="brm-section-title">VOLUMES</h3>
+              <div class="brm-diamond-divider" aria-hidden="true"></div>
+              <div class="audio-panel" style="width:100%;">
+                <div class="audio-slider-group">
+                  <label>Volume Principal: <span id="lbl-audio-master">100%</span></label>
+                  <input type="range" id="cfg-audio-master" min="0" max="100" value="100" oninput="onAudioSliderChange('master')">
+                </div>
+                <div class="audio-slider-group">
+                  <label>Música (BGM): <span id="lbl-audio-music">100%</span></label>
+                  <input type="range" id="cfg-audio-music" min="0" max="100" value="100" oninput="onAudioSliderChange('music')">
+                </div>
+                <div class="audio-slider-group">
+                  <label>Efeitos (SFX): <span id="lbl-audio-sfx">100%</span></label>
+                  <input type="range" id="cfg-audio-sfx" min="0" max="100" value="100" oninput="onAudioSliderChange('sfx')">
+                </div>
+              </div>
+              <button type="button" class="brm-btn brm-btn-gold brm-btn-sm" onclick="playTestSFX()">▶ TESTAR EFEITO SONORO</button>
+            </div>
+
+            <div class="brm-subcard brm-subcard-steel">
+              <h3 class="brm-section-title">EFEITOS &amp; TRILHAS</h3>
+              <div class="brm-diamond-divider" aria-hidden="true"></div>
+              <label class="gameplay-check"><input type="checkbox" id="cfg-ui-sounds" checked> Sons de interface e confirmações</label>
+              <label class="gameplay-check"><input type="checkbox" id="cfg-combat-sounds" checked> Sons de combate e movimento</label>
+              <div class="gameplay-preview-buttons" style="margin-top:4px;">
+                <button type="button" class="brm-btn brm-btn-cyan brm-btn-sm" onclick="BRMatchedOptions.preview('ui')">▶ INTERFACE</button>
+                <button type="button" class="brm-btn brm-btn-cyan brm-btn-sm" onclick="BRMatchedOptions.preview('combat')">▶ COMBATE</button>
+              </div>
+              <details class="audio-file-mapping ol-advanced" style="margin-top:6px;">
+                <summary>🎵 Associar músicas (pasta SONS/BGM)</summary>
+                <p style="font-size:12px; color:#cbd5e1;">Copie os arquivos para <code>SONS/BGM</code> (MP3, OGG ou WAV).</p>
+                <label>Menu <input type="text" id="cfg-track-menu" placeholder="menu_theme.mp3" spellcheck="false"></label>
+                <label>Marmoreal <input type="text" id="cfg-track-marmoreal" placeholder="marmoreal_theme.mp3" spellcheck="false"></label>
+                <label>Sarpedon <input type="text" id="cfg-track-sarpedon" placeholder="sarpedon_theme.mp3" spellcheck="false"></label>
+                <label>Floresta de Sherwood <input type="text" id="cfg-track-floresta_sherwood" placeholder="floresta sherwood_theme.mp3" spellcheck="false"></label>
+                <label>Yukon <input type="text" id="cfg-track-yukon" placeholder="yukon_theme.mp3" spellcheck="false"></label>
+                <label>Seleção de heróis <input type="text" id="cfg-track-selection" placeholder="menuseleção_theme.mp3" spellcheck="false"></label>
+                <label>Vitória <input type="text" id="cfg-track-victory" placeholder="victory_theme.mp3" spellcheck="false"></label>
+                <label>Derrota <input type="text" id="cfg-track-defeat" placeholder="defeat_theme.mp3" spellcheck="false"></label>
+                <label>Alerta de perigo <input type="text" id="cfg-track-danger" placeholder="damage_theme.mp3" spellcheck="false"></label>
+                <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;">
+                  <button type="button" class="btn-action" id="cfg-audio-apply">Salvar nomes</button>
+                  <button type="button" class="btn-action" id="cfg-audio-track-test">Testar trilha</button>
+                  <button type="button" class="btn-action" id="cfg-audio-check">🔎 Áudios</button>
+                  <button type="button" class="btn-action" id="cfg-all-assets-check">🔎 Recursos</button>
+                </div>
+                <p id="cfg-audio-status" role="status" aria-live="polite"></p>
+                <pre id="cfg-all-assets-result" role="status" aria-live="polite" style="white-space:pre-wrap;max-height:150px;overflow:auto;text-align:left;font:12px/1.5 system-ui,sans-serif;color:#e2e8f0" hidden></pre>
+                <pre id="cfg-audio-check-result" role="status" aria-live="polite" style="white-space:pre-wrap;max-height:140px;overflow:auto;text-align:left;font:12px/1.5 system-ui,sans-serif;color:#e2e8f0" hidden></pre>
+              </details>
+            </div>
+          </div>
+        </div>
+
+        <!-- ABA 2: JOGABILIDADE -->
+        <div class="brm-std-tab-pane" id="brm-settings-pane-gameplay">
+          <div class="brm-two-col">
+            <div class="brm-subcard brm-subcard-navy">
+              <h3 class="brm-section-title">BOT &amp; PARTIDA</h3>
+              <div class="brm-diamond-divider" aria-hidden="true"></div>
+              <label class="gameplay-check"><input type="checkbox" id="cfg-auto-save" checked> Salvar partida automaticamente quando estiver seguro</label>
+              <div class="ol-field" style="margin-bottom:2px;">
+                <label for="cfg-ai-difficulty">DIFICULDADE DO BOT</label>
+                <select id="cfg-ai-difficulty">
+                  <option value="easy">Fácil — menos agressivo</option>
+                  <option value="normal" selected>Normal — equilibrado</option>
+                  <option value="hard">Difícil — mais estratégico</option>
+                  <option value="expert">Especialista — tático</option>
+                </select>
+              </div>
+              <div class="ol-field" style="margin-bottom:2px;">
+                <label for="cfg-bot-speed">RITMO DAS AÇÕES DO BOT</label>
+                <select id="cfg-bot-speed">
+                  <option value="slow">Lento — 3 segundos entre ações</option>
+                  <option value="normal" selected>Normal — 2 segundos entre ações</option>
+                  <option value="fast">Rápido — 1 segundo entre ações</option>
+                </select>
+              </div>
+              <p id="cfg-gameplay-status" aria-live="polite" class="brm-tiny-status">Preferências salvas automaticamente.</p>
+            </div>
+
+            <div class="brm-subcard brm-subcard-steel">
+              <h3 class="brm-section-title">APRENDIZADO DOS BOTS</h3>
+              <div class="brm-diamond-divider" aria-hidden="true"></div>
+              <p style="margin:0; font-size:13px; color:#cbd5e1; line-height:1.5;">
+                O Bot mantém um perfil estratégico separado para cada herói neste computador. Ele aprende prioridades com partidas reais, sem alterar regras ou ver cartas secretas.
+              </p>
+              <p id="cfg-ai-learning-status" role="status" aria-live="polite" style="margin:4px 0; font-size:13px; font-weight:700; color:#fde047;">Perfis prontos para aprendizado.</p>
+              <button type="button" id="cfg-ai-learning-reset" class="brm-btn brm-btn-red brm-btn-sm" style="margin-top:auto;">♻️ REINICIAR APRENDIZADO</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ABA 3: GRÁFICOS -->
+        <div class="brm-std-tab-pane" id="brm-settings-pane-graphics">
+          <div class="brm-subcard brm-subcard-navy">
+            <div class="graphics-tabs" role="tablist" aria-label="Categorias de gráficos">
+              <button type="button" class="graphics-tab active" data-gfx-tab="display" aria-selected="true">EXIBIÇÃO</button>
+              <button type="button" class="graphics-tab" data-gfx-tab="quality" aria-selected="false">QUALIDADE</button>
+              <button type="button" class="graphics-tab" data-gfx-tab="image" aria-selected="false">IMAGEM</button>
+            </div>
+            <div class="brm-diamond-divider" aria-hidden="true"></div>
+            <div class="graphics-page active" id="gfx-page-display">
+              <div class="graphics-info" id="gfx-display-info" style="margin-bottom:8px;">Detectando janela e monitor...</div>
+              <div class="brm-two-col">
+                <label class="graphics-field">Modo de exibição
+                  <select id="cfg-graphics-display">
+                    <option value="window">Janela do navegador</option>
+                    <option value="fullscreen">Tela cheia</option>
+                  </select>
+                </label>
+                <label class="graphics-field">Ajuste do tabuleiro
+                  <select id="cfg-graphics-mode"><option value="auto">Automático (recomendado)</option><option value="manual">Manual</option></select>
+                </label>
+                <label class="graphics-field">Escala do tabuleiro: <strong id="lbl-graphics-scale">100%</strong>
+                  <input type="range" id="cfg-graphics-scale" min="50" max="150" step="5" value="100">
+                </label>
+                <label class="graphics-field">Tamanho dos textos: <strong id="lbl-graphics-text">100%</strong>
+                  <input type="range" id="cfg-graphics-text" min="85" max="125" step="5" value="100">
+                </label>
+              </div>
+            </div>
+            <div class="graphics-page" id="gfx-page-quality">
+              <label class="graphics-field">Predefinição de efeitos
+                <select id="cfg-graphics-quality">
+                  <option value="high">Alta — visual completo</option>
+                  <option value="medium">Média — menos efeitos</option>
+                  <option value="low">Baixa — efeitos leves</option>
+                </select>
+              </label>
+              <label class="graphics-checkbox" style="margin-top:8px;"><input type="checkbox" id="cfg-graphics-motion" checked> Ativar animações e movimentos</label>
+              <p class="graphics-help">Sombras e desfoques decorativos são ajustados automaticamente pelo nível de qualidade.</p>
+            </div>
+            <div class="graphics-page" id="gfx-page-image">
+              <div class="brm-two-col">
+                <label class="graphics-field">Brilho do tabuleiro: <strong id="lbl-graphics-brightness">100%</strong>
+                  <input type="range" id="cfg-graphics-brightness" min="70" max="130" step="5" value="100">
+                </label>
+                <label class="graphics-field">Contraste do tabuleiro: <strong id="lbl-graphics-contrast">100%</strong>
+                  <input type="range" id="cfg-graphics-contrast" min="70" max="130" step="5" value="100">
+                </label>
+              </div>
+              <p class="graphics-help">Ajustes aplicados ao tabuleiro em tempo real, sem alterar as cores das zonas.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ABA 4: ARENA -->
+        <div class="brm-std-tab-pane" id="brm-settings-pane-arena">
+          <div class="brm-two-col">
+            <div class="brm-subcard brm-subcard-navy">
+              <h3 class="brm-section-title">VISUAL DA ARENA</h3>
+              <div class="brm-diamond-divider" aria-hidden="true"></div>
+              <label class="graphics-checkbox graphics-log-option">
+                <input type="checkbox" id="cfg-clean-art" checked>
+                Arte limpa (ocultar linhas decorativas)
+              </label>
+              <label class="graphics-checkbox graphics-log-option">
+                <input type="checkbox" id="cfg-show-battle-log" checked>
+                Exibir histórico de combate durante a partida
+              </label>
+              <div style="margin-top:auto; padding-top:8px;">
+                <button type="button" id="cfg-graphics-reset" class="brm-btn brm-btn-steel brm-btn-sm" style="width:100%;">♻️ RESTAURAR PADRÕES</button>
+                <div id="gfx-save-status" aria-live="polite" class="brm-tiny-status" style="margin-top:6px;">Preferências salvas automaticamente</div>
+              </div>
+              <div class="brm-diamond-divider" aria-hidden="true" style="margin:10px 0 6px;"></div>
+              <div class="brm-upd-settings-row">
+                <div class="brm-tiny-status">Versão instalada: <strong id="brm-upd-version-label" style="color:#fde047;">v4.0.0</strong></div>
+                <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:6px;">
+                  <button type="button" class="brm-btn brm-btn-gold brm-btn-sm" style="flex:1;" onclick="BRMatchedUpdater.check(true)">🔄 VERIFICAR ATUALIZAÇÕES</button>
+                  <button type="button" id="brm-upd-reset-btn" class="brm-btn brm-btn-steel brm-btn-sm" onclick="BRMatchedUpdater.reset()" hidden>↩️ RESTAURAR BASE</button>
+                </div>
+                <div id="brm-upd-settings-status" class="brm-tiny-status" aria-live="polite" style="margin-top:4px;">Atualização inteligente via Live Patch ativa.</div>
+              </div>
+            </div>
+
+            <div class="brm-subcard brm-subcard-steel">
+              <h3 class="brm-section-title">CALIBRAÇÃO DE MAPAS</h3>
+              <div class="brm-diamond-divider" aria-hidden="true"></div>
+              <details class="map-editor-settings ol-advanced" id="map-editor-settings" open>
+                <summary>🛠️ Ferramentas de edição do mapa</summary>
+                <p style="font-size:12.5px; color:#cbd5e1; margin:6px 0;">Ajuste espaços e conexões do mapa atual diretamente no tabuleiro.</p>
+                <div class="map-editor-controls" style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
+                  <button type="button" class="btn-sys btn-sys-purple" id="btn-edit-map" onclick="toggleMapEditor()">🛠️ Modo Editor: OFF</button>
+                  <button type="button" class="btn-sys" id="btn-clear-edges" style="display:none;" onclick="clearAllEdges()">🗑️ Limpar Linhas</button>
+                  <button type="button" class="btn-sys" id="btn-export-map" style="display:none;" onclick="exportCalibratedMap()">📋 Exportar Mapa</button>
+                </div>
+                <p class="map-editor-hint" style="margin-top:8px;">Ative o editor e feche este menu. Arraste o centro de uma casa para reposicioná-la.</p>
+              </details>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ações inferiores -->
+        <div style="display:flex; justify-content:center; gap:14px; margin-top:4px;">
+          <button type="button" class="brm-btn brm-btn-green brm-btn-sm" onclick="document.getElementById('settings-modal').classList.remove('active')">✓ CONCLUÍDO</button>
+        </div>
+
+        <div class="brm-win-footer">
+          <span class="ol-gold-flare left" aria-hidden="true"></span>
+          <span>PREFERÊNCIAS SALVAS AUTOMATICAMENTE · BETA 4.0</span>
+          <span class="ol-gold-flare right" aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ECRÃ 2: SELEÇÃO DE HERÓIS -->
+  <div id="hero-select-screen" class="screen">
+    <div class="select-top-bar">
+      <div class="build-hint-pill">
+        <span class="dot-green"></span> SELEÇÃO DE HERÓIS · Use ◀ ▶ ou A/D para trocar
+      </div>
+      <button type="button" id="btn-calibrate-selected-map" class="btn-random-select brm-top-calibration" onclick="BRMMapCalibrator.open()" title="Revisar mapa atual">🛠️ REVISAR CALIBRAÇÃO</button>
+      <div class="select-center-logo"></div>
+      <div class="select-top-actions">
+        <button type="button" class="btn-top-menu" onclick="showScreen('main-menu')">☰ MENU</button>
+      </div>
+    </div>
+
+    <div class="select-layout">
+      <!-- COLUNA JOGADOR 1 -->
+      <div class="select-col">
+        <div class="ribbon-banner red">JOGADOR 1</div>
+        <div class="hero-frame gold-frame">
+          <div class="hero-top-plate" id="p1-top-plate"></div>
+          <button type="button" class="btn-arrow yellow left" onclick="cycleHero('p1', -1)">◀</button>
+          <div class="hero-card-art" id="p1-card-display" onclick="openAbilityModal(HEROES_DATA[p1HeroIdx].id)"></div>
+          <button type="button" class="btn-arrow yellow right" onclick="cycleHero('p1', 1)">▶</button>
+        </div>
+        <button type="button" class="btn-confirm" id="btn-confirm-p1" onclick="toggleConfirm('p1')">✓ JOGADOR 1 PRONTO!</button>
+        <div class="stats-legend-bar">
+          <div class="legend-item"><span class="leg-ico">❤️</span><div><b>VIDA</b><br>Pontos de vida do personagem</div></div>
+          <div class="legend-item"><span class="leg-ico">🥾</span><div><b>MOVIMENTO</b><br>Quantas casas pode se mover</div></div>
+          <div class="legend-item"><span class="leg-ico">⚔️</span><div><b>ALCANCE</b><br>Tipo de ataque (Corpo/Distância)</div></div>
+        </div>
+      </div>
+
+      <!-- COLUNA CENTRAL (MAPA MARMOREAL SEM O TEXTO 'ARENA 31 NOS') -->
+      <div class="select-col-center">
+        <div class="mode-badge" id="mode-badge-title">MODO SOLO (VS IA)</div>
+        <div class="arena-picker" role="group" aria-label="Escolher mapa da batalha">
+          <button type="button" class="btn-arrow yellow map-arrow left" aria-label="Mapa anterior" title="Mapa anterior" onclick="cycleBattleArena(-1)">◀</button>
+          <div class="arena-preview-box">
+            <div class="arena-badge" id="selected-arena-badge" aria-live="polite">MARMOREAL</div>
+            <div id="arena-preview" class="map-mini-board" role="img" aria-label="Prévia do mapa selecionado"></div>
+          </div>
+          <button type="button" class="btn-arrow yellow map-arrow right" aria-label="Próximo mapa" title="Próximo mapa" onclick="cycleBattleArena(1)">▶</button>
+        </div>
+        <div class="selection-random-actions" role="group" aria-label="Sorteios independentes">
+          <button type="button" class="btn-random-select" id="btn-random-heroes" onclick="randomizeHeroes()" title="Sortear heróis diferentes para os dois jogadores, sem trocar o mapa">🎲 SORTEAR HERÓIS</button>
+          <button type="button" class="btn-random-select btn-random-map" id="btn-random-map" onclick="randomizeBattleArena()" title="Sortear apenas o mapa, sem alterar os heróis">🎲 SORTEAR MAPA</button>
+        </div>
+        <div class="selection-random-status" id="selection-random-status" role="status" aria-live="polite"></div>
+        <button type="button" class="btn-start" id="btn-start-battle" onclick="launchBattle()">⚔️ INICIAR BATALHA!</button>
+        <div id="selection-ready-hint" class="selection-ready-hint" aria-live="polite">Confirme os personagens para iniciar.</div>
+        <p id="arena-calibration-hint" class="arena-calibration-hint" hidden></p>
+      </div>
+
+      <!-- COLUNA JOGADOR 2 / IA -->
+      <div class="select-col">
+        <div class="ribbon-banner blue" id="p2-player-label">BOT / IA</div>
+        <div class="hero-frame gold-frame">
+          <div class="hero-top-plate" id="p2-top-plate"></div>
+          <button type="button" class="btn-arrow cyan left" onclick="cycleHero('p2', -1)">◀</button>
+          <div class="hero-card-art" id="p2-card-display" onclick="openAbilityModal(HEROES_DATA[p2HeroIdx].id)"></div>
+          <button type="button" class="btn-arrow cyan right" onclick="cycleHero('p2', 1)">▶</button>
+        </div>
+        <button type="button" class="btn-confirm" id="btn-confirm-p2" onclick="toggleConfirm('p2')">✓ IA PRONTA!</button>
+        <div class="stats-legend-bar">
+          <div class="legend-item"><span class="leg-ico">❤️</span><div><b>VIDA</b><br>Pontos de vida do personagem</div></div>
+          <div class="legend-item"><span class="leg-ico">🥾</span><div><b>MOVIMENTO</b><br>Quantas casas pode se mover</div></div>
+          <div class="legend-item"><span class="leg-ico">⚔️</span><div><b>ALCANCE</b><br>Tipo de ataque (Corpo/Distância)</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ECRÃ 3: ARENA DE BATALHA -->
+  <div id="arena-screen" class="screen">
+    
+    <!-- HUD TOPO -->
+    <div class="hud-top">
+      <div class="hud-player p1" onclick="openAbilityModal(fighter1.id)" title="Clique para ver a carta de Habilidade">
+        <div class="p-ico" id="hud-p1-ico"></div>
+        <div class="p-info">
+          <div class="p-name" id="hud-p1-name">Jogador 1</div>
+          <div class="p-desc" id="hud-p1-passive">Habilidade passiva do Herói...</div>
+        </div>
+      </div>
+
+
+
+      <div class="hud-player p2" onclick="openAbilityModal(fighter2.id)" title="Clique para ver a carta de Habilidade">
+        <div class="p-ico" id="hud-p2-ico"></div>
+        <div class="p-info">
+          <div class="p-name" id="hud-p2-name">Jogador 2</div>
+          <div class="p-desc" id="hud-p2-passive">Habilidade passiva da IA...</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="save-feedback" class="save-feedback" role="status" aria-live="polite" hidden></div>
+
+    <!-- BANNER DE AVISOS DO COMBATE -->
+    <div class="combat-banner-container">
+      <div class="combat-banner" id="combat-banner">Carregando a arena...</div>
+    </div>
+
+    <!-- V62: instruções da jogada, abaixo da área superior e fora do mapa -->
+    <div id="combat-instruction" class="combat-instruction" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+
+    <!-- ÁREA CENTRAL DO MAPA -->
+    <div class="board-wrapper">
+      <div id="board-nodes-container">
+        <svg id="board-svg"></svg>
+      </div>
+      <!-- Fichas originais da pasta HABILIDADES, sem novas imagens -->
+      <aside class="hero-side-card side-p1" id="hero-side-p1" aria-label="Ficha do primeiro herói">
+        <img id="hero-side-p1-image" alt="Carta de habilidade do primeiro herói" loading="lazy">
+        <div class="life-dials" id="hero-side-p1-dials"></div>
+        <div class="hero-public-hand-count" id="hero-side-p1-hand-count" aria-live="polite">🃏 0 cartas na mão</div>
+      </aside>
+      <aside class="hero-side-card side-p2" id="hero-side-p2" aria-label="Ficha do segundo herói">
+        <img id="hero-side-p2-image" alt="Carta de habilidade do segundo herói" loading="lazy">
+        <div class="life-dials" id="hero-side-p2-dials"></div>
+        <div class="hero-public-hand-count" id="hero-side-p2-hand-count" aria-live="polite">🃏 0 cartas na mão</div>
+      </aside>
+      <!-- Ajuda contextual de personagens e espaços (não interfere nos cliques) -->
+      <div id="battle-hover-info" class="battle-hover-info" role="tooltip" hidden></div>
+      <!-- Marcador de Tamanho da Alice no canto inferior esquerdo da arena -->
+      <div id="alice-size-marker" class="alice-marker" style="display: none;"></div>
+      <!-- V52: estado da partida fixo no canto inferior direito, sem ocupar o topo -->
+      <div class="hud-center hud-status-corner" role="status" aria-label="Estado atual da partida">
+        <div class="hud-turn" id="hud-turn-pill">FASE DE PREPARAÇÃO</div>
+        <div class="hud-actions" id="hud-actions-pill">Ações: 2 / 2</div>
+        <div class="hud-turn-subtitle" id="hud-turn-subtitle" aria-live="polite">Aguardando início da partida</div>
+        <div class="hud-public-hand-count" id="hud-public-hand-count" aria-live="polite">🃏 Adversário: 0 cartas</div>
+
+      </div>
+    </div>
+
+    <!-- Engrenagem no canto inferior direito da área de combate, acima do HUD -->
+    <button type="button" id="btn-combat-settings" class="btn-combat-settings"
+      onclick="document.getElementById('settings-modal').classList.add('active')"
+      title="Configurações" aria-label="Abrir configurações durante a partida">⚙️</button>
+
+    <!-- Ajuda de regras acessível durante a partida -->
+    <button type="button" id="btn-combat-help" class="btn-combat-help"
+      onclick="BRMatchedFX.openHelp()" title="Ajuda e regras rápidas"
+      aria-label="Abrir ajuda da partida">?</button>
+
+    <!-- LOG DE BATALHA RETRÁTIL (DIREITA) -->
+    <div id="battle-log-container" class="battle-log-panel">
+      <button type="button" class="log-toggle-tab" id="battle-log-toggle" onclick="toggleBattleLog()" aria-controls="battle-log-content" aria-expanded="true" aria-label="Ocultar histórico de combate" title="Mostrar/Ocultar Histórico">
+        <span id="log-toggle-icon" aria-hidden="true">▶</span>
+      </button>
+      <div class="log-header">HISTÓRICO DA BATALHA <span id="brm-history-count">0/0</span></div>
+      <div class="brm-history-tools">
+        <input id="brm-history-search" type="search" placeholder="Buscar evento..." aria-label="Buscar no histórico" oninput="brmRenderHistory()">
+        <select id="brm-history-filter" aria-label="Filtrar eventos" onchange="brmRenderHistory()">
+          <option value="all">Todos</option><option value="combat">Combates</option><option value="move">Movimentos</option><option value="card">Cartas</option><option value="system">Sistema</option>
+        </select>
+        <button type="button" id="brm-history-export" onclick="brmExportHistory()" title="Exportar histórico filtrado em TXT">TXT ↓</button>
+      </div>
+      <div class="log-content" id="battle-log-content" role="log" aria-live="off"></div>
+    </div>
+
+    <!-- BARRA DE COMBATE INFERIOR ORGANIZADA -->
+    <div class="hud-bottom">
+      <!-- Bloco Esquerdo: Ações Principais + Botões de Sistema -->
+      <div class="action-buttons-group">
+        <div class="primary-actions">
+          <button type="button" class="btn-action" id="btn-maneuver" onclick="actionManeuver()">👣 1. Manobra</button>
+
+          <button type="button" class="btn-action" id="btn-skip-defense" style="display:none;" onclick="onHumanDefenseSelected(-1)">🛡️ Sofrer Golpe</button>
+          <button type="button" class="btn-action" id="btn-skip-atk-boost" style="display:none;" onclick="onHumanAttackBoostSelected(-1)">⏩ Não Reforçar</button>
+          <button type="button" class="btn-action" id="btn-end-hand-pick" style="display:none;" onclick="finishHandCardPick()">✅ Encerrar Descarte</button>
+
+          <button type="button" class="btn-action btn-cancel-attack-select" id="btn-cancel-attack-select" onclick="cancelAttackSelection()" title="Cancelar a seleção do ataque sem gastar ação (Esc)" aria-keyshortcuts="Escape" hidden>✕ Cancelar seleção (Esc)</button>
+          <button type="button" class="btn-action" id="btn-endturn" onclick="endTurnManual()">⏭️ Encerrar Turno</button>
+        </div>
+        <div class="system-actions">
+          <button type="button" class="btn-sys btn-sys-save" id="btn-save-game" onclick="BRMatchedSaves.save()" title="Salvar no navegador para continuar depois">💾 Salvar partida</button>
+          <button type="button" class="btn-sys btn-sys-danger" onclick="exitToMenu()">🏳️ Desistir</button>
+        </div>
+      </div>
+
+      <!-- Menu contextual da manobra: aparece após comprar a carta -->
+      <div id="maneuver-options" class="maneuver-options" hidden aria-label="Opções da manobra">
+        <div class="maneuver-options-heading">👣 OPÇÕES DA MANOBRA</div>
+        <p id="maneuver-options-hint">Escolha como prosseguir com a movimentação.</p>
+        <div class="maneuver-options-buttons">
+          <button type="button" class="btn-action" id="btn-move-now" onclick="focusManeuverBoard()">👣 Movimentar no tabuleiro</button>
+          <button type="button" class="btn-action" id="btn-boost-move" style="display:none;" onclick="activateManeuverBoostMode()">⚡ REFORÇAR MANOBRA</button>
+          <button type="button" class="btn-action" id="btn-skip-move" style="display:none;" onclick="skipCurrentFighterMove()">⏭️ Pular movimento</button>
+        </div>
+      </div>
+      <button type="button" id="btn-reopen-maneuver" class="btn-reopen-maneuver" hidden onclick="openManeuverOptions()">👣 Opções da manobra</button>
+
+      <!-- Bloco Esquerdo Inferior: Pilhas fixas do Jogador 1 -->
+      <div class="left-piles-wrapper">
+        <div class="pile-owner-title" id="left-piles-title">JOGADOR 1</div>
+        <div class="piles-area">
+          <div class="pile-box">
+            <div class="pile-label">BARALHO <span class="pile-player-caption" id="pile-player-caption-p1">P1</span></div>
+            <div class="visual-deck-pile" id="visual-draw-pile-p1" title="Baralho do Jogador 1">
+              <span class="pile-count" id="visual-draw-count-p1">25</span>
+            </div>
+          </div>
+          <div class="pile-box">
+            <div class="pile-label" style="color:#facc15;">DESCARTE <span class="pile-label-number" id="visual-discard-count-p1">(0)</span></div>
+            <div class="visual-discard-slot" id="visual-discard-slot-p1" title="Ver descarte do Jogador 1">
+              <div class="visual-discard-pile" id="visual-discard-pile-p1">
+                <div class="discard-empty-placeholder">VAZIO</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bloco Central: Leque de Cartas da Mão -->
+      <div class="deck-area">
+        <div class="hand-header" aria-hidden="true">SUA MÃO <span id="hand-count-display">0 cartas</span></div>
+        <div class="cards-rack" id="cards-hand-rack"></div>
+      </div>
+
+      <!-- Bloco Direito: Pilhas fixas do Jogador 2 + atalhos de descarte -->
+      <div class="right-piles-wrapper">
+        <div class="deck-controls">
+          <span class="deck-status" id="deck-status-txt">Limite da mão: 7</span>
+          <div class="discard-shortcuts">
+            <button type="button" class="btn-discard" id="btn-discard-p1" onclick="openDiscardModal(1)">Descarte P1 (0)</button>
+            <button type="button" class="btn-discard" id="btn-discard-p2" onclick="openDiscardModal(2)">Descarte P2 (0)</button>
+          </div>
+        </div>
+        <div class="pile-owner-title" id="right-piles-title">JOGADOR 2</div>
+        <div class="piles-area">
+          <div class="pile-box">
+            <div class="pile-label">BARALHO <span class="pile-player-caption" id="pile-player-caption-p2">P2</span></div>
+            <div class="visual-deck-pile" id="visual-draw-pile-p2" title="Baralho do Jogador 2">
+              <span class="pile-count" id="visual-draw-count-p2">25</span>
+            </div>
+          </div>
+          <div class="pile-box">
+            <div class="pile-label" style="color:#facc15;">DESCARTE <span class="pile-label-number" id="visual-discard-count-p2">(0)</span></div>
+            <div class="visual-discard-slot" id="visual-discard-slot-p2" title="Ver descarte do Jogador 2">
+              <div class="visual-discard-pile" id="visual-discard-pile-p2">
+                <div class="discard-empty-placeholder">VAZIO</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AJUDA: consulta rápida, sem sair da partida -->
+  <div id="combat-help-modal" class="modal-overlay" role="dialog"
+    aria-modal="true" aria-labelledby="combat-help-title"
+    onclick="if(event.target===this) BRMatchedFX.closeHelp()">
+    <div class="decision-modal-content combat-help-content">
+      <button type="button" class="btn-close-modal" onclick="BRMatchedFX.closeHelp()"
+        aria-label="Fechar ajuda">X</button>
+      <h2 id="combat-help-title">📖 AJUDA DE COMBATE</h2>
+      <p class="combat-help-intro">Resumo das ações principais do BRMATCHED. Consulte sem abandonar a partida.</p>
+      <div class="combat-help-grid">
+        <section><h3>👣 Manobra</h3><p>Compre uma carta e, depois, movimente seus combatentes até o limite permitido. Mover é opcional; use “Pular movimento” para continuar.</p></section>
+        <section><h3>⚡ Reforço</h3><p>Quando disponível, descarte uma carta para somar seu valor de reforço ao movimento. O Rei Arthur também possui reforço de ataque por habilidade.</p></section>
+        <section><h3>⚔️ Ataque</h3><p>Selecione uma carta de ataque ou versátil e um adversário válido. O alcance depende do combatente; personagens à distância utilizam as zonas do tabuleiro.</p></section>
+        <section><h3>🛡️ Defesa</h3><p>Quando atacado, escolha uma carta de defesa ou versátil, ou aceite o ataque sem defender. Os efeitos das cartas são resolvidos durante o combate.</p></section>
+        <section><h3>🎯 Tabuleiro</h3><p>Espaços destacados em verde indicam destinos válidos. Os alvos válidos são destacados durante a escolha de ataque. Os espaços e conexões do Marmoreal permanecem inalterados.</p></section>
+        <section><h3>🃏 Cartas e turno</h3><p>Você normalmente dispõe de duas ações por turno. O limite da mão ao terminar o turno é de sete cartas. As habilidades especiais de cada herói estão nas fichas laterais.</p></section>
+      </div>
+      <button type="button" class="btn-action combat-help-close" onclick="BRMatchedFX.closeHelp()">VOLTAR À PARTIDA</button>
+    </div>
+  </div>
+
+  <!-- OVERLAY DE FIM DE PARTIDA -->
+  <div id="game-over-overlay" role="dialog" aria-modal="true" aria-labelledby="game-over-result">
+    <div class="game-over-image-box" id="game-over-image">
+      <!-- Áreas clicáveis sobre os dois botões desenhados na arte original -->
+      <button type="button" class="invisible-hitbox btn-play-again" onclick="resetBattle()" aria-label="Jogar novamente" title="Jogar novamente"></button>
+      <button type="button" class="invisible-hitbox btn-main-menu" onclick="exitToMenu()" aria-label="Menu principal" title="Menu principal"></button>
+      <div class="game-over-fallback" id="game-over-fallback" hidden>
+        <div class="game-over-symbol" aria-hidden="true">⚔️</div>
+        <h2 id="game-over-result">FIM DE PARTIDA</h2>
+        <p id="game-over-description"></p>
+      </div>
+    </div>
+    <div class="game-over-visible-actions">
+      <button type="button" class="game-over-cta" id="btn-game-over-rematch" onclick="resetBattle()">JOGAR NOVAMENTE</button>
+      <button type="button" class="game-over-cta game-over-cta-secondary" onclick="exitToMenu()">MENU PRINCIPAL</button>
+    </div>
+  </div>
+
+  <!-- OVERLAY DE RESOLUÇÃO DE COMBATE -->
+  <div id="combat-reveal-overlay" style="display:none;">
+    <div class="reveal-container">
+      <div class="reveal-side atk-side">
+        <div class="reveal-title">ATACANTE<br><span id="rev-atk-name">Nome</span></div>
+        <div class="flip-card">
+          <div class="flip-card-inner" id="rev-atk-box">
+            <div class="flip-card-front" id="rev-atk-back"></div>
+            <div class="flip-card-back" id="rev-atk-front">
+               <div class="card-cross" id="rev-atk-cross">❌ FINTADA</div>
+            </div>
+          </div>
+        </div>
+        <div class="pow-badge atk-pow" id="rev-atk-pow">0</div>
+      </div>
+      
+      <div class="reveal-center">
+        <div class="vs-text">VS</div>
+        <div class="reveal-log" id="rev-log-text">Revelando...</div>
+      </div>
+      
+      <div class="reveal-side def-side" id="rev-def-wrapper">
+        <div class="reveal-title">DEFENSOR<br><span id="rev-def-name">Nome</span></div>
+        <div class="flip-card">
+          <div class="flip-card-inner" id="rev-def-box">
+            <div class="flip-card-front" id="rev-def-back"></div>
+            <div class="flip-card-back" id="rev-def-front">
+               <div class="card-cross" id="rev-def-cross">❌ FINTADA</div>
+            </div>
+          </div>
+        </div>
+        <div class="pow-badge def-pow" id="rev-def-pow">0</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAIS DO JOGO -->
+  <div id="discard-modal" class="modal-overlay">
+    <div class="discard-modal-content">
+      <button type="button" class="btn-close-modal" onclick="closeDiscardModal()">X</button>
+      <div class="discard-modal-header">
+        <div class="discard-tab active" id="tab-discard-p1" onclick="openDiscardModal(1)">🗑️ P1</div>
+        <div class="discard-tab" id="tab-discard-p2" onclick="openDiscardModal(2)">🗑️ P2</div>
+      </div>
+      <div class="discard-grid" id="discard-modal-grid"></div>
+      <div class="discard-modal-footer" id="discard-modal-footer"></div>
+    </div>
+  </div>
+
+  <div id="card-inspect-modal" class="modal-overlay" onclick="closeInspectModal()">
+    <div class="inspect-wrapper">
+      <div id="inspect-card-container"></div>
+    </div>
+  </div>
+
+  <div id="ability-modal" class="modal-overlay" onclick="closeAbilityModal()">
+    <div class="inspect-wrapper">
+      <img id="ability-modal-img" src="" alt="Habilidade do Herói" style="max-height:85vh; border-radius:12px; box-shadow:0 10px 40px rgba(0,0,0,0.8);">
+    </div>
+  </div>
+
+  <div id="alice-size-modal" class="modal-overlay">
+    <div class="decision-modal-content">
+      <h2 id="alice-modal-title">🍄 TAMANHO DA ALICE</h2>
+      <p style="color:#cbd5e1; margin-bottom:20px;">Escolha como deseja iniciar a partida:</p>
+      <div style="display:flex; gap:15px; justify-content:center;">
+        <button type="button" class="btn-action" style="border-color:#ef4444;" onclick="confirmAliceInitialSize('BIG')">GIGANTE (+2 Ataque)</button>
+        <button type="button" class="btn-action" style="border-color:#3b82f6;" onclick="confirmAliceInitialSize('SMALL')">PEQUENA (+1 Defesa)</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="prophecy-modal" class="modal-overlay">
+    <div class="decision-modal-content" style="max-width: 700px;">
+      <h2>🔮 ESCOLHER CARTAS (PROFECIA)</h2>
+      <p style="color:#cbd5e1; margin-bottom:15px;">Clique em 2 cartas para adicionar à mão. O restante voltará para o topo do baralho.</p>
+      <div class="discard-grid" id="prophecy-cards-container" style="justify-content:center; max-height:400px;"></div>
+    </div>
+  </div>
+
+  <div id="looking-glass-modal" class="modal-overlay">
+    <div class="decision-modal-content">
+      <h2>🪞 LOOKING GLASS</h2>
+      <p style="color:#cbd5e1; margin-bottom:15px;">Escolha exatamente DOIS efeitos diferentes:</p>
+      <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:20px;">
+        <button type="button" class="btn-action" id="lg-opt-draw" onclick="toggleLookingGlassChoice('draw')">🃏 Comprar 2 Cartas</button>
+        <button type="button" class="btn-action" id="lg-opt-heal" onclick="toggleLookingGlassChoice('heal')">❤️ Curar 3 de Vida</button>
+        <button type="button" class="btn-action" id="lg-opt-teleport" onclick="toggleLookingGlassChoice('teleport')">✨ Posicionar Alice em espaço vazio</button>
+      </div>
+      <button type="button" class="btn-confirm" id="btn-confirm-lg" style="display:none; width:100%;" onclick="confirmLookingGlassChoices()">CONFIRMAR ESCOLHAS</button>
+    </div>
+  </div>
+
+  <div id="opponent-hand-modal" class="modal-overlay">
+    <div class="discard-modal-content" style="max-width: 800px; height: 80vh;">
+      <div class="discard-modal-header" style="justify-content:center; color:#ef4444; font-size:24px;">🗡️ SNICKER-SNACK: ESCOLHA UMA CARTA PARA DESCARTAR</div>
+      <div class="discard-grid" id="opponent-hand-grid" style="justify-content:center;"></div>
+    </div>
+  </div>
+  
+  <div id="inspect-hand-modal" class="modal-overlay">
+    <div class="discard-modal-content" style="max-width: 800px; height: 80vh;">
+      <button type="button" class="btn-close-modal" onclick="closeInspectHandModal()">X</button>
+      <div class="discard-modal-header" style="justify-content:center; color:#38bdf8; font-size:24px;">👁️ OLHAR A MÃO DO OPONENTE</div>
+      <div class="discard-grid" id="inspect-hand-grid" style="justify-content:center;"></div>
+    </div>
+  </div>
+
+  <!-- COLEÇÃO DE BARALHOS -->
+  <div id="library-screen" class="screen">
+    <div class="top-nav"><button type="button" class="btn-back" onclick="showScreen('main-menu')">◀ VOLTAR AO MENU</button></div>
+    <div class="library-container">
+      <div class="library-sidebar">
+        <h2 style="color:#facc15; text-align:center; border-bottom:1px solid #334155; padding-bottom:10px;">HERÓIS</h2>
+        <div class="library-heroes-list" id="library-heroes-list"></div>
+      </div>
+      <div class="library-content">
+        <div class="library-header">
+          <div class="lib-hero-title">
+            <div class="p-ico" id="lib-hero-icon" style="width:60px; height:60px; font-size:32px;"></div>
+            <div>
+              <h1 id="lib-hero-name" style="margin:0; font-size:32px; color:#fff;">NOME</h1>
+              <p id="lib-hero-passive" style="margin:5px 0 0 0; color:#cbd5e1; font-size:14px; max-width:600px;"></p>
+            </div>
+          </div>
+          <div class="lib-stats">
+            <div class="lib-stat-box"><div class="val" id="lib-count-total">30</div><div class="lbl">TOTAL</div></div>
+            <div class="lib-stat-box"><div class="val" style="color:#ef4444;" id="lib-count-atk">0</div><div class="lbl">ATAQUE</div></div>
+            <div class="lib-stat-box"><div class="val" style="color:#3b82f6;" id="lib-count-def">0</div><div class="lbl">DEFESA</div></div>
+            <div class="lib-stat-box"><div class="val" style="color:#a855f7;" id="lib-count-ver">0</div><div class="lbl">VERSÁTIL</div></div>
+            <div class="lib-stat-box"><div class="val" style="color:#facc15;" id="lib-count-sch">0</div><div class="lbl">ESQUEMA</div></div>
+          </div>
+        </div>
+        <div class="library-cards-grid" id="library-cards-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HALL DA FAMA -->
+  <div id="hall-screen" class="screen">
+    <div class="top-nav"><button type="button" class="btn-back" onclick="showScreen('main-menu')">◀ VOLTAR AO MENU</button></div>
+    <div class="table-container">
+      <h1 style="color:#facc15; text-align:center; font-size:40px; margin-bottom:20px; text-shadow:2px 2px 0 #000;">🏆 HALL DA FAMA</h1>
+      <table class="data-table">
+        <thead><tr><th>Herói</th><th>Vitórias Totais</th></tr></thead>
+        <tbody id="hall-tbody"></tbody>
+      </table>
+      <div style="text-align:center; margin-top:20px;">
+        <button type="button" class="btn-menu btn-menu-red" style="width:240px; height:48px; font-size:20px; margin:0 auto;" onclick="clearGameData()">🗑️ LIMPAR DADOS</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HISTÓRICO -->
+  <div id="history-screen" class="screen">
+    <div class="top-nav"><button type="button" class="btn-back" onclick="showScreen('main-menu')">◀ VOLTAR AO MENU</button></div>
+    <div class="table-container">
+      <h1 style="color:#f8fafc; text-align:center; font-size:40px; margin-bottom:20px; text-shadow:2px 2px 0 #000;">📜 HISTÓRICO DE PARTIDAS</h1>
+      <table class="data-table">
+        <thead><tr><th>Data / Hora</th><th>Vencedor 🏆</th><th>Derrotado 💀</th><th>Modo</th></tr></thead>
+        <tbody id="history-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Tutorial guiado: consulta sem executar ações do motor (PADRÃO VISUAL BRMATCHED) -->
+  <div id="brm-tutorial" class="brm-tutorial-overlay brm-theme-modal" role="dialog" aria-modal="true" aria-labelledby="brm-tutorial-title" hidden onclick="if(event.target===this) BRMatchedTutorial.close()">
+    <div class="ol-frame-corner top-left" aria-hidden="true"></div>
+    <div class="ol-frame-corner top-right" aria-hidden="true"></div>
+    <div class="ol-frame-corner bottom-left" aria-hidden="true"></div>
+    <div class="ol-frame-corner bottom-right" aria-hidden="true"></div>
+    <div class="ol-version-badge" aria-hidden="true">BETA 4.0</div>
+
+    <div class="brm-theme-shell" onclick="event.stopPropagation()">
+      <img src="LAYOUT/titulo_menu.png" alt="BRMatched" class="ol-hero-logo brm-modal-logo" onerror="this.hidden=true;">
+
+      <div class="brm-std-window">
+        <div class="brm-win-crest" aria-hidden="true"></div>
+        <div class="brm-win-key tl" aria-hidden="true"></div>
+        <div class="brm-win-key bl" aria-hidden="true"></div>
+        <div class="brm-win-key br" aria-hidden="true"></div>
+        <button type="button" id="brm-tutorial-close" class="brm-win-close" onclick="BRMatchedTutorial.close()" aria-label="Fechar tutorial">✕</button>
+
+        <div class="brm-win-title-row">
+          <span class="ol-gold-flare left" aria-hidden="true"></span>
+          <h1 class="brm-win-title">REGRAS &amp; TUTORIAL</h1>
+          <span class="ol-gold-flare right" aria-hidden="true"></span>
+        </div>
+
+        <div style="text-align:center;">
+          <span class="ol-health-pill" data-state="ok" id="brm-tutorial-progress">PASSO 1 DE 18</span>
+        </div>
+
+        <div class="brm-two-col">
+          <div class="brm-subcard brm-subcard-navy">
+            <h2 id="brm-tutorial-title" class="brm-section-title">BEM-VINDO AO BRMATCHED</h2>
+            <div class="brm-diamond-divider" aria-hidden="true"></div>
+            <div class="ol-field" style="margin-bottom:2px;">
+              <label class="brm-tutorial-nav-label" for="brm-tutorial-jump">ESCOLHA O ASSUNTO</label>
+              <select id="brm-tutorial-jump" class="brm-tutorial-jump" aria-label="Escolher uma regra do tutorial"></select>
+            </div>
+            <p id="brm-tutorial-description" class="brm-tut-desc"></p>
+            <div class="brm-tutorial-example brm-tut-example" id="brm-tutorial-example" aria-label="Demonstração da etapa"></div>
+            <div class="brm-tutorial-controls brm-tut-nav">
+              <button type="button" id="brm-tutorial-prev" class="brm-btn brm-btn-steel brm-btn-sm" onclick="BRMatchedTutorial.previous()">◀ ANTERIOR</button>
+              <button type="button" id="brm-tutorial-next" class="brm-btn brm-btn-cyan brm-btn-sm" onclick="BRMatchedTutorial.next()">PRÓXIMO ▶</button>
+            </div>
+          </div>
+
+          <div class="brm-subcard brm-subcard-steel">
+            <h3 class="brm-section-title">GUIA RÁPIDO &amp; PRÁTICA</h3>
+            <div class="brm-diamond-divider" aria-hidden="true"></div>
+            <section class="brm-practice brm-tut-practice" id="brm-practice" aria-label="Treino prático de regras">
+              <h4>🎮 PRATICAR AS REGRAS</h4>
+              <p id="brm-practice-question">Escolha uma resposta para treinar.</p>
+              <div id="brm-practice-choices" class="brm-practice-choices" role="group" aria-label="Respostas do exercício"></div>
+              <p id="brm-practice-feedback" role="status" aria-live="polite"></p>
+            </section>
+            <div class="brm-rules-copy brm-tut-cheatsheet">
+              <p><b>⚡ 2 AÇÕES POR TURNO:</b> Manobra (compra + movimento), Esquema (⚡ efeito imediato) ou Ataque (⚔️/🟪).</p>
+              <p><b>⏱️ COMBATE:</b> Imediatamente → Durante o Combate → Dano → Após o Combate. Defensor resolve primeiro!</p>
+              <p><b>⚖️ MÃO &amp; EXAUSTÃO:</b> Máximo de <b>7 cartas</b> no fim do turno. Baralho vazio = <b>-2 PV</b> em cada combatente vivo.</p>
+              <p><b>🚪 HEOROT (BETA 4.0):</b> Feche até <b>3 portas</b> (0 mov.) para bloquear rotas e dividir zonas; abrir custa <b>1 mov.</b></p>
+            </div>
+            <p class="brm-tutorial-footnote" style="margin:4px 0 0; font-size:12px; color:#94a3b8; font-style:italic;">Consulta às regras sem alterar a partida em andamento.</p>
+          </div>
+        </div>
+
+        <div class="brm-win-footer">
+          <span class="ol-gold-flare left" aria-hidden="true"></span>
+          <span>12 HERÓIS · 7 ARENAS · SISTEMA DBT</span>
+          <span class="ol-gold-flare right" aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PASSAGEM DE CONTROLE 1v1 LOCAL: evita revelar cartas ao adversário -->
+  <div id="local-hand-pass-overlay" class="local-hand-pass-overlay" hidden role="dialog"
+       aria-modal="true" aria-labelledby="local-hand-pass-title">
+    <div class="local-hand-pass-panel">
+      <div class="local-hand-pass-symbol" aria-hidden="true">🔒</div>
+      <h2 id="local-hand-pass-title">VEZ DO JOGADOR</h2>
+      <p id="local-hand-pass-description">Passe o computador para o próximo jogador.</p>
+      <p class="local-hand-pass-warning">Não revele as cartas ao adversário.</p>
+      <button type="button" id="local-hand-pass-confirm" onclick="revealLocalHand()">
+        REVELAR MINHAS CARTAS
+      </button>
+    </div>
+  </div>
+
+  <!-- Revisão pré-publicação: painel exigido pelas escolhas de cartas da V59.
+       Sem estes nós, efeitos com múltiplos alvos/descartes lançavam erro. -->
+  <div id="v59-choice-modal" class="v59-choice-overlay" role="dialog"
+       aria-modal="true" aria-labelledby="v59-choice-title" aria-describedby="v59-choice-help">
+    <div class="v59-choice-panel">
+      <div id="v59-choice-cardname" class="v59-choice-cardname" hidden></div>
+      <h2 id="v59-choice-title">ESCOLHA O EFEITO</h2>
+      <p id="v59-choice-help">Selecione uma das opções válidas para continuar a partida.</p>
+      <div id="v59-choice-player-groups" class="v59-choice-player-groups" hidden></div>
+      <div id="v59-choice-options" class="v59-choice-options" role="group" aria-label="Escolhas disponíveis"></div>
+      <div id="v59-choice-extras" class="v59-choice-extras" hidden></div>
+      <button id="v59-choice-confirm" class="v59-choice-confirm" type="button" hidden disabled>✓ CONFIRMAR ALVO</button>
+      <p id="v59-choice-note" class="v59-choice-note" hidden>Prévia ilustrativa e interativa — não altera a partida.</p>
+    </div>
+  </div>
+
+  <!-- TELA DE SALAS ONLINE (BETA 4.0 — LAYOUT OFICIAL COM FUNDO NEVADO) -->
+  <div id="online-lobby-screen" class="screen">
+    <div class="ol-frame-corner top-left" aria-hidden="true"></div>
+    <div class="ol-frame-corner top-right" aria-hidden="true"></div>
+    <div class="ol-frame-corner bottom-left" aria-hidden="true"></div>
+    <div class="ol-frame-corner bottom-right" aria-hidden="true"></div>
+    <div class="ol-version-badge" aria-hidden="true">BETA 4.0</div>
+
+    <div class="ol-shell">
+      <!-- Cabeçalho Épico da Entrada Online (Oculto quando já estiver dentro da sala) -->
+      <div id="ol-entry-hero" class="ol-entry-hero">
+        <img src="LAYOUT/titulo_menu.png" alt="BRMatched — A Batalha de Mitos" class="ol-hero-logo" onerror="this.hidden=true;">
+        <div class="ol-hero-subtitle-line">
+          <span class="ol-gold-flare left" aria-hidden="true"></span>
+          <h1 class="ol-hero-heading">SALAS ONLINE</h1>
+          <span class="ol-gold-flare right" aria-hidden="true"></span>
+        </div>
+        <div class="ol-health-wrap">
+          <span id="ol-server-health" class="ol-health-pill" data-state="wait"><span class="ol-health-dot"></span> CONECTANDO...</span>
+        </div>
+      </div>
+
+      <div id="ol-status-msg" class="ol-status-bar" data-kind="info" hidden>Conectando ao servidor oficial 24h...</div>
+
+      <!-- Painel de Entrada (Criar ou Entrar em Sala) -->
+      <div id="ol-entry-panel" class="ol-entry-grid">
+        <div class="ol-panel ol-panel-gold">
+          <h2 class="ol-panel-title gold"><span class="ol-panel-ico">⚔️</span> CRIAR NOVA SALA</h2>
+          <div class="ol-field">
+            <label for="ol-player-name">SEU APELIDO</label>
+            <input type="text" id="ol-player-name" maxlength="22" placeholder="Digite seu apelido" autocomplete="off">
+          </div>
+          <button type="button" class="ol-pill-btn ol-pill-gold" onclick="BRMatchedOnline.createRoom()">
+            <span>✨</span> CRIAR SALA E GERAR CÓDIGO
+          </button>
+          <details class="ol-advanced">
+            <summary>⚙️ Servidor / avançado</summary>
+            <div class="ol-field" style="margin-top:10px;">
+              <label for="ol-server-url">ENDEREÇO DO SERVIDOR</label>
+              <input type="url" id="ol-server-url" value="https://brmatched-online.onrender.com" spellcheck="false">
+            </div>
+            <div class="ol-row">
+              <button type="button" class="ol-btn ol-btn-dark" onclick="BRMatchedOnline.checkServerHealth(false)">🔄 Testar Conexão</button>
+              <button type="button" class="ol-btn ol-btn-dark" onclick="document.getElementById('ol-server-url').value='https://brmatched-online.onrender.com';BRMatchedOnline.checkServerHealth(false);">🌐 Usar Oficial</button>
+            </div>
+          </details>
+        </div>
+
+        <div class="ol-panel ol-panel-cyan">
+          <h2 class="ol-panel-title cyan"><span class="ol-panel-ico">🔑</span> ENTRAR COM CÓDIGO</h2>
+          <div class="ol-field">
+            <label for="ol-room-code">CÓDIGO DA SALA (6 CARACTERES)</label>
+            <input type="text" id="ol-room-code" maxlength="6" placeholder="EX: K7M4P2" class="ol-code-input" autocomplete="off" onkeydown="if(event.key==='Enter')BRMatchedOnline.joinRoom()">
+          </div>
+          <button type="button" class="ol-pill-btn ol-pill-cyan" onclick="BRMatchedOnline.joinRoom()">
+            <span>🚀</span> ENTRAR NA SALA
+          </button>
+          <p class="ol-panel-hint">Peça o código ao seu amigo.</p>
+        </div>
+      </div>
+
+      <!-- Rodapé da Entrada Online -->
+      <div id="ol-entry-footer" class="ol-entry-footer">
+        <button type="button" class="ol-back-pill" onclick="BRMatchedOnline.leaveRoom(true)">← VOLTAR AO MENU</button>
+        <div class="ol-footer-tagline">
+          <span class="ol-gold-flare left" aria-hidden="true"></span>
+          <span>12 HERÓIS · 7 ARENAS · DUELOS EM TEMPO REAL</span>
+          <span class="ol-gold-flare right" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <!-- Painel da Sala Ativa -->
+      <div id="ol-room-panel" hidden>
+        <div class="ol-code-banner">
+          <div>
+            <div style="font-size:11px; color:#94a3b8; font-weight:800; letter-spacing:0.08em;">CÓDIGO DA SALA</div>
+            <div id="ol-display-code" class="ol-code-big">------</div>
+            <div id="ol-display-seat" style="font-size:12px; color:#bae6fd; font-weight:700;"></div>
+          </div>
+          <div class="ol-row">
+            <button type="button" class="ol-btn ol-btn-gold" onclick="BRMatchedOnline.copyRoomCode()">📋 Copiar Código</button>
+            <button type="button" class="ol-btn ol-btn-red" onclick="BRMatchedOnline.leaveRoom(false)">🚪 Sair da Sala</button>
+          </div>
+        </div>
+
+        <div id="ol-slots-row" class="ol-grid-2" style="margin-bottom:14px;">
+          <div id="ol-slot-p1" class="ol-slot"></div>
+          <div id="ol-slot-p2" class="ol-slot"></div>
+        </div>
+
+        <div id="ol-waiting-p2-card" class="ol-card ol-waiting-card">
+          <div class="ol-waiting-title">⏳ AGUARDANDO O JOGADOR 2 ENTRAR NA SALA</div>
+          <div class="ol-waiting-sub">
+            Compartilhe o código da sala com seu amigo. Assim que os dois jogadores estiverem conectados, a seleção de <strong>Heróis (ou 🎲 Aleatório)</strong> e da <strong>Arena</strong> será liberada!
+          </div>
+        </div>
+
+        <!-- SELEÇÃO ONLINE NO MESMO ESTILO ÉPICO DA SELEÇÃO CONTRA O BOT -->
+        <div id="ol-selection-card" class="ol-select-stage" hidden>
+          <div class="select-layout">
+            <!-- COLUNA JOGADOR 1 -->
+            <div class="select-col">
+              <div class="ribbon-banner red" id="ol-p1-banner">JOGADOR 1</div>
+              <div class="hero-frame gold-frame" id="ol-p1-frame">
+                <div class="hero-top-plate" id="ol-p1-top-plate"></div>
+                <button type="button" class="btn-arrow yellow left" id="ol-p1-prev" onclick="BRMatchedOnline.cycleHero(-1)" aria-label="Herói anterior">◀</button>
+                <div class="hero-card-art" id="ol-p1-card-display" onclick="BRMatchedOnline.inspectHero(1)"></div>
+                <button type="button" class="btn-arrow yellow right" id="ol-p1-next" onclick="BRMatchedOnline.cycleHero(1)" aria-label="Próximo herói">▶</button>
+              </div>
+              <button type="button" class="btn-confirm" id="ol-btn-confirm-p1" onclick="BRMatchedOnline.toggleReadyForSeat(1)">CONFIRMAR HERÓI</button>
+              <div class="stats-legend-bar">
+                <div class="legend-item"><span class="leg-ico">❤️</span><div><b>VIDA</b><br>Pontos de vida</div></div>
+                <div class="legend-item"><span class="leg-ico">🥾</span><div><b>MOVIMENTO</b><br>Casas por manobra</div></div>
+                <div class="legend-item"><span class="leg-ico">⚔️</span><div><b>ALCANCE</b><br>Corpo / Distância</div></div>
+              </div>
+            </div>
+
+            <!-- COLUNA CENTRAL (MAPA + SORTEIOS + INICIAR) -->
+            <div class="select-col-center">
+              <div class="mode-badge" id="ol-mode-badge">🌐 SALA ONLINE (24H)</div>
+              <div class="arena-picker" role="group" aria-label="Escolher arena online">
+                <button type="button" class="btn-arrow yellow map-arrow left" id="ol-map-prev" aria-label="Mapa anterior" title="Mapa anterior" onclick="BRMatchedOnline.cycleMap(-1)">◀</button>
+                <div class="arena-preview-box">
+                  <div class="arena-badge" id="ol-selected-arena-badge" aria-live="polite">SOHO</div>
+                  <div id="ol-arena-preview" class="map-mini-board" role="img" aria-label="Prévia da arena selecionada"></div>
+                </div>
+                <button type="button" class="btn-arrow yellow map-arrow right" id="ol-map-next" aria-label="Próximo mapa" title="Próximo mapa" onclick="BRMatchedOnline.cycleMap(1)">▶</button>
+              </div>
+              <div class="selection-random-actions" role="group" aria-label="Opções Aleatórias">
+                <button type="button" class="btn-random-select" id="ol-btn-random-hero" onclick="BRMatchedOnline.toggleRandomHero()" title="Deixar seu herói no modo Aleatório (sorteado ao iniciar)">🎲 HERÓI ALEATÓRIO</button>
+                <button type="button" class="btn-random-select btn-random-map" id="ol-btn-random-map" onclick="BRMatchedOnline.toggleRandomMap()" title="Deixar a arena no modo Aleatório (sorteada ao iniciar)">🎲 MAPA ALEATÓRIO</button>
+              </div>
+              <div class="selection-random-status" id="ol-random-status" role="status" aria-live="polite"></div>
+              <button type="button" class="btn-start" id="ol-btn-start" onclick="BRMatchedOnline.startMatch()" hidden disabled>⚔️ INICIAR BATALHA!</button>
+              <div id="ol-ready-hint" class="selection-ready-hint" aria-live="polite">Confirme seu herói para iniciar a batalha online.</div>
+            </div>
+
+            <!-- COLUNA JOGADOR 2 -->
+            <div class="select-col">
+              <div class="ribbon-banner blue" id="ol-p2-banner">JOGADOR 2</div>
+              <div class="hero-frame gold-frame" id="ol-p2-frame">
+                <div class="hero-top-plate" id="ol-p2-top-plate"></div>
+                <button type="button" class="btn-arrow cyan left" id="ol-p2-prev" onclick="BRMatchedOnline.cycleHero(-1)" aria-label="Herói anterior">◀</button>
+                <div class="hero-card-art" id="ol-p2-card-display" onclick="BRMatchedOnline.inspectHero(2)"></div>
+                <button type="button" class="btn-arrow cyan right" id="ol-p2-next" onclick="BRMatchedOnline.cycleHero(1)" aria-label="Próximo herói">▶</button>
+              </div>
+              <button type="button" class="btn-confirm" id="ol-btn-confirm-p2" onclick="BRMatchedOnline.toggleReadyForSeat(2)">CONFIRMAR HERÓI</button>
+              <div class="stats-legend-bar">
+                <div class="legend-item"><span class="leg-ico">❤️</span><div><b>VIDA</b><br>Pontos de vida</div></div>
+                <div class="legend-item"><span class="leg-ico">🥾</span><div><b>MOVIMENTO</b><br>Casas por manobra</div></div>
+                <div class="legend-item"><span class="leg-ico">⚔️</span><div><b>ALCANCE</b><br>Corpo / Distância</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ol-card">
+          <strong style="display:block; margin-bottom:8px; color:#38bdf8; font-size:14px;">💬 CHAT DA SALA</strong>
+          <div id="ol-chat-list" class="ol-chat-list"></div>
+          <div class="ol-row">
+            <input type="text" id="ol-chat-input" maxlength="200" placeholder="Digite uma mensagem..." style="flex:1; padding:9px 12px; border-radius:8px; background:#020617; color:#f8fafc; border:1px solid rgba(148,163,184,0.35);" onkeydown="if(event.key==='Enter')BRMatchedOnline.sendChat(false)">
+            <button type="button" class="ol-btn ol-btn-cyan" onclick="BRMatchedOnline.sendChat(false)">Enviar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Barra Flutuante Online durante a Partida -->
+  <div id="online-arena-bar" hidden>
+    <span id="ol-hud-room">SALA ------</span>
+    <span id="ol-hud-ping">🟢 --ms</span>
+    <button type="button" id="ol-hud-chat-btn" onclick="BRMatchedOnline.toggleArenaChat()">💬 Chat</button>
+    <button type="button" id="ol-hud-rematch-btn" onclick="BRMatchedOnline.requestRematch()" hidden>🔁 Revanche</button>
+    <button type="button" onclick="BRMatchedOnline.leaveRoom(true)">🚪 Sair</button>
+  </div>
+  <div id="online-arena-chat" hidden>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+      <strong style="color:#38bdf8; font-size:13px;">💬 Chat da Partida</strong>
+      <button type="button" onclick="BRMatchedOnline.toggleArenaChat()" style="background:none; border:none; color:#94a3b8; cursor:pointer; font-weight:900;">✕</button>
+    </div>
+    <div id="ol-arena-chat-list" class="ol-chat-list"></div>
+    <div class="ol-row">
+      <input type="text" id="ol-arena-chat-input" maxlength="200" placeholder="Mensagem..." style="flex:1; padding:7px 10px; border-radius:8px; background:#020617; color:#f8fafc; border:1px solid rgba(148,163,184,0.35);" onkeydown="if(event.key==='Enter')BRMatchedOnline.sendChat(true)">
+      <button type="button" class="ol-btn ol-btn-cyan" style="padding:7px 12px;" onclick="BRMatchedOnline.sendChat(true)">Enviar</button>
+    </div>
+  </div>
+
+  <!-- Preview Global Zoom -->
+  <div id="card-zoom-preview"></div>
+
+  <!-- SCRIPTS -->
+  <script src="dados.js"></script>
+  <script src="assets_v98_4_5.js"></script>
+  <script src="auditoria_cartas_v98.js"></script>
+  <script src="render_v64.js"></script>
+  <script src="audio_catalogo_v96_12.js"></script>
+  <script src="audio_v96_12.js"></script>
+  <script src="resources_v98_4_5.js"></script>
+  <script src="ia_aprendizado_v98_2_3.js"></script>
+  <script src="engine.js"></script>
+  <script src="online_multiplayer.js"></script>
+  <script src="atualizador_ui.js"></script>
+  <script src="calibrador_mapas_v98_4_9.js"></script>
+  <script src="graficos.js"></script>
+  <script src="efeitos.js"></script>
+  <script src="partidas.js"></script>
+  <script src="desfecho.js"></script>
+  <script src="opcoes_jogo.js"></script>
+  <script src="tutorial.js"></script>
+  <!-- V98 Beta Offline: sem acesso a rede e lobby -->
+  <script src="interface_v94.js"></script>
+  <script src="animacoes_v96_7.js"></script>
+  <script src="animacoes_v96_8.js"></script>
+  <script src="animacoes_v96_9.js"></script>
+  <script src="animacoes_v96_10.js"></script><script src="animacoes_v96_11.js"></script>
+<div id="brm-map-calibration" hidden aria-label="Calibração manual do mapa">
+  <div class="brm-cal-head"><strong id="brm-cal-title">CALIBRAR MAPA</strong><span id="brm-cal-status" role="status">Clique na arte para cadastrar as casas.</span><button type="button" id="brm-cal-exit">✕ Voltar à seleção</button></div>
+  <div class="brm-cal-tools">
+    <button type="button" data-cal-mode="add">➕ Adicionar casas</button>
+    <button type="button" data-cal-mode="connect">🔗 Ligar casas</button>
+    <button type="button" data-cal-mode="move">✥ Arrastar casas</button>
+    <button type="button" data-cal-mode="zone">🎨 Editar zonas</button>
+    <button type="button" data-cal-mode="start1">🏁 Inicial J1</button>
+    <button type="button" data-cal-mode="start2">🏁 Inicial J2</button>
+    <button type="button" data-cal-mode="secret" title="Marcar ou desmarcar casas com Passagem Secreta / Teleporte (apenas movimento, nunca ataque)">🔑 Passagem secreta (Teleporte)</button>
+    <button type="button" data-cal-mode="delete">🗑️ Excluir casa</button>
+    <label>Cor <select id="brm-cal-color"><option value="green">Verde</option><option value="blue">Azul</option><option value="dark_blue">Azul escuro</option><option value="gold">Dourado</option><option value="purple">Roxo</option><option value="red">Vermelho</option><option value="brown">Marrom</option><option value="light_gray">Cinza claro</option><option value="dark_gray">Cinza escuro</option><option value="dark_green">Verde escuro</option><option value="light_green">Verde claro</option><option value="pink">Rosa</option><option value="light_brown">Marrom claro</option><option value="dark_brown">Marrom escuro</option><option value="orange">Laranja</option></select></label>
+    <label>Fatia <select id="brm-cal-slice"><option value="0">1</option><option value="1">2</option><option value="2">3</option></select></label>
+    <button type="button" id="brm-cal-divisions">◴ Divisões: 1</button>
+    <button type="button" id="brm-cal-size-minus" title="Diminuir diâmetro da casa selecionada">− Diâmetro</button>
+    <button type="button" id="brm-cal-size-plus" title="Aumentar diâmetro da casa selecionada">+ Diâmetro</button>
+    <button type="button" id="brm-cal-size-all" title="Aplicar aos nós em conjunto">Todas as casas</button>
+    <button type="button" id="brm-cal-undo">↶ Desfazer</button>
+  </div>
+  <div id="brm-cal-board-wrap"><div id="brm-cal-board"><svg id="brm-cal-edges" viewBox="0 0 900 520" preserveAspectRatio="none"></svg><div id="brm-cal-nodes"></div></div></div>
+  <div class="brm-cal-footer"><span id="brm-cal-info">0 casas · 0 ligações</span><button type="button" id="brm-cal-export">📋 Exportar JSON</button><button type="button" id="brm-cal-save">💾 Salvar rascunho</button><button type="button" id="brm-cal-finish">✅ Validar e liberar mapa</button></div>
+  <p class="brm-cal-hint">Adicione casas clicando no centro dos círculos da arte. Use “Ligar casas” e clique em dois círculos para criar ou remover a conexão. Use “🔑 Passagem secreta (Teleporte)” para marcar os nós que teleportam entre si (serve apenas para movimento, nunca para ataque). Em “Editar zonas”, selecione o número de divisões e a cor da fatia. Marque as casas iniciais de J1 e J2. Atalhos: Shift + clique esquerdo na casa alterna 1, 2 ou 3 fatias; Shift + clique direito troca a cor da fatia clicada. Clique em “Exportar JSON” para baixar o arquivo de calibração e embutir o mapa permanentemente no jogo.</p>
+</div>
+</body>
+</html>
