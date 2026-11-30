@@ -1,12 +1,12 @@
 {
   "baseVersion": "4.0.0",
-  "patchVersion": "4.0.4",
-  "publishedAt": "2026-11-30T23:20:18.631Z",
+  "patchVersion": "4.0.5",
+  "publishedAt": "2026-11-30T23:37:04.613Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "Correção crítica do Combate Online: defesa com carta oculta para J1/J2, resolução real dos valores/efeitos e controles humanos completos do Jogador 2!",
-    "Inclui todas as melhorias anteriores (15 novas artes da Alice, nova Coleção de Baralhos e organizador de descarte)."
+    "Online AAA: revelação sincronizada das cartas nos dois PCs + alerta sonoro/visual de SUA VEZ e DEFENDA-SE!",
+    "Online: cartas de olhar/descartar mão adversária (Sinbad, Sherlock, Snicker-Snack, Emboscada, Vigor e Coragem, Pedras no Estômago) e reconexão automática persistente!"
   ],
   "files": {
     "index.html": {
@@ -81,8 +81,8 @@
     },
     "brm_ui_theme_v4.css": {
       "url": "files/brm_ui_theme_v4.css",
-      "sha256": "6a260a10d02f782d777ceab8a429e510bc56b059ec03c1b687fa52bd45c8017e",
-      "size": 55658
+      "sha256": "6778fee33284ffc3ff90988a4d2bb0938d6297516dd6f36a727cef3233437d95",
+      "size": 56891
     },
     "dados.js": {
       "url": "files/dados.js",
@@ -126,13 +126,13 @@
     },
     "engine.js": {
       "url": "files/engine.js",
-      "sha256": "b91e96672763d7c4a1255da967011a849409c731f733d95dc3076a729f77f2d2",
-      "size": 463586
+      "sha256": "c986915b9d5c1218c3514aa39edf18a59a0d6dc6126fd2a73cd378e95b37ac9e",
+      "size": 472709
     },
     "online_multiplayer.js": {
       "url": "files/online_multiplayer.js",
-      "sha256": "592fb752f45fb5b13f7be92aefc44290363f9627eb397310cbc1f60eb6b895c7",
-      "size": 39531
+      "sha256": "f06855f7c3d163a31509f9077b1a153b0f71226d6f4aa2dd671be7df8ce5320a",
+      "size": 41076
     },
     "atualizador_ui.js": {
       "url": "files/atualizador_ui.js",
