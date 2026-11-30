@@ -1,12 +1,12 @@
 {
   "baseVersion": "4.0.0",
-  "patchVersion": "4.0.5",
-  "publishedAt": "2026-11-30T23:37:04.613Z",
+  "patchVersion": "4.0.6",
+  "publishedAt": "2026-11-30T23:58:20.546Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "Online AAA: revelação sincronizada das cartas nos dois PCs + alerta sonoro/visual de SUA VEZ e DEFENDA-SE!",
-    "Online: cartas de olhar/descartar mão adversária (Sinbad, Sherlock, Snicker-Snack, Emboscada, Vigor e Coragem, Pedras no Estômago) e reconexão automática persistente!"
+    "--notes",
+    "Correções no Multiplayer Online: Sherlock (Elementar) e Beowulf (O Rei da Guerra) agora abrem suas escolhas diretamente na tela do defensor; descartes e escolhas do oponente não abrem modais no PC errado nem descartam Carta Oculta."
   ],
   "files": {
     "index.html": {
@@ -126,8 +126,8 @@
     },
     "engine.js": {
       "url": "files/engine.js",
-      "sha256": "c986915b9d5c1218c3514aa39edf18a59a0d6dc6126fd2a73cd378e95b37ac9e",
-      "size": 472709
+      "sha256": "18cc2cc15981d0d8a105616f9fc0127a123f779fc57251b014c52325c8c707ec",
+      "size": 474527
     },
     "online_multiplayer.js": {
       "url": "files/online_multiplayer.js",
