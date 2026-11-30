@@ -1,17 +1,17 @@
 {
   "baseVersion": "4.0.0",
-  "patchVersion": "4.0.1",
-  "publishedAt": "2026-11-30T02:11:41.710Z",
+  "patchVersion": "4.0.2",
+  "publishedAt": "2026-11-30T02:16:22.670Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "Novo: barra para organizar a pilha de descarte (Topo->Base, Tipo, Valor e Nome) com selo TOPO e contagem por tipo."
+    "Novo layout da Coleção de Baralhos (filtros por tipo, ordenação, ficha clicável e cartas maiores) + organizador de pilha de descarte."
   ],
   "files": {
     "index.html": {
       "url": "files/index.html",
-      "sha256": "62c510b55d5a577bac3f3b584ff4f892156f36b4169ab51bc62050cef6ba2040",
-      "size": 80769
+      "sha256": "478151e65f6548d6b06d5526d8c2a9b68076aa61b36d54203dbcc159ff6ec6ab",
+      "size": 82904
     },
     "style.css": {
       "url": "files/style.css",
@@ -80,8 +80,8 @@
     },
     "brm_ui_theme_v4.css": {
       "url": "files/brm_ui_theme_v4.css",
-      "sha256": "70269fae989e34d5c101f6c7ae622fe1b9725d87f219046baaf5942a33a2bd28",
-      "size": 42891
+      "sha256": "6a260a10d02f782d777ceab8a429e510bc56b059ec03c1b687fa52bd45c8017e",
+      "size": 55658
     },
     "dados.js": {
       "url": "files/dados.js",
@@ -125,8 +125,8 @@
     },
     "engine.js": {
       "url": "files/engine.js",
-      "sha256": "e49c4a5bfd93afa35590c6896e438bca5443af4f265f8755cec620111181f8f8",
-      "size": 458520
+      "sha256": "62306440d40286c4aa7b02febf040de592358b3c50ebac9984874c80d13b8293",
+      "size": 461410
     },
     "online_multiplayer.js": {
       "url": "files/online_multiplayer.js",
