@@ -1,19 +1,19 @@
 {
   "baseVersion": "4.0.0",
-  "patchVersion": "4.0.7",
-  "publishedAt": "2026-12-01T00:26:21.663Z",
+  "patchVersion": "4.0.8",
+  "publishedAt": "2026-12-01T00:38:41.680Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "Proteção anti-dessincronização durante a revelação de combate online (impede sobrescrita por polling).",
-    "Alice (Looking Glass), Merlin (Bewilderment) e Escaramuça do defensor agora sincronizam e abrem diretamente no PC do defensor.",
-    "Sherlock (Confirmar Suspeita / Eliminar o Impossível) e Homem Invisível (Confundir) agora usam mão real do servidor via /peek sem Carta Oculta no descarte."
+    "Warm-up silencioso do servidor 24h ao abrir o jogo e aviso claro durante o cold start (~20s).",
+    "Histórico de Batalha sincronizado entre os dois jogadores e botão Desistir integrado ao Online (libera Revanche na hora).",
+    "Barra Online na Arena com status de conexão do adversário, botão 🔄 Sincronizar, som de nova mensagem e 4 reações rápidas no chat."
   ],
   "files": {
     "index.html": {
       "url": "files/index.html",
-      "sha256": "478151e65f6548d6b06d5526d8c2a9b68076aa61b36d54203dbcc159ff6ec6ab",
-      "size": 82904
+      "sha256": "6da8af49023f80a8453e709b2876e7e50d309be5ea10b6846992200744b78f20",
+      "size": 83668
     },
     "style.css": {
       "url": "files/style.css",
@@ -72,8 +72,8 @@
     },
     "online_multiplayer.css": {
       "url": "files/online_multiplayer.css",
-      "sha256": "c210d28d902792417e45b630d80b526c8954e3f986c9f745150d36580f46ee8f",
-      "size": 28853
+      "sha256": "bca5fdec83621568b40e23db05e1a1b20d7dc343c272bd8029a65d58926400ff",
+      "size": 29988
     },
     "audio_v96_12.css": {
       "url": "files/audio_v96_12.css",
@@ -127,13 +127,13 @@
     },
     "engine.js": {
       "url": "files/engine.js",
-      "sha256": "67b828a1dbb723ce5c85524cd98fee6caacd9121733208f2e13e9dc9d8279439",
-      "size": 480681
+      "sha256": "8e316c7dd57d150affade7caff26c61463a468e21cd0dc46cf18f65ef4c2d638",
+      "size": 481882
     },
     "online_multiplayer.js": {
       "url": "files/online_multiplayer.js",
-      "sha256": "f06855f7c3d163a31509f9077b1a153b0f71226d6f4aa2dd671be7df8ce5320a",
-      "size": 41076
+      "sha256": "501ad4b0342c03c275634e42f67e15cf5a871514bdfc2b5aa31eeb52fbf21937",
+      "size": 43963
     },
     "atualizador_ui.js": {
       "url": "files/atualizador_ui.js",
