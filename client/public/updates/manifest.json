@@ -1,24 +1,24 @@
 {
   "baseVersion": "4.0.0",
-  "patchVersion": "4.0.8",
-  "publishedAt": "2026-12-01T00:38:41.680Z",
+  "patchVersion": "4.0.9",
+  "publishedAt": "2026-12-01T02:05:41.561Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "Warm-up silencioso do servidor 24h ao abrir o jogo e aviso claro durante o cold start (~20s).",
-    "Histórico de Batalha sincronizado entre os dois jogadores e botão Desistir integrado ao Online (libera Revanche na hora).",
-    "Barra Online na Arena com status de conexão do adversário, botão 🔄 Sincronizar, som de nova mensagem e 4 reações rápidas no chat."
+    "100% das 360 cartas agora traduzidas em PT-BR (incluindo Medusa, Rei Arthur, Alice e Sinbad) e caminhos legados limpos no CSS/HTML.",
+    "Novo Modo Espectador Online: até 6 amigos podem assistir à partida ao vivo com as mãos privadas ocultas e chat liberado.",
+    "Placar de revanches acumulado na sala (🏆 J1 × J2) e Relógio de Turno opcional no Lobby (Sem limite / 60s / 90s)."
   ],
   "files": {
     "index.html": {
       "url": "files/index.html",
-      "sha256": "6da8af49023f80a8453e709b2876e7e50d309be5ea10b6846992200744b78f20",
-      "size": 83668
+      "sha256": "875281684836b4b078bd693736e7821795130a1d4b2244a076d4cf97446c2660",
+      "size": 84935
     },
     "style.css": {
       "url": "files/style.css",
-      "sha256": "8b6784579be672f48c73411cc5acfc88449aaf07b03cc90e5ddc4a23df50654f",
-      "size": 217214
+      "sha256": "1d80210b179c74f4c97c73688109b47c5c7ae2860145ab4e3b7917685709a784",
+      "size": 216739
     },
     "interface_v62.css": {
       "url": "files/interface_v62.css",
@@ -72,8 +72,8 @@
     },
     "online_multiplayer.css": {
       "url": "files/online_multiplayer.css",
-      "sha256": "bca5fdec83621568b40e23db05e1a1b20d7dc343c272bd8029a65d58926400ff",
-      "size": 29988
+      "sha256": "b7a08f022fb35760c3fb925798c9713a597fb6f896abb28f07ec922cdfcd1afb",
+      "size": 32779
     },
     "audio_v96_12.css": {
       "url": "files/audio_v96_12.css",
@@ -87,8 +87,8 @@
     },
     "dados.js": {
       "url": "files/dados.js",
-      "sha256": "62ee0404299cf561c9100c3ed1c3de4a0360fd8c9f4d0c9bf4e6e95c1369334c",
-      "size": 87742
+      "sha256": "82dd91bcdca1404eac03cf0614c2fbbe3e1f6040e037d50db5924ca453158969",
+      "size": 89603
     },
     "assets_v98_4_5.js": {
       "url": "files/assets_v98_4_5.js",
@@ -127,13 +127,13 @@
     },
     "engine.js": {
       "url": "files/engine.js",
-      "sha256": "8e316c7dd57d150affade7caff26c61463a468e21cd0dc46cf18f65ef4c2d638",
-      "size": 481882
+      "sha256": "dc025a0ba75cedae03176d8fcd30dd2edee7c6f694c97b30fab69f1ccfd08293",
+      "size": 482317
     },
     "online_multiplayer.js": {
       "url": "files/online_multiplayer.js",
-      "sha256": "501ad4b0342c03c275634e42f67e15cf5a871514bdfc2b5aa31eeb52fbf21937",
-      "size": 43963
+      "sha256": "d1e7566be28bd2c31ecff27a480d7b41088ea7bf294a3174966ecf4f410f1bd5",
+      "size": 49192
     },
     "atualizador_ui.js": {
       "url": "files/atualizador_ui.js",
