@@ -1,12 +1,13 @@
 {
   "baseVersion": "4.0.0",
-  "patchVersion": "4.0.6",
-  "publishedAt": "2026-11-30T23:58:20.546Z",
+  "patchVersion": "4.0.7",
+  "publishedAt": "2026-12-01T00:26:21.663Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "--notes",
-    "Correções no Multiplayer Online: Sherlock (Elementar) e Beowulf (O Rei da Guerra) agora abrem suas escolhas diretamente na tela do defensor; descartes e escolhas do oponente não abrem modais no PC errado nem descartam Carta Oculta."
+    "Proteção anti-dessincronização durante a revelação de combate online (impede sobrescrita por polling).",
+    "Alice (Looking Glass), Merlin (Bewilderment) e Escaramuça do defensor agora sincronizam e abrem diretamente no PC do defensor.",
+    "Sherlock (Confirmar Suspeita / Eliminar o Impossível) e Homem Invisível (Confundir) agora usam mão real do servidor via /peek sem Carta Oculta no descarte."
   ],
   "files": {
     "index.html": {
@@ -126,8 +127,8 @@
     },
     "engine.js": {
       "url": "files/engine.js",
-      "sha256": "18cc2cc15981d0d8a105616f9fc0127a123f779fc57251b014c52325c8c707ec",
-      "size": 474527
+      "sha256": "67b828a1dbb723ce5c85524cd98fee6caacd9121733208f2e13e9dc9d8279439",
+      "size": 480681
     },
     "online_multiplayer.js": {
       "url": "files/online_multiplayer.js",
