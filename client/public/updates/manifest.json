@@ -1,18 +1,18 @@
 {
   "baseVersion": "4.0.0",
-  "patchVersion": "4.0.10",
-  "publishedAt": "2026-12-01T22:36:54.971Z",
+  "patchVersion": "4.0.11",
+  "publishedAt": "2026-12-01T22:42:34.589Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "Escaramuça (e Leap Away) corrigida e aprimorada: lutadores envolvidos (inclusive ajudantes como Wiglaf) agora aparecem destacados sem blocked-space, com nomes claros no banner, clique/arrasto direto e sincronização segura no Online.",
-    "Arena Mansão Baskerville atualizada (calibração v3): removida conexão [0-1] e adicionada conexão correta [1-24]."
+    "Adaptação multi-resolução universal (1024×650, 1280×720, 1366×768, 1440×900, 1600×900, 1920×1080 e 2K/4K) em todas as telas do jogo (Menu, Seleção, Online, Coleção, Arena e Modais).",
+    "Novo seletor 'Perfil de resolução (Interface)' em Configurações → Gráficos para ajuste automático ou manual imediato."
   ],
   "files": {
     "index.html": {
       "url": "files/index.html",
-      "sha256": "875281684836b4b078bd693736e7821795130a1d4b2244a076d4cf97446c2660",
-      "size": 84935
+      "sha256": "6586ad2e9672a6695fa2be7469e186027a7059455bbc802cc6276d7bdfb15a93",
+      "size": 85605
     },
     "style.css": {
       "url": "files/style.css",
@@ -81,8 +81,8 @@
     },
     "brm_ui_theme_v4.css": {
       "url": "files/brm_ui_theme_v4.css",
-      "sha256": "6778fee33284ffc3ff90988a4d2bb0938d6297516dd6f36a727cef3233437d95",
-      "size": 56891
+      "sha256": "99ac059ae0043dd46e6b840855dd912e43fce7b06ce865fed96d75742b0ea8e2",
+      "size": 69124
     },
     "dados.js": {
       "url": "files/dados.js",
@@ -146,8 +146,8 @@
     },
     "graficos.js": {
       "url": "files/graficos.js",
-      "sha256": "f584a9171c1f8c00a7a20d7ebc6b3def9d2d94559f22c95ee58fd3023cf45fef",
-      "size": 11628
+      "sha256": "787ba460acd35eeb1100418a4284226f98d6add8a25da940d46e8154224a597e",
+      "size": 13425
     },
     "efeitos.js": {
       "url": "files/efeitos.js",
