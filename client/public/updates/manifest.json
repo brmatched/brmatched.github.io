@@ -1,13 +1,12 @@
 {
   "baseVersion": "4.0.0",
-  "patchVersion": "4.0.9",
-  "publishedAt": "2026-12-01T02:05:41.561Z",
+  "patchVersion": "4.0.10",
+  "publishedAt": "2026-12-01T22:36:54.971Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "100% das 360 cartas agora traduzidas em PT-BR (incluindo Medusa, Rei Arthur, Alice e Sinbad) e caminhos legados limpos no CSS/HTML.",
-    "Novo Modo Espectador Online: até 6 amigos podem assistir à partida ao vivo com as mãos privadas ocultas e chat liberado.",
-    "Placar de revanches acumulado na sala (🏆 J1 × J2) e Relógio de Turno opcional no Lobby (Sem limite / 60s / 90s)."
+    "Escaramuça (e Leap Away) corrigida e aprimorada: lutadores envolvidos (inclusive ajudantes como Wiglaf) agora aparecem destacados sem blocked-space, com nomes claros no banner, clique/arrasto direto e sincronização segura no Online.",
+    "Arena Mansão Baskerville atualizada (calibração v3): removida conexão [0-1] e adicionada conexão correta [1-24]."
   ],
   "files": {
     "index.html": {
@@ -87,8 +86,8 @@
     },
     "dados.js": {
       "url": "files/dados.js",
-      "sha256": "82dd91bcdca1404eac03cf0614c2fbbe3e1f6040e037d50db5924ca453158969",
-      "size": 89603
+      "sha256": "360d75d76262f56d61fd9586f41087973adc461362696f89d9a0960145a9375f",
+      "size": 89604
     },
     "assets_v98_4_5.js": {
       "url": "files/assets_v98_4_5.js",
@@ -127,8 +126,8 @@
     },
     "engine.js": {
       "url": "files/engine.js",
-      "sha256": "dc025a0ba75cedae03176d8fcd30dd2edee7c6f694c97b30fab69f1ccfd08293",
-      "size": 482317
+      "sha256": "b3a696378e89fd5bbcc66fba74745ceba53aa89b3d2439fb30ab0cd75b3112be",
+      "size": 483529
     },
     "online_multiplayer.js": {
       "url": "files/online_multiplayer.js",
