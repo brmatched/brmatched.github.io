@@ -1,12 +1,12 @@
 {
   "baseVersion": "4.0.0",
-  "patchVersion": "4.0.21",
-  "publishedAt": "2026-12-02T23:50:19.213Z",
+  "patchVersion": "4.0.22",
+  "publishedAt": "2026-12-02T23:54:16.469Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "Ritmo dos efeitos de combate ajustado para ~2 segundos por etapa no Online (para atacante, defensor e espectadores): agora ambos veem as cartas virarem na hora e acompanham passo a passo valores, Finta, bônus de efeitos Durante o Combate e o dano final sem correr.",
-    "Inclui também a correção da carta 'Louco como um Chapeleiro' da Alice (exclusiva da Alice)."
+    "Correção crítica no Multiplayer Online: 'Reagrupar' (Regroup) e demais cartas que compram cartas na defesa agora compram normalmente (+1 perdendo / +2 vencendo), corrigindo bloqueio da auditoria de cartas sobre baralhos ocultos do adversário.",
+    "Inclui o ritmo de ~2s por etapa na revelação de combate online e correção de 'Louco como um Chapeleiro' da Alice."
   ],
   "files": {
     "index.html": {
@@ -96,8 +96,8 @@
     },
     "auditoria_cartas_v98.js": {
       "url": "files/auditoria_cartas_v98.js",
-      "sha256": "df5585571c2f4363027f9061244d6c52365dd4ab5fb40d1a22ab7425231757bb",
-      "size": 2512
+      "sha256": "bc17a57ab9f9a623b56962864f3d5b0a64a1c88f596d862a9c9d5ef55f198b74",
+      "size": 2628
     },
     "render_v64.js": {
       "url": "files/render_v64.js",
@@ -126,8 +126,8 @@
     },
     "engine.js": {
       "url": "files/engine.js",
-      "sha256": "3838de62727f9feb3e80177c6e79dba640eb85a6c6a687e093c5d33e597dae0c",
-      "size": 489821
+      "sha256": "b34ea90a605f234a54ad7ceed6242c86a09625c939f30c41abc6a7a35356c2c8",
+      "size": 490132
     },
     "online_multiplayer.js": {
       "url": "files/online_multiplayer.js",
