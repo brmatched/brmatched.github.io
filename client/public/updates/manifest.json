@@ -1,12 +1,12 @@
 {
   "baseVersion": "4.0.0",
-  "patchVersion": "4.0.17",
-  "publishedAt": "2026-12-02T23:22:36.720Z",
+  "patchVersion": "4.0.18",
+  "publishedAt": "2026-12-02T23:24:49.798Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "Códigos de salas online agora são apenas numéricos (6 dígitos, ex.: 482915) — muito mais fáceis de ditar e digitar.",
-    "Inclui todas as correções de fim de partida bilateral (J1/J2), retorno limpo ao menu principal, desistência e combate online."
+    "Corrigido o botão 'Copiar Código' no app Windows (Electron): agora copia exatamente os 6 dígitos da sala para a área de transferência com confirmação visual imediata.",
+    "Inclui códigos de sala apenas numéricos (6 dígitos), fim de partida online bilateral e todas as melhorias anteriores."
   ],
   "files": {
     "index.html": {
@@ -131,8 +131,8 @@
     },
     "online_multiplayer.js": {
       "url": "files/online_multiplayer.js",
-      "sha256": "942a74c6161b5de54fbe0b9b4a650b10ef40453811e40d180891fef0dc0240e8",
-      "size": 48088
+      "sha256": "ffa0707823c15e361c65f80b0b8b546fd0577aaa5538dee99543554d368f53f5",
+      "size": 49784
     },
     "atualizador_ui.js": {
       "url": "files/atualizador_ui.js",
