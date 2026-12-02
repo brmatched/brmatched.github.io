@@ -1,12 +1,12 @@
 {
   "baseVersion": "4.0.0",
-  "patchVersion": "4.0.15",
-  "publishedAt": "2026-12-02T23:12:32.222Z",
+  "patchVersion": "4.0.16",
+  "publishedAt": "2026-12-02T23:19:47.800Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "Desistir no Multiplayer Online agora encerra oficialmente a partida para ambos os jogadores e, ao voltar ao menu principal, sai automaticamente da sala anterior liberando criar ou entrar em outra sala sem ficar preso.",
-    "Inclui todas as correções de defesa online, trava pós-combate (Atravessar as Árvores), privacidade do descarte e melhorias gráficas/resolução."
+    "Correção do fim de partida online: a tela de VITÓRIA/DERROTA agora sempre abre para ambos os jogadores com a perspectiva certa (J1 e J2), sem ficar preso na arena sem o herói.",
+    "Ao clicar em MENU PRINCIPAL no fim da partida (ou após desistir), o jogo sai da sala e volta limpo ao menu inicial; reconexão automática também não volta mais para partidas já encerradas."
   ],
   "files": {
     "index.html": {
@@ -126,13 +126,13 @@
     },
     "engine.js": {
       "url": "files/engine.js",
-      "sha256": "cafa19187efbbabd7b6f62d56d35558853796e75f51a0c6201f553b4b720cb68",
-      "size": 485618
+      "sha256": "7205f54931bc46497f41e767429f1abc4548167b5639fecbcf749d840a5b5d65",
+      "size": 487508
     },
     "online_multiplayer.js": {
       "url": "files/online_multiplayer.js",
-      "sha256": "2fe1333b9c926c713a268abfdb3c3b20bd9f01f2bdd05176785fa99671b50e15",
-      "size": 48081
+      "sha256": "96738f0a1fbc817e3574b84c319c8484f96ce033194800999f468addf46fac08",
+      "size": 48114
     },
     "atualizador_ui.js": {
       "url": "files/atualizador_ui.js",
