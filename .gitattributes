@@ -1,0 +1,2 @@
+# Preserva bytes exatos dos arquivos de Live Patch para que o SHA-256 nunca divirja entre Windows e GitHub Actions (Linux)
+client/public/updates/** -text

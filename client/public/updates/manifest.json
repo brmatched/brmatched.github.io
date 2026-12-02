@@ -1,23 +1,23 @@
 {
   "baseVersion": "4.0.0",
   "patchVersion": "4.0.13",
-  "publishedAt": "2026-12-02T15:04:31.443Z",
+  "publishedAt": "2026-12-02T22:46:03.746Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
     "Correção crítica no Multiplayer Online para Chapeuzinho Vermelho (Cesta e Que Mãos Grandes Você Tem) e Drácula (Faça a Minha Vontade): identificação segura de cartas após sincronização JSON.",
-    "Validado em bateria completa com todos os 12 heróis e todas as 7 arenas (32 cenários online passando)."
+    "Validado em bateria completa com todos os 12 heróis e todas as 7 arenas (32 cenários online + 13 testes de arenas/portas passando)."
   ],
   "files": {
     "index.html": {
       "url": "files/index.html",
-      "sha256": "6586ad2e9672a6695fa2be7469e186027a7059455bbc802cc6276d7bdfb15a93",
-      "size": 85605
+      "sha256": "d764dfe6080370946ffc5b667478311037fcd1ef6dc94de682d26998ae3aa746",
+      "size": 84341
     },
     "style.css": {
       "url": "files/style.css",
-      "sha256": "1d80210b179c74f4c97c73688109b47c5c7ae2860145ab4e3b7917685709a784",
-      "size": 216739
+      "sha256": "b7304da3115b8a907424ca6b8ab1baa03a8aba0e049085953e7c001d75027389",
+      "size": 211521
     },
     "interface_v62.css": {
       "url": "files/interface_v62.css",
@@ -66,13 +66,13 @@
     },
     "animacoes_beta3.css": {
       "url": "files/animacoes_beta3.css",
-      "sha256": "f4b0fea86a04ad1c6110984341cf0e45731d880afed80da0b9f80151e6caf77f",
-      "size": 20034
+      "sha256": "bcd1a6bd08dbce7ccd82133e1d9ff3084083d396d29e0b3955f78382e90f663a",
+      "size": 19610
     },
     "online_multiplayer.css": {
       "url": "files/online_multiplayer.css",
-      "sha256": "b7a08f022fb35760c3fb925798c9713a597fb6f896abb28f07ec922cdfcd1afb",
-      "size": 32779
+      "sha256": "d642f9156c376f671e99ed5394bbb69f46cf7d40956d365709d073a7c7b3aff4",
+      "size": 31574
     },
     "audio_v96_12.css": {
       "url": "files/audio_v96_12.css",
@@ -86,8 +86,8 @@
     },
     "dados.js": {
       "url": "files/dados.js",
-      "sha256": "360d75d76262f56d61fd9586f41087973adc461362696f89d9a0960145a9375f",
-      "size": 89604
+      "sha256": "d9ca855fc6ac97f916f8c294d57cc461176e2dd6e3de2b4dc8f77cc810a82b30",
+      "size": 89041
     },
     "assets_v98_4_5.js": {
       "url": "files/assets_v98_4_5.js",
@@ -106,8 +106,8 @@
     },
     "audio_catalogo_v96_12.js": {
       "url": "files/audio_catalogo_v96_12.js",
-      "sha256": "50280174345b8860b3a574f1860bcdda027daa359b7ee575a9ebd8209b9dc88e",
-      "size": 3329
+      "sha256": "df3b52d7baab2c65439756dc81cc4ccaa7a7fd4be26010eec8142b2d130d7e83",
+      "size": 3255
     },
     "audio_v96_12.js": {
       "url": "files/audio_v96_12.js",
@@ -131,8 +131,8 @@
     },
     "online_multiplayer.js": {
       "url": "files/online_multiplayer.js",
-      "sha256": "d1e7566be28bd2c31ecff27a480d7b41088ea7bf294a3174966ecf4f410f1bd5",
-      "size": 49192
+      "sha256": "692c2928cacafaa95dcaae2b6dc021afcd6c81207d9bb218c806c73c02749d79",
+      "size": 47960
     },
     "atualizador_ui.js": {
       "url": "files/atualizador_ui.js",
@@ -151,8 +151,8 @@
     },
     "efeitos.js": {
       "url": "files/efeitos.js",
-      "sha256": "6d6949615b96afc2e04c08894317eab7dfdbc4ed9e6b07ac350cc6cc2e8064fd",
-      "size": 36034
+      "sha256": "1aea51364e15cfe61d79fb2ea03a41209e2e4388f61d6f2d9a972dfe9826ed96",
+      "size": 35332
     },
     "partidas.js": {
       "url": "files/partidas.js",
