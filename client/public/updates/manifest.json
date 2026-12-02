@@ -1,12 +1,12 @@
 {
   "baseVersion": "4.0.0",
-  "patchVersion": "4.0.18",
-  "publishedAt": "2026-12-02T23:24:49.798Z",
+  "patchVersion": "4.0.19",
+  "publishedAt": "2026-12-02T23:43:48.854Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "Corrigido o botão 'Copiar Código' no app Windows (Electron): agora copia exatamente os 6 dígitos da sala para a área de transferência com confirmação visual imediata.",
-    "Inclui códigos de sala apenas numéricos (6 dígitos), fim de partida online bilateral e todas as melhorias anteriores."
+    "Revelação de combate muito mais rápida e sincronizada no Online: defesa envia na hora sem espera e o atacante envia o flip das cartas imediatamente ao iniciar o combate (acabou a espera de 4 segundos para o defensor).",
+    "Fila serial de sincronização (sem conflitos 409 em cliques rápidos) e animação de flip mais ágil (0,45s)."
   ],
   "files": {
     "index.html": {
@@ -126,13 +126,13 @@
     },
     "engine.js": {
       "url": "files/engine.js",
-      "sha256": "7205f54931bc46497f41e767429f1abc4548167b5639fecbcf749d840a5b5d65",
-      "size": 487508
+      "sha256": "823c77b07ed4553fcae36ab9c588a609d4f7a3eb19d210d9800dcb39d2f8d8c5",
+      "size": 488100
     },
     "online_multiplayer.js": {
       "url": "files/online_multiplayer.js",
-      "sha256": "ffa0707823c15e361c65f80b0b8b546fd0577aaa5538dee99543554d368f53f5",
-      "size": 49784
+      "sha256": "1ba102e5f172fe18f3fb11f9de81661e2517bc844bce089de1942dc51b58fa40",
+      "size": 50041
     },
     "atualizador_ui.js": {
       "url": "files/atualizador_ui.js",
