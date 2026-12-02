@@ -1,12 +1,12 @@
 {
   "baseVersion": "4.0.0",
-  "patchVersion": "4.0.11",
-  "publishedAt": "2026-12-01T22:42:34.589Z",
+  "patchVersion": "4.0.12",
+  "publishedAt": "2026-12-02T03:57:08.893Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "Adaptação multi-resolução universal (1024×650, 1280×720, 1366×768, 1440×900, 1600×900, 1920×1080 e 2K/4K) em todas as telas do jogo (Menu, Seleção, Online, Coleção, Arena e Modais).",
-    "Novo seletor 'Perfil de resolução (Interface)' em Configurações → Gráficos para ajuste automático ou manual imediato."
+    "Polimento gráfico: peças do tabuleiro com profundidade e anel por jogador (J1 dourado / J2 ciano), destaque luminoso no cartão do turno ativo e alerta pulsante sob ataque.",
+    "Fluidez e desempenho: composição GPU limpa, content-visibility na Coleção/Descarte, transição suave entre telas, zoom de carta refinado e modo Qualidade Baixa/Média realmente leve para notebooks."
   ],
   "files": {
     "index.html": {
@@ -81,8 +81,8 @@
     },
     "brm_ui_theme_v4.css": {
       "url": "files/brm_ui_theme_v4.css",
-      "sha256": "99ac059ae0043dd46e6b840855dd912e43fce7b06ce865fed96d75742b0ea8e2",
-      "size": 69124
+      "sha256": "b00f1ede7ad66a0465118965f5768c7643724f9dd556998e3f820a585809ccdf",
+      "size": 73447
     },
     "dados.js": {
       "url": "files/dados.js",
@@ -126,8 +126,8 @@
     },
     "engine.js": {
       "url": "files/engine.js",
-      "sha256": "b3a696378e89fd5bbcc66fba74745ceba53aa89b3d2439fb30ab0cd75b3112be",
-      "size": 483529
+      "sha256": "452115f526ed39ab425c52247da5f8eff7a9e501f89c724b233196fcd29ba0d8",
+      "size": 484165
     },
     "online_multiplayer.js": {
       "url": "files/online_multiplayer.js",
