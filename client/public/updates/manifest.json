@@ -1,12 +1,12 @@
 {
   "baseVersion": "4.0.0",
-  "patchVersion": "4.0.14",
-  "publishedAt": "2026-12-02T23:07:42.612Z",
+  "patchVersion": "4.0.15",
+  "publishedAt": "2026-12-02T23:12:32.222Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "Correção crítica no Multiplayer Online: trava ações e cartas durante a resolução/animação do combate (impede perder cartas de movimento como Atravessar as Árvores ao clicar rápido após um combate).",
-    "Correção no Jogador 2 Online para esquemas de movimento próprio (pushSelf) e ocultação da carta de ataque no descarte do atacante até a revelação."
+    "Desistir no Multiplayer Online agora encerra oficialmente a partida para ambos os jogadores e, ao voltar ao menu principal, sai automaticamente da sala anterior liberando criar ou entrar em outra sala sem ficar preso.",
+    "Inclui todas as correções de defesa online, trava pós-combate (Atravessar as Árvores), privacidade do descarte e melhorias gráficas/resolução."
   ],
   "files": {
     "index.html": {
@@ -126,13 +126,13 @@
     },
     "engine.js": {
       "url": "files/engine.js",
-      "sha256": "7a72cfcace8bca171732405ac5fe864c03983c36192299725e055999178fe27e",
-      "size": 485419
+      "sha256": "cafa19187efbbabd7b6f62d56d35558853796e75f51a0c6201f553b4b720cb68",
+      "size": 485618
     },
     "online_multiplayer.js": {
       "url": "files/online_multiplayer.js",
-      "sha256": "692c2928cacafaa95dcaae2b6dc021afcd6c81207d9bb218c806c73c02749d79",
-      "size": 47960
+      "sha256": "2fe1333b9c926c713a268abfdb3c3b20bd9f01f2bdd05176785fa99671b50e15",
+      "size": 48081
     },
     "atualizador_ui.js": {
       "url": "files/atualizador_ui.js",
