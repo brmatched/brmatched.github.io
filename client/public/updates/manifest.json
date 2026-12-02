@@ -1,12 +1,12 @@
 {
   "baseVersion": "4.0.0",
-  "patchVersion": "4.0.19",
-  "publishedAt": "2026-12-02T23:43:48.854Z",
+  "patchVersion": "4.0.20",
+  "publishedAt": "2026-12-02T23:46:11.562Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "Revelação de combate muito mais rápida e sincronizada no Online: defesa envia na hora sem espera e o atacante envia o flip das cartas imediatamente ao iniciar o combate (acabou a espera de 4 segundos para o defensor).",
-    "Fila serial de sincronização (sem conflitos 409 em cliques rápidos) e animação de flip mais ágil (0,45s)."
+    "Corrigida a carta 'Louco como um Chapeleiro' (Mad as a Hatter) da Alice: agora é exclusiva da ALICE (who: HERO), bloqueando o Coelho Raivoso de atacar ou defender com ela.",
+    "Inclui revelação rápida e sincronizada de combate online, códigos numéricos e todas as correções anteriores."
   ],
   "files": {
     "index.html": {
@@ -86,8 +86,8 @@
     },
     "dados.js": {
       "url": "files/dados.js",
-      "sha256": "d9ca855fc6ac97f916f8c294d57cc461176e2dd6e3de2b4dc8f77cc810a82b30",
-      "size": 89041
+      "sha256": "1808e131c4be49932d469399d02b5aca087b03350806e440f856b792a2fbf9d8",
+      "size": 89055
     },
     "assets_v98_4_5.js": {
       "url": "files/assets_v98_4_5.js",
