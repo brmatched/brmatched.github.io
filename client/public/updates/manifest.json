@@ -1,12 +1,12 @@
 {
   "baseVersion": "4.0.0",
-  "patchVersion": "4.0.12",
-  "publishedAt": "2026-12-02T03:57:08.893Z",
+  "patchVersion": "4.0.13",
+  "publishedAt": "2026-12-02T15:04:31.443Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "Polimento gráfico: peças do tabuleiro com profundidade e anel por jogador (J1 dourado / J2 ciano), destaque luminoso no cartão do turno ativo e alerta pulsante sob ataque.",
-    "Fluidez e desempenho: composição GPU limpa, content-visibility na Coleção/Descarte, transição suave entre telas, zoom de carta refinado e modo Qualidade Baixa/Média realmente leve para notebooks."
+    "Correção crítica no Multiplayer Online para Chapeuzinho Vermelho (Cesta e Que Mãos Grandes Você Tem) e Drácula (Faça a Minha Vontade): identificação segura de cartas após sincronização JSON.",
+    "Validado em bateria completa com todos os 12 heróis e todas as 7 arenas (32 cenários online passando)."
   ],
   "files": {
     "index.html": {
@@ -126,8 +126,8 @@
     },
     "engine.js": {
       "url": "files/engine.js",
-      "sha256": "452115f526ed39ab425c52247da5f8eff7a9e501f89c724b233196fcd29ba0d8",
-      "size": 484165
+      "sha256": "073b82a38df8573183ea3ee0c8aec1ad3455283f8416865df03996ff95dfb2dc",
+      "size": 484942
     },
     "online_multiplayer.js": {
       "url": "files/online_multiplayer.js",
