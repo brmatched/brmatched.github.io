@@ -1,18 +1,18 @@
 {
   "baseVersion": "4.0.0",
-  "patchVersion": "4.0.16",
-  "publishedAt": "2026-12-02T23:19:47.800Z",
+  "patchVersion": "4.0.17",
+  "publishedAt": "2026-12-02T23:22:36.720Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "Correção do fim de partida online: a tela de VITÓRIA/DERROTA agora sempre abre para ambos os jogadores com a perspectiva certa (J1 e J2), sem ficar preso na arena sem o herói.",
-    "Ao clicar em MENU PRINCIPAL no fim da partida (ou após desistir), o jogo sai da sala e volta limpo ao menu inicial; reconexão automática também não volta mais para partidas já encerradas."
+    "Códigos de salas online agora são apenas numéricos (6 dígitos, ex.: 482915) — muito mais fáceis de ditar e digitar.",
+    "Inclui todas as correções de fim de partida bilateral (J1/J2), retorno limpo ao menu principal, desistência e combate online."
   ],
   "files": {
     "index.html": {
       "url": "files/index.html",
-      "sha256": "d764dfe6080370946ffc5b667478311037fcd1ef6dc94de682d26998ae3aa746",
-      "size": 84341
+      "sha256": "b1676af277e4876b77610537d284ec8ba8164615436d27495ed79d434865b9c9",
+      "size": 84437
     },
     "style.css": {
       "url": "files/style.css",
@@ -131,8 +131,8 @@
     },
     "online_multiplayer.js": {
       "url": "files/online_multiplayer.js",
-      "sha256": "96738f0a1fbc817e3574b84c319c8484f96ce033194800999f468addf46fac08",
-      "size": 48114
+      "sha256": "942a74c6161b5de54fbe0b9b4a650b10ef40453811e40d180891fef0dc0240e8",
+      "size": 48088
     },
     "atualizador_ui.js": {
       "url": "files/atualizador_ui.js",
