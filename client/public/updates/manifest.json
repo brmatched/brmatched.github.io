@@ -1,12 +1,12 @@
 {
   "baseVersion": "4.0.0",
-  "patchVersion": "4.0.13",
-  "publishedAt": "2026-12-02T22:46:03.746Z",
+  "patchVersion": "4.0.14",
+  "publishedAt": "2026-12-02T23:07:42.612Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "Correção crítica no Multiplayer Online para Chapeuzinho Vermelho (Cesta e Que Mãos Grandes Você Tem) e Drácula (Faça a Minha Vontade): identificação segura de cartas após sincronização JSON.",
-    "Validado em bateria completa com todos os 12 heróis e todas as 7 arenas (32 cenários online + 13 testes de arenas/portas passando)."
+    "Correção crítica no Multiplayer Online: trava ações e cartas durante a resolução/animação do combate (impede perder cartas de movimento como Atravessar as Árvores ao clicar rápido após um combate).",
+    "Correção no Jogador 2 Online para esquemas de movimento próprio (pushSelf) e ocultação da carta de ataque no descarte do atacante até a revelação."
   ],
   "files": {
     "index.html": {
@@ -126,8 +126,8 @@
     },
     "engine.js": {
       "url": "files/engine.js",
-      "sha256": "073b82a38df8573183ea3ee0c8aec1ad3455283f8416865df03996ff95dfb2dc",
-      "size": 484942
+      "sha256": "7a72cfcace8bca171732405ac5fe864c03983c36192299725e055999178fe27e",
+      "size": 485419
     },
     "online_multiplayer.js": {
       "url": "files/online_multiplayer.js",
