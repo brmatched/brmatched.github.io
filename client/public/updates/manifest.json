@@ -1,12 +1,12 @@
 {
   "baseVersion": "4.0.0",
-  "patchVersion": "4.0.20",
-  "publishedAt": "2026-12-02T23:46:11.562Z",
+  "patchVersion": "4.0.21",
+  "publishedAt": "2026-12-02T23:50:19.213Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "Corrigida a carta 'Louco como um Chapeleiro' (Mad as a Hatter) da Alice: agora é exclusiva da ALICE (who: HERO), bloqueando o Coelho Raivoso de atacar ou defender com ela.",
-    "Inclui revelação rápida e sincronizada de combate online, códigos numéricos e todas as correções anteriores."
+    "Ritmo dos efeitos de combate ajustado para ~2 segundos por etapa no Online (para atacante, defensor e espectadores): agora ambos veem as cartas virarem na hora e acompanham passo a passo valores, Finta, bônus de efeitos Durante o Combate e o dano final sem correr.",
+    "Inclui também a correção da carta 'Louco como um Chapeleiro' da Alice (exclusiva da Alice)."
   ],
   "files": {
     "index.html": {
@@ -126,8 +126,8 @@
     },
     "engine.js": {
       "url": "files/engine.js",
-      "sha256": "823c77b07ed4553fcae36ab9c588a609d4f7a3eb19d210d9800dcb39d2f8d8c5",
-      "size": 488100
+      "sha256": "3838de62727f9feb3e80177c6e79dba640eb85a6c6a687e093c5d33e597dae0c",
+      "size": 489821
     },
     "online_multiplayer.js": {
       "url": "files/online_multiplayer.js",
