@@ -1,18 +1,13 @@
 {
   "baseVersion": "4.0.0",
-  "patchVersion": "4.0.0",
-  "publishedAt": "2026-12-03T01:03:52.084Z",
+  "patchVersion": "4.0.28",
+  "publishedAt": "2026-12-03T01:27:31.670Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "--version",
-    "4.0.28",
-    "--out",
-    "C:\\Users\\Dell\\.gemini\\antigravity\\scratch\\brmatched-site\\client\\public\\updates",
-    "--note",
     "Artes atualizadas: carta de habilidade da Medusa corrigida para 16 de vida e nova arte da carta Finta (Feint) da Alice.",
-    "--note",
-    "Inclui correção completa das zonas de Marmoreal e registro/placar de dano causado no Histórico."
+    "Mapa Marmoreal corrigido: casa #9 (topo central) agora tem zona branca + verde + azul (liberando ataques à distância como Medusa × Alice) e todas as 8 zonas oficiais ajustadas.",
+    "Histórico da Batalha com registro destacado de todo dano causado, filtro '💥 Danos', placar em tempo real sincronizado no Online e coluna Dano Causado no Histórico de Partidas."
   ],
   "files": {
     "index.html": {
