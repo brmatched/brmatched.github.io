@@ -1,12 +1,14 @@
 {
   "baseVersion": "4.0.0",
-  "patchVersion": "4.0.31",
-  "publishedAt": "2026-12-03T19:41:55.317Z",
+  "patchVersion": "4.0.32",
+  "publishedAt": "2026-12-03T20:15:48.348Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "Correção crítica no Online (Rodada 3): Emboscada (Robin Hood/Drácula), Pedras no Estômago (Chapeuzinho) e Vigor e Coragem (Beowulf) agora sorteiam e somam o BOOST REAL da carta descartada (em vez de +2 fixo).",
-    "Correção no Online (Rodada 3): Medusa (Garras Apertadas) agora deixa o defensor escolher qual carta descartar no próprio PC; Homem Invisível (Fuga na Névoa, No Ar Rarefeito, Preparação Secreta e Confundir) agora delegam escolhas de névoa e descarte ao PC do jogador correto."
+    "Online: evita reaplicar estado remoto em mensagens de chat ou presença sem mudança de revisão",
+    "Online: corrige timer opcional de turno (60s/90s/120s) para encerrar turno ou aceitar defesa ao zerar",
+    "Online: delega fim de turno do Pé-Grande e escolha de Confirm Suspicion (Sherlock) ao PC correto",
+    "Online: trava cliques durante transição após descarte manual de excesso de mão"
   ],
   "files": {
     "index.html": {
@@ -126,13 +128,13 @@
     },
     "engine.js": {
       "url": "files/engine.js",
-      "sha256": "560ae6cfcb44472a6b5f3675088ca1cd72783ba6451af2d5da33db4a4f6295b0",
-      "size": 535904
+      "sha256": "aa05b6f9c6a029320ccbb31b27c0b538a2a7732b002fd17935e9e7dfffcb4a1c",
+      "size": 540791
     },
     "online_multiplayer.js": {
       "url": "files/online_multiplayer.js",
-      "sha256": "1867dfe0d394dcd0614185ab4ad007c344c4f0b9e608b67d1ee0668b0a532f82",
-      "size": 50369
+      "sha256": "0e76a72dd0d465bcb961acff548718b0860e2f6eb7939ed7590975dec52c7b62",
+      "size": 50797
     },
     "atualizador_ui.js": {
       "url": "files/atualizador_ui.js",
