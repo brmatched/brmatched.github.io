@@ -1,18 +1,18 @@
 {
   "baseVersion": "4.0.0",
-  "patchVersion": "4.0.22",
-  "publishedAt": "2026-12-02T23:54:16.469Z",
+  "patchVersion": "4.0.23",
+  "publishedAt": "2026-12-03T00:10:29.833Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "Correção crítica no Multiplayer Online: 'Reagrupar' (Regroup) e demais cartas que compram cartas na defesa agora compram normalmente (+1 perdendo / +2 vencendo), corrigindo bloqueio da auditoria de cartas sobre baralhos ocultos do adversário.",
-    "Inclui o ritmo de ~2s por etapa na revelação de combate online e correção de 'Louco como um Chapeleiro' da Alice."
+    "Adicionada aba retrátil com seta (📜 ◀ / ▶) sempre visível na borda direita da arena para ocultar e desocultar o Histórico da Batalha com 1 clique (sem sumir com a seta ao recolher).",
+    "Inclui todas as correções de Reagrupar/compras online, ritmo de ~2s dos efeitos e cartas da Alice."
   ],
   "files": {
     "index.html": {
       "url": "files/index.html",
-      "sha256": "b1676af277e4876b77610537d284ec8ba8164615436d27495ed79d434865b9c9",
-      "size": 84437
+      "sha256": "74a405c5372ab051777923439564108838462358591b043a1cf02b484cdf68bc",
+      "size": 84574
     },
     "style.css": {
       "url": "files/style.css",
@@ -81,8 +81,8 @@
     },
     "brm_ui_theme_v4.css": {
       "url": "files/brm_ui_theme_v4.css",
-      "sha256": "b00f1ede7ad66a0465118965f5768c7643724f9dd556998e3f820a585809ccdf",
-      "size": 73447
+      "sha256": "4714ced7aa77739bdb24adedb259c4dbf7d6d9de19c9a075dab93a27949b2c9d",
+      "size": 74742
     },
     "dados.js": {
       "url": "files/dados.js",
@@ -126,8 +126,8 @@
     },
     "engine.js": {
       "url": "files/engine.js",
-      "sha256": "b34ea90a605f234a54ad7ceed6242c86a09625c939f30c41abc6a7a35356c2c8",
-      "size": 490132
+      "sha256": "901958c0454635771cc4e321b0ec51d21a2627fb9c277b773723496d1c055651",
+      "size": 490250
     },
     "online_multiplayer.js": {
       "url": "files/online_multiplayer.js",
