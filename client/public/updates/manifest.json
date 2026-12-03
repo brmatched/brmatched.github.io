@@ -1,12 +1,12 @@
 {
   "baseVersion": "4.0.0",
-  "patchVersion": "4.0.24",
-  "publishedAt": "2026-12-03T00:15:30.211Z",
+  "patchVersion": "4.0.25",
+  "publishedAt": "2026-12-03T00:21:36.051Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "Acessório de tamanho da Alice (Pequena/Grande) reposicionado entre a carta de habilidade e o mapa (tanto para Jogador 1 quanto para Jogador 2), sem cobrir a arte da carta.",
-    "Inclui aba retrátil com seta (📜 ◀/▶) para ocultar/desocultar o Histórico, correção do Reagrupar online e ritmo de ~2s nos efeitos."
+    "Correção crítica no Multiplayer Online: agora funciona 100% clicar em uma carta da mão para REFORÇAR ataques durante o combate (ex.: Segundo Golpe da Medusa, Sacrifício Nobre do Rei Arthur e A Antiga Herança do Beowulf).",
+    "Inclui acessório da Alice entre a carta e o mapa, aba de seta do Histórico, correção do Reagrupar e ritmo de ~2s."
   ],
   "files": {
     "index.html": {
@@ -126,8 +126,8 @@
     },
     "engine.js": {
       "url": "files/engine.js",
-      "sha256": "901958c0454635771cc4e321b0ec51d21a2627fb9c277b773723496d1c055651",
-      "size": 490250
+      "sha256": "87fb725891e181577b8bf8d6d16761ec25bc15360df8babb82b6f33497408ee3",
+      "size": 490278
     },
     "online_multiplayer.js": {
       "url": "files/online_multiplayer.js",
