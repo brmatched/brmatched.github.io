@@ -1,18 +1,18 @@
 {
   "baseVersion": "4.0.0",
   "patchVersion": "4.0.0",
-  "publishedAt": "2026-12-03T00:36:14.186Z",
+  "publishedAt": "2026-12-03T00:45:44.943Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
     "--version",
-    "4.0.26",
+    "4.0.27",
     "--out",
     "C:\\Users\\Dell\\.gemini\\antigravity\\scratch\\brmatched-site\\client\\public\\updates",
     "--note",
-    "Histórico da Batalha agora registra de forma destacada TODO dano causado (combate, efeitos, habilidades, bônus e exaustão) com PV antes → depois, filtro dedicado '💥 Danos' e placar em tempo real sincronizado no Online.",
+    "Correção do mapa Marmoreal: a casa #9 (topo central) agora tem corretamente a zona branca + verde + azul (permitindo ataques à distância como Medusa × Alice pela zona branca), além da correção completa das 8 zonas oficiais do tabuleiro.",
     "--note",
-    "Histórico de Partidas no menu principal agora exibe também a coluna Dano Causado 💥 e identifica partidas Online 1v1."
+    "Inclui o registro e placar de dano causado no Histórico da Batalha e no Histórico de Partidas."
   ],
   "files": {
     "index.html": {
@@ -92,8 +92,8 @@
     },
     "dados.js": {
       "url": "files/dados.js",
-      "sha256": "1808e131c4be49932d469399d02b5aca087b03350806e440f856b792a2fbf9d8",
-      "size": 89055
+      "sha256": "627070e7c682107be3f651baa5b1ca79a1fce094fed3739a5a2c5a2fa1e02009",
+      "size": 89081
     },
     "assets_v98_4_5.js": {
       "url": "files/assets_v98_4_5.js",
@@ -132,8 +132,8 @@
     },
     "engine.js": {
       "url": "files/engine.js",
-      "sha256": "eff5e19264da25a45f6e831b5c85c1520d2655c4dfc5c04b7c92784b6f6b8b50",
-      "size": 496522
+      "sha256": "7371327434fb35cc91e0bfcb2bc7c1320eee97d9a40c43185731c31a505764e1",
+      "size": 496541
     },
     "online_multiplayer.js": {
       "url": "files/online_multiplayer.js",
