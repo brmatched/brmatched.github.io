@@ -1,12 +1,12 @@
 {
   "baseVersion": "4.0.0",
-  "patchVersion": "4.0.30",
-  "publishedAt": "2026-12-03T19:02:26.468Z",
+  "patchVersion": "4.0.31",
+  "publishedAt": "2026-12-03T19:41:55.317Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "Correção crítica no Online (Rodada 2): escolhas reais do defensor agora abrem no PC do próprio defensor — Drácula (A Meu Comando), Sherlock (Estratégia Dedutiva e Métodos de Estudo), Beowulf (O Igual de Grendel), Robin Hood (Defensores de Sherwood) e Homem Invisível (Espreitando).",
-    "Inclui todas as correções da v4.0.29 (habilidades de início de turno no PC do jogador, Desengajar do Pé Grande, Roubo dos Ricos, Que Mãos Grandes, Manxome Foe e Anotações Codificadas)."
+    "Correção crítica no Online (Rodada 3): Emboscada (Robin Hood/Drácula), Pedras no Estômago (Chapeuzinho) e Vigor e Coragem (Beowulf) agora sorteiam e somam o BOOST REAL da carta descartada (em vez de +2 fixo).",
+    "Correção no Online (Rodada 3): Medusa (Garras Apertadas) agora deixa o defensor escolher qual carta descartar no próprio PC; Homem Invisível (Fuga na Névoa, No Ar Rarefeito, Preparação Secreta e Confundir) agora delegam escolhas de névoa e descarte ao PC do jogador correto."
   ],
   "files": {
     "index.html": {
@@ -126,8 +126,8 @@
     },
     "engine.js": {
       "url": "files/engine.js",
-      "sha256": "e89bbd5dbb34171acbc196120b9c3f934f2401e106371cf27f53a60bc6f4e43c",
-      "size": 521430
+      "sha256": "560ae6cfcb44472a6b5f3675088ca1cd72783ba6451af2d5da33db4a4f6295b0",
+      "size": 535904
     },
     "online_multiplayer.js": {
       "url": "files/online_multiplayer.js",
