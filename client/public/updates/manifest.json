@@ -1,18 +1,18 @@
 {
   "baseVersion": "4.0.0",
   "patchVersion": "4.0.0",
-  "publishedAt": "2026-12-03T00:45:44.943Z",
+  "publishedAt": "2026-12-03T01:03:52.084Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
     "--version",
-    "4.0.27",
+    "4.0.28",
     "--out",
     "C:\\Users\\Dell\\.gemini\\antigravity\\scratch\\brmatched-site\\client\\public\\updates",
     "--note",
-    "Correção do mapa Marmoreal: a casa #9 (topo central) agora tem corretamente a zona branca + verde + azul (permitindo ataques à distância como Medusa × Alice pela zona branca), além da correção completa das 8 zonas oficiais do tabuleiro.",
+    "Artes atualizadas: carta de habilidade da Medusa corrigida para 16 de vida e nova arte da carta Finta (Feint) da Alice.",
     "--note",
-    "Inclui o registro e placar de dano causado no Histórico da Batalha e no Histórico de Partidas."
+    "Inclui correção completa das zonas de Marmoreal e registro/placar de dano causado no Histórico."
   ],
   "files": {
     "index.html": {
@@ -210,6 +210,11 @@
       "sha256": "5fdcb618e9e60706782cbb4e74e5322bca76e1d19692467cd3c32dba067d68f0",
       "size": 3023
     },
+    "LAYOUT/HABILIDADES/medusa_habilidade.png": {
+      "url": "files/LAYOUT/HABILIDADES/medusa_habilidade.png",
+      "sha256": "fa63a26b69cd64fdf9cec99757d56a4d6cb5374f44b2de5db63e238b4b805b00",
+      "size": 2981142
+    },
     "BARALHOS/alice/claws that catch.png": {
       "url": "files/BARALHOS/alice/claws%20that%20catch.png",
       "sha256": "87c572314c52ccab7c09f527768513833cf4e1ee2648f80a06b96d0054242f26",
@@ -227,8 +232,8 @@
     },
     "BARALHOS/alice/feint.png": {
       "url": "files/BARALHOS/alice/feint.png",
-      "sha256": "f8284257b5c24b5672b1ae162739f442e573f2ed3a4c5f18b917b1bacb26cb62",
-      "size": 2390933
+      "sha256": "0ea82e40da313e29e9ee980e923e2d7ebacf45261fe5995f99de29ea59afd472",
+      "size": 2384968
     },
     "BARALHOS/alice/im late im late.png": {
       "url": "files/BARALHOS/alice/im%20late%20im%20late.png",
