@@ -1,18 +1,24 @@
 {
   "baseVersion": "4.0.0",
-  "patchVersion": "4.0.25",
-  "publishedAt": "2026-12-03T00:21:36.051Z",
+  "patchVersion": "4.0.0",
+  "publishedAt": "2026-12-03T00:36:14.186Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "Correção crítica no Multiplayer Online: agora funciona 100% clicar em uma carta da mão para REFORÇAR ataques durante o combate (ex.: Segundo Golpe da Medusa, Sacrifício Nobre do Rei Arthur e A Antiga Herança do Beowulf).",
-    "Inclui acessório da Alice entre a carta e o mapa, aba de seta do Histórico, correção do Reagrupar e ritmo de ~2s."
+    "--version",
+    "4.0.26",
+    "--out",
+    "C:\\Users\\Dell\\.gemini\\antigravity\\scratch\\brmatched-site\\client\\public\\updates",
+    "--note",
+    "Histórico da Batalha agora registra de forma destacada TODO dano causado (combate, efeitos, habilidades, bônus e exaustão) com PV antes → depois, filtro dedicado '💥 Danos' e placar em tempo real sincronizado no Online.",
+    "--note",
+    "Histórico de Partidas no menu principal agora exibe também a coluna Dano Causado 💥 e identifica partidas Online 1v1."
   ],
   "files": {
     "index.html": {
       "url": "files/index.html",
-      "sha256": "74a405c5372ab051777923439564108838462358591b043a1cf02b484cdf68bc",
-      "size": 84574
+      "sha256": "570ae656e3cf4c30e530a2dddb52a36f46b965b179e70f7b9bd281725b331628",
+      "size": 84969
     },
     "style.css": {
       "url": "files/style.css",
@@ -81,8 +87,8 @@
     },
     "brm_ui_theme_v4.css": {
       "url": "files/brm_ui_theme_v4.css",
-      "sha256": "070c67f753938c01082138b90b4a6e59e0c9991e68db806dc37d87834414b044",
-      "size": 77011
+      "sha256": "c4e53b432bae31d471405fe29311923709ef54f795aab305aeafe693736e5baf",
+      "size": 78308
     },
     "dados.js": {
       "url": "files/dados.js",
@@ -126,8 +132,8 @@
     },
     "engine.js": {
       "url": "files/engine.js",
-      "sha256": "87fb725891e181577b8bf8d6d16761ec25bc15360df8babb82b6f33497408ee3",
-      "size": 490278
+      "sha256": "eff5e19264da25a45f6e831b5c85c1520d2655c4dfc5c04b7c92784b6f6b8b50",
+      "size": 496522
     },
     "online_multiplayer.js": {
       "url": "files/online_multiplayer.js",
