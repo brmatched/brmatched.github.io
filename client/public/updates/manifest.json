@@ -1,14 +1,14 @@
 {
   "baseVersion": "4.0.0",
-  "patchVersion": "4.0.32",
-  "publishedAt": "2026-12-03T20:15:48.348Z",
+  "patchVersion": "4.0.33",
+  "publishedAt": "2026-12-03T20:48:08.847Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "Online: evita reaplicar estado remoto em mensagens de chat ou presença sem mudança de revisão",
-    "Online: corrige timer opcional de turno (60s/90s/120s) para encerrar turno ou aceitar defesa ao zerar",
-    "Online: delega fim de turno do Pé-Grande e escolha de Confirm Suspicion (Sherlock) ao PC correto",
-    "Online: trava cliques durante transição após descarte manual de excesso de mão"
+    "Online: O Rei da Guerra (Beowulf) na defesa agora resolve pós-revelação e preserva Fúria contra Finta",
+    "Online: sincronização imediata de Game Over/Exaustão/Desistência e preservação do descarte em Emboscada e Pedras no Estômago",
+    "Online: delegação de Passo Silencioso, correção de Comando das Tempestades, passiva do Robin Hood/Escaramuça e setup da Alice (J2)",
+    "Online: correção de revanche, trava de espectador/portas de Heorot, timeout em manobra e race conditions de sincronização"
   ],
   "files": {
     "index.html": {
@@ -128,13 +128,13 @@
     },
     "engine.js": {
       "url": "files/engine.js",
-      "sha256": "aa05b6f9c6a029320ccbb31b27c0b538a2a7732b002fd17935e9e7dfffcb4a1c",
-      "size": 540791
+      "sha256": "b69be036366d63aa1fa193fa521d738f2b37738e30bf44e31d926f25ce1e7d1b",
+      "size": 548011
     },
     "online_multiplayer.js": {
       "url": "files/online_multiplayer.js",
-      "sha256": "0e76a72dd0d465bcb961acff548718b0860e2f6eb7939ed7590975dec52c7b62",
-      "size": 50797
+      "sha256": "366b1f0ec205abb9279f528c19c26bca2a948c24c07fd7ff0c4a4a1f315b3202",
+      "size": 52484
     },
     "atualizador_ui.js": {
       "url": "files/atualizador_ui.js",
