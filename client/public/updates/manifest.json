@@ -1,13 +1,12 @@
 {
   "baseVersion": "4.0.0",
-  "patchVersion": "4.0.28",
-  "publishedAt": "2026-12-03T01:27:31.670Z",
+  "patchVersion": "4.0.29",
+  "publishedAt": "2026-12-03T18:07:48.337Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "Artes atualizadas: carta de habilidade da Medusa corrigida para 16 de vida e nova arte da carta Finta (Feint) da Alice.",
-    "Mapa Marmoreal corrigido: casa #9 (topo central) agora tem zona branca + verde + azul (liberando ataques à distância como Medusa × Alice) e todas as 8 zonas oficiais ajustadas.",
-    "Histórico da Batalha com registro destacado de todo dano causado, filtro '💥 Danos', placar em tempo real sincronizado no Online e coluna Dano Causado no Histórico de Partidas."
+    "Correção crítica no Online: habilidades de início de turno (Medusa, Drácula, Dr. Jekyll/Sr. Hyde e Homem Invisível reaparecendo) agora abrem no PC do jogador dono do turno em vez de serem decididas pela IA do adversário.",
+    "Correção crítica no Online: Pé Grande defendendo com Desengajar (e Fúria Alada) não trava mais a partida; Robin Hood Roubo dos Ricos, Chapeuzinho Que Mãos Grandes Você Tem, Alice Inimigo Terrível (Manxome Foe) e Homem Invisível Anotações Codificadas agora funcionam 100% na defesa/esquema online sem Carta Oculta e sem cartas sumindo."
   ],
   "files": {
     "index.html": {
@@ -127,13 +126,13 @@
     },
     "engine.js": {
       "url": "files/engine.js",
-      "sha256": "7371327434fb35cc91e0bfcb2bc7c1320eee97d9a40c43185731c31a505764e1",
-      "size": 496541
+      "sha256": "700f68774ca82f40b2b9f8c533a295badab3e131b77ed0947ce1f5a63e1b1252",
+      "size": 509251
     },
     "online_multiplayer.js": {
       "url": "files/online_multiplayer.js",
-      "sha256": "1ba102e5f172fe18f3fb11f9de81661e2517bc844bce089de1942dc51b58fa40",
-      "size": 50041
+      "sha256": "1867dfe0d394dcd0614185ab4ad007c344c4f0b9e608b67d1ee0668b0a532f82",
+      "size": 50369
     },
     "atualizador_ui.js": {
       "url": "files/atualizador_ui.js",
