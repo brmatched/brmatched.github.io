@@ -1,14 +1,13 @@
 {
   "baseVersion": "4.0.0",
-  "patchVersion": "4.0.33",
-  "publishedAt": "2026-12-03T20:48:08.847Z",
+  "patchVersion": "4.0.34",
+  "publishedAt": "2026-12-03T22:53:45.141Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "Online: O Rei da Guerra (Beowulf) na defesa agora resolve pós-revelação e preserva Fúria contra Finta",
-    "Online: sincronização imediata de Game Over/Exaustão/Desistência e preservação do descarte em Emboscada e Pedras no Estômago",
-    "Online: delegação de Passo Silencioso, correção de Comando das Tempestades, passiva do Robin Hood/Escaramuça e setup da Alice (J2)",
-    "Online: correção de revanche, trava de espectador/portas de Heorot, timeout em manobra e race conditions de sincronização"
+    "Online: garante execução única de combate (pendingCombatResolveToken) eliminando perda/duplicação de cartas em Manxome Foe, Emboscada e Education Never Ends",
+    "Online: mantém controle do defensor ativo enquanto modais de combate estão abertos e protege pré-revelação de Sacrifício Nobre e Segundo Disparo",
+    "Salvamento: preserva portas fechadas de Heorot e ações extras (até 6), e impede que fim de partida online apague save offline"
   ],
   "files": {
     "index.html": {
@@ -128,8 +127,8 @@
     },
     "engine.js": {
       "url": "files/engine.js",
-      "sha256": "b69be036366d63aa1fa193fa521d738f2b37738e30bf44e31d926f25ce1e7d1b",
-      "size": 548011
+      "sha256": "6299dd9e1837b044322251328034fbb0a971a9fb14906fa0106d8f2c7aab19d2",
+      "size": 550135
     },
     "online_multiplayer.js": {
       "url": "files/online_multiplayer.js",
@@ -158,8 +157,8 @@
     },
     "partidas.js": {
       "url": "files/partidas.js",
-      "sha256": "168833a00cbe530b9a9c5d6ce843f96c3a57cd9afc7e7af5a9eef902a7e09d03",
-      "size": 12869
+      "sha256": "6d21b464942a5ea0f18a99f36d45e3a901a988547f8273fb35e5a84584b9d57d",
+      "size": 13295
     },
     "desfecho.js": {
       "url": "files/desfecho.js",
