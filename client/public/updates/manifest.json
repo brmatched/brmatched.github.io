@@ -1,12 +1,12 @@
 {
   "baseVersion": "4.0.0",
-  "patchVersion": "4.0.29",
-  "publishedAt": "2026-12-03T18:07:48.337Z",
+  "patchVersion": "4.0.30",
+  "publishedAt": "2026-12-03T19:02:26.468Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "Correção crítica no Online: habilidades de início de turno (Medusa, Drácula, Dr. Jekyll/Sr. Hyde e Homem Invisível reaparecendo) agora abrem no PC do jogador dono do turno em vez de serem decididas pela IA do adversário.",
-    "Correção crítica no Online: Pé Grande defendendo com Desengajar (e Fúria Alada) não trava mais a partida; Robin Hood Roubo dos Ricos, Chapeuzinho Que Mãos Grandes Você Tem, Alice Inimigo Terrível (Manxome Foe) e Homem Invisível Anotações Codificadas agora funcionam 100% na defesa/esquema online sem Carta Oculta e sem cartas sumindo."
+    "Correção crítica no Online (Rodada 2): escolhas reais do defensor agora abrem no PC do próprio defensor — Drácula (A Meu Comando), Sherlock (Estratégia Dedutiva e Métodos de Estudo), Beowulf (O Igual de Grendel), Robin Hood (Defensores de Sherwood) e Homem Invisível (Espreitando).",
+    "Inclui todas as correções da v4.0.29 (habilidades de início de turno no PC do jogador, Desengajar do Pé Grande, Roubo dos Ricos, Que Mãos Grandes, Manxome Foe e Anotações Codificadas)."
   ],
   "files": {
     "index.html": {
@@ -126,8 +126,8 @@
     },
     "engine.js": {
       "url": "files/engine.js",
-      "sha256": "700f68774ca82f40b2b9f8c533a295badab3e131b77ed0947ce1f5a63e1b1252",
-      "size": 509251
+      "sha256": "e89bbd5dbb34171acbc196120b9c3f934f2401e106371cf27f53a60bc6f4e43c",
+      "size": 521430
     },
     "online_multiplayer.js": {
       "url": "files/online_multiplayer.js",
