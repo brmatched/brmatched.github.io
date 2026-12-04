@@ -1,17 +1,17 @@
 {
   "baseVersion": "4.0.0",
-  "patchVersion": "4.0.39",
-  "publishedAt": "2026-12-04T02:25:52.052Z",
+  "patchVersion": "4.0.40",
+  "publishedAt": "2026-12-04T02:53:44.090Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "Ajuste no modal de Mulligan: pergunta direta ao jogador se deseja fazer Mulligan ou iniciar a partida com essas cartas iniciais."
+    "Polimento visual do modal de Mulligan: cabeçalho com badge, caixa de informação padronizada Beta 4.0, cartas limpas sem tarja sobre a arte e botões verde/dourado alinhados lado a lado."
   ],
   "files": {
     "index.html": {
       "url": "files/index.html",
-      "sha256": "d3624fa45c9bb0b3830a71d4cad938ad6445b15b9557cdaf1f3d9d1c74a1758c",
-      "size": 85998
+      "sha256": "cc9874228ff005657c8a015e4ddfd9bcdc71d0c9e30283d07e217a7cdc0ed805",
+      "size": 86184
     },
     "style.css": {
       "url": "files/style.css",
@@ -80,8 +80,8 @@
     },
     "brm_ui_theme_v4.css": {
       "url": "files/brm_ui_theme_v4.css",
-      "sha256": "c92848a59611a391de665eb441c3b6d41e49ea54626165aca085a786d6b9caf2",
-      "size": 80286
+      "sha256": "06ce4c0cfbf203b73b054d878e8d853182a8221f2f4209729b5fc301e7dc19ff",
+      "size": 83031
     },
     "dados.js": {
       "url": "files/dados.js",
@@ -125,8 +125,8 @@
     },
     "engine.js": {
       "url": "files/engine.js",
-      "sha256": "cb2324d09fe6ba18b430b6293ba57c11181c9e9f6314619bfd028d7b04a815d3",
-      "size": 566091
+      "sha256": "e795011b6b40fa3704a662d6acbc964eb5cd075daa0ea06ccdccdd1ad9a0b6e9",
+      "size": 566109
     },
     "online_multiplayer.js": {
       "url": "files/online_multiplayer.js",
