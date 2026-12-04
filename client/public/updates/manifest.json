@@ -1,11 +1,11 @@
 {
   "baseVersion": "4.0.0",
-  "patchVersion": "4.0.36",
-  "publishedAt": "2026-12-04T00:58:21.180Z",
+  "patchVersion": "4.0.37",
+  "publishedAt": "2026-12-04T02:13:43.545Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "Melhorias de estabilidade do Multiplayer Online (Rodadas 19-22): relógio de turno sincronizado com horário do servidor (imune a relógio adiantado/atrasado no PC), reaplicação automática de estados recebidos durante animações/modais, proteção contra regressão de revisão em polling lento, timeout automático em todos os estados e modais e hash de sincronia expandido."
+    "Novidade: sorteio aleatório 50/50 no início de cada partida (Solo, 1v1 Local e Online) para definir quem começa a preparação e o Turno 1, com aviso na tela, registro no histórico e suporte em salvamentos."
   ],
   "files": {
     "index.html": {
@@ -125,8 +125,8 @@
     },
     "engine.js": {
       "url": "files/engine.js",
-      "sha256": "4639c07c7b74728421a7d5f3c8c23d07aa5ba2ecf09e5b9ef76870998d9be970",
-      "size": 556156
+      "sha256": "66149d104566e8324caff6c1573e7d4fbfe45ff9137d7b9d2b7d62546bed045b",
+      "size": 559181
     },
     "online_multiplayer.js": {
       "url": "files/online_multiplayer.js",
@@ -155,8 +155,8 @@
     },
     "partidas.js": {
       "url": "files/partidas.js",
-      "sha256": "6d21b464942a5ea0f18a99f36d45e3a901a988547f8273fb35e5a84584b9d57d",
-      "size": 13295
+      "sha256": "1f66c7a3fa2e20a915349d7ccf76934e4de89851bd221c7be1ec815ac9ceefc0",
+      "size": 13493
     },
     "desfecho.js": {
       "url": "files/desfecho.js",
