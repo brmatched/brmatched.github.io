@@ -1,11 +1,11 @@
 {
   "baseVersion": "4.0.0",
-  "patchVersion": "4.0.35",
-  "publishedAt": "2026-12-04T00:33:03.434Z",
+  "patchVersion": "4.0.36",
+  "publishedAt": "2026-12-04T00:58:21.180Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "Correções finais de estabilidade Online, regras e segurança (Rodadas 14-18): fim de soft-lock em ações zeradas, proteção de Game Over/modais contra sync atrasado, correção da defesa Que Orelhas Grandes Você Tem da Chapeuzinho Vermelho e blindagem contra HTML no chat/lobby."
+    "Melhorias de estabilidade do Multiplayer Online (Rodadas 19-22): relógio de turno sincronizado com horário do servidor (imune a relógio adiantado/atrasado no PC), reaplicação automática de estados recebidos durante animações/modais, proteção contra regressão de revisão em polling lento, timeout automático em todos os estados e modais e hash de sincronia expandido."
   ],
   "files": {
     "index.html": {
@@ -125,13 +125,13 @@
     },
     "engine.js": {
       "url": "files/engine.js",
-      "sha256": "4886582a7a1b8c6faf1c967573bd6d12134431a10e8c7f076d8d0edcdc7abdd8",
-      "size": 551058
+      "sha256": "4639c07c7b74728421a7d5f3c8c23d07aa5ba2ecf09e5b9ef76870998d9be970",
+      "size": 556156
     },
     "online_multiplayer.js": {
       "url": "files/online_multiplayer.js",
-      "sha256": "e0a892ff95fd2c47be8390807199e0c0ea31020a8bbc08f9d5b1b60b42ac33ed",
-      "size": 53179
+      "sha256": "9133f5d003e1d883ea26f57c286c69881281dbe3db4336ddb66472e9f232cbd3",
+      "size": 55020
     },
     "atualizador_ui.js": {
       "url": "files/atualizador_ui.js",
