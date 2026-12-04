@@ -1,13 +1,11 @@
 {
   "baseVersion": "4.0.0",
-  "patchVersion": "4.0.34",
-  "publishedAt": "2026-12-03T22:53:45.141Z",
+  "patchVersion": "4.0.35",
+  "publishedAt": "2026-12-04T00:33:03.434Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "Online: garante execução única de combate (pendingCombatResolveToken) eliminando perda/duplicação de cartas em Manxome Foe, Emboscada e Education Never Ends",
-    "Online: mantém controle do defensor ativo enquanto modais de combate estão abertos e protege pré-revelação de Sacrifício Nobre e Segundo Disparo",
-    "Salvamento: preserva portas fechadas de Heorot e ações extras (até 6), e impede que fim de partida online apague save offline"
+    "Correções finais de estabilidade Online, regras e segurança (Rodadas 14-18): fim de soft-lock em ações zeradas, proteção de Game Over/modais contra sync atrasado, correção da defesa Que Orelhas Grandes Você Tem da Chapeuzinho Vermelho e blindagem contra HTML no chat/lobby."
   ],
   "files": {
     "index.html": {
@@ -127,13 +125,13 @@
     },
     "engine.js": {
       "url": "files/engine.js",
-      "sha256": "6299dd9e1837b044322251328034fbb0a971a9fb14906fa0106d8f2c7aab19d2",
-      "size": 550135
+      "sha256": "4886582a7a1b8c6faf1c967573bd6d12134431a10e8c7f076d8d0edcdc7abdd8",
+      "size": 551058
     },
     "online_multiplayer.js": {
       "url": "files/online_multiplayer.js",
-      "sha256": "366b1f0ec205abb9279f528c19c26bca2a948c24c07fd7ff0c4a4a1f315b3202",
-      "size": 52484
+      "sha256": "e0a892ff95fd2c47be8390807199e0c0ea31020a8bbc08f9d5b1b60b42ac33ed",
+      "size": 53179
     },
     "atualizador_ui.js": {
       "url": "files/atualizador_ui.js",
