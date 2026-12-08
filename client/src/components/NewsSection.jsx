@@ -199,25 +199,29 @@ export default function NewsSection({ posts = [], onOpenPost }) {
                   {
                     name: 'AQUILES & PÁTROCLO',
                     subtitle: '18/6 PV • Fúria (+2 ATK) • Beta 5.0',
-                    image: assetUrl('/images/news/beta5/aquiles-habilidade.jpg'),
+                    image: assetUrl('/images/fighter-aquiles.jpg?v=501'),
+                    pos: '54% 24%',
                     color: '#f5c542',
                   },
                   {
                     name: 'BLOODY MARY',
                     subtitle: '16 PV • 3 Cartas = +1 Ação • Beta 5.0',
-                    image: assetUrl('/images/news/beta5/bloodymary-habilidade.jpg'),
+                    image: assetUrl('/images/fighter-bloodymary.jpg?v=501'),
+                    pos: '47% 20%',
                     color: '#ef4444',
                   },
                   {
                     name: 'SUN WUKONG',
                     subtitle: '17 PV • 3 Clones & Formas • Beta 5.0',
-                    image: assetUrl('/images/news/beta5/sunwukong-habilidade.jpg'),
+                    image: assetUrl('/images/fighter-sunwukong.jpg?v=501'),
+                    pos: '58% 22%',
                     color: '#fb923c',
                   },
                   {
                     name: 'YENNENGA',
                     subtitle: '15 PV • 2 Arqueiras (Escudo) • Beta 5.0',
-                    image: assetUrl('/images/news/beta5/yennenga-habilidade.jpg'),
+                    image: assetUrl('/images/fighter-yennenga.jpg?v=501'),
+                    pos: '36% 22%',
                     color: '#22c55e',
                   },
                 ].map((item) => (
@@ -239,11 +243,11 @@ export default function NewsSection({ posts = [], onOpenPost }) {
                       flexDirection: 'column',
                     }}
                   >
-                    <div style={{ position: 'relative', aspectRatio: '3 / 4', overflow: 'hidden', width: '100%' }}>
+                    <div style={{ position: 'relative', aspectRatio: '4 / 3', overflow: 'hidden', width: '100%' }}>
                       <img
                         src={item.image}
-                        alt={`Prévia do Beta 5.0: ${item.name}`}
-                        style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center top', display: 'block' }}
+                        alt={`Arte oficial do Beta 5.0: ${item.name}`}
+                        style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: item.pos || 'center top', display: 'block' }}
                       />
                       <span
                         style={{
