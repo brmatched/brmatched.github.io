@@ -1,6 +1,6 @@
 ﻿import { assetUrl } from '../utils/assets';
 
-// Baralhos oficiais do BRMatched (Beta 4.0 — 12 Heróis) com rótulos em PT-BR
+// Baralhos oficiais do BRMatched (Beta 5.0 — 16 Heróis) com rótulos em PT-BR
 const RAW_HERO_DECKS = {
   arthur: [
     { label: 'Auxílio ao Escolhido', id: 'arthur-aid-the-chosen-one', image: '/images/decks/arthur/aid-the-chosen-one.jpg' },
@@ -182,6 +182,63 @@ const RAW_HERO_DECKS = {
     { label: 'Um Conto Sombrio', id: 'littlered-grimm-tale', image: '/images/decks/littlered/a-grimm-tale.png' },
     { label: 'Para a Floresta', id: 'littlered-into-woods', image: '/images/decks/littlered/into-the-woods.png' },
     { label: 'Nunca Saia do Caminho', id: 'littlered-never-leave-path', image: '/images/decks/littlered/never-leave-the-path.png' },
+  ],
+  aquiles: [
+    { label: 'Sob o Elmo de Aquiles', id: 'aquiles-under-achilles-helm', image: '/images/decks/aquiles/under-achilles-helm.jpg' },
+    { label: 'Teste de Fraqueza', id: 'aquiles-test-for-weakness', image: '/images/decks/aquiles/test-for-weakness.jpg' },
+    { label: 'O Dia da Sua Perdição', id: 'aquiles-the-day-of-your-doom', image: '/images/decks/aquiles/the-day-of-your-doom.jpg' },
+    { label: 'Frenesi de Batalha', id: 'aquiles-battle-frenzy', image: '/images/decks/aquiles/battle-frenzy.jpg' },
+    { label: 'Calcanhar de Aquiles', id: 'aquiles-achilles-heel', image: '/images/decks/aquiles/achilles-heel.jpg' },
+    { label: 'Irmãos de Armas', id: 'aquiles-brothers-in-arms', image: '/images/decks/aquiles/brothers-in-arms.jpg' },
+    { label: 'Abençoado por Hermes', id: 'aquiles-blessed-by-hermes', image: '/images/decks/aquiles/blessed-by-hermes.jpg' },
+    { label: 'Calejado pela Batalha', id: 'aquiles-battle-hardened', image: '/images/decks/aquiles/battle-hardened.jpg' },
+    { label: 'Arremesso de Lança', id: 'aquiles-spear-throw', image: '/images/decks/aquiles/spear-throw.jpg' },
+    { label: 'Luta Astuta', id: 'aquiles-wily-fighting', image: '/images/decks/aquiles/wily-fighting.jpg' },
+    { label: 'Escaramuça', id: 'aquiles-skirmish', image: '/images/decks/aquiles/skirmish.jpg' },
+    { label: 'Finta', id: 'aquiles-feint', image: '/images/decks/aquiles/feint.jpg' },
+  ],
+  bloodymary: [
+    { label: 'Réquiem Sangrento', id: 'bloodymary-bloody-requiem', image: '/images/decks/bloodymary/bloody-requiem.jpg' },
+    { label: 'Diga Três Vezes', id: 'bloodymary-speak-three-times', image: '/images/decks/bloodymary/speak-three-times.jpg' },
+    { label: 'Saindo do Espelho', id: 'bloodymary-out-of-the-mirror', image: '/images/decks/bloodymary/out-of-the-mirror.jpg' },
+    { label: 'Toque Espectral', id: 'bloodymary-ghostly-touch', image: '/images/decks/bloodymary/ghostly-touch.jpg' },
+    { label: 'Espelho Infinito', id: 'bloodymary-infinity-mirror', image: '/images/decks/bloodymary/infinity-mirror.jpg' },
+    { label: 'Imagem Espelhada', id: 'bloodymary-mirror-image', image: '/images/decks/bloodymary/mirror-image.jpg' },
+    { label: 'Vidro Quebrado', id: 'bloodymary-broken-glass', image: '/images/decks/bloodymary/broken-glass.jpg' },
+    { label: 'Susto Repentino', id: 'bloodymary-jump-scare', image: '/images/decks/bloodymary/jump-scare.jpg' },
+    { label: 'Truque da Luz', id: 'bloodymary-trick-of-the-light', image: '/images/decks/bloodymary/trick-of-the-light.jpg' },
+    { label: 'Mais Perto Do Que Parece', id: 'bloodymary-closer-than-she-appears', image: '/images/decks/bloodymary/closer-than-she-appears.jpg' },
+    { label: 'Memórias Roubadas', id: 'bloodymary-stolen-memories', image: '/images/decks/bloodymary/stolen-memories.jpg' },
+    { label: 'Esquiva', id: 'bloodymary-evade', image: '/images/decks/bloodymary/evade.jpg' },
+    { label: 'Finta', id: 'bloodymary-feint', image: '/images/decks/bloodymary/feint.jpg' },
+  ],
+  sunwukong: [
+    { label: 'Forma de Boi', id: 'sunwukong-forma-de-boi', image: '/images/decks/sunwukong/forma-de-boi.jpg' },
+    { label: 'Cota de Malha Dourada', id: 'sunwukong-cota-de-malha-dourada', image: '/images/decks/sunwukong/cota-de-malha-dourada.jpg' },
+    { label: '72 Transformações', id: 'sunwukong-72-transformacoes', image: '/images/decks/sunwukong/72-transformacoes.jpg' },
+    { label: 'Ruyi Jingu Bang', id: 'sunwukong-ruyi-jingu-bang', image: '/images/decks/sunwukong/ruyi-jingu-bang.jpg' },
+    { label: 'Forma de Fênix', id: 'sunwukong-forma-de-fenix', image: '/images/decks/sunwukong/forma-de-fenix.jpg' },
+    { label: 'Forma de Tartaruga', id: 'sunwukong-forma-de-tartaruga', image: '/images/decks/sunwukong/forma-de-tartaruga.jpg' },
+    { label: 'Golpes Infinitos', id: 'sunwukong-golpes-infinitos', image: '/images/decks/sunwukong/golpes-infinitos.jpg' },
+    { label: 'Risos Zombeteiros', id: 'sunwukong-risos-zombeteiros', image: '/images/decks/sunwukong/risos-zombeteiros.jpg' },
+    { label: 'Olhos Ardentes Que Veem', id: 'sunwukong-olhos-ardentes', image: '/images/decks/sunwukong/olhos-ardentes-que-veem.jpg' },
+    { label: 'Macaco Astuto', id: 'sunwukong-macaco-astuto', image: '/images/decks/sunwukong/macaco-astuto.jpg' },
+    { label: 'Duplicidade', id: 'sunwukong-duplicidade', image: '/images/decks/sunwukong/duplicidade.jpg' },
+    { label: 'Luta Astuta', id: 'sunwukong-luta-astuta', image: '/images/decks/sunwukong/luta-astuta.jpg' },
+  ],
+  yennenga: [
+    { label: 'Chuva de Flechas', id: 'yennenga-rain-of-arrows', image: '/images/decks/yennenga/rain-of-arrows.jpg' },
+    { label: 'Carga do Garanhão', id: 'yennenga-carga-do-garanhao', image: '/images/decks/yennenga/carga-do-garanhao.jpg' },
+    { label: 'Mestra da Caça', id: 'yennenga-master-of-the-hunt', image: '/images/decks/yennenga/master-of-the-hunt.jpg' },
+    { label: 'Voleio Surpresa', id: 'yennenga-voleio-surpresa', image: '/images/decks/yennenga/voleio-surpresa.jpg' },
+    { label: 'Escudo Protetor', id: 'yennenga-escudo-protetor', image: '/images/decks/yennenga/escudo-protetor.jpg' },
+    { label: 'Prende a Presa', id: 'yennenga-prende-a-presa', image: '/images/decks/yennenga/prende-a-presa.jpg' },
+    { label: 'Passos da Besta', id: 'yennenga-passos-da-besta', image: '/images/decks/yennenga/passos-da-besta.jpg' },
+    { label: 'Ponto Certo', id: 'yennenga-ponto-certo', image: '/images/decks/yennenga/ponto-certo.jpg' },
+    { label: 'Divida e Conquiste', id: 'yennenga-divida-e-conquiste', image: '/images/decks/yennenga/divida-e-conquiste.jpg' },
+    { label: 'Um Com a Terra', id: 'yennenga-um-com-a-terra', image: '/images/decks/yennenga/um-com-a-terra.jpg' },
+    { label: 'Impulso de Movimento', id: 'yennenga-impulso-de-movimento', image: '/images/decks/yennenga/impulso-de-movimento.jpg' },
+    { label: 'Escaramuça', id: 'yennenga-escaramuca', image: '/images/decks/yennenga/escaramuca.jpg' },
   ],
 };
 

@@ -4,6 +4,18 @@ import { assetUrl } from '../utils/assets';
 
 const ARENAS = [
   {
+    id: 'jardins_suspensos',
+    name: 'JARDINS SUSPENSOS',
+    collection: 'Beta 5.0 • Batalha das Lendas Vol. 2',
+    image: assetUrl('/images/arenas/jardins-suspensos.jpg'),
+    color: '#FBBF24',
+    zones: '8 Zonas + Terreno Elevado (+1 ATK)',
+    players: '2 Jogadores',
+    style: 'Terraços da Babilônia & Setas +1 de Ataque',
+    description:
+      'A 8ª arena oficial estreia o TERRENO ELEVADO! Sempre que um lutador atacar seguindo uma seta dourada para um espaço abaixo, ganha +1 no valor do ataque (incancelável — e vale também em Ataques Bônus!).',
+  },
+  {
     id: 'heorot',
     name: 'HEOROT',
     collection: 'Beta 4.0 • Beowulf vs Chapeuzinho',
@@ -99,7 +111,7 @@ export default function ArenasSection() {
         <div className="section-header" data-reveal="">
           <div>
             <span className="eyebrow" style={{ color: '#24d1ff' }}>
-              <Compass size={13} /> Tabuleiros Oficiais • Beta 4.0 (7 Arenas)
+              <Compass size={13} /> Tabuleiros Oficiais • Beta 5.0 (8 Arenas)
             </span>
             <h2 className="comic-title section-heading">ARENAS DE BATALHA ILUSTRADAS</h2>
           </div>
@@ -275,7 +287,7 @@ export default function ArenasSection() {
                 }}
               >
                 <Shield size={15} color="#10d876" style={{ flexShrink: 0 }} />
-                Todas as 7 arenas (incluindo Heorot com Portas Táticas, Soho e Mansão Baskerville) já vêm desbloqueadas gratuitamente no Beta 4.0!
+                Todas as 8 arenas (incluindo Jardins Suspensos com Terreno Elevado +1, Heorot com Portas Táticas e Mansão Baskerville) já vêm desbloqueadas gratuitamente no Beta 5.0!
               </div>
             </div>
           </div>

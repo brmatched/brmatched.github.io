@@ -301,6 +301,110 @@ const RAW_FIGHTERS = [
       { name: 'A PELE DO LOBO', image: '/images/decks/littlered/the-wolf-s-skin.png' },
     ],
   },
+  {
+    id: 'aquiles',
+    name: 'AQUILES',
+    subtitle: 'O Herói Invencível de Troia',
+    collection: 'Beta 5.0 • Batalha das Lendas Vol. 2',
+    image: '/images/fighter-aquiles.jpg?v=500',
+    cardPosition: 'center top',
+    dossierPosition: 'center 14%',
+    color: '#F5C542',
+    accentSoft: 'rgba(245, 197, 66, 0.22)',
+    accentGlow: 'rgba(245, 197, 66, 0.48)',
+    textColor: '#1a1002',
+    hp: 18,
+    move: 2,
+    range: 'Corpo a Corpo',
+    sidekick: 'Pátroclo (6 de Vida • Corpo a Corpo)',
+    abilityTitle: 'FÚRIA DE AQUILES (+2 ATK INCANCELÁVEL)',
+    abilityText:
+      'Quando Pátroclo é derrotado, descarte 2 cartas aleatórias. Pelo resto da partida, Aquiles ganha +2 em todos os seus ataques (incancelável!) e compra 1 carta sempre que vencer um combate!',
+    quote: '"Tocar em Pátroclo foi o seu último erro — sinta a fúria do campeão de Troia!"',
+    cards: [
+      { name: 'SOB O ELMO DE AQUILES', image: '/images/decks/aquiles/under-achilles-helm.jpg' },
+      { name: 'TESTE DE FRAQUEZA', image: '/images/decks/aquiles/test-for-weakness.jpg' },
+      { name: 'O DIA DA SUA PERDIÇÃO', image: '/images/decks/aquiles/the-day-of-your-doom.jpg' },
+    ],
+  },
+  {
+    id: 'bloodymary',
+    name: 'BLOODY MARY',
+    subtitle: 'A Aparição do Espelho Quebrado',
+    collection: 'Beta 5.0 • Batalha das Lendas Vol. 2',
+    image: '/images/fighter-bloodymary.jpg?v=500',
+    cardPosition: 'center top',
+    dossierPosition: 'center 14%',
+    color: '#EF4444',
+    accentSoft: 'rgba(239, 68, 68, 0.22)',
+    accentGlow: 'rgba(239, 68, 68, 0.5)',
+    textColor: '#ffffff',
+    hp: 16,
+    move: 3,
+    range: 'Corpo a Corpo',
+    sidekick: 'Solo (Sem Ajudante • Mov. 3)',
+    abilityTitle: 'TRÊS CARTAS, TRÊS AÇÕES',
+    abilityText:
+      'No início do seu turno, se você tiver exatamente 3 cartas na mão, ganha +1 ação (total de 3 ações!) — ativando combos devastadores na 3ª ação como Diga Três Vezes (Valor 7) e Toque Espectral (+3 PV)!',
+    quote: '"Diga o meu nome três vezes diante do espelho... se tiver coragem."',
+    cards: [
+      { name: 'RÉQUIEM SANGRENTO', image: '/images/decks/bloodymary/bloody-requiem.jpg' },
+      { name: 'DIGA TRÊS VEZES', image: '/images/decks/bloodymary/speak-three-times.jpg' },
+      { name: 'SAINDO DO ESPELHO', image: '/images/decks/bloodymary/out-of-the-mirror.jpg' },
+    ],
+  },
+  {
+    id: 'sunwukong',
+    name: 'SUN WUKONG',
+    subtitle: 'O Rei Macaco das 72 Transformações',
+    collection: 'Beta 5.0 • Batalha das Lendas Vol. 2',
+    image: '/images/fighter-sunwukong.jpg?v=500',
+    cardPosition: 'center top',
+    dossierPosition: 'center 14%',
+    color: '#FB923C',
+    accentSoft: 'rgba(251, 146, 60, 0.22)',
+    accentGlow: 'rgba(251, 146, 60, 0.48)',
+    textColor: '#1a0c02',
+    hp: 17,
+    move: 2,
+    range: 'Corpo a Corpo',
+    sidekick: '3 Clones (1 Vida cada • Invocados em Jogo)',
+    abilityTitle: 'CLONES DO REI MACACO',
+    abilityText:
+      'Começa sem Clones no tabuleiro. No início do seu turno, pode sofrer 1 de dano para invocar um Clone em um espaço adjacente. TODAS as 30 cartas do baralho podem ser jogadas por Wukong ou pelos Clones!',
+    quote: '"Um golpe para cada clone — tente adivinhar qual de nós é o verdadeiro Rei Macaco!"',
+    cards: [
+      { name: 'FORMA DE BOI', image: '/images/decks/sunwukong/forma-de-boi.jpg' },
+      { name: 'COTA DE MALHA DOURADA', image: '/images/decks/sunwukong/cota-de-malha-dourada.jpg' },
+      { name: '72 TRANSFORMAÇÕES', image: '/images/decks/sunwukong/72-transformacoes.jpg' },
+    ],
+  },
+  {
+    id: 'yennenga',
+    name: 'YENNENGA',
+    subtitle: 'A Princesa Guerreira dos Mossi',
+    collection: 'Beta 5.0 • Batalha das Lendas Vol. 2',
+    image: '/images/fighter-yennenga.jpg?v=500',
+    cardPosition: 'center top',
+    dossierPosition: 'center 14%',
+    color: '#22C55E',
+    accentSoft: 'rgba(34, 197, 94, 0.22)',
+    accentGlow: 'rgba(34, 197, 94, 0.48)',
+    textColor: '#05150e',
+    hp: 15,
+    move: 2,
+    range: 'À Distância',
+    sidekick: '2 Arqueiras (2 de Vida cada • À Distância)',
+    abilityTitle: 'ESCUDO DAS ARQUEIRAS',
+    abilityText:
+      'Sempre que Yennenga sofrer dano de qualquer fonte, você pode redirecionar parte ou todo o dano às Arqueiras na mesma zona (sem exceder a vida restante de cada uma) — além de encadear Ataques Bônus à distância!',
+    quote: '"Nenhuma flecha se perde quando minhas arqueiras dominam o terreno elevado!"',
+    cards: [
+      { name: 'CHUVA DE FLECHAS', image: '/images/decks/yennenga/rain-of-arrows.jpg' },
+      { name: 'CARGA DO GARANHÃO', image: '/images/decks/yennenga/carga-do-garanhao.jpg' },
+      { name: 'MESTRA DA CAÇA', image: '/images/decks/yennenga/master-of-the-hunt.jpg' },
+    ],
+  },
 ];
 
 export const FIGHTERS = RAW_FIGHTERS.map((f) => {
@@ -308,8 +412,13 @@ export const FIGHTERS = RAW_FIGHTERS.map((f) => {
   let editionShort = 'Lendas Vol. 1';
   let isNewBeta3 = false;
   let isNewBeta4 = false;
+  let isNewBeta5 = false;
 
-  if (f.collection.includes('Beta 4.0')) {
+  if (f.collection.includes('Beta 5.0')) {
+    editionKey = 'beta-5-0';
+    editionShort = 'Beta 5.0';
+    isNewBeta5 = true;
+  } else if (f.collection.includes('Beta 4.0')) {
     editionKey = 'beta-4-0';
     editionShort = 'Beta 4.0';
     isNewBeta4 = true;
@@ -328,6 +437,7 @@ export const FIGHTERS = RAW_FIGHTERS.map((f) => {
     editionShort,
     isNewBeta3,
     isNewBeta4,
+    isNewBeta5,
     image: assetUrl(f.image),
     cards: f.cards.map((c) => ({ ...c, image: assetUrl(c.image) })),
   };
@@ -336,10 +446,15 @@ export const FIGHTERS = RAW_FIGHTERS.map((f) => {
 export const FIGHTER_EDITIONS = [
   { id: 'all', label: 'Todos os Heróis', count: FIGHTERS.length },
   {
+    id: 'beta-5-0',
+    label: 'Lendas Vol. 2 • Beta 5.0',
+    count: FIGHTERS.filter((f) => f.editionKey === 'beta-5-0').length,
+    highlight: true,
+  },
+  {
     id: 'beta-4-0',
     label: 'Beowulf vs Chapeuzinho • Beta 4.0',
     count: FIGHTERS.filter((f) => f.editionKey === 'beta-4-0').length,
-    highlight: true,
   },
   {
     id: 'londres-meia-noite',

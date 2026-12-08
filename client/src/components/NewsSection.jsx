@@ -17,42 +17,42 @@ import { assetUrl } from '../utils/assets';
 
 const ROADMAP_UPDATES = [
   {
-    version: 'BETA 5.0 • ESSA SEMANA',
-    status: 'EM BREVE',
-    statusColor: '#a855f7',
-    statusText: '#ffffff',
-    title: 'Batalha das Lendas Vol. 2 (12 → 16 Heróis)',
-    icon: Rocket,
-    items: [
-      'CHEGANDO ESSA SEMANA: Aquiles & Pátroclo, Bloody Mary, Sun Wukong & 3 Clones e Yennenga & 2 Arqueiras — 120 novas cartas em PT-BR!',
-      'NOVA ARENA: Jardins Suspensos da Babilônia com Terreno Elevado (+1 de ataque incancelável seguindo as setas!).',
-      'Download ainda não liberado — entrando em fase final de testes para chegar ainda esta semana no Solo, 1v1 Local e Online 24h!',
-    ],
-  },
-  {
-    version: 'BETA 4.0 • NO AR',
+    version: 'BETA 5.0 • NO AR',
     status: 'DISPONÍVEL',
     statusColor: '#10d876',
     statusText: '#05150e',
-    title: 'Beta 4.0 + Salas Online 24h!',
+    title: 'Batalha das Lendas Vol. 2 (16 Heróis & 8 Arenas!)',
+    icon: Rocket,
+    items: [
+      'JÁ JOGÁVEL: Aquiles & Pátroclo, Bloody Mary, Sun Wukong & 3 Clones e Yennenga & 2 Arqueiras — 120 novas cartas em PT-BR!',
+      'NOVA ARENA: Jardins Suspensos da Babilônia com Terreno Elevado (+1 de ataque incancelável seguindo as setas douradas!).',
+      'Disponível agora no Solo vs IA, 1v1 Local e Salas Online 24h v5.0!',
+    ],
+  },
+  {
+    version: 'BETA 4.0 • INCLUSO',
+    status: 'COMPLETO',
+    statusColor: '#f5c542',
+    statusText: '#08101a',
+    title: 'Beowulf vs Chapeuzinho + Salas Online 24h',
     icon: Flame,
     items: [
-      'JÁ JOGÁVEL: Beowulf (com Wiglaf e pontos de Fúria) e Chapeuzinho Vermelho (com Caçador e mecânica da Cesta) — 60 cartas em PT-BR!',
+      'Beowulf (com Wiglaf e pontos de Fúria) e Chapeuzinho Vermelho (com Caçador e mecânica da Cesta) — 60 cartas em PT-BR!',
       'Arena Heorot (Salão de Hidromel) com 5 Portas Táticas fecháveis que bloqueiam movimento e dividem zonas!',
       '🌐 Salas Online 24h com código de 6 dígitos, chat, revanche e privacidade total das cartas na mão!',
     ],
   },
   {
-    version: 'BETA 3.0 • INCLUSO',
+    version: 'BETA 3.0 & CLÁSSICOS',
     status: 'COMPLETO',
-    statusColor: '#f5c542',
-    statusText: '#08101a',
-    title: 'Londres Meia-Noite + Clássicos',
+    statusColor: '#24d1ff',
+    statusText: '#05121d',
+    title: 'Londres Meia-Noite + Lendas Vol. 1',
     icon: Swords,
     items: [
-      '12 heróis já desbloqueados no download atual: Beowulf, Chapeuzinho, Sherlock, Drácula, Homem Invisível, Jekyll & Hyde, Robin Hood, Pé-Grande, Medusa, Rei Arthur, Alice e Sinbad.',
-      '7 arenas ilustradas gratuitas: Heorot, Soho, Mansão Baskerville (Passagens Secretas), Sherwood, Yukon, Marmoreal e Sarpedon.',
-      '360 cartas oficiais em PT-BR com efeitos visuais e trilhas sonoras exclusivas.',
+      'Todos os 16 heróis já desbloqueados grátis: Aquiles, Bloody Mary, Sun Wukong, Yennenga, Beowulf, Chapeuzinho, Sherlock, Drácula, Homem Invisível, Jekyll & Hyde, Robin Hood, Pé-Grande, Medusa, Rei Arthur, Alice e Sinbad.',
+      '8 arenas ilustradas gratuitas: Jardins Suspensos, Heorot, Soho, Mansão Baskerville, Sherwood, Yukon, Marmoreal e Sarpedon.',
+      '480 cartas oficiais em PT-BR com efeitos visuais e trilhas sonoras exclusivas.',
     ],
   },
 ];
@@ -132,22 +132,22 @@ export default function NewsSection({ posts = [], onOpenPost }) {
           >
             <div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.85rem' }}>
-                <span className="comic-tag" style={{ background: '#a855f7', color: '#ffffff' }}>
-                  <Rocket size={13} /> EM BREVE • BETA 5.0 CHEGA ESSA SEMANA
+                <span className="comic-tag" style={{ background: '#10d876', color: '#05150e' }}>
+                  <Rocket size={13} /> BETA 5.0 NO AR • DISPONÍVEL AGORA!
                 </span>
                 <span className="stat-pill" style={{ color: '#f5c542', borderColor: 'rgba(245, 197, 66, 0.45)' }}>
-                  PRÉVIA OFICIAL • DOWNLOAD ATUAL: BETA 4.0
+                  16 HERÓIS • 8 ARENAS • 480 CARTAS PT-BR
                 </span>
               </div>
 
               <h3 className="comic-title" style={{ fontSize: 'clamp(2rem, 3.4vw, 2.85rem)', margin: '0 0 0.7rem' }}>
-                BETA 5.0 CHEGANDO ESSA SEMANA:{' '}
+                BETA 5.0 DISPONÍVEL AGORA:{' '}
                 <span style={{ color: '#f5c542' }}>AQUILES, BLOODY MARY, SUN WUKONG &amp; YENNENGA!</span>
               </h3>
 
               <p style={{ margin: '0 0 1rem', color: 'var(--text-soft)', lineHeight: 1.65, fontSize: '0.97rem' }}>
-                A próxima expansão gratuita do <strong style={{ color: '#10d876' }}>BRMatched</strong> está quase pronta e{' '}
-                <strong style={{ color: '#f5c542' }}>chega ainda esta semana</strong>! Serão{' '}
+                A nova expansão gratuita do <strong style={{ color: '#10d876' }}>BRMatched</strong> já está{' '}
+                <strong style={{ color: '#f5c542' }}>liberada para download no Windows PC e Online 24h</strong>! São{' '}
                 <strong style={{ color: '#f5c542' }}>4 novos heróis lendários</strong> (120 novas cartas em PT-BR),
                 elevando o elenco para <strong>16 heróis</strong>, junto da 8ª arena ilustrada:{' '}
                 <strong style={{ color: '#24d1ff' }}>Jardins Suspensos da Babilônia</strong> com a mecânica inédita de{' '}
@@ -174,13 +174,16 @@ export default function NewsSection({ posts = [], onOpenPost }) {
                 <div><strong style={{ color: '#22c55e' }}>🏹 Yennenga &amp; 2 Arqueiras (15/2 PV • Distância):</strong> Redireciona qualquer dano sofrido para Arqueiras na mesma zona e encadeia Ataques Bônus!</div>
               </div>
 
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.55rem' }}>
-                {['Chega Essa Semana', '16 Heróis • 480 Cartas', 'Terreno Elevado (+1 ATK)', 'Ataques Bônus em Cadeia', 'Solo, 1v1 Local & Online 24h'].map(
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.55rem', alignItems: 'center' }}>
+                <Link to="/downloads" className="comic-btn comic-btn-sm comic-btn-emerald">
+                  <Rocket size={14} /> Baixar Beta 5.0 Agora
+                </Link>
+                {['16 Heróis • 480 Cartas', 'Terreno Elevado (+1 ATK)', 'Ataques Bônus em Cadeia', 'Solo, 1v1 Local & Online 24h'].map(
                   (tag) => (
                     <span
                       key={tag}
                       className="pill-ghost"
-                      style={{ color: '#f4f1ea', borderColor: 'rgba(168, 85, 247, 0.38)' }}
+                      style={{ color: '#f4f1ea', borderColor: 'rgba(16, 216, 118, 0.38)' }}
                     >
                       <Sparkles size={12} color="#f5c542" /> {tag}
                     </span>
@@ -189,31 +192,31 @@ export default function NewsSection({ posts = [], onOpenPost }) {
               </div>
             </div>
 
-            {/* Upcoming Beta 5.0 Heroes (4) + Jardins Suspensos Sneak Peeks */}
+            {/* Beta 5.0 Heroes (4) + Jardins Suspensos Showcase */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
               <div className="news-preview-pair">
                 {[
                   {
                     name: 'AQUILES & PÁTROCLO',
-                    subtitle: '18/6 PV • Fúria (+2 ATK) • Em Breve',
+                    subtitle: '18/6 PV • Fúria (+2 ATK) • Beta 5.0',
                     image: assetUrl('/images/news/beta5/aquiles-habilidade.jpg'),
                     color: '#f5c542',
                   },
                   {
                     name: 'BLOODY MARY',
-                    subtitle: '16 PV • 3 Cartas = +1 Ação • Em Breve',
+                    subtitle: '16 PV • 3 Cartas = +1 Ação • Beta 5.0',
                     image: assetUrl('/images/news/beta5/bloodymary-habilidade.jpg'),
                     color: '#ef4444',
                   },
                   {
                     name: 'SUN WUKONG',
-                    subtitle: '17 PV • 3 Clones & Formas • Em Breve',
+                    subtitle: '17 PV • 3 Clones & Formas • Beta 5.0',
                     image: assetUrl('/images/news/beta5/sunwukong-habilidade.jpg'),
                     color: '#fb923c',
                   },
                   {
                     name: 'YENNENGA',
-                    subtitle: '15 PV • 2 Arqueiras (Escudo) • Em Breve',
+                    subtitle: '15 PV • 2 Arqueiras (Escudo) • Beta 5.0',
                     image: assetUrl('/images/news/beta5/yennenga-habilidade.jpg'),
                     color: '#22c55e',
                   },
@@ -328,7 +331,7 @@ export default function NewsSection({ posts = [], onOpenPost }) {
                 </div>
                 <div style={{ padding: '0.6rem 0.85rem', background: 'rgba(10, 16, 28, 0.96)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
                   <div className="comic-title" style={{ fontSize: '1.12rem', color: '#fbbf24' }}>
-                    JARDINS SUSPENSOS (EM BREVE!)
+                    JARDINS SUSPENSOS (JÁ NO AR!)
                   </div>
                   <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
                     33 Espaços • Terreno Elevado (+1 ATK)
@@ -342,7 +345,7 @@ export default function NewsSection({ posts = [], onOpenPost }) {
           <div style={{ marginTop: '1.5rem', paddingTop: '1.25rem', borderTop: '1px solid rgba(255,255,255,0.1)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.85rem' }}>
               <span className="mono" style={{ fontSize: '0.76rem', fontWeight: 700, color: '#f5c542', letterSpacing: '0.08em' }}>
-                PRÉVIA DE CARTAS OFICIAIS DO BETA 5.0 — CLIQUE PARA AMPLIAR
+                DESTAQUES DAS CARTAS OFICIAIS DO BETA 5.0 — CLIQUE PARA AMPLIAR
               </span>
               <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
                 Aquiles • Bloody Mary • Sun Wukong • Yennenga

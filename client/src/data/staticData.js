@@ -2,14 +2,14 @@ export const STATIC_POSTS = [
   {
     id: 7,
     issue_number: 7,
-    title: 'BETA 5.0 CHEGA ESSA SEMANA: AQUILES, BLOODY MARY, SUN WUKONG, YENNENGA E JARDINS SUSPENSOS!',
-    tag: 'BETA 5.0 • EM BREVE',
+    title: 'BETA 5.0 NO AR: AQUILES, BLOODY MARY, SUN WUKONG, YENNENGA E JARDINS SUSPENSOS!',
+    tag: 'BETA 5.0 • NO AR',
     summary:
-      'Quatro novos heróis lendários (120 novas cartas em PT-BR) e a arena Jardins Suspensos com Terreno Elevado (+1 ATK) chegam ainda esta semana ao BRMatched! Confira todos os detalhes da prévia.',
+      'A maior expansão gratuita do BRMatched já está disponível para download! 4 novos heróis lendários (16 heróis / 480 cartas PT-BR) e a arena Jardins Suspensos com Terreno Elevado (+1 ATK)!',
     content:
-      'A próxima grande expansão gratuita do BRMatched — BETA 5.0 (Batalha das Lendas Vol. 2) — está na reta final de testes e CHEGA AINDA ESTA SEMANA!\n\nO elenco vai saltar de 12 para 16 heróis jogáveis (480 cartas oficiais em PT-BR) com a entrada de quatro novos combatentes lendários e uma mecânica inédita de mapa:\n\n⚔️ AQUILES & PÁTROCLO (18 PV / 6 PV • Corpo a corpo): Lute em dupla com Pátroclo. Quando Pátroclo é derrotado, Aquiles descarta 2 cartas aleatórias e desperta a FÚRIA DE AQUILES — ganhando +2 de ataque incancelável em todos os ataques e comprando 1 carta sempre que vencer um combate!\n\n🪞 BLOODY MARY (16 PV • Solo • Mov. 3): Se começar seu turno com exatamente 3 cartas na mão, ganha +1 ação (total de 3 ações no turno!), desbloqueando combos devastadores na 3ª ação como Diga Três Vezes (Valor 7) e Toque Espectral (+3 PV), além do Ataque Bônus Reprise Sangrenta.\n\n🐒 SUN WUKONG & 3 CLONES (17 PV / 3×1 PV): Começa sem nenhum Clone no tabuleiro e pode sofrer 1 de dano no início do turno para invocar um Clone adjacente. Todas as cartas do baralho podem ser jogadas tanto por Wukong quanto pelos Clones — incluindo Forma de Boi (Valor 7 incancelável) e Cota de Malha Dourada (reflete todo dano de combate!).\n\n🏹 YENNENGA & 2 ARQUEIRAS (15 PV / 2×2 PV • À distância): Sempre que Yennenga sofrer dano de qualquer fonte, você pode redirecionar parte desse dano às Arqueiras na mesma zona — além de Chuva de Flechas (Ataque Bônus Projétil) e Carga do Garanhão (atravessa inimigos causando dano).\n\n⛰️ NOVA ARENA — JARDINS SUSPENSOS DA BABILÔNIA: 33 espaços, 8 zonas e a mecânica inédita de TERRENO ELEVADO (+1 ATK incancelável ao atacar seguindo as setas douradas, inclusive em Ataques Bônus!).\n\n⚠️ AVISO DE DOWNLOAD: A Beta 5.0 ainda não está liberada para download — chega ainda esta semana! Enquanto isso, você pode baixar e jogar gratuitamente a Beta 4.0 + Salas Online 24h aqui no site.',
+      'O BRMatched BETA 5.0 — Batalha das Lendas Vol. 2 — já está disponível para download gratuito no Windows PC e no servidor Online 24h!\n\nO elenco saltou de 12 para 16 heróis jogáveis (480 cartas oficiais em PT-BR) com a entrada de quatro novos combatentes lendários e uma mecânica inédita de mapa:\n\n⚔️ AQUILES & PÁTROCLO (18 PV / 6 PV • Corpo a corpo): Lute em dupla com Pátroclo. Quando Pátroclo é derrotado, Aquiles descarta 2 cartas aleatórias e desperta a FÚRIA DE AQUILES — ganhando +2 de ataque incancelável em todos os ataques e comprando 1 carta sempre que vencer um combate!\n\n🪞 BLOODY MARY (16 PV • Solo • Mov. 3): Se começar seu turno com exatamente 3 cartas na mão, ganha +1 ação (total de 3 ações no turno!), desbloqueando combos devastadores na 3ª ação como Diga Três Vezes (Valor 7) e Toque Espectral (+3 PV), além do Ataque Bônus Réquiem Sangrento.\n\n🐒 SUN WUKONG & 3 CLONES (17 PV / 3×1 PV): Começa sem nenhum Clone no tabuleiro e pode sofrer 1 de dano no início do turno para invocar um Clone adjacente. Todas as cartas do baralho podem ser jogadas tanto por Wukong quanto pelos Clones — incluindo Forma de Boi (Valor 7 incancelável) e Cota de Malha Dourada (reflete todo dano de combate!).\n\n🏹 YENNENGA & 2 ARQUEIRAS (15 PV / 2×2 PV • À distância): Sempre que Yennenga sofrer dano de qualquer fonte, você pode redirecionar parte desse dano às Arqueiras na mesma zona — além de Chuva de Flechas (Ataque Bônus Projétil) e Carga do Garanhão (atravessa inimigos causando dano).\n\n⛰️ NOVA ARENA — JARDINS SUSPENSOS DA BABILÔNIA: 33 espaços calibrados, 8 zonas e a mecânica inédita de TERRENO ELEVADO (+1 ATK incancelável ao atacar seguindo as setas douradas, inclusive em Ataques Bônus!).\n\n🚀 Baixe agora gratuitamente o BRMatched Beta 5.0 para Windows 10/11 e duele no Solo vs IA, 1v1 Local ou nas Salas Online 24h!',
     author: 'DevBRMatched',
-    created_at: '2026-12-08 10:00:00',
+    created_at: '2026-12-08 13:45:00',
   },
   {
     id: 6,
@@ -75,6 +75,29 @@ export const STATIC_POSTS = [
 
 export const FALLBACK_RELEASES = [
   {
+    id: 'beta-5.0',
+    version: 'v5.0-beta',
+    title: 'Beta 5.0 — Batalha das Lendas Vol. 2: Aquiles, Bloody Mary, Sun Wukong, Yennenga & Jardins Suspensos (16 Heróis & 8 Arenas)',
+    channel: 'beta',
+    platform: 'Windows 10/11 (x64)',
+    file_name: 'BRMATCHED-Beta-5.0-Setup-Windows-x64.exe',
+    file_size: 1022456260,
+    sha256: 'fbd6eda5152fbb48863e4b90befcb156660870cb9f64a993e4abf6aba715390f',
+    changelog: [
+      'NOVO — AQUILES & PÁTROCLO (18/6 PV): Lute em dupla e desperte a Fúria de Aquiles (+2 ATK incancelável e compra 1 carta ao vencer combates) quando Pátroclo cair!',
+      'NOVO — BLOODY MARY (16 PV • SOLO): Comece o turno com exatamente 3 cartas para ganhar +1 ação (3 ações!) e ativar combos devastadores na 3ª ação!',
+      'NOVO — SUN WUKONG & 3 CLONES (17 PV): Invoque Clones adjacentes sofrendo 1 de dano no início do turno — todas as 30 cartas podem ser jogadas por Wukong ou pelos Clones!',
+      'NOVO — YENNENGA & 2 ARQUEIRAS (15 PV • DISTÂNCIA): Redirecione qualquer dano às Arqueiras na mesma zona e encadeie Ataques Bônus com Chuva de Flechas!',
+      'NOVO — ARENA JARDINS SUSPENSOS DA BABILÔNIA: 33 espaços calibrados, 8 zonas e a mecânica inédita de Terreno Elevado (+1 ATK incancelável seguindo as setas douradas)!',
+      'ATUALIZADO — SALAS ONLINE 24H v5.0: Suporte completo aos 16 heróis, 8 arenas, Ataques Bônus públicos em cadeia, divisão de dano de Yennenga e escolhas pós-combate sincronizadas!',
+      'COMPLETO: 16 heróis jogáveis, 480 cartas oficiais em PT-BR, 8 arenas ilustradas, Solo vs IA, 2 Jogadores no mesmo PC, Salas Online 24h e Live Patch SHA-256.',
+    ].join('\n'),
+    download_count: 0,
+    is_latest: 1,
+    external_url: 'https://github.com/brmatched/brmatched.github.io/releases/download/v5.0-beta/BRMATCHED-Beta-5.0-Setup-Windows-x64.exe',
+    created_at: '2026-12-08 13:45:00',
+  },
+  {
     id: 'beta-4.0',
     version: 'v4.0-beta',
     title: 'Beta 4.0 — Beowulf, Chapeuzinho, Arena Heorot + Salas Online 24h (12 Heróis & 7 Arenas)',
@@ -93,7 +116,7 @@ export const FALLBACK_RELEASES = [
       'COMPLETO: 12 heróis jogáveis, 360 cartas em PT-BR, 7 arenas ilustradas, Solo vs IA, 2 Jogadores no mesmo PC e Salas Online 24h.',
     ].join('\n'),
     download_count: 0,
-    is_latest: 1,
+    is_latest: 0,
     external_url: 'https://github.com/brmatched/brmatched.github.io/releases/download/v4.0-beta/BRMATCHED-Beta-4.0-Setup-Windows-x64.exe',
     created_at: '2026-11-29 12:45:00',
   },

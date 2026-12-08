@@ -113,10 +113,10 @@ export default function Home() {
   const location = useLocation();
   const [stats, setStats] = useState(null);
   const [posts, setPosts] = useState([]);
-  const [heroActiveIdx, setHeroActiveIdx] = useState(10); // Beowulf (Beta 4.0) spotlight by default
+  const [heroActiveIdx, setHeroActiveIdx] = useState(12); // Aquiles (Beta 5.0) spotlight by default
   const [heroPaused, setHeroPaused] = useState(false);
   const [rosterEdition, setRosterEdition] = useState('all');
-  const [selectedFighter, setSelectedFighter] = useState(FIGHTERS[10] || FIGHTERS[0]);
+  const [selectedFighter, setSelectedFighter] = useState(FIGHTERS[12] || FIGHTERS[0]);
   const [showFullDeck, setShowFullDeck] = useState(false);
   const [activePost, setActivePost] = useState(null);
   const [lightboxState, setLightboxState] = useState(null);
@@ -285,8 +285,8 @@ export default function Home() {
                 <strong style={{ color: '#10d876' }}>100% gratuito para PC Windows</strong> de{' '}
                 <strong>Deck-Building com Tabuleiro (Sistema DBT)</strong>, com artes em estilo{' '}
                 <em>graphic novel</em> e baralhos assimétricos em português. Jogue agora o{' '}
-                <strong>Beta 4.0 — Beowulf vs Chapeuzinho Vermelho</strong> com{' '}
-                <strong style={{ color: '#38bdf8' }}>Salas Online 24h</strong>, 12 heróis e 7 arenas!
+                <strong>Beta 5.0 — Batalha das Lendas Vol. 2</strong> com{' '}
+                <strong style={{ color: '#38bdf8' }}>Salas Online 24h</strong>, 16 heróis e 8 arenas!
               </p>
 
               <div className="hero-cta-row">
@@ -335,11 +335,11 @@ export default function Home() {
                   <div className="hero-stat-label">Downloads PC</div>
                 </div>
                 <div className="hero-stat-card" style={{ '--stat-color': '#24d1ff' }}>
-                  <div className="hero-stat-value">12 HERÓIS</div>
-                  <div className="hero-stat-label">No Beta 4.0</div>
+                  <div className="hero-stat-value">16 HERÓIS</div>
+                  <div className="hero-stat-label">No Beta 5.0</div>
                 </div>
                 <div className="hero-stat-card" style={{ '--stat-color': '#10d876' }}>
-                  <div className="hero-stat-value">360</div>
+                  <div className="hero-stat-value">480</div>
                   <div className="hero-stat-label">Cartas PT-BR</div>
                 </div>
               </div>
@@ -367,7 +367,7 @@ export default function Home() {
               }}
             >
               <div className="sfx-badge hero-float-badge">
-                <Sparkles size={14} /> 12 HERÓIS • BETA 4.0 NO AR!
+                <Sparkles size={14} /> 16 HERÓIS • BETA 5.0 NO AR!
               </div>
 
               <div className="hero-slash-frame" style={{ '--active-color': heroSpotlight.color }}>
@@ -494,8 +494,8 @@ export default function Home() {
                   })}
                 </div>
 
-                {/* 12-HERO QUICK-SELECT PORTRAIT STRIP */}
-                <div className="hero-slash-roster" role="tablist" aria-label="Selecionar qualquer um dos 12 heróis">
+                {/* 16-HERO QUICK-SELECT PORTRAIT STRIP */}
+                <div className="hero-slash-roster" role="tablist" aria-label="Selecionar qualquer um dos 16 heróis">
                   {FIGHTERS.map((f, idx) => {
                     const isActive = idx === heroActiveIdx;
                     return (
@@ -559,9 +559,9 @@ export default function Home() {
         <div className="marquee-track">
           <span>EM BATALHA, NÃO HÁ IGUAIS</span>
           <span className="marquee-sep" />
-          <span style={{ color: '#f5c542' }}>BETA 4.0 NO AR • BEOWULF × CHAPEUZINHO VERMELHO × HEOROT • SALAS ONLINE 24H</span>
+          <span style={{ color: '#f5c542' }}>BETA 5.0 NO AR • AQUILES × BLOODY MARY × SUN WUKONG × YENNENGA × JARDINS SUSPENSOS • ONLINE 24H</span>
           <span className="marquee-sep" />
-          <span>MEDUSA × REI ARTHUR × ALICE × SINBAD × PÉ-GRANDE × ROBIN HOOD × SHERLOCK × DRÁCULA × HOMEM INVISÍVEL × JEKYLL &amp; HYDE × BEOWULF × CHAPEUZINHO</span>
+          <span>MEDUSA × REI ARTHUR × ALICE × SINBAD × PÉ-GRANDE × ROBIN HOOD × SHERLOCK × DRÁCULA × HOMEM INVISÍVEL × JEKYLL &amp; HYDE × BEOWULF × CHAPEUZINHO × AQUILES × BLOODY MARY × SUN WUKONG × YENNENGA</span>
           <span className="marquee-sep" />
           <span style={{ color: '#10d876' }}>BARALHOS ASSIMÉTRICOS DE 30 CARTAS</span>
           <span className="marquee-sep" />
@@ -569,9 +569,9 @@ export default function Home() {
           <span className="marquee-sep" />
           <span>EM BATALHA, NÃO HÁ IGUAIS</span>
           <span className="marquee-sep" />
-          <span style={{ color: '#f5c542' }}>BETA 4.0 NO AR • BEOWULF × CHAPEUZINHO VERMELHO × HEOROT • SALAS ONLINE 24H</span>
+          <span style={{ color: '#f5c542' }}>BETA 5.0 NO AR • AQUILES × BLOODY MARY × SUN WUKONG × YENNENGA × JARDINS SUSPENSOS • ONLINE 24H</span>
           <span className="marquee-sep" />
-          <span>MEDUSA × REI ARTHUR × ALICE × SINBAD × PÉ-GRANDE × ROBIN HOOD × SHERLOCK × DRÁCULA × HOMEM INVISÍVEL × JEKYLL &amp; HYDE × BEOWULF × CHAPEUZINHO</span>
+          <span>MEDUSA × REI ARTHUR × ALICE × SINBAD × PÉ-GRANDE × ROBIN HOOD × SHERLOCK × DRÁCULA × HOMEM INVISÍVEL × JEKYLL &amp; HYDE × BEOWULF × CHAPEUZINHO × AQUILES × BLOODY MARY × SUN WUKONG × YENNENGA</span>
         </div>
       </div>
 
@@ -584,15 +584,15 @@ export default function Home() {
           <div className="section-header" data-reveal="">
             <div>
               <span className="eyebrow" style={{ color: '#e63946' }}>
-                Catálogo Oficial • Beta 4.0 (12 Heróis Jogáveis)
+                Catálogo Oficial • Beta 5.0 (16 Heróis Jogáveis)
               </span>
-              <h2 className="comic-title section-heading">OS 12 LUTADORES DO BETA 4.0</h2>
+              <h2 className="comic-title section-heading">OS 16 LUTADORES DO BETA 5.0</h2>
             </div>
             <p className="section-subtitle">
               De <strong style={{ color: 'var(--text-main)' }}>Lendas Vol. 1</strong> e{' '}
               <strong style={{ color: '#10d876' }}>Londres Meia-Noite</strong> até{' '}
-              <strong style={{ color: '#f5c542' }}>Beowulf vs Chapeuzinho Vermelho</strong>: cada um
-              dos 12 heróis traz estilo próprio, ajudantes e um baralho completo de{' '}
+              <strong style={{ color: '#f5c542' }}>Batalha das Lendas Vol. 2 (Beta 5.0)</strong>: cada um
+              dos 16 heróis traz estilo próprio, ajudantes e um baralho completo de{' '}
               <strong style={{ color: 'var(--text-main)' }}>30 cartas oficiais em PT-BR</strong>.
               Selecione qualquer cartão para abrir a ficha tática e o baralho completo.
             </p>
@@ -639,7 +639,7 @@ export default function Home() {
                       style={fighter.cardPosition ? { objectPosition: fighter.cardPosition } : undefined}
                     />
                     <span
-                      className={`fighter-select-edition ${fighter.isNewBeta4 ? 'is-beta4' : fighter.isNewBeta3 ? 'is-beta3' : ''}`}
+                      className={`fighter-select-edition ${fighter.isNewBeta5 || fighter.isNewBeta4 ? 'is-beta4' : fighter.isNewBeta3 ? 'is-beta3' : ''}`}
                       title={fighter.collection}
                     >
                       {fighter.editionShort}
@@ -897,15 +897,15 @@ export default function Home() {
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', flexWrap: 'wrap' }}>
-              <span className="comic-tag" style={{ background: '#a855f7', color: '#ffffff' }}>
-                EM BREVE • BETA 5.0 (ESSA SEMANA)
+              <span className="comic-tag" style={{ background: '#10d876', color: '#05150e' }}>
+                BETA 5.0 NO AR • JÁ DISPONÍVEL!
               </span>
               <span style={{ color: 'var(--text-soft)', fontSize: '0.95rem' }}>
-                <strong style={{ color: 'var(--text-main)' }}>Chegando essa semana no Beta 5.0:</strong>{' '}
+                <strong style={{ color: 'var(--text-main)' }}>Novo no Beta 5.0:</strong>{' '}
                 Aquiles &amp; Pátroclo, Bloody Mary, Sun Wukong &amp; 3 Clones, Yennenga &amp; 2 Arqueiras e a arena Jardins Suspensos (Terreno Elevado +1)!{' '}
-                <a href="#noticias" style={{ color: '#f5c542', fontWeight: 700, textDecoration: 'underline' }}>
-                  Ver prévia completa ↓
-                </a>
+                <Link to="/downloads" style={{ color: '#f5c542', fontWeight: 700, textDecoration: 'underline' }}>
+                  Baixar Beta 5.0 agora →
+                </Link>
               </span>
             </div>
           </div>
@@ -1033,8 +1033,8 @@ export default function Home() {
                 PRONTO PARA TESTAR ESSAS ESTRATÉGIAS NA ARENA?
               </div>
               <p style={{ margin: 0, color: 'var(--text-soft)', fontSize: '0.94rem' }}>
-                Baixe o <strong style={{ color: '#f5c542' }}>BRMatched Beta 4.0</strong> grátis para
-                Windows PC e jogue com os 12 heróis, 7 arenas oficiais (incl. Heorot) e Salas Online 24h!
+                Baixe o <strong style={{ color: '#f5c542' }}>BRMatched Beta 5.0</strong> grátis para
+                Windows PC e jogue com os 16 heróis, 8 arenas oficiais (incl. Jardins Suspensos) e Salas Online 24h!
               </p>
             </div>
             {latest ? (
@@ -1077,7 +1077,7 @@ export default function Home() {
                 </h2>
                 <p style={{ fontSize: '1.03rem', lineHeight: 1.65, color: 'var(--text-soft)', margin: '0 0 1.6rem' }}>
                   {latest
-                    ? `Versão atual: ${latest.version} — "${latest.title}". Todos os 12 heróis jogáveis (incluindo Beowulf, Chapeuzinho Vermelho, Sherlock, Drácula, Homem Invisível e Jekyll & Hyde), 7 arenas e Salas Online 24h prontos para Windows 10 e 11.`
+                    ? `Versão atual: ${latest.version} — "${latest.title}". Todos os 16 heróis jogáveis (incluindo Aquiles, Bloody Mary, Sun Wukong, Yennenga, Beowulf e Chapeuzinho Vermelho), 8 arenas e Salas Online 24h prontos para Windows 10 e 11.`
                     : 'Baixe a build mais recente do BRMatched para Windows PC com atualizações diretas pelo portal.'}
                 </p>
 
