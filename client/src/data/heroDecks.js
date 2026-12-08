@@ -242,9 +242,36 @@ const RAW_HERO_DECKS = {
   ],
 };
 
+const HERO_ABILITY_LABELS = {
+  medusa: 'Carta de Habilidade — Medusa (Olhar Petrificante)',
+  arthur: 'Carta de Habilidade — Rei Arthur (Reforço Real)',
+  alice: 'Carta de Habilidade — Alice (Grande & Pequena)',
+  sinbad: 'Carta de Habilidade — Sinbad (Viajante Lendário)',
+  pegrande: 'Carta de Habilidade — Pé-Grande (Rei da Floresta)',
+  robinhood: 'Carta de Habilidade — Robin Hood (Ladrão de Sherwood)',
+  sherlock: 'Carta de Habilidade — Sherlock Holmes (Mestre Dedutivo)',
+  dracula: 'Carta de Habilidade — Drácula (Sede de Sangue)',
+  invisible: 'Carta de Habilidade — Homem Invisível (Névoa Oculta)',
+  jekyll: 'Carta de Habilidade — Dr. Jekyll & Sr. Hyde (Dupla Natureza)',
+  beowulf: 'Carta de Habilidade — Beowulf (Fúria de Guerra)',
+  littlered: 'Carta de Habilidade — Chapeuzinho Vermelho (A Cesta)',
+  aquiles: 'Carta de Habilidade — Aquiles (Fúria de Aquiles)',
+  bloodymary: 'Carta de Habilidade — Bloody Mary (Três Cartas, Três Ações)',
+  sunwukong: 'Carta de Habilidade — Sun Wukong (Clones do Rei Macaco)',
+  yennenga: 'Carta de Habilidade — Yennenga (Escudo das Arqueiras)',
+};
+
 export const HERO_DECKS = Object.fromEntries(
   Object.entries(RAW_HERO_DECKS).map(([heroId, cards]) => [
     heroId,
-    cards.map((card) => ({ ...card, image: assetUrl(card.image) })),
+    [
+      {
+        label: HERO_ABILITY_LABELS[heroId] || 'Carta de Habilidade Especial',
+        id: `${heroId}-habilidade`,
+        image: assetUrl(`/images/habilidades/${heroId}-habilidade.jpg`),
+        isAbility: true,
+      },
+      ...cards.map((card) => ({ ...card, image: assetUrl(card.image) })),
+    ],
   ])
 );

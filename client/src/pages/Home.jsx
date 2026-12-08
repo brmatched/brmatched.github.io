@@ -842,7 +842,7 @@ export default function Home() {
                 >
                   <div>
                     <span className="eyebrow" style={{ color: selectedFighter.color }}>
-                      Baralho Completo • {fullDeck.length} Cartas Únicas
+                      Carta de Habilidade + Baralho Completo • {fullDeck.length} Cartas
                     </span>
                     <h4 className="comic-title" style={{ fontSize: '2.1rem', margin: '0.25rem 0 0' }}>
                       TODAS AS CARTAS DE {selectedFighter.name} (PT-BR)
