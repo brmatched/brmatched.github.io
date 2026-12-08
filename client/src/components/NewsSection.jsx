@@ -17,16 +17,29 @@ import { assetUrl } from '../utils/assets';
 
 const ROADMAP_UPDATES = [
   {
+    version: 'BETA 5.0 • ESSA SEMANA',
+    status: 'EM BREVE',
+    statusColor: '#a855f7',
+    statusText: '#ffffff',
+    title: 'Batalha das Lendas Vol. 2 (12 → 16 Heróis)',
+    icon: Rocket,
+    items: [
+      'CHEGANDO ESSA SEMANA: Aquiles & Pátroclo, Bloody Mary, Sun Wukong & 3 Clones e Yennenga & 2 Arqueiras — 120 novas cartas em PT-BR!',
+      'NOVA ARENA: Jardins Suspensos da Babilônia com Terreno Elevado (+1 de ataque incancelável seguindo as setas!).',
+      'Download ainda não liberado — entrando em fase final de testes para chegar ainda esta semana no Solo, 1v1 Local e Online 24h!',
+    ],
+  },
+  {
     version: 'BETA 4.0 • NO AR',
-    status: 'LANÇADO',
+    status: 'DISPONÍVEL',
     statusColor: '#10d876',
     statusText: '#05150e',
     title: 'Beta 4.0 + Salas Online 24h!',
     icon: Flame,
     items: [
-      'NOVO: Beowulf (com Wiglaf e pontos de Fúria) e Chapeuzinho Vermelho (com Caçador e mecânica da Cesta) — 60 novas cartas em PT-BR!',
-      'NOVO: Arena Heorot (Salão de Hidromel) com 5 Portas Táticas fecháveis que bloqueiam movimento e dividem zonas!',
-      'NOVO: 🌐 Salas Online 24h com código de 6 caracteres, chat, revanche e privacidade total das cartas na mão!',
+      'JÁ JOGÁVEL: Beowulf (com Wiglaf e pontos de Fúria) e Chapeuzinho Vermelho (com Caçador e mecânica da Cesta) — 60 cartas em PT-BR!',
+      'Arena Heorot (Salão de Hidromel) com 5 Portas Táticas fecháveis que bloqueiam movimento e dividem zonas!',
+      '🌐 Salas Online 24h com código de 6 dígitos, chat, revanche e privacidade total das cartas na mão!',
     ],
   },
   {
@@ -34,32 +47,19 @@ const ROADMAP_UPDATES = [
     status: 'COMPLETO',
     statusColor: '#f5c542',
     statusText: '#08101a',
-    title: 'Londres Meia-Noite (10 → 12 Heróis)',
+    title: 'Londres Meia-Noite + Clássicos',
     icon: Swords,
     items: [
-      'Todos os heróis anteriores já desbloqueados: Sherlock Holmes, Drácula, Homem Invisível, Jekyll & Hyde, Robin Hood, Pé-Grande, Medusa, Rei Arthur, Alice e Sinbad.',
+      '12 heróis já desbloqueados no download atual: Beowulf, Chapeuzinho, Sherlock, Drácula, Homem Invisível, Jekyll & Hyde, Robin Hood, Pé-Grande, Medusa, Rei Arthur, Alice e Sinbad.',
       '7 arenas ilustradas gratuitas: Heorot, Soho, Mansão Baskerville (Passagens Secretas), Sherwood, Yukon, Marmoreal e Sarpedon.',
       '360 cartas oficiais em PT-BR com efeitos visuais e trilhas sonoras exclusivas.',
-    ],
-  },
-  {
-    version: 'NO RADAR',
-    status: 'PLANEJADO',
-    statusColor: '#8b42ff',
-    statusText: '#ffffff',
-    title: 'Evolução Contínua',
-    icon: Rocket,
-    items: [
-      'Novas expansões gratuitas com mais heróis mitológicos e literários em PT-BR.',
-      'Aprimoramentos contínuos nas Salas Online 24h, na IA tática e nos efeitos de combate.',
-      'Ajustes de balanceamento guiados diretamente pelo feedback da comunidade.',
     ],
   },
 ];
 
 const NEWS_FILTERS = [
   { key: 'ALL', label: 'Todas' },
-  { key: 'FUTURO UPDATE', label: 'Beta 4.0 & Updates' },
+  { key: 'FUTURO UPDATE', label: 'Beta 5.0 & Updates' },
   { key: 'BETA 3.0', label: 'Lançamentos' },
   { key: 'ARTE', label: 'Arte & Bastidores' },
 ];
@@ -68,7 +68,7 @@ function matchesFilter(post, filterKey) {
   if (filterKey === 'ALL') return true;
   const tag = String(post.tag || '').toUpperCase();
   if (filterKey === 'FUTURO UPDATE') {
-    return tag.includes('4.0') || tag.includes('UPDATE') || tag.includes('FUTURO') || tag.includes('ROADMAP') || tag.includes('NOTÍCIA');
+    return tag.includes('5.0') || tag.includes('4.0') || tag.includes('EM BREVE') || tag.includes('UPDATE') || tag.includes('FUTURO') || tag.includes('ROADMAP') || tag.includes('NOTÍCIA');
   }
   if (filterKey === 'BETA 3.0') {
     return tag.includes('BETA') || tag.includes('PATCH') || tag.includes('ANÚNCIO') || tag.includes('LANÇAMENTO');
@@ -132,35 +132,55 @@ export default function NewsSection({ posts = [], onOpenPost }) {
           >
             <div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.85rem' }}>
-                <span className="comic-tag" style={{ background: '#10d876', color: '#05150e' }}>
-                  <Flame size={13} /> NO AR • BETA 4.0 + ONLINE 24H
+                <span className="comic-tag" style={{ background: '#a855f7', color: '#ffffff' }}>
+                  <Rocket size={13} /> EM BREVE • BETA 5.0 CHEGA ESSA SEMANA
                 </span>
-                <span className="stat-pill" style={{ color: '#f5c542', borderColor: 'rgba(245, 197, 66, 0.4)' }}>
-                  DISPONÍVEL PARA DOWNLOAD
+                <span className="stat-pill" style={{ color: '#f5c542', borderColor: 'rgba(245, 197, 66, 0.45)' }}>
+                  PRÉVIA OFICIAL • DOWNLOAD ATUAL: BETA 4.0
                 </span>
               </div>
 
-              <h3 className="comic-title" style={{ fontSize: 'clamp(2rem, 3.6vw, 2.9rem)', margin: '0 0 0.7rem' }}>
-                BETA 4.0 LANÇADO: <span style={{ color: '#f5c542' }}>BEOWULF, CHAPEUZINHO &amp; ONLINE 24H!</span>
+              <h3 className="comic-title" style={{ fontSize: 'clamp(2rem, 3.4vw, 2.85rem)', margin: '0 0 0.7rem' }}>
+                BETA 5.0 CHEGANDO ESSA SEMANA:{' '}
+                <span style={{ color: '#f5c542' }}>AQUILES, BLOODY MARY, SUN WUKONG &amp; YENNENGA!</span>
               </h3>
 
-              <p style={{ margin: '0 0 1.2rem', color: 'var(--text-soft)', lineHeight: 1.65, fontSize: '0.98rem' }}>
-                A maior atualização do <strong style={{ color: '#10d876' }}>BRMatched</strong> chegou! O{' '}
-                <strong style={{ color: '#f5c542' }}>Beta 4.0</strong> traz{' '}
-                <strong style={{ color: '#f5c542' }}>Beowulf &amp; Wiglaf</strong> (Fúria),{' '}
-                <strong style={{ color: '#ef4444' }}>Chapeuzinho Vermelho &amp; Caçador</strong> (Cesta), a
-                nova arena <strong style={{ color: '#24d1ff' }}>Heorot</strong> com 5 Portas Táticas e a
-                estreia das <strong style={{ color: '#38bdf8' }}>Salas Online 24h</strong> para duelar com
-                amigos pela internet!
+              <p style={{ margin: '0 0 1rem', color: 'var(--text-soft)', lineHeight: 1.65, fontSize: '0.97rem' }}>
+                A próxima expansão gratuita do <strong style={{ color: '#10d876' }}>BRMatched</strong> está quase pronta e{' '}
+                <strong style={{ color: '#f5c542' }}>chega ainda esta semana</strong>! Serão{' '}
+                <strong style={{ color: '#f5c542' }}>4 novos heróis lendários</strong> (120 novas cartas em PT-BR),
+                elevando o elenco para <strong>16 heróis</strong>, junto da 8ª arena ilustrada:{' '}
+                <strong style={{ color: '#24d1ff' }}>Jardins Suspensos da Babilônia</strong> com a mecânica inédita de{' '}
+                <strong style={{ color: '#fbbf24' }}>Terreno Elevado (+1 ATK incancelável)</strong>!
               </p>
 
+              <div
+                style={{
+                  display: 'grid',
+                  gap: '0.5rem',
+                  marginBottom: '1.15rem',
+                  padding: '0.85rem 1rem',
+                  borderRadius: '12px',
+                  background: 'rgba(6, 11, 22, 0.72)',
+                  border: '1px solid rgba(168, 85, 247, 0.35)',
+                  fontSize: '0.86rem',
+                  color: 'var(--text-soft)',
+                  lineHeight: 1.5,
+                }}
+              >
+                <div><strong style={{ color: '#f5c542' }}>⚔️ Aquiles &amp; Pátroclo (18/6 PV):</strong> Quando Pátroclo cai, Aquiles entra em Fúria (+2 ATK incancelável e compra 1 carta ao vencer combates).</div>
+                <div><strong style={{ color: '#ef4444' }}>🪞 Bloody Mary (16 PV • Solo):</strong> Começar o turno com exatamente 3 cartas concede +1 ação (3 ações!) e ativa combos explosivos na 3ª ação.</div>
+                <div><strong style={{ color: '#fb923c' }}>🐒 Sun Wukong &amp; 3 Clones (17 PV):</strong> Começa sem Clones e pode sofrer 1 de dano no início do turno para invocar Clones adjacentes; qualquer carta pode ser jogada por eles!</div>
+                <div><strong style={{ color: '#22c55e' }}>🏹 Yennenga &amp; 2 Arqueiras (15/2 PV • Distância):</strong> Redireciona qualquer dano sofrido para Arqueiras na mesma zona e encadeia Ataques Bônus!</div>
+              </div>
+
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.55rem' }}>
-                {['Beta 4.0 No Ar', 'Salas Online 24h', 'Beowulf & Wiglaf', 'Chapeuzinho Vermelho', 'Arena Heorot (Portas)', '12 Heróis • 360 Cartas'].map(
+                {['Chega Essa Semana', '16 Heróis • 480 Cartas', 'Terreno Elevado (+1 ATK)', 'Ataques Bônus em Cadeia', 'Solo, 1v1 Local & Online 24h'].map(
                   (tag) => (
                     <span
                       key={tag}
                       className="pill-ghost"
-                      style={{ color: '#f4f1ea', borderColor: 'rgba(245, 197, 66, 0.28)' }}
+                      style={{ color: '#f4f1ea', borderColor: 'rgba(168, 85, 247, 0.38)' }}
                     >
                       <Sparkles size={12} color="#f5c542" /> {tag}
                     </span>
@@ -169,21 +189,33 @@ export default function NewsSection({ posts = [], onOpenPost }) {
               </div>
             </div>
 
-            {/* Upcoming Beta 4.0 Hero + Arena Heorot Sneak Peeks */}
+            {/* Upcoming Beta 5.0 Heroes (4) + Jardins Suspensos Sneak Peeks */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.85rem' }}>
+              <div className="news-preview-pair">
                 {[
                   {
-                    name: 'BEOWULF (4.0)',
-                    subtitle: 'Fúria & Wiglaf • Já Jogável!',
-                    image: assetUrl('/images/fighter-beowulf.jpg?v=401'),
+                    name: 'AQUILES & PÁTROCLO',
+                    subtitle: '18/6 PV • Fúria (+2 ATK) • Em Breve',
+                    image: assetUrl('/images/news/beta5/aquiles-habilidade.jpg'),
                     color: '#f5c542',
                   },
                   {
-                    name: 'CHAPEUZINHO (4.0)',
-                    subtitle: 'Cesta & Caçador • Já Jogável!',
-                    image: assetUrl('/images/fighter-littlered.jpg?v=401'),
+                    name: 'BLOODY MARY',
+                    subtitle: '16 PV • 3 Cartas = +1 Ação • Em Breve',
+                    image: assetUrl('/images/news/beta5/bloodymary-habilidade.jpg'),
                     color: '#ef4444',
+                  },
+                  {
+                    name: 'SUN WUKONG',
+                    subtitle: '17 PV • 3 Clones & Formas • Em Breve',
+                    image: assetUrl('/images/news/beta5/sunwukong-habilidade.jpg'),
+                    color: '#fb923c',
+                  },
+                  {
+                    name: 'YENNENGA',
+                    subtitle: '15 PV • 2 Arqueiras (Escudo) • Em Breve',
+                    image: assetUrl('/images/news/beta5/yennenga-habilidade.jpg'),
+                    color: '#22c55e',
                   },
                 ].map((item) => (
                   <button
@@ -207,7 +239,7 @@ export default function NewsSection({ posts = [], onOpenPost }) {
                     <div style={{ position: 'relative', aspectRatio: '3 / 4', overflow: 'hidden', width: '100%' }}>
                       <img
                         src={item.image}
-                        alt={`Prévia do Beta 4.0: ${item.name}`}
+                        alt={`Prévia do Beta 5.0: ${item.name}`}
                         style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center top', display: 'block' }}
                       />
                       <span
@@ -227,14 +259,14 @@ export default function NewsSection({ posts = [], onOpenPost }) {
                           fontWeight: 700,
                         }}
                       >
-                        <ZoomIn size={12} /> PRÉVIA
+                        <ZoomIn size={12} /> 5.0
                       </span>
                     </div>
-                    <div style={{ padding: '0.7rem 0.8rem', background: 'rgba(10, 16, 28, 0.96)' }}>
-                      <div className="comic-title" style={{ fontSize: '1.15rem', color: item.color }}>
+                    <div style={{ padding: '0.6rem 0.72rem', background: 'rgba(10, 16, 28, 0.96)' }}>
+                      <div className="comic-title" style={{ fontSize: '1.05rem', color: item.color }}>
                         {item.name}
                       </div>
-                      <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '0.12rem' }}>
+                      <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: '0.1rem' }}>
                         {item.subtitle}
                       </div>
                     </div>
@@ -242,15 +274,15 @@ export default function NewsSection({ posts = [], onOpenPost }) {
                 ))}
               </div>
 
-              {/* Arena Heorot Preview Banner */}
+              {/* Arena Jardins Suspensos Preview Banner */}
               <button
                 type="button"
                 onClick={() =>
                   setPreviewMap({
-                    name: 'ARENA HEOROT (BETA 4.0)',
-                    subtitle: 'O Salão de Hidromel com Portas Táticas!',
-                    image: assetUrl('/images/news/heorot-40-preview.png'),
-                    color: '#24d1ff',
+                    name: 'JARDINS SUSPENSOS DA BABILÔNIA (BETA 5.0)',
+                    subtitle: '33 Espaços • 8 Zonas • Nova Mecânica: Terreno Elevado (+1 ATK)!',
+                    image: assetUrl('/images/news/beta5/jardins-suspensos-preview.jpg'),
+                    color: '#fbbf24',
                   })
                 }
                 style={{
@@ -258,7 +290,7 @@ export default function NewsSection({ posts = [], onOpenPost }) {
                   padding: 0,
                   borderRadius: '14px',
                   overflow: 'hidden',
-                  border: '1.5px solid rgba(36, 209, 255, 0.55)',
+                  border: '1.5px solid rgba(251, 191, 36, 0.6)',
                   background: '#05080f',
                   cursor: 'zoom-in',
                   textAlign: 'left',
@@ -270,8 +302,8 @@ export default function NewsSection({ posts = [], onOpenPost }) {
               >
                 <div style={{ position: 'relative', aspectRatio: '16 / 7', overflow: 'hidden', width: '100%' }}>
                   <img
-                    src={assetUrl('/images/news/heorot-40-preview.png')}
-                    alt="Prévia da Arena Heorot do Beta 4.0"
+                    src={assetUrl('/images/news/beta5/jardins-suspensos-preview.jpg')}
+                    alt="Prévia da Arena Jardins Suspensos da Babilônia do Beta 5.0"
                     style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                   />
                   <span
@@ -280,8 +312,8 @@ export default function NewsSection({ posts = [], onOpenPost }) {
                       top: '8px',
                       right: '8px',
                       background: 'rgba(4, 7, 13, 0.88)',
-                      color: '#24d1ff',
-                      border: '1px solid #24d1ff',
+                      color: '#fbbf24',
+                      border: '1px solid #fbbf24',
                       borderRadius: '8px',
                       padding: '0.2rem 0.5rem',
                       display: 'inline-flex',
@@ -291,39 +323,41 @@ export default function NewsSection({ posts = [], onOpenPost }) {
                       fontWeight: 700,
                     }}
                   >
-                    <ZoomIn size={12} /> NOVA ARENA 4.0
+                    <ZoomIn size={12} /> NOVA ARENA 5.0
                   </span>
                 </div>
                 <div style={{ padding: '0.6rem 0.85rem', background: 'rgba(10, 16, 28, 0.96)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-                  <div className="comic-title" style={{ fontSize: '1.15rem', color: '#24d1ff' }}>
-                    ARENA HEOROT (NO AR!)
+                  <div className="comic-title" style={{ fontSize: '1.12rem', color: '#fbbf24' }}>
+                    JARDINS SUSPENSOS (EM BREVE!)
                   </div>
                   <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
-                    Salão de Hidromel • 5 Portas Táticas
+                    33 Espaços • Terreno Elevado (+1 ATK)
                   </div>
                 </div>
               </button>
             </div>
           </div>
 
-          {/* 6 Official Beta 4.0 Card Sneak Peeks (3 Beowulf + 3 Chapeuzinho) */}
+          {/* 8 Official Beta 5.0 Card Sneak Peeks (2 per new hero) */}
           <div style={{ marginTop: '1.5rem', paddingTop: '1.25rem', borderTop: '1px solid rgba(255,255,255,0.1)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.85rem' }}>
               <span className="mono" style={{ fontSize: '0.76rem', fontWeight: 700, color: '#f5c542', letterSpacing: '0.08em' }}>
-                PRÉVIA DE CARTAS OFICIAIS DO BETA 4.0 — CLIQUE PARA AMPLIAR
+                PRÉVIA DE CARTAS OFICIAIS DO BETA 5.0 — CLIQUE PARA AMPLIAR
               </span>
               <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-                Beowulf &amp; Chapeuzinho Vermelho
+                Aquiles • Bloody Mary • Sun Wukong • Yennenga
               </span>
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))', gap: '0.75rem' }}>
+            <div className="news-cards-grid news-cards-grid-beta5">
               {[
-                { name: 'BEOWULF — RELÍQUIA ANCESTRAL', image: assetUrl('/images/news/beowulf-card-1.png'), color: '#f5c542' },
-                { name: 'BEOWULF — O IGUAL DE GRENDEL', image: assetUrl('/images/news/beowulf-card-2.png'), color: '#f5c542' },
-                { name: 'BEOWULF — O REI GUERREIRO', image: assetUrl('/images/news/beowulf-card-3.png'), color: '#f5c542' },
-                { name: 'CHAPEUZINHO — ERA UMA VEZ', image: assetUrl('/images/news/chapeuzinho-card-1.png'), color: '#ef4444' },
-                { name: 'CHAPEUZINHO — QUE BOCA GRANDE', image: assetUrl('/images/news/chapeuzinho-card-2.png'), color: '#ef4444' },
-                { name: 'CHAPEUZINHO — A PELE DO LOBO', image: assetUrl('/images/news/chapeuzinho-card-3.png'), color: '#ef4444' },
+                { name: 'AQUILES — SOB O ELMO DE AQUILES', image: assetUrl('/images/news/beta5/card-aquiles-1.jpg'), color: '#f5c542' },
+                { name: 'AQUILES — TESTE DE FRAQUEZA', image: assetUrl('/images/news/beta5/card-aquiles-2.jpg'), color: '#f5c542' },
+                { name: 'BLOODY MARY — RÉQUIEM SANGRENTO', image: assetUrl('/images/news/beta5/card-mary-1.jpg'), color: '#ef4444' },
+                { name: 'BLOODY MARY — DIGA TRÊS VEZES', image: assetUrl('/images/news/beta5/card-mary-2.jpg'), color: '#ef4444' },
+                { name: 'SUN WUKONG — FORMA DE BOI', image: assetUrl('/images/news/beta5/card-wukong-1.jpg'), color: '#fb923c' },
+                { name: 'SUN WUKONG — COTA DE MALHA DOURADA', image: assetUrl('/images/news/beta5/card-wukong-2.jpg'), color: '#fb923c' },
+                { name: 'YENNENGA — CHUVA DE FLECHAS', image: assetUrl('/images/news/beta5/card-yennenga-1.jpg'), color: '#22c55e' },
+                { name: 'YENNENGA — CARGA DO GARANHÃO', image: assetUrl('/images/news/beta5/card-yennenga-2.jpg'), color: '#22c55e' },
               ].map((card) => (
                 <button
                   key={card.name}
@@ -426,7 +460,7 @@ export default function NewsSection({ posts = [], onOpenPost }) {
             </h3>
           </div>
 
-          <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap' }}>
+          <div className="news-filters-row">
             {NEWS_FILTERS.map((item) => (
               <button
                 key={item.key}
@@ -538,9 +572,9 @@ export default function NewsSection({ posts = [], onOpenPost }) {
               gap: '0.85rem',
             }}
           >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}>
-              <span className="comic-title" style={{ fontSize: '1.8rem', color: previewMap.color }}>
-                PRÉVIA DE FUTURO UPDATE: {previewMap.name}
+            <div className="lightbox-header">
+              <span className="comic-title lightbox-title" style={{ color: previewMap.color }}>
+                PRÉVIA: {previewMap.name}
               </span>
               <button
                 type="button"

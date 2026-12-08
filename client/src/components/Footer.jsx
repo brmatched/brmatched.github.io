@@ -104,18 +104,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            flexWrap: 'wrap',
-            gap: '1rem',
-            paddingTop: '1.5rem',
-            color: 'var(--text-muted)',
-            fontSize: '0.84rem',
-          }}
-        >
+        <div className="footer-bottom-bar">
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
             <Gamepad2 size={16} color="#f5c542" />
             BRMatched © {new Date().getFullYear()} — Sistema DBT (Deck-Building com Tabuleiro)

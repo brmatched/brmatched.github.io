@@ -120,6 +120,8 @@ export default function Home() {
   const [showFullDeck, setShowFullDeck] = useState(false);
   const [activePost, setActivePost] = useState(null);
   const [lightboxState, setLightboxState] = useState(null);
+  const [heroTouchStartX, setHeroTouchStartX] = useState(null);
+  const [lightboxTouchStartX, setLightboxTouchStartX] = useState(null);
 
   useScrollReveal();
 
@@ -407,7 +409,26 @@ export default function Home() {
                   </div>
                 </div>
 
-                <div className="hero-slash-deck" role="list" aria-label="Galeria interativa de heróis">
+                <div
+                  className="hero-slash-deck"
+                  role="list"
+                  aria-label="Galeria interativa de heróis"
+                  onTouchStart={(e) => {
+                    setHeroPaused(true);
+                    setHeroTouchStartX(e.touches?.[0]?.clientX ?? null);
+                  }}
+                  onTouchEnd={(e) => {
+                    const endX = e.changedTouches?.[0]?.clientX;
+                    if (heroTouchStartX != null && endX != null) {
+                      const dx = endX - heroTouchStartX;
+                      if (Math.abs(dx) > 40) {
+                        stepHero(dx < 0 ? 1 : -1);
+                      }
+                    }
+                    setHeroTouchStartX(null);
+                    setTimeout(() => setHeroPaused(false), 3500);
+                  }}
+                >
                   {visibleHeroSlices.map((f, sliceOffset) => {
                     const idx = heroGroupStart + sliceOffset;
                     const isActive = idx === heroActiveIdx;
@@ -445,9 +466,8 @@ export default function Home() {
                               HP {f.hp} • MOV {f.move} • {f.range.toUpperCase()}
                             </span>
                             <div
-                              className="comic-title"
+                              className="comic-title hero-slash-name"
                               style={{
-                                fontSize: '2.1rem',
                                 color: '#f4f1ea',
                                 margin: '0.1rem 0 0.25rem',
                                 textShadow: '0 3px 12px rgba(0, 0, 0, 0.9)',
@@ -778,10 +798,7 @@ export default function Home() {
                   </span>
                 </div>
 
-                <div
-                  className="grid-3-col"
-                  style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1.1rem' }}
-                >
+                <div className="dossier-highlight-cards">
                   {selectedFighter.cards.map((c, idx) => (
                     <TiltCard
                       key={c.name}
@@ -798,7 +815,7 @@ export default function Home() {
                   <button
                     type="button"
                     onClick={() => setShowFullDeck((v) => !v)}
-                    className={`comic-btn ${showFullDeck ? 'comic-btn-dark' : 'comic-btn-yellow'}`}
+                    className={`comic-btn dossier-deck-toggle ${showFullDeck ? 'comic-btn-dark' : 'comic-btn-yellow'}`}
                     style={{ width: '100%' }}
                   >
                     <Layers size={19} />
@@ -812,13 +829,7 @@ export default function Home() {
 
             {/* EXPANDED COMPLETE DECK GALLERY */}
             {showFullDeck && fullDeck.length > 0 && (
-              <div
-                style={{
-                  borderTop: '1px solid var(--border-subtle)',
-                  background: 'rgba(5, 8, 15, 0.72)',
-                  padding: '1.8rem',
-                }}
-              >
+              <div className="dossier-deck-expanded">
                 <div
                   style={{
                     display: 'flex',
@@ -886,12 +897,15 @@ export default function Home() {
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', flexWrap: 'wrap' }}>
-              <span className="comic-tag" style={{ background: '#f5c542', color: '#08101a' }}>
-                EM BREVE • BETA 4.0
+              <span className="comic-tag" style={{ background: '#a855f7', color: '#ffffff' }}>
+                EM BREVE • BETA 5.0 (ESSA SEMANA)
               </span>
               <span style={{ color: 'var(--text-soft)', fontSize: '0.95rem' }}>
-                <strong style={{ color: 'var(--text-main)' }}>Em breve teremos o Beta 4.0:</strong>{' '}
-                Beowulf (com Wiglaf), Chapeuzinho Vermelho (com Caçador), novas arenas e mecânicas inéditas já estão em produção!
+                <strong style={{ color: 'var(--text-main)' }}>Chegando essa semana no Beta 5.0:</strong>{' '}
+                Aquiles &amp; Pátroclo, Bloody Mary, Sun Wukong &amp; 3 Clones, Yennenga &amp; 2 Arqueiras e a arena Jardins Suspensos (Terreno Elevado +1)!{' '}
+                <a href="#noticias" style={{ color: '#f5c542', fontWeight: 700, textDecoration: 'underline' }}>
+                  Ver prévia completa ↓
+                </a>
               </span>
             </div>
           </div>
@@ -1012,17 +1026,7 @@ export default function Home() {
           {/* Conversion CTA driving visitors to download the PC game */}
           <div
             data-reveal=""
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              flexWrap: 'wrap',
-              gap: '1.2rem',
-              padding: '1.35rem 1.7rem',
-              borderRadius: '16px',
-              background: 'rgba(8, 14, 24, 0.85)',
-              border: '1px solid rgba(16, 216, 118, 0.3)',
-            }}
+            className="rules-cta-box"
           >
             <div>
               <div className="comic-title" style={{ fontSize: '1.7rem', color: '#f4f1ea', margin: '0 0 0.25rem' }}>
@@ -1077,7 +1081,7 @@ export default function Home() {
                     : 'Baixe a build mais recente do BRMatched para Windows PC com atualizações diretas pelo portal.'}
                 </p>
 
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.85rem', alignItems: 'center' }}>
+                <div className="download-spotlight-actions">
                   {latest ? (
                     <button
                       type="button"
@@ -1193,6 +1197,27 @@ export default function Home() {
           <div
             className="modal-content"
             onClick={(e) => e.stopPropagation()}
+            onTouchStart={(e) => setLightboxTouchStartX(e.touches?.[0]?.clientX ?? null)}
+            onTouchEnd={(e) => {
+              const endX = e.changedTouches?.[0]?.clientX;
+              if (lightboxTouchStartX != null && endX != null && lightboxState.cards.length > 1) {
+                const dx = endX - lightboxTouchStartX;
+                if (Math.abs(dx) > 40) {
+                  setLightboxState((prev) =>
+                    prev
+                      ? {
+                          ...prev,
+                          index:
+                            dx < 0
+                              ? (prev.index + 1) % prev.cards.length
+                              : (prev.index - 1 + prev.cards.length) % prev.cards.length,
+                        }
+                      : null
+                  );
+                }
+              }
+              setLightboxTouchStartX(null);
+            }}
             style={{
               maxWidth: '440px',
               width: '100%',
@@ -1278,17 +1303,10 @@ export default function Home() {
           onClick={() => setActivePost(null)}
         >
           <div
-            className="comic-panel modal-content"
+            className="comic-panel modal-content devlog-modal-panel"
             onClick={(e) => e.stopPropagation()}
-            style={{
-              maxWidth: '680px',
-              width: '100%',
-              padding: '2rem',
-              maxHeight: '85vh',
-              overflowY: 'auto',
-            }}
           >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
+            <div className="devlog-modal-header">
               <span className="comic-tag" style={{ background: '#f5c542', color: '#08101a' }}>
                 {activePost.tag} • EDIÇÃO #{String(activePost.issue_number).padStart(2, '0')}
               </span>

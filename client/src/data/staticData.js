@@ -1,5 +1,17 @@
 export const STATIC_POSTS = [
   {
+    id: 7,
+    issue_number: 7,
+    title: 'BETA 5.0 CHEGA ESSA SEMANA: AQUILES, BLOODY MARY, SUN WUKONG, YENNENGA E JARDINS SUSPENSOS!',
+    tag: 'BETA 5.0 • EM BREVE',
+    summary:
+      'Quatro novos heróis lendários (120 novas cartas em PT-BR) e a arena Jardins Suspensos com Terreno Elevado (+1 ATK) chegam ainda esta semana ao BRMatched! Confira todos os detalhes da prévia.',
+    content:
+      'A próxima grande expansão gratuita do BRMatched — BETA 5.0 (Batalha das Lendas Vol. 2) — está na reta final de testes e CHEGA AINDA ESTA SEMANA!\n\nO elenco vai saltar de 12 para 16 heróis jogáveis (480 cartas oficiais em PT-BR) com a entrada de quatro novos combatentes lendários e uma mecânica inédita de mapa:\n\n⚔️ AQUILES & PÁTROCLO (18 PV / 6 PV • Corpo a corpo): Lute em dupla com Pátroclo. Quando Pátroclo é derrotado, Aquiles descarta 2 cartas aleatórias e desperta a FÚRIA DE AQUILES — ganhando +2 de ataque incancelável em todos os ataques e comprando 1 carta sempre que vencer um combate!\n\n🪞 BLOODY MARY (16 PV • Solo • Mov. 3): Se começar seu turno com exatamente 3 cartas na mão, ganha +1 ação (total de 3 ações no turno!), desbloqueando combos devastadores na 3ª ação como Diga Três Vezes (Valor 7) e Toque Espectral (+3 PV), além do Ataque Bônus Reprise Sangrenta.\n\n🐒 SUN WUKONG & 3 CLONES (17 PV / 3×1 PV): Começa sem nenhum Clone no tabuleiro e pode sofrer 1 de dano no início do turno para invocar um Clone adjacente. Todas as cartas do baralho podem ser jogadas tanto por Wukong quanto pelos Clones — incluindo Forma de Boi (Valor 7 incancelável) e Cota de Malha Dourada (reflete todo dano de combate!).\n\n🏹 YENNENGA & 2 ARQUEIRAS (15 PV / 2×2 PV • À distância): Sempre que Yennenga sofrer dano de qualquer fonte, você pode redirecionar parte desse dano às Arqueiras na mesma zona — além de Chuva de Flechas (Ataque Bônus Projétil) e Carga do Garanhão (atravessa inimigos causando dano).\n\n⛰️ NOVA ARENA — JARDINS SUSPENSOS DA BABILÔNIA: 33 espaços, 8 zonas e a mecânica inédita de TERRENO ELEVADO (+1 ATK incancelável ao atacar seguindo as setas douradas, inclusive em Ataques Bônus!).\n\n⚠️ AVISO DE DOWNLOAD: A Beta 5.0 ainda não está liberada para download — chega ainda esta semana! Enquanto isso, você pode baixar e jogar gratuitamente a Beta 4.0 + Salas Online 24h aqui no site.',
+    author: 'DevBRMatched',
+    created_at: '2026-12-08 10:00:00',
+  },
+  {
     id: 6,
     issue_number: 6,
     title: 'BETA 4.0 NO AR: BEOWULF, CHAPEUZINHO, HEOROT E SALAS ONLINE 24H!',

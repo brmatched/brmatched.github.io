@@ -13,6 +13,9 @@ export default function TiltCard({
 
   function handleMove(e) {
     if (disabled || !cardRef.current) return;
+    if (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(hover: none)').matches) {
+      return;
+    }
     const rect = cardRef.current.getBoundingClientRect();
     const x = (e.clientX - rect.left) / rect.width;
     const y = (e.clientY - rect.top) / rect.height;

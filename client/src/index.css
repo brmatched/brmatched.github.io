@@ -46,6 +46,8 @@
 html {
   scroll-behavior: smooth;
   color-scheme: dark;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -60,8 +62,9 @@ body {
     radial-gradient(rgba(244, 241, 234, 0.045) 1px, transparent 1px);
   background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
   min-height: 100vh;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
 }
 
 a {
@@ -2221,17 +2224,242 @@ code {
   font-size: 0.86em;
 }
 
+/* ---------- COMPONENT LAYOUT HELPERS (DESKTOP + MOBILE) ---------- */
+.nav-mobile-right {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.nav-mobile-cta {
+  padding: 0.42rem 0.78rem !important;
+  font-size: 0.9rem !important;
+}
+
+.nav-mobile-drawer {
+  background: rgba(8, 13, 24, 0.98);
+  border-top: 1px solid rgba(244, 241, 234, 0.12);
+  padding: 0.9rem 1.15rem 1.35rem;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  max-height: calc(100vh - 68px);
+  overflow-y: auto;
+}
+
+.nav-mobile-drawer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.nav-mobile-link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.65rem 0.9rem;
+  border-radius: 10px;
+  font-size: 0.92rem;
+}
+
+.nav-mobile-actions {
+  display: flex;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  padding-top: 0.8rem;
+  margin-top: 0.4rem;
+  border-top: 1px solid rgba(244, 241, 234, 0.1);
+}
+
+.hero-slash-name {
+  font-size: 2.1rem;
+}
+
+.dossier-highlight-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+.dossier-deck-expanded {
+  border-top: 1px solid var(--border-subtle);
+  background: rgba(5, 8, 15, 0.72);
+  padding: 1.8rem;
+}
+
+.arena-switcher-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  padding: 1.15rem 1.5rem;
+  border-bottom: 1px solid var(--border-subtle);
+  background: rgba(6, 10, 17, 0.55);
+}
+
+.arena-switcher-btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.arena-thumbs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.lightbox-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  width: 100%;
+}
+
+.lightbox-title {
+  font-size: clamp(1.2rem, 3.6vw, 1.8rem);
+  line-height: 1.05;
+  flex: 1;
+  min-width: 0;
+}
+
+.devlog-modal-panel {
+  max-width: 680px;
+  width: 100%;
+  padding: 2rem;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+.devlog-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+}
+
+.rules-cta-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  padding: 1.35rem 1.7rem;
+  border-radius: 16px;
+  background: rgba(8, 14, 24, 0.85);
+  border: 1px solid rgba(16, 216, 118, 0.3);
+}
+
+.download-spotlight-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  align-items: center;
+}
+
+.news-preview-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.news-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.news-cards-grid-beta5 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.news-filters-row {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.donate-compact-banner {
+  margin-top: 2.4rem;
+  padding: 1.35rem 1.65rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.1rem;
+  border-color: rgba(245, 197, 66, 0.3);
+}
+
+.donate-compact-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.donate-benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.donate-pix-card {
+  padding: 1.55rem;
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 90% 10%, rgba(16, 216, 118, 0.14), transparent 50%),
+    rgba(6, 10, 18, 0.88);
+  border: 1px solid rgba(16, 216, 118, 0.32);
+  box-shadow: 0 20px 44px -18px rgba(0, 0, 0, 0.85);
+}
+
+.donate-tiers-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.45rem;
+  margin-bottom: 0.75rem;
+}
+
+.footer-bottom-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  padding-top: 1.5rem;
+  color: var(--text-muted);
+  font-size: 0.84rem;
+}
+
 /* ---------- RESPONSIVE ---------- */
 @media (max-width: 1120px) {
   .fighters-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+  .news-cards-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 980px) {
+  .nav-links,
+  .nav-actions {
+    display: none;
+  }
+  .nav-mobile-right {
+    display: inline-flex;
+  }
+  .nav-mobile-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 42px;
+    min-height: 42px;
+  }
   .hero-grid {
     grid-template-columns: 1fr;
-    gap: 2.2rem;
+    gap: 2rem;
   }
   .hero-slash-deck {
     height: 360px;
@@ -2253,49 +2481,377 @@ code {
 }
 
 @media (max-width: 760px) {
+  .container {
+    width: min(1240px, calc(100% - 1.5rem));
+  }
   .section {
-    padding: 3.5rem 0;
+    padding: 2.8rem 0;
   }
-  .nav-links,
-  .nav-actions {
-    display: none;
+  section[id],
+  div[id] {
+    scroll-margin-top: 72px;
   }
-  .nav-mobile-toggle {
+  .navbar-inner {
+    min-height: 62px;
+    padding: 0.35rem 0;
+  }
+  .nav-brand-img {
+    height: 42px;
+  }
+  .section-header {
+    margin-bottom: 1.65rem;
+    gap: 0.85rem;
+  }
+  .section-heading {
+    font-size: clamp(1.9rem, 7.6vw, 2.75rem);
+  }
+  .section-subtitle {
+    font-size: 0.92rem;
+  }
+
+  /* Hero Mobile */
+  .hero-section {
+    padding: 1.25rem 0 2.4rem;
+  }
+  .hero-eyebrow-row {
+    gap: 0.4rem;
+  }
+  .hero-free-pill,
+  .comic-tag,
+  .pill-ghost {
+    font-size: 0.68rem;
+    padding: 0.28rem 0.62rem;
+  }
+  .hero-logo-wrap {
+    max-width: 310px;
+    margin: 0.55rem 0 0.35rem;
+  }
+  .hero-slogan {
+    font-size: clamp(1.4rem, 6vw, 1.95rem);
+    margin-bottom: 0.7rem;
+  }
+  .hero-lead {
+    font-size: 0.94rem;
+    line-height: 1.56;
+    margin-bottom: 1.15rem;
+  }
+  .hero-cta-row {
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+  .hero-cta-row .comic-btn,
+  .hero-btn-download,
+  .hero-btn-secondary {
+    width: 100%;
+    justify-content: center;
+  }
+  .hero-btn-download {
+    padding: 0.75rem 1.1rem !important;
+  }
+  .hero-btn-download-main {
+    font-size: 1.18rem;
+  }
+  .hero-btn-download-sub {
+    font-size: 0.68rem;
+  }
+  .hero-download-meta {
+    font-size: 0.76rem;
+    gap: 0.35rem;
+  }
+  .hero-stats-ribbon {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.45rem;
+    margin-top: 1.2rem;
+    max-width: 100%;
+  }
+  .hero-stat-card {
+    padding: 0.68rem 0.55rem;
+    text-align: center;
+  }
+  .hero-stat-value {
+    font-size: 1.32rem;
+    white-space: nowrap;
+  }
+  .hero-stat-label {
+    font-size: 0.64rem;
+    letter-spacing: 0.04em;
+  }
+
+  /* Hero Showcase Mobile — Spotlight Card Full-Width + Swipe */
+  .hero-showcase-wrap {
+    padding-top: 0;
+  }
+  .hero-float-badge {
+    position: static;
     display: inline-flex;
+    margin-bottom: 0.65rem;
+    font-size: 0.86rem;
+    transform: rotate(-1.5deg);
+    animation: none;
   }
-  .fighters-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .hero-slash-frame {
+    padding: 8px;
+    border-radius: 16px;
   }
   .hero-slash-deck {
-    height: 310px;
+    height: 330px;
+    padding: 4px;
+    gap: 0;
+  }
+  .hero-slash-slice:not(.is-active) {
+    display: none;
   }
   .hero-slash-slice.is-active {
-    flex: 4.2;
+    flex: 1 1 100%;
+    width: 100%;
+  }
+  .hero-slash-name {
+    font-size: 1.85rem;
+  }
+  .hero-slash-stat-chip {
+    font-size: 0.64rem;
   }
   .hero-slash-roster {
     grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 5px;
+    padding: 0.55rem 0.1rem 0.15rem;
   }
   .hero-slash-collection {
-    max-width: 175px;
+    max-width: 160px;
     font-size: 0.62rem;
   }
   .hero-slash-footer {
     flex-wrap: wrap;
     gap: 0.45rem;
+    padding: 0.55rem 0.3rem 0.25rem;
+    font-size: 0.78rem;
   }
-  .hero-stats-ribbon {
+
+  /* Marquee */
+  .marquee-wrap {
+    padding: 0.62rem 0;
+  }
+  .marquee-track {
+    font-size: 1.08rem;
+    gap: 1.6rem;
+  }
+
+  /* Fighters Grid & Dossier Mobile */
+  .roster-filter-bar {
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+  }
+  .roster-filter-pill {
+    padding: 0.4rem 0.72rem;
+    font-size: 0.75rem;
+    gap: 0.35rem;
+  }
+  .fighters-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.7rem;
+  }
+  .fighter-select-meta {
+    padding: 0.58rem 0.62rem 0.65rem;
+  }
+  .fighter-select-name {
+    font-size: 1.12rem;
+  }
+  .fighter-select-subtitle {
+    font-size: 0.68rem;
+  }
+  .fighter-select-hp {
+    width: 28px;
+    height: 28px;
+    font-size: 0.75rem;
+  }
+  .dossier-header {
+    padding: 1.1rem;
+    gap: 0.75rem;
+  }
+  .dossier-body {
+    padding: 1.1rem;
+    gap: 1.25rem;
+  }
+  .dossier-highlight-cards {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.55rem;
   }
-  .hero-stat-value {
-    font-size: 1.65rem;
+  .dossier-deck-toggle {
+    font-size: 0.98rem !important;
+    padding: 0.72rem 0.9rem !important;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.2;
   }
-  .duel-arena {
+  .dossier-deck-expanded {
+    padding: 1.1rem;
+  }
+  .deck-gallery-grid {
+    gap: 0.65rem;
+  }
+
+  /* Arenas Mobile */
+  .arena-switcher-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 0.85rem 1rem;
+    gap: 0.45rem;
+  }
+  .arena-switcher-bar::-webkit-scrollbar {
+    display: none;
+  }
+  .arena-content-grid {
+    padding: 1rem !important;
+    gap: 1.2rem !important;
+  }
+  .arena-thumbs-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+
+  /* News Mobile */
+  .news-preview-pair {
+    gap: 0.6rem;
+  }
+  .news-cards-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  .news-cards-grid-beta5 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .news-filters-row {
+    width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 0.15rem;
+  }
+  .news-filters-row::-webkit-scrollbar {
+    display: none;
+  }
+  .news-filters-row .comic-btn {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Rules, Download Spotlight & CTA Buttons Mobile */
+  .action-step-card {
     padding: 1.2rem;
   }
+  .rules-cta-box {
+    padding: 1.15rem;
+    gap: 0.9rem;
+  }
+  .rules-cta-box .comic-btn,
+  .download-spotlight-actions .comic-btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .comic-btn-lg {
+    font-size: 1.12rem;
+    padding: 0.82rem 1.15rem;
+  }
+  .duel-arena {
+    padding: 1.1rem;
+  }
+
+  /* Donate / PIX Mobile */
+  .donate-benefits-grid {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+  .donate-pix-card {
+    padding: 1.15rem;
+  }
+  .donate-compact-banner {
+    padding: 1.15rem;
+    margin-top: 1.6rem;
+  }
+  .donate-compact-actions {
+    width: 100%;
+  }
+  .donate-compact-actions .comic-btn {
+    flex: 1;
+  }
+
+  /* Downloads Page Mobile */
   .dl-specs-grid {
     grid-template-columns: 1fr;
+  }
+  .dl-cta-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .dl-cta-row .comic-btn {
+    width: 100%;
+  }
+  .dl-install-box {
+    padding: 1.1rem;
+  }
+  .dl-history-row {
+    padding: 1rem;
+  }
+  .dl-history-main {
+    min-width: 0;
+    width: 100%;
+  }
+  .dl-history-title {
+    font-size: 1.32rem;
+  }
+  .dl-history-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  /* Modals & Lightbox Mobile */
+  .modal-backdrop {
+    padding: 0.75rem;
+  }
+  .devlog-modal-panel {
+    padding: 1.25rem;
+    max-height: 90vh;
+  }
+
+  /* Footer Mobile */
+  .site-footer {
+    padding: 2.5rem 0 1.8rem;
+    margin-top: 2.5rem;
+  }
+  .footer-brand-img {
+    height: 60px;
+  }
+  .footer-bottom-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    font-size: 0.78rem;
+  }
+}
+
+@media (max-width: 430px) {
+  .container {
+    width: min(1240px, calc(100% - 1.2rem));
+  }
+  .cards-grid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  .donate-tiers-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hero-slash-deck {
+    height: 295px;
+  }
+  .hero-stat-value {
+    font-size: 1.16rem;
+  }
+  .stat-pill {
+    font-size: 0.72rem;
+    padding: 0.34rem 0.62rem;
   }
 }
 

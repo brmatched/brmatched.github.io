@@ -185,47 +185,52 @@ export default function Navbar() {
           )}
         </div>
 
-        <button
-          type="button"
-          className="nav-mobile-toggle"
-          onClick={() => setMenuOpen((o) => !o)}
-          aria-label="Abrir menu"
-        >
-          {menuOpen ? <X size={22} /> : <Menu size={22} />}
-        </button>
+        <div className="nav-mobile-right">
+          <Link
+            to="/downloads"
+            className="comic-btn comic-btn-sm comic-btn-emerald nav-mobile-cta"
+            onClick={() => setMenuOpen(false)}
+          >
+            <Download size={14} />
+            Baixar
+          </Link>
+          <button
+            type="button"
+            className="nav-mobile-toggle"
+            onClick={() => setMenuOpen((o) => !o)}
+            aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}
+            aria-expanded={menuOpen}
+          >
+            {menuOpen ? <X size={22} /> : <Menu size={22} />}
+          </button>
+        </div>
       </div>
 
       {menuOpen && (
-        <div
-          style={{
-            background: 'rgba(10, 16, 28, 0.98)',
-            borderTop: '1px solid rgba(244, 241, 234, 0.12)',
-            padding: '1rem 1.25rem 1.4rem',
-          }}
-        >
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
-            <Link to="/" className="nav-link" onClick={() => setMenuOpen(false)}>
+        <div className="nav-mobile-drawer">
+          <div className="nav-mobile-drawer-list">
+            <Link to="/" className="nav-link nav-mobile-link" onClick={() => setMenuOpen(false)}>
               Início
             </Link>
-            <a href="#noticias" className="nav-link" onClick={(e) => handleSectionClick(e, 'noticias')}>
+            <a href="#noticias" className="nav-link nav-mobile-link" onClick={(e) => handleSectionClick(e, 'noticias')}>
               Notícias &amp; Updates
             </a>
-            <a href="#lutadores" className="nav-link" onClick={(e) => handleSectionClick(e, 'lutadores')}>
+            <a href="#lutadores" className="nav-link nav-mobile-link" onClick={(e) => handleSectionClick(e, 'lutadores')}>
               Lutadores &amp; Cartas
             </a>
-            <a href="#arenas" className="nav-link" onClick={(e) => handleSectionClick(e, 'arenas')}>
+            <a href="#arenas" className="nav-link nav-mobile-link" onClick={(e) => handleSectionClick(e, 'arenas')}>
               Arenas de Batalha
             </a>
-            <a href="#regras" className="nav-link" onClick={(e) => handleSectionClick(e, 'regras')}>
+            <a href="#regras" className="nav-link nav-mobile-link" onClick={(e) => handleSectionClick(e, 'regras')}>
               Como Jogar
             </a>
-            <Link to="/downloads" className="nav-link" onClick={() => setMenuOpen(false)}>
+            <Link to="/downloads" className="nav-link nav-mobile-link" onClick={() => setMenuOpen(false)}>
               Download Windows PC
             </Link>
-            <a href="#apoiar" className="nav-link" onClick={(e) => handleSectionClick(e, 'apoiar')}>
+            <a href="#apoiar" className="nav-link nav-mobile-link" onClick={(e) => handleSectionClick(e, 'apoiar')}>
               Apoiar (PIX)
             </a>
-            <div style={{ display: 'flex', gap: '0.65rem', flexWrap: 'wrap', paddingTop: '0.75rem' }}>
+            <div className="nav-mobile-actions">
               {!IS_STATIC_SITE && user ? (
                 <>
                   <Link
@@ -266,6 +271,7 @@ export default function Navbar() {
                 <Link
                   to="/downloads"
                   className="comic-btn comic-btn-sm comic-btn-emerald"
+                  style={{ width: '100%' }}
                   onClick={() => setMenuOpen(false)}
                 >
                   <Download size={15} />

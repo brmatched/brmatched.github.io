@@ -121,16 +121,7 @@ export default function ArenasSection() {
           data-reveal="delay-1"
         >
           {/* Top Arena Switcher Bar */}
-          <div
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              gap: '0.55rem',
-              padding: '1.15rem 1.5rem',
-              borderBottom: '1px solid var(--border-subtle)',
-              background: 'rgba(6, 10, 17, 0.55)',
-            }}
-          >
+          <div className="arena-switcher-bar">
             {ARENAS.map((arena) => {
               const isSelected = arena.id === activeArena.id;
               return (
@@ -138,7 +129,7 @@ export default function ArenasSection() {
                   key={arena.id}
                   type="button"
                   onClick={() => setActiveArena(arena)}
-                  className={`comic-btn comic-btn-sm ${isSelected ? 'comic-btn-yellow' : 'comic-btn-white'}`}
+                  className={`comic-btn comic-btn-sm arena-switcher-btn ${isSelected ? 'comic-btn-yellow' : 'comic-btn-white'}`}
                   style={
                     isSelected
                       ? { background: arena.color, color: '#060a11', borderColor: '#f4f1ea' }
@@ -153,7 +144,7 @@ export default function ArenasSection() {
           </div>
 
           <div
-            className="grid-2-col"
+            className="grid-2-col arena-content-grid"
             style={{
               display: 'grid',
               gridTemplateColumns: '1.25fr 0.75fr',
@@ -244,7 +235,7 @@ export default function ArenasSection() {
               </div>
 
               {/* Mini thumbnail selector */}
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.5rem' }}>
+              <div className="arena-thumbs-grid">
                 {ARENAS.map((a) => {
                   const sel = a.id === activeArena.id;
                   return (
@@ -311,8 +302,8 @@ export default function ArenasSection() {
               gap: '0.9rem',
             }}
           >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}>
-              <span className="comic-title" style={{ fontSize: '1.8rem', color: activeArena.color }}>
+            <div className="lightbox-header">
+              <span className="comic-title lightbox-title" style={{ color: activeArena.color }}>
                 {activeArena.name} — {activeArena.zones}
               </span>
               <button

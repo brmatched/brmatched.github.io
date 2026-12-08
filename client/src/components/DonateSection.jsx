@@ -52,19 +52,7 @@ export function DonateBannerCompact() {
   }
 
   return (
-    <div
-      className="comic-panel halftone-dark"
-      style={{
-        marginTop: '2.4rem',
-        padding: '1.35rem 1.65rem',
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        flexWrap: 'wrap',
-        gap: '1.1rem',
-        borderColor: 'rgba(245, 197, 66, 0.3)',
-      }}
-    >
+    <div className="comic-panel halftone-dark donate-compact-banner">
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.9rem', flexWrap: 'wrap' }}>
         <span
           style={{
@@ -91,7 +79,7 @@ export function DonateBannerCompact() {
         </div>
       </div>
 
-      <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', flexWrap: 'wrap' }}>
+      <div className="donate-compact-actions">
         <span className="stat-pill" style={{ borderColor: 'rgba(245, 197, 66, 0.45)', color: '#f5c542' }}>
           PIX: {PIX_KEY}
         </span>
@@ -168,13 +156,7 @@ export default function DonateSection() {
                 via <strong style={{ color: '#10d876' }}>PIX</strong> — tudo vai direto para o desenvolvimento!
               </p>
 
-              <div
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
-                  gap: '0.75rem',
-                }}
-              >
+              <div className="donate-benefits-grid">
                 <div
                   style={{
                     padding: '0.85rem 0.9rem',
@@ -229,16 +211,7 @@ export default function DonateSection() {
             </div>
 
             {/* Right Interactive PIX Card */}
-            <div
-              style={{
-                padding: '1.55rem',
-                borderRadius: '16px',
-                background:
-                  'radial-gradient(circle at 90% 10%, rgba(16, 216, 118, 0.14), transparent 50%), rgba(6, 10, 18, 0.88)',
-                border: '1px solid rgba(16, 216, 118, 0.32)',
-                boxShadow: '0 20px 44px -18px rgba(0, 0, 0, 0.85)',
-              }}
-            >
+            <div className="donate-pix-card">
               <div
                 style={{
                   display: 'flex',
@@ -258,14 +231,7 @@ export default function DonateSection() {
               </div>
 
               {/* Quick suggestion pills */}
-              <div
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
-                  gap: '0.45rem',
-                  marginBottom: '0.75rem',
-                }}
-              >
+              <div className="donate-tiers-grid">
                 {SUPPORT_TIERS.map((tier) => {
                   const active = parsedValue === tier.value;
                   return (
