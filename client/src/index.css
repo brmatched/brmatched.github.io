@@ -1302,6 +1302,10 @@ div[id] {
 
 .tilt-card-inner {
   position: relative;
+  aspect-ratio: 5 / 7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   border-radius: 15px;
   overflow: hidden;
   background: #070c14;
@@ -1325,7 +1329,9 @@ div[id] {
 .tilt-card-inner img {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
 }
 
 .tilt-card-glare {

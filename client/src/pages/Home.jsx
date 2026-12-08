@@ -1235,7 +1235,9 @@ export default function Home() {
               src={lightboxState.cards[lightboxState.index].image}
               alt={`Carta ampliada: ${lightboxState.cards[lightboxState.index].name}`}
               style={{
-                width: '100%',
+                width: 'auto',
+                maxWidth: '100%',
+                height: 'auto',
                 maxHeight: '74vh',
                 objectFit: 'contain',
                 borderRadius: '18px',

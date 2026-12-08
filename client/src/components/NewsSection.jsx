@@ -385,7 +385,7 @@ export default function NewsSection({ posts = [], onOpenPost }) {
                   <img
                     src={card.image}
                     alt={card.name}
-                    style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                    style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }}
                   />
                 </button>
               ))}
@@ -595,7 +595,9 @@ export default function NewsSection({ posts = [], onOpenPost }) {
               src={previewMap.image}
               alt={previewMap.name}
               style={{
-                width: '100%',
+                width: 'auto',
+                maxWidth: '100%',
+                height: 'auto',
                 maxHeight: '80vh',
                 objectFit: 'contain',
                 borderRadius: '16px',
