@@ -90,6 +90,7 @@ export const FALLBACK_RELEASES = [
       'NOVO — YENNENGA & 2 ARQUEIRAS (15 PV • DISTÂNCIA): Redirecione qualquer dano às Arqueiras na mesma zona e encadeie Ataques Bônus com Chuva de Flechas!',
       'NOVO — ARENA JARDINS SUSPENSOS DA BABILÔNIA: 33 espaços calibrados, 8 zonas e a mecânica inédita de Terreno Elevado (+1 ATK incancelável seguindo as setas douradas)!',
       'ATUALIZADO — SALAS ONLINE 24H v5.0: Suporte completo aos 16 heróis, 8 arenas, Ataques Bônus públicos em cadeia, divisão de dano de Yennenga e escolhas pós-combate sincronizadas!',
+      'LIVE PATCH v5.0.8 (AUTOMÁTICO NO JOGO): Ícones e tokens em HD nativo (1254×1254), Caixa de Leitura Padronizada em todas as 480 cartas e 16 habilidades, pré-revelação de ambas as cartas antes de decisões em combate (Vidro Estilhaçado, Sob o Elmo, O Dia da Sua Ruína, etc.), preview de bônus antes de atacar, SFX dos 4 heróis 5.0, calibragens oficiais v2 de Jardins Suspensos e Marmoreal, e correção do reforço de Rei Arthur!',
       'COMPLETO: 16 heróis jogáveis, 480 cartas oficiais em PT-BR, 8 arenas ilustradas, Solo vs IA, 2 Jogadores no mesmo PC, Salas Online 24h e Live Patch SHA-256.',
     ].join('\n'),
     download_count: 0,
