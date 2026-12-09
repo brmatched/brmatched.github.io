@@ -29,6 +29,7 @@ import TiltCard from '../components/TiltCard';
 import { useAuth } from '../context/AuthContext';
 import { FIGHTER_EDITIONS, FIGHTERS } from '../data/fighters';
 import { HERO_DECKS } from '../data/heroDecks';
+import { getCardSpec } from '../data/cardSpecs';
 import { FALLBACK_RELEASES } from '../data/staticData';
 import { useScrollReveal } from '../hooks/useReveal';
 import { api, formatBytes, formatDateBR, getGitHubIssuesUrl, IS_STATIC_SITE } from '../services/api';
@@ -235,8 +236,43 @@ export default function Home() {
     }
   }
 
-  function openCardLightbox(cardsList, idx) {
-    setLightboxState({ cards: cardsList, index: idx });
+  function openCardLightbox(cardsList, idx, heroId = selectedFighter?.id) {
+    setLightboxState({ cards: cardsList, index: idx, heroId });
+  }
+
+  function renderStandardizedCardDesc(rawText) {
+    const clean = String(rawText || '').trim();
+    if (!clean) return 'Sem efeito adicional.';
+    const segments = clean.split(/(?=(?:INSTANTÂNEO|DURANTE O COMBATE|APÓS O COMBATE):)/g).filter(Boolean);
+    return segments.map((seg, sIdx) => {
+      const m = seg.match(/^(INSTANTÂNEO:|DURANTE O COMBATE:|APÓS O COMBATE:)\s*([\s\S]*)$/);
+      const renderInlineBasket = (txt) =>
+        txt.split(/(\[(?:LOBO|FLOR|LÂMINAS|CORINGA)\])/g).map((part, pIdx) =>
+          /^\[(?:LOBO|FLOR|LÂMINAS|CORINGA)\]$/.test(part) ? (
+            <span key={pIdx} className="site-kw-basket">{part}</span>
+          ) : (
+            part
+          )
+        );
+      if (m) {
+        const kw = m[1];
+        const kwCls = kw.startsWith('INSTANT')
+          ? 'site-kw-instant'
+          : kw.startsWith('DURANTE')
+            ? 'site-kw-during'
+            : 'site-kw-after';
+        return (
+          <p key={sIdx} className="site-reader-line">
+            <span className={`site-kw ${kwCls}`}>{kw}</span> {renderInlineBasket(m[2].trim())}
+          </p>
+        );
+      }
+      return (
+        <p key={sIdx} className="site-reader-line">
+          {renderInlineBasket(seg.trim())}
+        </p>
+      );
+    });
   }
 
   return (
@@ -802,7 +838,7 @@ export default function Home() {
                   {selectedFighter.cards.map((c, idx) => (
                     <TiltCard
                       key={c.name}
-                      onClick={() => openCardLightbox(selectedFighter.cards, idx)}
+                      onClick={() => openCardLightbox(selectedFighter.cards, idx, selectedFighter.id)}
                       title={`Ampliar carta ${c.name}`}
                       accentColor={selectedFighter.color}
                     >
@@ -863,8 +899,14 @@ export default function Home() {
                       key={card.id}
                       onClick={() =>
                         openCardLightbox(
-                          fullDeck.map((fc) => ({ name: fc.label, image: fc.image })),
-                          idx
+                          fullDeck.map((fc) => ({
+                            id: fc.id,
+                            name: fc.label,
+                            image: fc.image,
+                            isAbility: !!fc.isAbility,
+                          })),
+                          idx,
+                          selectedFighter.id
                         )
                       }
                       title={`Ampliar carta ${card.label}`}
@@ -1187,114 +1229,145 @@ export default function Home() {
       <DonateSection />
 
       {/* ---------- FULL-SIZE CARD LIGHTBOX ---------- */}
-      {lightboxState && lightboxState.cards[lightboxState.index] && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          className="modal-backdrop"
-          onClick={() => setLightboxState(null)}
-        >
+      {lightboxState && lightboxState.cards[lightboxState.index] && (() => {
+        const activeCard = lightboxState.cards[lightboxState.index];
+        const cardSpec = getCardSpec(lightboxState.heroId, activeCard);
+        const typeMetaMap = {
+          ATAQUE: { label: 'ATAQUE', cls: 'atk', icon: '⚔️' },
+          DEFESA: { label: 'DEFESA', cls: 'def', icon: '🛡️' },
+          VERSATIL: { label: 'VERSÁTIL', cls: 'ver', icon: '⚔️🛡️' },
+          ESQUEMA: { label: 'ESQUEMA', cls: 'sch', icon: '⚡' },
+          HABILIDADE: { label: 'HABILIDADE ESPECIAL', cls: 'ability', icon: '⭐' },
+        };
+        const tMeta = cardSpec ? (typeMetaMap[cardSpec.type] || typeMetaMap.VERSATIL) : null;
+        return (
           <div
-            className="modal-content"
-            onClick={(e) => e.stopPropagation()}
-            onTouchStart={(e) => setLightboxTouchStartX(e.touches?.[0]?.clientX ?? null)}
-            onTouchEnd={(e) => {
-              const endX = e.changedTouches?.[0]?.clientX;
-              if (lightboxTouchStartX != null && endX != null && lightboxState.cards.length > 1) {
-                const dx = endX - lightboxTouchStartX;
-                if (Math.abs(dx) > 40) {
-                  setLightboxState((prev) =>
-                    prev
-                      ? {
-                          ...prev,
-                          index:
-                            dx < 0
-                              ? (prev.index + 1) % prev.cards.length
-                              : (prev.index - 1 + prev.cards.length) % prev.cards.length,
-                        }
-                      : null
-                  );
-                }
-              }
-              setLightboxTouchStartX(null);
-            }}
-            style={{
-              maxWidth: '440px',
-              width: '100%',
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              gap: '1rem',
-            }}
+            role="dialog"
+            aria-modal="true"
+            className="modal-backdrop"
+            onClick={() => setLightboxState(null)}
           >
-            <div className="mono" style={{ fontSize: '0.82rem', color: '#f5c542', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-              {lightboxState.cards[lightboxState.index].name}
-            </div>
-
-            <img
-              src={lightboxState.cards[lightboxState.index].image}
-              alt={`Carta ampliada: ${lightboxState.cards[lightboxState.index].name}`}
-              style={{
-                width: 'auto',
-                maxWidth: '100%',
-                height: 'auto',
-                maxHeight: '74vh',
-                objectFit: 'contain',
-                borderRadius: '18px',
-                border: '2px solid rgba(244, 241, 234, 0.4)',
-                boxShadow: '0 28px 64px rgba(0, 0, 0, 0.9)',
-              }}
-            />
-
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap', justifyContent: 'center' }}>
-              {lightboxState.cards.length > 1 && (
-                <button
-                  type="button"
-                  aria-label="Carta anterior"
-                  className="comic-btn comic-btn-sm comic-btn-white"
-                  onClick={() =>
+            <div
+              className="modal-content card-lightbox-modal"
+              onClick={(e) => e.stopPropagation()}
+              onTouchStart={(e) => setLightboxTouchStartX(e.touches?.[0]?.clientX ?? null)}
+              onTouchEnd={(e) => {
+                const endX = e.changedTouches?.[0]?.clientX;
+                if (lightboxTouchStartX != null && endX != null && lightboxState.cards.length > 1) {
+                  const dx = endX - lightboxTouchStartX;
+                  if (Math.abs(dx) > 40) {
                     setLightboxState((prev) =>
                       prev
-                        ? { ...prev, index: (prev.index - 1 + prev.cards.length) % prev.cards.length }
+                        ? {
+                            ...prev,
+                            index:
+                              dx < 0
+                                ? (prev.index + 1) % prev.cards.length
+                                : (prev.index - 1 + prev.cards.length) % prev.cards.length,
+                          }
                         : null
-                    )
+                    );
                   }
-                >
-                  <ChevronLeft size={17} /> Anterior
-                </button>
-              )}
+                }
+                setLightboxTouchStartX(null);
+              }}
+            >
+              <div className="card-lightbox-stage">
+                <img
+                  src={activeCard.image}
+                  alt={`Carta ampliada: ${activeCard.name}`}
+                  className="card-lightbox-img"
+                />
 
-              <span className="stat-pill">
-                {lightboxState.index + 1} / {lightboxState.cards.length}
-              </span>
+                {cardSpec && (
+                  <div className="site-card-reader-box">
+                    <div className="site-reader-head">
+                      <span className={`site-reader-type site-type-${tMeta.cls}`}>{tMeta.label}</span>
+                      <div className="site-reader-title">{cardSpec.title}</div>
+                    </div>
 
-              {lightboxState.cards.length > 1 && (
+                    {cardSpec.type === 'HABILIDADE' ? (
+                      <div className="site-reader-stats">
+                        <span className="site-reader-stat">❤️ Vida <b>{cardSpec.hp}</b></span>
+                        <span className="site-reader-stat">👣 Mov <b>{cardSpec.move}</b></span>
+                        <span className="site-reader-stat">🎯 {cardSpec.range}</span>
+                      </div>
+                    ) : (
+                      <div className="site-reader-stats">
+                        <span className="site-reader-stat">
+                          {cardSpec.type === 'ESQUEMA' ? '⚡ Esquema' : <b>{tMeta.icon} {cardSpec.val}</b>}
+                        </span>
+                        <span className="site-reader-stat">⚡ Reforço <b>+{cardSpec.boost}</b></span>
+                        <span className="site-reader-stat">👤 {cardSpec.who}</span>
+                        {cardSpec.count > 0 && (
+                          <span className="site-reader-stat">📚 ×{cardSpec.count}</span>
+                        )}
+                      </div>
+                    )}
+
+                    <div className="site-reader-desc">
+                      {renderStandardizedCardDesc(cardSpec.desc)}
+                    </div>
+
+                    {cardSpec.type === 'HABILIDADE' && cardSpec.sidekick && (
+                      <div className="site-reader-sub">
+                        🛡️ Ajudante: <b>{cardSpec.sidekick}</b>
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap', justifyContent: 'center' }}>
+                {lightboxState.cards.length > 1 && (
+                  <button
+                    type="button"
+                    aria-label="Carta anterior"
+                    className="comic-btn comic-btn-sm comic-btn-white"
+                    onClick={() =>
+                      setLightboxState((prev) =>
+                        prev
+                          ? { ...prev, index: (prev.index - 1 + prev.cards.length) % prev.cards.length }
+                          : null
+                      )
+                    }
+                  >
+                    <ChevronLeft size={17} /> Anterior
+                  </button>
+                )}
+
+                <span className="stat-pill">
+                  {lightboxState.index + 1} / {lightboxState.cards.length}
+                </span>
+
+                {lightboxState.cards.length > 1 && (
+                  <button
+                    type="button"
+                    aria-label="Próxima carta"
+                    className="comic-btn comic-btn-sm comic-btn-white"
+                    onClick={() =>
+                      setLightboxState((prev) =>
+                        prev ? { ...prev, index: (prev.index + 1) % prev.cards.length } : null
+                      )
+                    }
+                  >
+                    Próxima <ChevronRight size={17} />
+                  </button>
+                )}
+
                 <button
                   type="button"
-                  aria-label="Próxima carta"
-                  className="comic-btn comic-btn-sm comic-btn-white"
-                  onClick={() =>
-                    setLightboxState((prev) =>
-                      prev ? { ...prev, index: (prev.index + 1) % prev.cards.length } : null
-                    )
-                  }
+                  aria-label="Fechar"
+                  className="comic-btn comic-btn-sm comic-btn-yellow"
+                  onClick={() => setLightboxState(null)}
                 >
-                  Próxima <ChevronRight size={17} />
+                  <X size={15} /> Fechar
                 </button>
-              )}
-
-              <button
-                type="button"
-                aria-label="Fechar"
-                className="comic-btn comic-btn-sm comic-btn-yellow"
-                onClick={() => setLightboxState(null)}
-              >
-                <X size={15} /> Fechar
-              </button>
+              </div>
             </div>
           </div>
-        </div>
-      )}
+        );
+      })()}
 
       {/* ---------- DEVLOG READER MODAL ---------- */}
       {activePost && (
