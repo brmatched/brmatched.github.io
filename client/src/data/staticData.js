@@ -23,66 +23,6 @@ export const STATIC_POSTS = [
     author: 'DevBRMatched',
     created_at: '2026-12-08 13:45:00',
   },
-  {
-    id: 6,
-    issue_number: 6,
-    title: 'BETA 4.0 NO AR: BEOWULF, CHAPEUZINHO, HEOROT E SALAS ONLINE 24H!',
-    tag: 'BETA 4.0 • ONLINE',
-    summary:
-      'A maior atualização do BRMatched chegou! Duele nas novas Salas Online 24h com Beowulf & Wiglaf (Fúria), Chapeuzinho Vermelho & Caçador (Cesta) e a Arena Heorot com Portas Táticas!',
-    content:
-      'O BRMatched Beta 4.0 já está disponível para download gratuito no Windows PC reunindo a nova expansão Beowulf vs Chapeuzinho Vermelho e a estreia oficial das 🌐 SALAS ONLINE (24H)!\n\nAgora você pode criar uma sala privada com 1 clique, enviar o código de 6 caracteres para um amigo e duelar em tempo real pela internet — com chat, revanche e privacidade total das cartas na mão.\n\nO elenco subiu para 12 heróis lendários (360 cartas oficiais em PT-BR) com a chegada de Beowulf & Wiglaf (pontos de Fúria) e Chapeuzinho Vermelho & Caçador (combos da Cesta de símbolos), além da 7ª arena ilustrada: Heorot, com 5 Portas Táticas fecháveis que bloqueiam movimento e dividem zonas!\n\nBaixe agora o BRMatched Beta 4.0 gratuitamente para Windows 10/11!',
-    author: 'DevBRMatched',
-    created_at: '2026-11-29 12:45:00',
-  },
-  {
-    id: 4,
-    issue_number: 4,
-    title: 'BETA 3.0 NO AR: LONDRES MEIA-NOITE TRAZ 10 HERÓIS E 6 ARENAS!',
-    tag: 'BETA 3.0',
-    summary:
-      'Drácula, Sherlock Holmes, Homem Invisível e Jekyll & Hyde chegaram junto com Soho, Mansão Baskerville (com Passagens Secretas) e novos efeitos!',
-    content:
-      'O BRMatched Beta 3.0 — Londres Meia-Noite chegou trazendo a maior atualização do jogo até agora!\n\nO elenco agora conta com 10 heróis lendários jogáveis (300 cartas oficiais em PT-BR), incluindo Drácula (com suas 3 Irmãs), Sherlock Holmes (com Dr. Watson), Homem Invisível (com 3 fichas de névoa controláveis diretamente no mapa) e Dr. Jekyll & Sr. Hyde (com transformação 3D entre formas).\n\nDuas novas arenas londrinas entraram em jogo: Soho e Mansão Baskerville — que estreia as Passagens Secretas conectando salas distantes do tabuleiro! O Beta 3.0 também inclui descarte direto clicando nas cartas da mão, trilha sonora e sons de ataque exclusivos para os novos personagens, e um pacote completo de novos efeitos visuais.',
-    author: 'DevBRMatched',
-    created_at: '2026-11-27 09:00:00',
-  },
-  {
-    id: 3,
-    issue_number: 3,
-    title: 'BETA 2.0 NO AR: PÉ-GRANDE E ROBIN HOOD ENTRAM NA ARENA!',
-    tag: 'BETA 2.0',
-    summary:
-      'O elenco chegou a 6 heróis jogáveis! Confira Medusa, Rei Arthur, Alice, Sinbad, Pé-Grande e Robin Hood em estilo HQ.',
-    content:
-      'A atualização Beta 2.0 do BRMatched foi oficialmente disponibilizada para Windows PC! Além dos 4 clássicos da Batalha das Lendas Vol. 1 (Medusa, Rei Arthur, Alice e Sinbad), entraram em cena o Pé-Grande (e seu Jackalope) e Robin Hood (com os 4 Foras-da-Lei), todos com baralhos completos de 30 cartas em português e artes inéditas em estilo Comics!',
-    author: 'DevBRMatched',
-    created_at: '2026-11-22 12:00:00',
-  },
-  {
-    id: 2,
-    issue_number: 2,
-    title: 'ARTES INÉDITAS EM QUADRINHOS PARA TODOS OS BARALHOS!',
-    tag: 'ARTE',
-    summary:
-      'Cada carta de Ataque, Defesa, Versátil e Estratagema ganhou identidade própria em estilo Comics vibrante.',
-    content:
-      'O BRMatched traz duelos táticos assimétricos intensos com identidade visual 100% original em quadrinhos e cartas totalmente em português brasileiro. Todas as cartas receberam molduras de alto contraste e efeitos visuais de impacto!',
-    author: 'DevBRMatched',
-    created_at: '2026-11-18 15:00:00',
-  },
-  {
-    id: 1,
-    issue_number: 1,
-    title: 'BEM-VINDO AO HUB OFICIAL DO BRMATCHED PARA WINDOWS!',
-    tag: 'ANÚNCIO',
-    summary:
-      'Baixe todas as versões do jogo, acompanhe a tradução das cartas e ajude a testar novas arenas.',
-    content:
-      'Este portal foi criado para centralizar os downloads do BRMatched para PC Windows, reunir as fichas dos lutadores em PT-BR e abrir um canal direto com a comunidade de duelistas. Baixe a build mais recente e envie sugestões de balanceamento e novos heróis!',
-    author: 'DevBRMatched',
-    created_at: '2026-11-10 10:00:00',
-  },
 ];
 
 export const FALLBACK_RELEASES = [

@@ -59,20 +59,15 @@ const ROADMAP_UPDATES = [
 
 const NEWS_FILTERS = [
   { key: 'ALL', label: 'Todas' },
-  { key: 'FUTURO UPDATE', label: 'Beta 6.0 & Updates' },
-  { key: 'BETA 3.0', label: 'Lançamentos' },
-  { key: 'ARTE', label: 'Arte & Bastidores' },
+  { key: 'BETA 6.0', label: 'Beta 6.0' },
+  { key: 'BETA 5.0', label: 'Beta 5.0' },
 ];
 
 function matchesFilter(post, filterKey) {
   if (filterKey === 'ALL') return true;
   const tag = String(post.tag || '').toUpperCase();
-  if (filterKey === 'FUTURO UPDATE') {
-    return tag.includes('6.0') || tag.includes('5.0') || tag.includes('4.0') || tag.includes('EM BREVE') || tag.includes('PRÉVIA') || tag.includes('UPDATE') || tag.includes('FUTURO') || tag.includes('ROADMAP') || tag.includes('NOTÍCIA');
-  }
-  if (filterKey === 'BETA 3.0') {
-    return tag.includes('BETA') || tag.includes('PATCH') || tag.includes('ANÚNCIO') || tag.includes('LANÇAMENTO');
-  }
+  if (filterKey === 'BETA 6.0') return tag.includes('6.0') || tag.includes('EM BREVE') || tag.includes('PRÉVIA');
+  if (filterKey === 'BETA 5.0') return tag.includes('5.0');
   return tag.includes(filterKey);
 }
 
@@ -490,8 +485,8 @@ export default function NewsSection({ posts = [], onOpenPost }) {
         </div>
 
         <div
-          className="grid-3-col"
-          style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1.4rem' }}
+          className={filteredPosts.length <= 2 ? 'grid-2-col' : 'grid-3-col'}
+          style={{ display: 'grid', gridTemplateColumns: filteredPosts.length <= 2 ? 'repeat(2, 1fr)' : 'repeat(3, 1fr)', gap: '1.4rem' }}
         >
           {filteredPosts.map((post) => {
             const tagUp = String(post.tag || '').toUpperCase();
