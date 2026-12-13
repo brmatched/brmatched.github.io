@@ -24,8 +24,8 @@ const ROADMAP_UPDATES = [
     title: 'Houdini × O Gênio (18 Heróis & 9 Arenas!)',
     icon: Sparkles,
     items: [
-      '🎩 HARRY HOUDINI & BESS (20/5 PV): Teleporte para qualquer espaço do mapa ao Reforçar (Boost) uma Manobra + cartas com efeitos bônus de Reforço!',
-      '🧞‍♂️ O GÊNIO (16 PV • À Distância): Descarte 1 carta no início do turno para ganhar +1 ação e desbloquear combos de Três Desejos!',
+      '🎩 HOUDINI & BESS (14/5 PV • Artista da Fuga): Ao Reforçar uma Manobra, coloque Houdini em qualquer espaço do mapa!',
+      '🧞‍♂️ O GÊNIO (16 PV • Poder Infinito): Descarte 1 carta no início do turno para ganhar +1 ação e ativar combos de Três Desejos!',
       '💎 NOVA ARENA (9ª): Mina do Rei Salomão — caverna ancestral repleta de tesouros e Passagens Secretas!',
     ],
   },
@@ -173,16 +173,17 @@ export default function NewsSection({ posts = [], onOpenPost }) {
                 }}
               >
                 <div>
-                  <strong style={{ color: '#c084fc' }}>🎩 Harry Houdini &amp; Bess (20/5 PV • Corpo a corpo • Mov. 2):</strong>{' '}
-                  Ao <strong>Reforçar (Boost)</strong> uma Manobra, Houdini desaparece e pode ser posicionado em{' '}
-                  <strong style={{ color: '#f5c542' }}>qualquer espaço do tabuleiro</strong>! Várias de suas cartas
-                  ainda disparam efeitos bônus secretos quando descartadas como Reforço!
+                  <strong style={{ color: '#c084fc' }}>🎩 Houdini &amp; Bess (14/5 PV • Corpo a corpo • Mov. 2 — Artista da Fuga):</strong>{' '}
+                  Quando realizar a ação de Manobra e usar <strong>REFORÇO</strong>, você pode colocar Houdini em{' '}
+                  <strong style={{ color: '#f5c542' }}>qualquer espaço do tabuleiro</strong> em vez de movê-lo — além
+                  de combos de duplo reforço com <strong>A Grande Revelação</strong> e ações extras com{' '}
+                  <strong>E a Bela Bess!</strong>
                 </div>
                 <div>
-                  <strong style={{ color: '#22d3ee' }}>🧞‍♂️ O Gênio (16 PV • Solo • À Distância • Mov. 3):</strong>{' '}
-                  No início do seu turno, pode <strong>descartar 1 carta para ganhar +1 ação</strong> (turnos explosivos
-                  de 3 ações!) — com a carta icônica <strong style={{ color: '#f5c542' }}>Três Desejos</strong>{' '}
-                  (compre 5 cartas, +2 em todos os seus valores no turno ou force o rival a descartar 2!).
+                  <strong style={{ color: '#22d3ee' }}>🧞‍♂️ O Gênio (16 PV • Solo • À Distância • Mov. 3 — Poder Infinito):</strong>{' '}
+                  No início do seu turno, pode <strong>descartar 1 carta para ganhar +1 ação</strong> — com a carta
+                  icônica <strong style={{ color: '#f5c542' }}>Três Desejos</strong> (+1 ação e escolha: <em>Compre 5 cartas</em>,{' '}
+                  <em>seus valores são 4 inalteráveis no turno</em> ou <em>cada oponente descarta 2 cartas</em>!).
                 </div>
                 <div>
                   <strong style={{ color: '#fbbf24' }}>💎 Nova Arena — Mina do Rei Salomão:</strong>{' '}
@@ -195,7 +196,7 @@ export default function NewsSection({ posts = [], onOpenPost }) {
                 <Link to="/downloads" className="comic-btn comic-btn-sm comic-btn-emerald">
                   <Rocket size={14} /> Baixar Beta 5.0 Atual
                 </Link>
-                {['Teleporte por Reforço', 'Turnos de 3 Ações', 'Três Desejos', 'Mina do Rei Salomão'].map(
+                {['Artista da Fuga', 'Poder Infinito (+1 Ação)', 'Três Desejos', 'Mina do Rei Salomão'].map(
                   (tag) => (
                     <span
                       key={tag}
@@ -209,21 +210,23 @@ export default function NewsSection({ posts = [], onOpenPost }) {
               </div>
             </div>
 
-            {/* Beta 6.0 Heroes (Houdini & O Gênio) + Mina do Rei Salomão Showcase */}
+            {/* Beta 6.0 Heroes (Houdini & O Gênio — Official Card Art!) + Mina do Rei Salomão Showcase */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
               <div className="news-preview-pair">
                 {[
                   {
-                    name: 'HARRY HOUDINI & BESS',
-                    subtitle: '20/5 PV • Teleporte por Reforço • Beta 6.0',
-                    image: assetUrl('/images/news/beta6/houdini-preview.jpg'),
+                    name: 'HOUDINI & BESS',
+                    subtitle: '14/5 PV • Artista da Fuga • Clique p/ Habilidade',
+                    image: assetUrl('/images/news/beta6/houdini-preview.jpg?v=602'),
+                    lightboxImage: assetUrl('/images/news/beta6/houdini-habilidade.jpg?v=602'),
                     pos: '50% 25%',
                     color: '#c084fc',
                   },
                   {
                     name: 'O GÊNIO',
-                    subtitle: '16 PV • +1 Ação & Três Desejos • Beta 6.0',
-                    image: assetUrl('/images/news/beta6/genio-preview.jpg'),
+                    subtitle: '16 PV • Poder Infinito • Clique p/ Habilidade',
+                    image: assetUrl('/images/news/beta6/genio-preview.jpg?v=602'),
+                    lightboxImage: assetUrl('/images/news/beta6/genio-habilidade.jpg?v=602'),
                     pos: '50% 22%',
                     color: '#22d3ee',
                   },
@@ -231,7 +234,7 @@ export default function NewsSection({ posts = [], onOpenPost }) {
                   <button
                     key={item.name}
                     type="button"
-                    onClick={() => setPreviewMap(item)}
+                    onClick={() => setPreviewMap({ ...item, image: item.lightboxImage || item.image })}
                     style={{
                       position: 'relative',
                       padding: 0,
@@ -348,26 +351,26 @@ export default function NewsSection({ posts = [], onOpenPost }) {
             </div>
           </div>
 
-          {/* 8 Official Beta 5.0 Card Sneak Peeks (2 per new hero) */}
+          {/* 8 Official Beta 6.0 Card Sneak Peeks (4 Houdini + 4 O Gênio) */}
           <div style={{ marginTop: '1.5rem', paddingTop: '1.25rem', borderTop: '1px solid rgba(255,255,255,0.1)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.85rem' }}>
-              <span className="mono" style={{ fontSize: '0.76rem', fontWeight: 700, color: '#f5c542', letterSpacing: '0.08em' }}>
-                DESTAQUES DAS CARTAS OFICIAIS DO BETA 5.0 — CLIQUE PARA AMPLIAR
+              <span className="mono" style={{ fontSize: '0.76rem', fontWeight: 700, color: '#c084fc', letterSpacing: '0.08em' }}>
+                PRÉVIA DAS CARTAS OFICIAIS DO BETA 6.0 — CLIQUE PARA AMPLIAR
               </span>
               <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-                Aquiles • Bloody Mary • Sun Wukong • Yennenga
+                Houdini &amp; Bess • O Gênio (Artes oficiais em PT-BR!)
               </span>
             </div>
             <div className="news-cards-grid news-cards-grid-beta5">
               {[
-                { name: 'AQUILES — SOB O ELMO DE AQUILES', image: assetUrl('/images/news/beta5/card-aquiles-1.jpg'), color: '#f5c542' },
-                { name: 'AQUILES — TESTE DE FRAQUEZA', image: assetUrl('/images/news/beta5/card-aquiles-2.jpg'), color: '#f5c542' },
-                { name: 'BLOODY MARY — RÉQUIEM SANGRENTO', image: assetUrl('/images/news/beta5/card-mary-1.jpg'), color: '#ef4444' },
-                { name: 'BLOODY MARY — DIGA TRÊS VEZES', image: assetUrl('/images/news/beta5/card-mary-2.jpg'), color: '#ef4444' },
-                { name: 'SUN WUKONG — FORMA DE BOI', image: assetUrl('/images/news/beta5/card-wukong-1.jpg'), color: '#fb923c' },
-                { name: 'SUN WUKONG — COTA DE MALHA DOURADA', image: assetUrl('/images/news/beta5/card-wukong-2.jpg'), color: '#fb923c' },
-                { name: 'YENNENGA — CHUVA DE FLECHAS', image: assetUrl('/images/news/beta5/card-yennenga-1.jpg'), color: '#22c55e' },
-                { name: 'YENNENGA — CARGA DO GARANHÃO', image: assetUrl('/images/news/beta5/card-yennenga-2.jpg'), color: '#22c55e' },
+                { name: 'HOUDINI — A GRANDE FUGA', image: assetUrl('/images/news/beta6/card-houdini-1.jpg'), color: '#c084fc' },
+                { name: 'HOUDINI — A GRANDE REVELAÇÃO', image: assetUrl('/images/news/beta6/card-houdini-2.jpg'), color: '#c084fc' },
+                { name: 'HOUDINI — ATO DE DESAPARECIMENTO', image: assetUrl('/images/news/beta6/card-houdini-3.jpg'), color: '#c084fc' },
+                { name: 'BESS — E A BELA BESS!', image: assetUrl('/images/news/beta6/card-houdini-4.jpg'), color: '#f5c542' },
+                { name: 'O GÊNIO — TRÊS DESEJOS', image: assetUrl('/images/news/beta6/card-genio-1.jpg'), color: '#22d3ee' },
+                { name: 'O GÊNIO — EU ESTOU LIVRE', image: assetUrl('/images/news/beta6/card-genio-2.jpg'), color: '#22d3ee' },
+                { name: 'O GÊNIO — EU TE CONCEDO... A MORTE', image: assetUrl('/images/news/beta6/card-genio-3.jpg'), color: '#22d3ee' },
+                { name: 'O GÊNIO — ISSO NÃO É TRUQUE DE SALÃO', image: assetUrl('/images/news/beta6/card-genio-4.jpg'), color: '#22d3ee' },
               ].map((card) => (
                 <button
                   key={card.name}
