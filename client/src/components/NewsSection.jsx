@@ -293,8 +293,8 @@ export default function NewsSection({ posts = [], onOpenPost }) {
                 onClick={() =>
                   setPreviewMap({
                     name: 'MINA DO REI SALOMÃO (PRÉVIA BETA 6.0)',
-                    subtitle: '9ª Arena Oficial • Câmaras de Tesouro & Passagens Secretas • Em Produção!',
-                    image: assetUrl('/images/news/beta6/mina-salomao-preview.jpg'),
+                    subtitle: '9ª Arena Oficial • Passagens Secretas • Arte Oficial do Tabuleiro!',
+                    image: assetUrl('/images/news/beta6/mina-salomao-preview.jpg?v=603'),
                     color: '#fbbf24',
                   })
                 }
@@ -313,11 +313,11 @@ export default function NewsSection({ posts = [], onOpenPost }) {
                   width: '100%',
                 }}
               >
-                <div style={{ position: 'relative', aspectRatio: '16 / 7', overflow: 'hidden', width: '100%' }}>
+                <div style={{ position: 'relative', aspectRatio: '16 / 9', overflow: 'hidden', width: '100%' }}>
                   <img
-                    src={assetUrl('/images/news/beta6/mina-salomao-preview.jpg')}
-                    alt="Prévia da Arena Mina do Rei Salomão do Beta 6.0"
-                    style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 52%', display: 'block' }}
+                    src={assetUrl('/images/news/beta6/mina-salomao-preview.jpg?v=603')}
+                    alt="Tabuleiro oficial da Arena Mina do Rei Salomão do Beta 6.0"
+                    style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center center', display: 'block' }}
                   />
                   <span
                     style={{
@@ -336,7 +336,7 @@ export default function NewsSection({ posts = [], onOpenPost }) {
                       fontWeight: 800,
                     }}
                   >
-                    <ZoomIn size={12} /> 9ª ARENA • EM BREVE
+                    <ZoomIn size={12} /> 9ª ARENA • TABULEIRO OFICIAL
                   </span>
                 </div>
                 <div style={{ padding: '0.62rem 0.85rem', background: 'rgba(10, 16, 28, 0.96)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
@@ -344,7 +344,7 @@ export default function NewsSection({ posts = [], onOpenPost }) {
                     MINA DO REI SALOMÃO (PRÉVIA 6.0)
                   </div>
                   <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>
-                    Passagens Secretas • Arte conceitual em desenvolvimento
+                    Passagens Secretas • Clique para ampliar o tabuleiro
                   </div>
                 </div>
               </button>
