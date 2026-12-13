@@ -3,6 +3,7 @@ import Footer from './components/Footer';
 import Navbar from './components/Navbar';
 import { AuthProvider } from './context/AuthContext';
 import AuthPage from './pages/AuthPage';
+import BugsPage from './pages/BugsPage';
 import Dashboard from './pages/Dashboard';
 import Downloads from './pages/Downloads';
 import Home from './pages/Home';
@@ -18,6 +19,7 @@ export default function App() {
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/downloads" element={<Downloads />} />
+              <Route path="/bugs" element={<BugsPage />} />
               {!IS_STATIC_SITE && (
                 <>
                   <Route path="/login" element={<AuthPage mode="login" />} />

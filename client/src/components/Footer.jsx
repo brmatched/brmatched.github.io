@@ -1,12 +1,11 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ChevronRight, Download, Gamepad2 } from 'lucide-react';
-import { getGitHubIssuesUrl, IS_STATIC_SITE } from '../services/api';
+import { IS_STATIC_SITE } from '../services/api';
 import { assetUrl } from '../utils/assets';
 
 export default function Footer() {
   const location = useLocation();
   const navigate = useNavigate();
-  const issuesUrl = getGitHubIssuesUrl();
 
   function goToSection(e, id) {
     e.preventDefault();
@@ -78,15 +77,14 @@ export default function Footer() {
               <a href={assetUrl('/privacy/')} className="footer-link">
                 <ChevronRight size={15} /> Política de Privacidade
               </a>
-              {!IS_STATIC_SITE ? (
+              <Link to="/bugs" className="footer-link">
+                <ChevronRight size={15} /> Reportar Bugs &amp; Opiniões
+              </Link>
+              {!IS_STATIC_SITE && (
                 <Link to="/dashboard" className="footer-link">
                   <ChevronRight size={15} /> Área de Membros
                 </Link>
-              ) : issuesUrl ? (
-                <a href={issuesUrl} target="_blank" rel="noreferrer" className="footer-link">
-                  <ChevronRight size={15} /> Reportar Bug / Ideia
-                </a>
-              ) : null}
+              )}
             </div>
           </div>
 

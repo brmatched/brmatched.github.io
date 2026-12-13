@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { Download, Heart, LayoutDashboard, LogOut, Menu, Shield, User, X } from 'lucide-react';
+import { Bug, Download, Heart, LayoutDashboard, LogOut, Menu, Shield, User, X } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { IS_STATIC_SITE } from '../services/api';
 import { assetUrl } from '../utils/assets';
@@ -141,6 +141,14 @@ export default function Navbar() {
           >
             Download PC
           </NavLink>
+          <NavLink
+            to="/bugs"
+            className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}
+          >
+            <Bug size={13} color="#ff7a18" />
+            Bugs
+          </NavLink>
           <a
             href="#apoiar"
             className={`nav-link ${location.pathname === '/' && activeHash === '#apoiar' ? 'active' : ''}`}
@@ -226,6 +234,9 @@ export default function Navbar() {
             </a>
             <Link to="/downloads" className="nav-link nav-mobile-link" onClick={() => setMenuOpen(false)}>
               Download Windows PC
+            </Link>
+            <Link to="/bugs" className="nav-link nav-mobile-link" onClick={() => setMenuOpen(false)}>
+              🐛 Bugs &amp; Opiniões
             </Link>
             <a href="#apoiar" className="nav-link nav-mobile-link" onClick={(e) => handleSectionClick(e, 'apoiar')}>
               Apoiar (PIX)

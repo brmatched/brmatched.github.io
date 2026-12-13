@@ -459,7 +459,8 @@ div[id] {
 
 .comic-input,
 .comic-select,
-.comic-textarea {
+.comic-textarea,
+.input-field {
   width: 100%;
   padding: 0.82rem 1rem;
   border-radius: 10px;
@@ -473,13 +474,15 @@ div[id] {
 }
 
 .comic-input::placeholder,
-.comic-textarea::placeholder {
+.comic-textarea::placeholder,
+.input-field::placeholder {
   color: var(--text-muted);
 }
 
 .comic-input:focus,
 .comic-select:focus,
-.comic-textarea:focus {
+.comic-textarea:focus,
+.input-field:focus {
   background: #0b1322;
   border-color: var(--gold);
   box-shadow: 0 0 0 3px rgba(245, 197, 66, 0.16);

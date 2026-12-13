@@ -11,7 +11,7 @@ function detectGitHubRepo() {
     const owner = window.location.hostname.replace(/\.github\.io$/i, '');
     const firstSegment = window.location.pathname.split('/').filter(Boolean)[0];
     // For root sites like https://brmatched.github.io/, repo is <owner>/<owner>.github.io
-    if (owner && (!firstSegment || ['downloads', 'login', 'cadastro', 'dashboard'].includes(firstSegment))) {
+    if (owner && (!firstSegment || ['downloads', 'bugs', 'login', 'cadastro', 'dashboard'].includes(firstSegment))) {
       return `${owner}/${owner}.github.io`;
     }
     if (owner && firstSegment) {

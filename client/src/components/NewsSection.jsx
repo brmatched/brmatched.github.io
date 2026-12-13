@@ -12,7 +12,7 @@ import {
   ZoomIn,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { formatDateBR, getGitHubIssuesUrl, IS_STATIC_SITE } from '../services/api';
+import { formatDateBR } from '../services/api';
 import { assetUrl } from '../utils/assets';
 
 const ROADMAP_UPDATES = [
@@ -74,7 +74,6 @@ function matchesFilter(post, filterKey) {
 export default function NewsSection({ posts = [], onOpenPost }) {
   const [filter, setFilter] = useState('ALL');
   const [previewMap, setPreviewMap] = useState(null);
-  const issuesUrl = getGitHubIssuesUrl();
 
   const filteredPosts = posts.filter((p) => matchesFilter(p, filter));
 
@@ -90,20 +89,9 @@ export default function NewsSection({ posts = [], onOpenPost }) {
             <h2 className="comic-title section-heading">NOTÍCIAS &amp; FUTUROS UPDATES</h2>
           </div>
 
-          {!IS_STATIC_SITE ? (
-            <Link to="/dashboard?tab=community" className="comic-btn comic-btn-sm comic-btn-white">
-              Mural de Bugs &amp; Ideias <ArrowRight size={15} />
-            </Link>
-          ) : issuesUrl ? (
-            <a
-              href={issuesUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="comic-btn comic-btn-sm comic-btn-white"
-            >
-              Sugerir Próximo Herói / Ideia <ArrowRight size={15} />
-            </a>
-          ) : null}
+          <Link to="/bugs" className="comic-btn comic-btn-sm comic-btn-white">
+            Mural de Bugs &amp; Opiniões <ArrowRight size={15} />
+          </Link>
         </div>
 
         {/* FEATURED UPCOMING EXPANSION PREVIEW — BETA 6.0: HOUDINI × O GÊNIO */}
