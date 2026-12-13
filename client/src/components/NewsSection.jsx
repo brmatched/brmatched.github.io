@@ -217,16 +217,16 @@ export default function NewsSection({ posts = [], onOpenPost }) {
                   {
                     name: 'HOUDINI & BESS',
                     subtitle: '14/5 PV • Artista da Fuga • Clique p/ Habilidade',
-                    image: assetUrl('/images/news/beta6/houdini-preview.jpg?v=602'),
-                    lightboxImage: assetUrl('/images/news/beta6/houdini-habilidade.jpg?v=602'),
+                    image: assetUrl('/images/news/beta6/houdini-preview.jpg?v=604'),
+                    lightboxImage: assetUrl('/images/news/beta6/houdini-habilidade.jpg?v=604'),
                     pos: '50% 25%',
                     color: '#c084fc',
                   },
                   {
                     name: 'O GÊNIO',
                     subtitle: '16 PV • Poder Infinito • Clique p/ Habilidade',
-                    image: assetUrl('/images/news/beta6/genio-preview.jpg?v=602'),
-                    lightboxImage: assetUrl('/images/news/beta6/genio-habilidade.jpg?v=602'),
+                    image: assetUrl('/images/news/beta6/genio-preview.jpg?v=604'),
+                    lightboxImage: assetUrl('/images/news/beta6/genio-habilidade.jpg?v=604'),
                     pos: '50% 22%',
                     color: '#22d3ee',
                   },
@@ -363,14 +363,14 @@ export default function NewsSection({ posts = [], onOpenPost }) {
             </div>
             <div className="news-cards-grid news-cards-grid-beta5">
               {[
-                { name: 'HOUDINI — A GRANDE FUGA', image: assetUrl('/images/news/beta6/card-houdini-1.jpg'), color: '#c084fc' },
-                { name: 'HOUDINI — A GRANDE REVELAÇÃO', image: assetUrl('/images/news/beta6/card-houdini-2.jpg'), color: '#c084fc' },
-                { name: 'HOUDINI — ATO DE DESAPARECIMENTO', image: assetUrl('/images/news/beta6/card-houdini-3.jpg'), color: '#c084fc' },
-                { name: 'BESS — E A BELA BESS!', image: assetUrl('/images/news/beta6/card-houdini-4.jpg'), color: '#f5c542' },
-                { name: 'O GÊNIO — TRÊS DESEJOS', image: assetUrl('/images/news/beta6/card-genio-1.jpg'), color: '#22d3ee' },
-                { name: 'O GÊNIO — EU ESTOU LIVRE', image: assetUrl('/images/news/beta6/card-genio-2.jpg'), color: '#22d3ee' },
-                { name: 'O GÊNIO — EU TE CONCEDO... A MORTE', image: assetUrl('/images/news/beta6/card-genio-3.jpg'), color: '#22d3ee' },
-                { name: 'O GÊNIO — ISSO NÃO É TRUQUE DE SALÃO', image: assetUrl('/images/news/beta6/card-genio-4.jpg'), color: '#22d3ee' },
+                { name: 'HOUDINI — A GRANDE FUGA', image: assetUrl('/images/news/beta6/card-houdini-1.jpg?v=604'), color: '#c084fc' },
+                { name: 'HOUDINI — A GRANDE REVELAÇÃO', image: assetUrl('/images/news/beta6/card-houdini-2.jpg?v=604'), color: '#c084fc' },
+                { name: 'HOUDINI — ATO DE DESAPARECIMENTO', image: assetUrl('/images/news/beta6/card-houdini-3.jpg?v=604'), color: '#c084fc' },
+                { name: 'BESS — E A BELA BESS!', image: assetUrl('/images/news/beta6/card-houdini-4.jpg?v=604'), color: '#f5c542' },
+                { name: 'O GÊNIO — TRÊS DESEJOS', image: assetUrl('/images/news/beta6/card-genio-1.jpg?v=604'), color: '#22d3ee' },
+                { name: 'O GÊNIO — EU ESTOU LIVRE', image: assetUrl('/images/news/beta6/card-genio-2.jpg?v=604'), color: '#22d3ee' },
+                { name: 'O GÊNIO — EU TE CONCEDO... A MORTE', image: assetUrl('/images/news/beta6/card-genio-3.jpg?v=604'), color: '#22d3ee' },
+                { name: 'O GÊNIO — ISSO NÃO É TRUQUE DE SALÃO', image: assetUrl('/images/news/beta6/card-genio-4.jpg?v=604'), color: '#22d3ee' },
               ].map((card) => (
                 <button
                   key={card.name}
@@ -391,7 +391,7 @@ export default function NewsSection({ posts = [], onOpenPost }) {
                   <img
                     src={card.image}
                     alt={card.name}
-                    style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }}
+                    style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                   />
                 </button>
               ))}
