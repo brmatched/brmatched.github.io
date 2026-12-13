@@ -1,916 +1,916 @@
 {
   "baseVersion": "4.0.0",
-  "patchVersion": "5.0.22",
-  "publishedAt": "2026-12-13T05:05:45.093Z",
+  "patchVersion": "5.0.23",
+  "publishedAt": "2026-12-13T14:24:35.876Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "v5.0.22 — ONLINE 24H TURBINADO (REVANCHE 1-CLIQUE, EMOTES TÁTICOS & TIMER AFK): Botão \"🔄 JOGAR NOVAMENTE\" direto no Fim de Partida Online com status ao vivo (1/2) e início automático da revanche mantendo o placar + opção \"🎭 TROCAR HERÓIS\"; botão \"⚡ Emotes\" na arena com 8 frases rápidas e balões flutuantes animados; e Temporizador de Turno (Livre / 60s / 90s) já na criação da sala, com barra de progresso, alerta nos últimos 10s e proteção autoritativa \"⏭️ Pular AFK\" (W.O. após 2 timeouts seguidos)!",
-    "Inclui todas as novidades anteriores: escolha explícita em Voleio Surpresa (v5.0.21), Bot de Drácula respeitando sua passiva opcional (v5.0.20), pré-revelação de combate sem travamentos (v5.0.19), nova escala de dificuldade da IA — Fácil, Médio e Difícil Mestre (v5.0.18) e Modo Histórico Pós-Partida (v5.0.17)!"
+    "v5.0.23 — PADRONIZAÇÃO TOTAL 5:7 DAS CARTAS: Todas as cartas, habilidades e versos de baralho dos 16 heróis (e da prévia Beta 6.0) foram recortados sem faixas pretas e padronizados em resolução HD uniforme 1060×1484 (proporção exata 5:7)!",
+    "Inclui todas as novidades anteriores: Revanche 1-clique, Emotes táticos e Timer AFK no Online 24h (v5.0.22), escolha explícita em Voleio Surpresa (v5.0.21), passiva opcional do Drácula (v5.0.20), pré-revelação sem travamentos (v5.0.19) e nova escala da IA com Difícil Mestre (v5.0.18)!"
   ],
   "files": {
     "BARALHOS/alice/claws that catch.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/alice/claws%20that%20catch.png",
-      "sha256": "87c572314c52ccab7c09f527768513833cf4e1ee2648f80a06b96d0054242f26",
-      "size": 2430929
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/alice/claws%20that%20catch.png",
+      "sha256": "13cdbfcac885bf7f743dcf6650863daf8f59e94c9a9ec85c0fc73dc1d29c8240",
+      "size": 3286340
     },
     "BARALHOS/alice/drink me.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/alice/drink%20me.png",
-      "sha256": "afd9c887dc5bf695d76ec35fcb9690e36c6e7384ec7db58d955f683018f7cf6a",
-      "size": 1933646
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/alice/drink%20me.png",
+      "sha256": "60e02c4fef0c04863586ba478a1058e5350e0dd9285daf373336bfa2f40f5b87",
+      "size": 3334083
     },
     "BARALHOS/alice/eat me.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/alice/eat%20me.png",
-      "sha256": "7ef5e0169c6fe6a44bf5c42161a03041fdf6225603010be28d03eb32133ea524",
-      "size": 2146949
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/alice/eat%20me.png",
+      "sha256": "b20ae6d905b0f6683dfe5b16212784c5c8d8731b229415967ee22d4a7d91ae81",
+      "size": 3270919
     },
     "BARALHOS/alice/feint.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/alice/feint.png",
-      "sha256": "0ea82e40da313e29e9ee980e923e2d7ebacf45261fe5995f99de29ea59afd472",
-      "size": 2384968
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/alice/feint.png",
+      "sha256": "6668db424bec851332982cc15c814c742732e7329f8a6363cff236d3d4159df3",
+      "size": 3294587
     },
     "BARALHOS/alice/im late im late.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/alice/im%20late%20im%20late.png",
-      "sha256": "091efcdad45a7e36c6ea4b092358f72823d9c760bd70cea3fb39993f36b3cf8f",
-      "size": 2494809
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/alice/im%20late%20im%20late.png",
+      "sha256": "af19c2ee35527eb3daf4b51d9c4b5e019360c979eee62c2295dfc40b7b0d0052",
+      "size": 3355968
     },
     "BARALHOS/alice/jaws that bite.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/alice/jaws%20that%20bite.png",
-      "sha256": "477efabf1ab5c1fd4f4079b109ca1e0bc718044ee1981da07eddb0bb3ff50208",
-      "size": 2266598
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/alice/jaws%20that%20bite.png",
+      "sha256": "3e4b4fc558985122e5bcc288fa07163ccd864daeeed867f811f695d6db007d81",
+      "size": 3190149
     },
     "BARALHOS/alice/looking glass.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/alice/looking%20glass.png",
-      "sha256": "294e603c872c41f0d4feb4112b4ef31bc84fcc0bc0ee8ddb674b2354aa81b660",
-      "size": 2273819
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/alice/looking%20glass.png",
+      "sha256": "c1bd11acccff201ad4b754005489911963362e497819b0c9ed0b7d0e4e218457",
+      "size": 3247192
     },
     "BARALHOS/alice/mad as a hatter.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/alice/mad%20as%20a%20hatter.png",
-      "sha256": "126dc69e2764ae131609761a6e6a6e27364f5f227951a8c535a57261666dba71",
-      "size": 2413398
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/alice/mad%20as%20a%20hatter.png",
+      "sha256": "0b0ebc07f47b581ec2420781bdc5b88f5c9e3c29fc89a0757056174e82862ca1",
+      "size": 3347851
     },
     "BARALHOS/alice/manxome foe.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/alice/manxome%20foe.png",
-      "sha256": "e7436e0f6d5480c2ad9c39669a6f101b36f48f9a7a4d1cd18bb6bad6c973d977",
-      "size": 2185259
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/alice/manxome%20foe.png",
+      "sha256": "7bb33afb33f512c6931f026cf981edc8f86c04c9b90a0cfd09d31ad8086d75fe",
+      "size": 3316885
     },
     "BARALHOS/alice/momentous shift.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/alice/momentous%20shift.png",
-      "sha256": "07ab22d6464570615a0d1ede06b65dbdd900112dbb7b2ef3598708a148bf2df3",
-      "size": 2344520
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/alice/momentous%20shift.png",
+      "sha256": "3b6e7ee661ce4fa503bdbbb453359a02036c9f3c38c54c5eecccc2cfab087ecd",
+      "size": 3410348
     },
     "BARALHOS/alice/o frabjous day.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/alice/o%20frabjous%20day.png",
-      "sha256": "7ac293211b5dcf93db9a638d182c888a2fd35cadd698e5d1e003d54d02276458",
-      "size": 2221615
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/alice/o%20frabjous%20day.png",
+      "sha256": "c2ef9cf6a9ded10a474b5363820edcec3017db9e32b27291e65b848c32cd6d7f",
+      "size": 3181001
     },
     "BARALHOS/alice/regroup.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/alice/regroup.png",
-      "sha256": "d12f0fc96ed4eb923ae874a1ceda663dc117b010185ab09b354bbc8c91b9794d",
-      "size": 2178754
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/alice/regroup.png",
+      "sha256": "aeb41082573092fef1893c0d6483015e3c0d3c0c13c6c5cc834b128b40f1a721",
+      "size": 3248694
     },
     "BARALHOS/alice/skirmish.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/alice/skirmish.png",
-      "sha256": "66bee4c9c3dd40c64e25af6765ab60f0a0f4e73f96c15bcf9bb90e1f3f1a53fb",
-      "size": 2278017
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/alice/skirmish.png",
+      "sha256": "34540ebebe1cc87ff32440043ad8bbbbd07286d8a0268c4c05702ffc0c04157b",
+      "size": 3339644
     },
     "BARALHOS/alice/snicker-snack.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/alice/snicker-snack.png",
-      "sha256": "fcf133f0b2cb00c674bde8b4e7feef113ea35e6e64ee50fa510a7bfb9e61815f",
-      "size": 2220865
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/alice/snicker-snack.png",
+      "sha256": "d2a26d4de1abb3017ed510efffef9ef5de1e58ce05129aa154e1240d5b6248c4",
+      "size": 3135386
     },
     "BARALHOS/alice/the other side of the mushroom.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/alice/the%20other%20side%20of%20the%20mushroom.png",
-      "sha256": "e3081b8224c239a3daf834a24c46c11fa5354c2e4ea2352c0f999cfda21c2234",
-      "size": 2260259
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/alice/the%20other%20side%20of%20the%20mushroom.png",
+      "sha256": "48d9f9bbe77e4b1748766b9e07a50fcae918f32e857423272efb466b719a73e5",
+      "size": 3341986
     },
     "BARALHOS/aquiles/ACHILLES'HELL.PNG": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/aquiles/ACHILLES'HELL.PNG",
-      "sha256": "2d6080eafaf9e9b3390785028d8c9c3d58e5361fbaae1fbd44bc11938b502200",
-      "size": 3091758
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/aquiles/ACHILLES'HELL.PNG",
+      "sha256": "0b749c87b33b4541cb9696a425404488e803486bd3edef5ef22e7ca28c81b9a1",
+      "size": 4263291
     },
     "BARALHOS/aquiles/BATTLE FRENZY.PNG": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/aquiles/BATTLE%20FRENZY.PNG",
-      "sha256": "11d3eb67212a35375a0f509a08dbca30244f92ba8e42b46cd25edd992c880ab8",
-      "size": 2414695
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/aquiles/BATTLE%20FRENZY.PNG",
+      "sha256": "731ca85d926b806477740528209bb863e3ab34daaa83eadcbd2db02d693f59c6",
+      "size": 3723206
     },
     "BARALHOS/aquiles/BATTLE HARDENED.PNG": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/aquiles/BATTLE%20HARDENED.PNG",
-      "sha256": "080d5e6f301dfae07cd4cf8a13fed59f94df870f0d5def5d40c74f70ac1c7974",
-      "size": 2677645
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/aquiles/BATTLE%20HARDENED.PNG",
+      "sha256": "6371754fef328ac6cc5da5fd05f4de2d6636323df7d7e8457361700ed07bbb93",
+      "size": 3962178
     },
     "BARALHOS/aquiles/BLESSED BY HERMES.PNG": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/aquiles/BLESSED%20BY%20HERMES.PNG",
-      "sha256": "daa29dcf498896bc3f4e34f426678aa6f9a1021746d5c28b7f963897a6100cb2",
-      "size": 2942973
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/aquiles/BLESSED%20BY%20HERMES.PNG",
+      "sha256": "bc1d2cc5dc202a2fe917d50478a2c380e54b1236571897cb45c75a90d9674deb",
+      "size": 4185221
     },
     "BARALHOS/aquiles/BROTHER IN ARMS.PNG": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/aquiles/BROTHER%20IN%20ARMS.PNG",
-      "sha256": "5e0eb4d3ad04cd16fc60fd28bfc4a5a295247c10bce7fb3f9715e45d4e30d37b",
-      "size": 2594901
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/aquiles/BROTHER%20IN%20ARMS.PNG",
+      "sha256": "3f9152a70f82782294605c4a5a0a844ef064431feb72e4c340706c13c0f7be58",
+      "size": 3900129
     },
     "BARALHOS/aquiles/FEINT.PNG": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/aquiles/FEINT.PNG",
-      "sha256": "12d99b0d28a9a278ea00cacc2f3d4e2707a242bb1edd1c5fc29d49bf1483806e",
-      "size": 2810307
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/aquiles/FEINT.PNG",
+      "sha256": "b92eef7e71db8c97fc7203435df4208a8559698268b71d58056906c8d15884d7",
+      "size": 4053037
     },
     "BARALHOS/aquiles/SKIRMISH.PNG": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/aquiles/SKIRMISH.PNG",
-      "sha256": "56560cd8acbf8d5b0e072382ec91c113586e7dc91114af7e9aaf59f2f69547ce",
-      "size": 2817830
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/aquiles/SKIRMISH.PNG",
+      "sha256": "bbcaf6b2ce66777777b27f2c03174d1a4753d83d7081ad872bc6f0ecd046850d",
+      "size": 4141291
     },
     "BARALHOS/aquiles/SPEAR THROW.PNG": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/aquiles/SPEAR%20THROW.PNG",
-      "sha256": "ad191a6f8efefb1fe8d69b4666698d862bb19495d51fd4981a48e80da819b039",
-      "size": 3919813
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/aquiles/SPEAR%20THROW.PNG",
+      "sha256": "02788489b95c5f2baad22d9ec0e49dea50a9004b33eaa77494fcb642b3807be1",
+      "size": 3974740
     },
     "BARALHOS/aquiles/TEST FOR WEAKNESS.PNG": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/aquiles/TEST%20FOR%20WEAKNESS.PNG",
-      "sha256": "cca569765b57e323a6eef03266064b9a15ec31d581ab6b57db366cc7da28596d",
-      "size": 2572182
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/aquiles/TEST%20FOR%20WEAKNESS.PNG",
+      "sha256": "65c12f5cc449fbfdecd35f3a57385170e5055e2dd346c9a682abff436851f1e5",
+      "size": 3955410
     },
     "BARALHOS/aquiles/THE DAY OF YOUT DOOM.PNG": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/aquiles/THE%20DAY%20OF%20YOUT%20DOOM.PNG",
-      "sha256": "2ed9c79b7c7f08e5fe1407cf7b44ffe76736dabab5f459afbdaba73cd26adaab",
-      "size": 2505255
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/aquiles/THE%20DAY%20OF%20YOUT%20DOOM.PNG",
+      "sha256": "690073263229bdef97e3ff0f2f1d5b2f0619a0c941fcffc0176a8e0ad6314ef2",
+      "size": 3878797
     },
     "BARALHOS/aquiles/UNDER ACHILLES' HELM.PNG": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/aquiles/UNDER%20ACHILLES'%20HELM.PNG",
-      "sha256": "41e0dab9d47a17448fde4daa4e0a1f4251846092edbae0ffab18acdbbf2adafb",
-      "size": 2564944
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/aquiles/UNDER%20ACHILLES'%20HELM.PNG",
+      "sha256": "568ab711072c63de016dac086a93526b3fbc46018cfc1ce2b59b9a2ab858d140",
+      "size": 3911474
     },
     "BARALHOS/aquiles/WILY FIGHTING.PNG": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/aquiles/WILY%20FIGHTING.PNG",
-      "sha256": "d94ca82815e657382afbe9c6f816777043282bcf9e232378357f1954f1886c91",
-      "size": 3919448
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/aquiles/WILY%20FIGHTING.PNG",
+      "sha256": "d4b9d7a9f02b03493caae3469b7760872ff77f59dd74654fec168c7208bba29d",
+      "size": 3953242
     },
     "BARALHOS/beowulf/epic poem.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/beowulf/epic%20poem.png",
-      "sha256": "81159baeef479a9074230fab288f9161761b2c4ead260cba833cf0736f6bb45e",
-      "size": 4204698
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/beowulf/epic%20poem.png",
+      "sha256": "f56e5008af6823fa0102a4cc0938b5429447b80b7c4bcbb51089ba8826e069b0",
+      "size": 4213739
     },
     "BARALHOS/beowulf/hot fot the battle.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/beowulf/hot%20fot%20the%20battle.png",
-      "sha256": "30923926eaed9c913bb55c5f4cf9093cbfd5f5ae67dc031ff9ee551529fc0578",
-      "size": 3880092
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/beowulf/hot%20fot%20the%20battle.png",
+      "sha256": "11c3970a945b7ab12979ea1ff0d1ea29401a36ba6e26b02f30aed3872089180b",
+      "size": 3890546
     },
     "BARALHOS/beowulf/no contest expecteth.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/beowulf/no%20contest%20expecteth.png",
-      "sha256": "f160b5bc822e0e7d7ed7a471257e0ef46414ae7fbf72eeedd396a0211b3300c6",
-      "size": 3914500
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/beowulf/no%20contest%20expecteth.png",
+      "sha256": "b65886ca5bdb8181c7fd5b32619be5514624048eab93564cebff9efc0a15c457",
+      "size": 3927079
     },
     "BARALHOS/bloody mary/bloody requiem.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/bloody%20mary/bloody%20requiem.png",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/bloody%20mary/bloody%20requiem.png",
       "sha256": "1b99f2f33cd4b7fdab33f4e9cd65b4c1ca206479a4edb7ec3d6ebee90877480a",
       "size": 2518527
     },
     "BARALHOS/bloody mary/broken glass.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/bloody%20mary/broken%20glass.png",
-      "sha256": "484cd24c61b52834c70e364b19aed4a97d281a708f538c8fdc1aa676e702e379",
-      "size": 2613209
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/bloody%20mary/broken%20glass.png",
+      "sha256": "9a55ba5316513d7131160255eb28f82347fd8682b2913311a428901e0560dbb2",
+      "size": 3559527
     },
     "BARALHOS/bloody mary/closer than she appears.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/bloody%20mary/closer%20than%20she%20appears.png",
-      "sha256": "631e6855d2891f4ac4119daf2f7f232d0e63afc7d79946c02e8f996076cbb686",
-      "size": 2494351
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/bloody%20mary/closer%20than%20she%20appears.png",
+      "sha256": "d291e4bf80a4fd784fa4765f2c174c4bf05ac5488d3b846ec288db6ed27f7d0b",
+      "size": 3376440
     },
     "BARALHOS/bloody mary/evade.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/bloody%20mary/evade.png",
-      "sha256": "8552223ab20d92fd8786d4397dcf114fd108c35708c54de3d0baa77aec0c8b5c",
-      "size": 1922052
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/bloody%20mary/evade.png",
+      "sha256": "84b7e6bff6858f835b86773a540b19f7badb037f280daba82b13a13be52c2d6d",
+      "size": 2948984
     },
     "BARALHOS/bloody mary/feint.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/bloody%20mary/feint.png",
-      "sha256": "447a3e14b04102cdbbb93e5fc2f4ff0b06377ea6854767b29c8f2d74f345c26b",
-      "size": 2210865
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/bloody%20mary/feint.png",
+      "sha256": "bec5aba40b2ea3180669a1f94aa27ed0accb0256c422aa5c144640d9b4149242",
+      "size": 3254599
     },
     "BARALHOS/bloody mary/ghostly touch.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/bloody%20mary/ghostly%20touch.png",
-      "sha256": "11ddb0b43f490b3a537e1889d2c4f69869549b8bc4e945c1c2c346a369dc3ef2",
-      "size": 1952996
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/bloody%20mary/ghostly%20touch.png",
+      "sha256": "992d300dc85122f36e9e14cb3dc6703e454c5f95cb401d23cbf9a7350b1c093b",
+      "size": 2902900
     },
     "BARALHOS/bloody mary/infinity mirror.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/bloody%20mary/infinity%20mirror.png",
-      "sha256": "d6d790aaf35189e321d16fef7e89a5457bdd7f559e9401f8d08d7338a9d2e8aa",
-      "size": 2267603
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/bloody%20mary/infinity%20mirror.png",
+      "sha256": "3e4bf9c96c47dfce6c43dd622999e1c1001d52b0694478afa333bfb88ba3e709",
+      "size": 3214993
     },
     "BARALHOS/bloody mary/jump scare.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/bloody%20mary/jump%20scare.png",
-      "sha256": "ed2e18431b157b7477688d2370fbe1c904ca3825e012fdd8872578bcdd204eb9",
-      "size": 3194934
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/bloody%20mary/jump%20scare.png",
+      "sha256": "ee31f466cc91f4c2a87048f12355ba8dad9b8e6247d038f055319f3ccbbd968e",
+      "size": 3202768
     },
     "BARALHOS/bloody mary/mirror image.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/bloody%20mary/mirror%20image.png",
-      "sha256": "a5a01b5a44e0dbc2c79222115d78bc143c0b5def7f33b2edc0551c89e534813d",
-      "size": 2214766
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/bloody%20mary/mirror%20image.png",
+      "sha256": "980e03f2e12a62b9f9a9ec48c7be091f9a8ef80b98f94b3164f1e18b5a87442d",
+      "size": 3250549
     },
     "BARALHOS/bloody mary/out of the mirror.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/bloody%20mary/out%20of%20the%20mirror.png",
-      "sha256": "275d186537cd8b8672c269c4322da85ca2d6b9b5b99f9777021e8df4d7353e4d",
-      "size": 2314704
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/bloody%20mary/out%20of%20the%20mirror.png",
+      "sha256": "85e13f93d92b61a09dbada345e942d58493a72bca09de69e2bdd66daed30dbd1",
+      "size": 3385517
     },
     "BARALHOS/bloody mary/speak three times.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/bloody%20mary/speak%20three%20times.png",
-      "sha256": "bf2c1a4861f195978ce372c8f4f91418f6ed815d1463766cd11c1b0457062807",
-      "size": 2409159
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/bloody%20mary/speak%20three%20times.png",
+      "sha256": "3c9b1175b478408465817a573bbedeba9cc9be253b24bddcee2de41f6c4069d8",
+      "size": 3415395
     },
     "BARALHOS/bloody mary/stolen memories.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/bloody%20mary/stolen%20memories.png",
-      "sha256": "a4e7434dcde7d2decd32d06dc0b9bf88acf74c6809e32689fe18df56363d11cc",
-      "size": 3457927
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/bloody%20mary/stolen%20memories.png",
+      "sha256": "0040ed1d6250ed8b9581d536ef110e593f90c5451658461cee5f25d535d87161",
+      "size": 3464343
     },
     "BARALHOS/bloody mary/trick of the light.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/bloody%20mary/trick%20of%20the%20light.png",
-      "sha256": "8de90b1d6f922dae1d049e1b25f442b4fb214bcce6aea424a383c91f8e825d36",
-      "size": 1930489
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/bloody%20mary/trick%20of%20the%20light.png",
+      "sha256": "42ba8416b3f43f47bd11217a605eda5729a1d7d8c2556dba6a79f926d8cf0fc9",
+      "size": 2966525
     },
     "BARALHOS/chapeuzinho vermelho/what big eyes you have.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/chapeuzinho%20vermelho/what%20big%20eyes%20you%20have.png",
-      "sha256": "c97639c579bd482b1ef3c6f7d03b0492f43fa5867faa8da0a8073ab53f2c0be1",
-      "size": 3481823
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/chapeuzinho%20vermelho/what%20big%20eyes%20you%20have.png",
+      "sha256": "838e7afda02bcbcc272325cfd56638fd36274ed58503fd4cc9123c5ac540b557",
+      "size": 3572482
     },
     "BARALHOS/dracula/Feeding Frenzy.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/dracula/Feeding%20Frenzy.png",
-      "sha256": "d7a09beb91d7e5b66030f9becd27cc991642b806ed9aaf2a27a155cd2d5c3a7a",
-      "size": 3547883
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/dracula/Feeding%20Frenzy.png",
+      "sha256": "63180bc027c3d43c221adc6ef783c51ad8457fc37629db4ffbd15978a19d2d6d",
+      "size": 3560050
     },
     "BARALHOS/dracula/Look Into My Eyes.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/dracula/Look%20Into%20My%20Eyes.png",
-      "sha256": "708fb25aa7e07a045b70aa0efb2bd77c20b6d5af8fd076ca65a2fbe4d4261829",
-      "size": 3536476
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/dracula/Look%20Into%20My%20Eyes.png",
+      "sha256": "bad0e753858f500b54249ba383762aad86d929791a2496d60f528ad4060c1442",
+      "size": 3535286
     },
     "BARALHOS/homem invisivel/Dreaming of Revenge.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/homem%20invisivel/Dreaming%20of%20Revenge.png",
-      "sha256": "bf5d8c4ab4ed1904dd79a9f078eff511f309817be2f1da83e4f24040fbfe0d6a",
-      "size": 3594829
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/homem%20invisivel/Dreaming%20of%20Revenge.png",
+      "sha256": "6df6099a53d45d69af63dcabe84c6b9f9aff9c2490dfdbfb2473934a21e94f88",
+      "size": 3595392
     },
     "BARALHOS/homem invisivel/slip away.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/homem%20invisivel/slip%20away.png",
-      "sha256": "1cc720bfc7d7161146452d3c71852f7bf0a242db90517316a19f7407d2d49ff9",
-      "size": 3606931
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/homem%20invisivel/slip%20away.png",
+      "sha256": "98526d3ce4b51ffcc18f2608f775f14143e758f9226be572d1d8c0a81b68640b",
+      "size": 3608735
     },
     "BARALHOS/jekyll e hyde/distracted triage.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/jekyll%20e%20hyde/distracted%20triage.png",
-      "sha256": "f6679c272bcd6c0511e3b65bdb98990caddf9631f7fb053ea9dcc2febf30b2ed",
-      "size": 3354753
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/jekyll%20e%20hyde/distracted%20triage.png",
+      "sha256": "886da1dab3fa2156c925cbaef33caa9daa06bab252d6ebb94574ac96c414c160",
+      "size": 3364003
     },
     "BARALHOS/jekyll e hyde/feint.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/jekyll%20e%20hyde/feint.png",
-      "sha256": "953e98f59bf782d6123f39d1731689023508b7800079185ba19cafbdf4b2b964",
-      "size": 3289294
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/jekyll%20e%20hyde/feint.png",
+      "sha256": "8fc08308cd3fab047e1a0b96f28ee6cbed552f2c8fe648c359fa03f8c74c1fa5",
+      "size": 3294297
     },
     "BARALHOS/rei arthur/aid the chosen one.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/rei%20arthur/aid%20the%20chosen%20one.png",
-      "sha256": "7e14788580cfcedd3776e6a3757a7720b3224770782e6beea3afc3c85f4bac98",
-      "size": 3245006
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/rei%20arthur/aid%20the%20chosen%20one.png",
+      "sha256": "bf3cb28da9dffac30930426c3bf6d9e89fe245385309e0383a9cd573707fcb91",
+      "size": 3262525
     },
     "BARALHOS/rei arthur/comand the storms.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/rei%20arthur/comand%20the%20storms.png",
-      "sha256": "502ce439367c862dfef645679a21faa9b7b9d8a0f3d4f3d7714128b35f83681b",
-      "size": 3222346
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/rei%20arthur/comand%20the%20storms.png",
+      "sha256": "484420324a6c93b83351265c2be9c1f9402540376986dd0709b60e0fe6f43dbc",
+      "size": 3237141
     },
     "BARALHOS/rei arthur/divine intervention.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/rei%20arthur/divine%20intervention.png",
-      "sha256": "7234d99ea05d6ba359db5fe0f9364845739886afab0e9815cb348fdc566db207",
-      "size": 3195173
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/rei%20arthur/divine%20intervention.png",
+      "sha256": "8f78bb82caf6d7e61317a7aa9b2b3ec9414c26c0d72241aeda17c5fcfaa70bd6",
+      "size": 3215116
     },
     "BARALHOS/rei arthur/excalibur.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/rei%20arthur/excalibur.png",
-      "sha256": "7c51d9acfeb54b9ca6244146bfbc2296d64d8ff61df77f0ae15b74b1afff1358",
-      "size": 3129677
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/rei%20arthur/excalibur.png",
+      "sha256": "9b971e408ed9d093d1dee2318e826734fa7181ab7b931dcd10e772d7b4875827",
+      "size": 3157349
     },
     "BARALHOS/rei arthur/noble sacrifice.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/rei%20arthur/noble%20sacrifice.png",
-      "sha256": "0f7f604dce321b24846ec89948db2055fe49f4b007d7524531098b7a7e5a6387",
-      "size": 3368994
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/rei%20arthur/noble%20sacrifice.png",
+      "sha256": "e1cab57e0ee061b40974fbf2de9097a83b493ee9a2c286f38cfe8164411a9aae",
+      "size": 3393407
     },
     "BARALHOS/rei arthur/prophecy.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/rei%20arthur/prophecy.png",
-      "sha256": "13cb715e11d0434210d451ed3f44923d5cbc46567495be75c5629fdff639ee9f",
-      "size": 3281655
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/rei%20arthur/prophecy.png",
+      "sha256": "5880cc978659a888968b26cb533975c0ea8ffd7c7a75cc5fbb394aa01e463340",
+      "size": 3298860
     },
     "BARALHOS/rei arthur/restless spirits.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/rei%20arthur/restless%20spirits.png",
-      "sha256": "472f54073a4b037e8a814c2a2119f5500f8cb02f6e841ab2803f547be61a5427",
-      "size": 3299706
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/rei%20arthur/restless%20spirits.png",
+      "sha256": "da03d4b9a5307ba32a0d89dd92ba532c72c3aa13dbf20343620247cd7986211d",
+      "size": 3321447
     },
     "BARALHOS/rei arthur/skirmish.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/rei%20arthur/skirmish.png",
-      "sha256": "58022c06451896c8c71b4c31eec0ad48d35fb3d043a5781ae1f059faf5606f9d",
-      "size": 3158888
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/rei%20arthur/skirmish.png",
+      "sha256": "a443826162b242536fb33afcccd5bb05bc55b1d6585887e45b0384c2f2e7c217",
+      "size": 3182987
     },
     "BARALHOS/rei arthur/the aid of morgana.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/rei%20arthur/the%20aid%20of%20morgana.png",
-      "sha256": "2cd5a31a868c750f01485c9cdfef05b323a82f6cf478850c63714d9845eadf74",
-      "size": 3131575
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/rei%20arthur/the%20aid%20of%20morgana.png",
+      "sha256": "cd53de22f148870cf04b0288baeb9c407c3826e8357cfb414b720cb88075bfd8",
+      "size": 3153936
     },
     "BARALHOS/rei arthur/the holy grail.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/rei%20arthur/the%20holy%20grail.png",
-      "sha256": "037efd4837baa29ce3c790e11e60017ea5dc6f97078ec64fcb6f5b9bbeaa1255",
-      "size": 3251992
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/rei%20arthur/the%20holy%20grail.png",
+      "sha256": "d611c324a16fb4ed78c7d2b149828eed4214cad8b41d420b146334b547bee4fd",
+      "size": 3268671
     },
     "BARALHOS/rei arthur/the lady of the lake.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/rei%20arthur/the%20lady%20of%20the%20lake.png",
-      "sha256": "4ac3bafb72d8a51fdaea5fc186f5a0ca42a32eca6fc5e01340ba55f0452dd879",
-      "size": 3414461
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/rei%20arthur/the%20lady%20of%20the%20lake.png",
+      "sha256": "c391b451b1557875d9fb82191cfb096e1cc5d488a00fed681ab962e2f43d6caf",
+      "size": 3433146
     },
     "BARALHOS/sherlock holmes/confirm suspicion.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/sherlock%20holmes/confirm%20suspicion.png",
-      "sha256": "316b5ca1b35eb7a191b0e496a9c89aca216204f494392e0ef6359eefa5b853dd",
-      "size": 3385916
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/sherlock%20holmes/confirm%20suspicion.png",
+      "sha256": "5d5c45453f5ff35a13e6004a357207e2a10b02ce1da86113df61bcada7c33511",
+      "size": 3397393
     },
     "BARALHOS/sherlock holmes/education never ends.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/sherlock%20holmes/education%20never%20ends.png",
-      "sha256": "6f57e8b3f7e31bee344f3b4150ee06231d513739433fca1f79907d6df4d58bae",
-      "size": 3408580
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/sherlock%20holmes/education%20never%20ends.png",
+      "sha256": "cb0391a6d3b0458bd5ea3316f4f74cceee7bcc361611b8326218f6f23716fc71",
+      "size": 3411649
     },
     "BARALHOS/sun wukong/72 transformações.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/sun%20wukong/72%20transforma%C3%A7%C3%B5es.png",
-      "sha256": "454ab406feed4b93f37c3121564b155d677cc4c2c335eb01a2a1da171117fbde",
-      "size": 2733480
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/sun%20wukong/72%20transforma%C3%A7%C3%B5es.png",
+      "sha256": "0d3c3d63a5e2a507161e096ee812d85c51ab265bb8f5991edc8699131540ad8f",
+      "size": 4060647
     },
     "BARALHOS/sun wukong/FORMA DE FENIX.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/sun%20wukong/FORMA%20DE%20FENIX.png",
-      "sha256": "8250a6f77e4f6d8060b5e7fc01f48555e1d1780c523bd295e8b02b25d12e8d7d",
-      "size": 2409837
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/sun%20wukong/FORMA%20DE%20FENIX.png",
+      "sha256": "27296564a96a28a42ec8eb5fe4e6b7363062c089702b00cb055cce05618c01b8",
+      "size": 3702870
     },
     "BARALHOS/sun wukong/cota de malha dourada.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/sun%20wukong/cota%20de%20malha%20dourada.png",
-      "sha256": "e0212e026125431dd38967e9ea55ab3c14d9a92c38cd09d2a87c3ff8af3cbeee",
-      "size": 2768076
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/sun%20wukong/cota%20de%20malha%20dourada.png",
+      "sha256": "4455efd680e1ea93b609bf1de44e0cdadd468e2dc17ceba3600be251f721aa9a",
+      "size": 3918782
     },
     "BARALHOS/sun wukong/duplicidade.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/sun%20wukong/duplicidade.png",
-      "sha256": "4bd0599d7e276169b3ea0f3bba77d14090ad86226a05056d933f56e87d9e9458",
-      "size": 2544261
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/sun%20wukong/duplicidade.png",
+      "sha256": "4bad2d269cddc9fc57c17e8170291c769e85f8c78d18c286a90305260006f630",
+      "size": 3762994
     },
     "BARALHOS/sun wukong/forma de boi.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/sun%20wukong/forma%20de%20boi.png",
-      "sha256": "afdf8a2457e75763dae2a19ee5a98ac68461fc004c8b266dbb0f902c9ff56da7",
-      "size": 2797900
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/sun%20wukong/forma%20de%20boi.png",
+      "sha256": "67898264903310d0e83e8b7c3f99531cc39e1851247d82fd439474f66e803fb0",
+      "size": 3898918
     },
     "BARALHOS/sun wukong/forma de tartaruga.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/sun%20wukong/forma%20de%20tartaruga.png",
-      "sha256": "958c6b5b12e213e9513177559cc6777e28ef56e9eff9de1d2e25a5047ce5b95f",
-      "size": 2746847
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/sun%20wukong/forma%20de%20tartaruga.png",
+      "sha256": "63a581f73942b0c61c03be4cbfef2d6547af7a54cff93a510854fd099f593032",
+      "size": 3875252
     },
     "BARALHOS/sun wukong/golpes infinitos.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/sun%20wukong/golpes%20infinitos.png",
-      "sha256": "20ea31dd95e3d2693cab2beb2b63954e4977b075d07553f19f54fa7afb393420",
-      "size": 2746045
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/sun%20wukong/golpes%20infinitos.png",
+      "sha256": "4ab3cb946009be7438903d2d6178118e3ac2e6647e8520b030cad3b88841a35c",
+      "size": 3927500
     },
     "BARALHOS/sun wukong/luta astuta.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/sun%20wukong/luta%20astuta.png",
-      "sha256": "d0041e876007b7a1502487b77896c0b4a90fda2ae12ad50ed1dfa7610015a3dd",
-      "size": 2619481
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/sun%20wukong/luta%20astuta.png",
+      "sha256": "0a066dff737d78460f8fa8600770022d2dde1018a3693ca836e3a64642c7c50d",
+      "size": 3921514
     },
     "BARALHOS/sun wukong/macaco astuto.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/sun%20wukong/macaco%20astuto.png",
-      "sha256": "a9e828dec6adf5060d3e912e4b59a80d716d4b53e36e83c750cb28ca8fa80adb",
-      "size": 2735917
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/sun%20wukong/macaco%20astuto.png",
+      "sha256": "b98940ca03b00dc72ba4c06eaa08c31eb431747a08b5f04ce2d3213464490446",
+      "size": 3925537
     },
     "BARALHOS/sun wukong/olhos ardentes que veem.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/sun%20wukong/olhos%20ardentes%20que%20veem.png",
-      "sha256": "df50a439eef9481534877b8c7fa7e21461ab3085212e9b3f8875fd97fc75e041",
-      "size": 2648981
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/sun%20wukong/olhos%20ardentes%20que%20veem.png",
+      "sha256": "0775ca68c07563cf8b5c11d1ecb92c6bbc86664eda785c400caf0e020d1187a5",
+      "size": 3844026
     },
     "BARALHOS/sun wukong/risos zombeteiros.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/sun%20wukong/risos%20zombeteiros.png",
-      "sha256": "a0a65b12fa5b8073cb994d6801a1eda50d7373a937d1b227fdc15206b15d78e2",
-      "size": 2512809
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/sun%20wukong/risos%20zombeteiros.png",
+      "sha256": "f47583982c43256b8d8d4e06525da6060e1cea5cdf04709c734135676c73e16e",
+      "size": 3778433
     },
     "BARALHOS/sun wukong/ruyi jingo bang.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/sun%20wukong/ruyi%20jingo%20bang.png",
-      "sha256": "f96a979305a58cea9669590783261cd0711b31592c3038f9fb81a075c222fbf9",
-      "size": 2594172
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/sun%20wukong/ruyi%20jingo%20bang.png",
+      "sha256": "7f4b1a74ae8b86b2a1f382f7c8b8fe2bd1dfb6f15a5c0c331702f342f7b39ce0",
+      "size": 3854073
     },
     "BARALHOS/yennenga/carga do garanhão.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/yennenga/carga%20do%20garanh%C3%A3o.png",
-      "sha256": "6bea2ca81d98fee6af176336847d8920894de5146307f0ddad5cd47d50e7a169",
-      "size": 4354497
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/yennenga/carga%20do%20garanh%C3%A3o.png",
+      "sha256": "44e5b90a91a63000a6cfc0fc4beca6d0c7e84eca612554c77a922ff677b314f8",
+      "size": 4362027
     },
     "BARALHOS/yennenga/divida e conquiste.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/yennenga/divida%20e%20conquiste.png",
-      "sha256": "02ed551075b913c22ae7b239e487ac9502b16a642879a811e5caffae6e37b32f",
-      "size": 4023708
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/yennenga/divida%20e%20conquiste.png",
+      "sha256": "dc0b5a8dbdfcb7f47aba9740db998097e9f93b605391b38766f6e75d4410a883",
+      "size": 4040925
     },
     "BARALHOS/yennenga/escaramuça.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/yennenga/escaramu%C3%A7a.png",
-      "sha256": "b0d9bb8310b7b79ca25f00ad8c44a45ab38b2a17a0e9964e43e7c7fa72179cf0",
-      "size": 2904874
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/yennenga/escaramu%C3%A7a.png",
+      "sha256": "767d3db1483385c1add38b75063a76986f2947d1db99c922df12d526e9ec8cae",
+      "size": 4130362
     },
     "BARALHOS/yennenga/escudo protetor.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/yennenga/escudo%20protetor.png",
-      "sha256": "8ae543f7a05a290045e426b6db0e70642be378c98665c5bd7e241c973475bd6b",
-      "size": 4283881
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/yennenga/escudo%20protetor.png",
+      "sha256": "e488ba6627688cf2a82d019d7e50b3c3b124abaffaf42d05c9dcaca72384e537",
+      "size": 4289348
     },
     "BARALHOS/yennenga/impulso de movimento.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/yennenga/impulso%20de%20movimento.png",
-      "sha256": "27039d5eda1de43bec6b2c2e5bbabc8e8c8b94a2347186321f835ab67943e146",
-      "size": 4086058
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/yennenga/impulso%20de%20movimento.png",
+      "sha256": "883403f94e2e9bbf8333f027da46856c9b1c07930c76972b3a6444fd66fadb6c",
+      "size": 4098902
     },
     "BARALHOS/yennenga/master of the hunt.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/yennenga/master%20of%20the%20hunt.png",
-      "sha256": "53e6cfa2e064120cbeb2be2677b050b1c73e784d9bc9f515a507b7d76b73346a",
-      "size": 2725058
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/yennenga/master%20of%20the%20hunt.png",
+      "sha256": "2630340a51befda900eb8976c4270ab77d86818f699ddf3a2bd9cfefe1c3c17d",
+      "size": 3946643
     },
     "BARALHOS/yennenga/passos da besta.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/yennenga/passos%20da%20besta.png",
-      "sha256": "030576b9bd2fd40f04014a3c4fe370c8a9c5d19479a4d7ea8ed13e50506bc3de",
-      "size": 4172757
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/yennenga/passos%20da%20besta.png",
+      "sha256": "494850553354f73baa288361a7ba94139fa9bc96d4808871d61b481a69d5b7c8",
+      "size": 4179811
     },
     "BARALHOS/yennenga/ponto certo.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/yennenga/ponto%20certo.png",
-      "sha256": "b7425e45d6b8a0a9274014ef7d4035892223e944d7cc8c352b373edce142339d",
-      "size": 4196407
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/yennenga/ponto%20certo.png",
+      "sha256": "801cc843517fc3f1f5405d46722c852b99af8a6a1d6725f703792b35638ea841",
+      "size": 4202833
     },
     "BARALHOS/yennenga/prende a presa.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/yennenga/prende%20a%20presa.png",
-      "sha256": "c35656b6d1e736432ef0f77343513e9a1940c1fb68bc65d4f1341afb10a3381a",
-      "size": 2816237
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/yennenga/prende%20a%20presa.png",
+      "sha256": "5528c2cbe3db2306cd6e0bb27813d86c6c6c25a09a2e2a8076289048b6ad49fc",
+      "size": 4050210
     },
     "BARALHOS/yennenga/rain of arrows.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/yennenga/rain%20of%20arrows.png",
-      "sha256": "143628d8169ca40a14bcf2e9405cb4bda1c717ebefa5436b280c7c96106a9f00",
-      "size": 4235250
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/yennenga/rain%20of%20arrows.png",
+      "sha256": "fd3053636990b8b1182a25259480f0456ea899701449ad396d68c6544630f87a",
+      "size": 4236844
     },
     "BARALHOS/yennenga/um com a terra.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/yennenga/um%20com%20a%20terra.png",
-      "sha256": "146ef2868e6baf83e4b9d7c98eb3c6bc989dab50b95bd7482d49fc9f7d7000e2",
-      "size": 2580876
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/yennenga/um%20com%20a%20terra.png",
+      "sha256": "98c6eea8b86267e88b04f628e11427566fcf5561f21168659de61e5f56b5ceec",
+      "size": 3902887
     },
     "BARALHOS/yennenga/voleio surpresa.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/BARALHOS/yennenga/voleio%20surpresa.png",
-      "sha256": "59d78761188d1295fb498dcd2830425eb8d2c60af35870cd1d0db1fc181dcb01",
-      "size": 2882214
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/BARALHOS/yennenga/voleio%20surpresa.png",
+      "sha256": "504e5bc7baf288eb426b5226b80f68e1447b667a504090f0f9546489481278c3",
+      "size": 4111050
     },
     "LAYOUT/HABILIDADES/alice_habilidade.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/LAYOUT/HABILIDADES/alice_habilidade.png",
-      "sha256": "67c93fc3afbf8f78cdbe4be6a066ccd6004485172950fc09388ed661bf9baebe",
-      "size": 4546676
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/LAYOUT/HABILIDADES/alice_habilidade.png",
+      "sha256": "2f7c81d7429d3252b1f19c7e83ffa02f85724cea50749d411bccd81777bc77fc",
+      "size": 4558856
     },
     "LAYOUT/HABILIDADES/aquiles_habilidade.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/LAYOUT/HABILIDADES/aquiles_habilidade.png",
-      "sha256": "a2bf60a6b70f5058be3c7b99e39cf4e5295eefa85cf4efe2ad116a37dabef6f2",
-      "size": 4198408
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/LAYOUT/HABILIDADES/aquiles_habilidade.png",
+      "sha256": "f7976edfe086080084dbb4198ea823a38ef257ce74548d1c0baa956fd894fa44",
+      "size": 4260226
     },
     "LAYOUT/HABILIDADES/arthur_habilidade.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/LAYOUT/HABILIDADES/arthur_habilidade.png",
-      "sha256": "59fea054ee801cffd3b07a7598c7ddcd293a74ebf396573e0d077aadc2f5cfed",
-      "size": 4330056
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/LAYOUT/HABILIDADES/arthur_habilidade.png",
+      "sha256": "beac106b7af66b273a9f4f69d2802b8e190127e666100a1814eff27dab1424aa",
+      "size": 4340043
     },
     "LAYOUT/HABILIDADES/beowulf_habilidade.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/LAYOUT/HABILIDADES/beowulf_habilidade.png",
-      "sha256": "8ae0c38ff23ac3d190f30c9274f235a5fbe233ed16554339eba5c53b961d7a4f",
-      "size": 4259010
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/LAYOUT/HABILIDADES/beowulf_habilidade.png",
+      "sha256": "06971c05c4b63bdf5d23b534bc6814c6bd1ba9f389aff1596c64fb8c832de391",
+      "size": 4286427
     },
     "LAYOUT/HABILIDADES/bloody mary_habilidade.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/LAYOUT/HABILIDADES/bloody%20mary_habilidade.png",
-      "sha256": "878e10f9b4e5c9efb401bd83b3e36fa6aecbdd8d1779e888aecc47526b18656b",
-      "size": 4084023
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/LAYOUT/HABILIDADES/bloody%20mary_habilidade.png",
+      "sha256": "2507f62311e6715468e65ea6afc1e14da31a7e1a43f47cd6c95df2c7c622c040",
+      "size": 4093986
     },
     "LAYOUT/HABILIDADES/chapeuzinho vermelho_habilidade.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/LAYOUT/HABILIDADES/chapeuzinho%20vermelho_habilidade.png",
-      "sha256": "566160635738e72b1b60c63eedb17c0cb6d8dff026950e012aa352c162ea16c2",
-      "size": 4181240
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/LAYOUT/HABILIDADES/chapeuzinho%20vermelho_habilidade.png",
+      "sha256": "69185b9cb55b14e94a5c450c34aaa2c12300ca379e5a212d95b31b98bab7c9a0",
+      "size": 4199318
     },
     "LAYOUT/HABILIDADES/dracula_habilidade.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/LAYOUT/HABILIDADES/dracula_habilidade.png",
-      "sha256": "bc8ca438699fe47d6a3a5772d9d7fb62b0bbd144129ee19ba17a9c014970d667",
-      "size": 3848021
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/LAYOUT/HABILIDADES/dracula_habilidade.png",
+      "sha256": "a80e39e266a55547d5951fbd2fda49ec66b631d4cec667b3f8adbeda0ec7215f",
+      "size": 3866563
     },
     "LAYOUT/HABILIDADES/homem_invisivel_habilidade.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/LAYOUT/HABILIDADES/homem_invisivel_habilidade.png",
-      "sha256": "949a2988781254d951fc3bd76fb800ac89f9f6043b02624b6cb6bf0efe512371",
-      "size": 3857709
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/LAYOUT/HABILIDADES/homem_invisivel_habilidade.png",
+      "sha256": "a4caad833858e43810ca258fbbc616f90fc8352eaedc9613c292e19de1583564",
+      "size": 3878905
     },
     "LAYOUT/HABILIDADES/jekyll e hyde_habilidade.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/LAYOUT/HABILIDADES/jekyll%20e%20hyde_habilidade.png",
-      "sha256": "f53a8143f9319d28d912c562d718f6e9d0476f270d96f55020dbc0a80c3558e0",
-      "size": 3733029
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/LAYOUT/HABILIDADES/jekyll%20e%20hyde_habilidade.png",
+      "sha256": "d5884ccb4a221377d4f5a35d2d2d13766bdcb9afda7b611d334e1fbeb405eb7e",
+      "size": 3747231
     },
     "LAYOUT/HABILIDADES/medusa_habilidade.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/LAYOUT/HABILIDADES/medusa_habilidade.png",
-      "sha256": "cc58a18db4e7f0cea814e812744a2fbd1ac5bfbde84346ce4c9c49cd887426dd",
-      "size": 4346311
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/LAYOUT/HABILIDADES/medusa_habilidade.png",
+      "sha256": "00a7b3d7bc8d36418607097c90c1887199f5ab7c7999d5519e451cb5dd912bce",
+      "size": 4362524
     },
     "LAYOUT/HABILIDADES/pegrande_habilidade.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/LAYOUT/HABILIDADES/pegrande_habilidade.png",
-      "sha256": "a719dd1139498ced58c4d9b04ac7d5b06a5d8c2add795c2583d83384bdc38cdf",
-      "size": 4244081
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/LAYOUT/HABILIDADES/pegrande_habilidade.png",
+      "sha256": "4b276dcda57e370ab9b46e3c0f25166b0654f15d4f9e2121067e3601cc537abb",
+      "size": 4252864
     },
     "LAYOUT/HABILIDADES/robinhood_habilidade.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/LAYOUT/HABILIDADES/robinhood_habilidade.png",
-      "sha256": "68ae10b297e1c91331d5c4072af3b6ec4e078b50ac6d7c1dbb01c0433d5d9fb0",
-      "size": 3844213
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/LAYOUT/HABILIDADES/robinhood_habilidade.png",
+      "sha256": "8270c650b8336a5fc87c99c37798c7a6c936f171527d5168101f1143b946332e",
+      "size": 3875796
     },
     "LAYOUT/HABILIDADES/sherlock_holmes_habilidade.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/LAYOUT/HABILIDADES/sherlock_holmes_habilidade.png",
-      "sha256": "dcb4b97494e97eb5b19b7f7e2e60b4dcd87741e949e82c5ce898a63155cf0000",
-      "size": 3893631
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/LAYOUT/HABILIDADES/sherlock_holmes_habilidade.png",
+      "sha256": "817691f9dff5ce848bc45aa93684075b51d96e438faf8e66a84daa012c895116",
+      "size": 3940104
     },
     "LAYOUT/HABILIDADES/sinbad_habilidade.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/LAYOUT/HABILIDADES/sinbad_habilidade.png",
-      "sha256": "4e4d5e00a6dfaf22076a0ee149746f5f1b49acb43ef46a9cce37f7295494bfa0",
-      "size": 4374399
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/LAYOUT/HABILIDADES/sinbad_habilidade.png",
+      "sha256": "6005585ab9b584acd85a02d13ea320189e5ba09f3e40bc0179e43c37afc98a7a",
+      "size": 4388275
     },
     "LAYOUT/HABILIDADES/sun wukong_habilidade.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/LAYOUT/HABILIDADES/sun%20wukong_habilidade.png",
-      "sha256": "021308479a447690a40d086c60ee1af7b4a37ecb4b94838b5dfe6b23a2eb453b",
-      "size": 4667707
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/LAYOUT/HABILIDADES/sun%20wukong_habilidade.png",
+      "sha256": "2f7cef3b0999ab1afd6314ed575f5d9a1c1965c7073452d1664b5b005d0452e6",
+      "size": 4680981
     },
     "LAYOUT/HABILIDADES/yennenga_habilidade.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/LAYOUT/HABILIDADES/yennenga_habilidade.png",
-      "sha256": "e88ade494c9a21bfad3dab490f67bfacacfe0fb658c2aa89976adf99aefea371",
-      "size": 4127374
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/LAYOUT/HABILIDADES/yennenga_habilidade.png",
+      "sha256": "9bfa3c379ffd2de50c118edfed64cb8c0b802dd150b1d841fb5f251eda2f7d31",
+      "size": 4141728
     },
     "LAYOUT/ICONES DOS HEROIS/aquiles.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/LAYOUT/ICONES%20DOS%20HEROIS/aquiles.png",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/LAYOUT/ICONES%20DOS%20HEROIS/aquiles.png",
       "sha256": "921be13d60952232528cf65abc98b9ab8cb0dff7552f4eee0aa22b13204d0707",
       "size": 3132247
     },
     "LAYOUT/ICONES DOS HEROIS/arqueiro ajudante yennenga.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/LAYOUT/ICONES%20DOS%20HEROIS/arqueiro%20ajudante%20yennenga.png",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/LAYOUT/ICONES%20DOS%20HEROIS/arqueiro%20ajudante%20yennenga.png",
       "sha256": "abb0aa7de91b8030b37b3dfa59fddc048878fed1b6309764cd07f9183d223409",
       "size": 3010812
     },
     "LAYOUT/ICONES DOS HEROIS/bloody mary.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/LAYOUT/ICONES%20DOS%20HEROIS/bloody%20mary.png",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/LAYOUT/ICONES%20DOS%20HEROIS/bloody%20mary.png",
       "sha256": "fbcec8fd114bce3b4f535e9c923744339589204b46c6abc5d0d92b8087a3fd8e",
       "size": 2810932
     },
     "LAYOUT/ICONES DOS HEROIS/patroclo.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/LAYOUT/ICONES%20DOS%20HEROIS/patroclo.png",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/LAYOUT/ICONES%20DOS%20HEROIS/patroclo.png",
       "sha256": "6283a19a128425799301f34f635c1921ae7784bee80112914d679903e2b15140",
       "size": 2961356
     },
     "LAYOUT/ICONES DOS HEROIS/sun wukong clone.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/LAYOUT/ICONES%20DOS%20HEROIS/sun%20wukong%20clone.png",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/LAYOUT/ICONES%20DOS%20HEROIS/sun%20wukong%20clone.png",
       "sha256": "1cc8e88962517e803ccf3e593cc3ba379b59e0839968bfae5b4b439845d8a4aa",
       "size": 2912731
     },
     "LAYOUT/ICONES DOS HEROIS/sun wukong.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/LAYOUT/ICONES%20DOS%20HEROIS/sun%20wukong.png",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/LAYOUT/ICONES%20DOS%20HEROIS/sun%20wukong.png",
       "sha256": "d6975179e76c25d62fdb6b47092a2e0a2b695f0d54bf0c808b7e4efbbad66807",
       "size": 3822215
     },
     "LAYOUT/ICONES DOS HEROIS/yennenga.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/LAYOUT/ICONES%20DOS%20HEROIS/yennenga.png",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/LAYOUT/ICONES%20DOS%20HEROIS/yennenga.png",
       "sha256": "5cb9ec8e8a500f87e51b69612dd9e1430c06842f5769be348fb777d39e3c3eaf",
       "size": 2905330
     },
     "LAYOUT/MAPAS/fundo_jardins_suspensos.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/LAYOUT/MAPAS/fundo_jardins_suspensos.png",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/LAYOUT/MAPAS/fundo_jardins_suspensos.png",
       "sha256": "da7cb7620df99d1e60888d97df1e64036b9d629e875f97d9c76f192d26765a71",
       "size": 3026330
     },
     "LAYOUT/MAPAS/handarena/jardimsuspenso_handarena.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/LAYOUT/MAPAS/handarena/jardimsuspenso_handarena.png",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/LAYOUT/MAPAS/handarena/jardimsuspenso_handarena.png",
       "sha256": "fe37245f94537b2ea2ec4e341fb86522cdbce99783de2136660b765838ac1398",
       "size": 1515610
     },
     "LAYOUT/MAPAS/jardins suspensos.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/LAYOUT/MAPAS/jardins%20suspensos.png",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/LAYOUT/MAPAS/jardins%20suspensos.png",
       "sha256": "5e9827c40636e4f2a5e798fd8e363682306ad37ad6ec5b0a5d1be26288180299",
       "size": 3808638
     },
     "LAYOUT/MARCADORES/aquiles_marcador.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/LAYOUT/MARCADORES/aquiles_marcador.png",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/LAYOUT/MARCADORES/aquiles_marcador.png",
       "sha256": "f56a6faa4ef444de46a7d03d920cd5a7a7004ebb942a7db2e9b9e20dafb27456",
       "size": 1786178
     },
     "LAYOUT/MARCADORES/bloodymary_marcador.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/LAYOUT/MARCADORES/bloodymary_marcador.png",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/LAYOUT/MARCADORES/bloodymary_marcador.png",
       "sha256": "5c68539fb80962f90978375f67e09140811e8e12fa982f622ad290dca5f6b4e0",
       "size": 1832225
     },
     "LAYOUT/MARCADORES/patroclo_marcador.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/LAYOUT/MARCADORES/patroclo_marcador.png",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/LAYOUT/MARCADORES/patroclo_marcador.png",
       "sha256": "b0110956c3872dab0968ef1957968955154626d899b215fb43b191f4311c888c",
       "size": 1728666
     },
     "LAYOUT/MARCADORES/sunwukong_marcador.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/LAYOUT/MARCADORES/sunwukong_marcador.png",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/LAYOUT/MARCADORES/sunwukong_marcador.png",
       "sha256": "0483db8927d44fd968a2eda94a118d8c4524484518338f9a3ab5f2beb45e7ef1",
       "size": 1500459
     },
     "LAYOUT/MARCADORES/yennenga_marcador.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/LAYOUT/MARCADORES/yennenga_marcador.png",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/LAYOUT/MARCADORES/yennenga_marcador.png",
       "sha256": "075b87c23afadf753f0e5d7d3dba6764fe52e74c289df4bf950c9ed2a7a7e553",
       "size": 1962519
     },
     "LAYOUT/VERSO DO BARALHO/aquiles_verso.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/LAYOUT/VERSO%20DO%20BARALHO/aquiles_verso.png",
-      "sha256": "8f100c673948477cc4b44efd0eafc955fc429b4837f407db6b7d55b0435f278c",
-      "size": 3100891
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/LAYOUT/VERSO%20DO%20BARALHO/aquiles_verso.png",
+      "sha256": "cfb52974763ddab45aedbf4c93bf735a1939027b8ba22dc2263e509ed78e0717",
+      "size": 4341481
     },
     "LAYOUT/VERSO DO BARALHO/sunwukong_verso.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/LAYOUT/VERSO%20DO%20BARALHO/sunwukong_verso.png",
-      "sha256": "63ef8da527cf62e262fbf9360bd9cfe8fecee27a3590ace97e9ba9fa8107a82c",
-      "size": 3242254
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/LAYOUT/VERSO%20DO%20BARALHO/sunwukong_verso.png",
+      "sha256": "6eb97e54a5758df526eeab46a1c7344885a98b7821f72d8fe737c1757fa70d74",
+      "size": 4565863
     },
     "LAYOUT/VERSO DO BARALHO/verso_bloodymary.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/LAYOUT/VERSO%20DO%20BARALHO/verso_bloodymary.png",
-      "sha256": "ed2d20b239d2e56a59bc29bbc6157e633dc4491d440018df7a976ba367d2cf87",
-      "size": 2844802
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/LAYOUT/VERSO%20DO%20BARALHO/verso_bloodymary.png",
+      "sha256": "518d5171791478f75883ba494fd572cd2ac9a060931a88a5a0d612d22beb2cb6",
+      "size": 4140406
     },
     "LAYOUT/VERSO DO BARALHO/yennenga_verso.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/LAYOUT/VERSO%20DO%20BARALHO/yennenga_verso.png",
-      "sha256": "1da29638bc02bfc0ddfd72f6d0196359ba11123088cd21708c9f03a72abb9fd0",
-      "size": 3095066
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/LAYOUT/VERSO%20DO%20BARALHO/yennenga_verso.png",
+      "sha256": "763f47907200ce53eb7e373d216fb7ba83a0923e4e42506427f89a286bfbb597",
+      "size": 4324798
     },
     "LAYOUT/fundo_menu.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/LAYOUT/fundo_menu.png",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/LAYOUT/fundo_menu.png",
       "sha256": "85aafa36cd25b5d1b2d67af834f492158a653e4b6a5371efbcc178d36a6cb63c",
       "size": 3010649
     },
     "LAYOUT/fundo_seleção5.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/LAYOUT/fundo_sele%C3%A7%C3%A3o5.png",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/LAYOUT/fundo_sele%C3%A7%C3%A3o5.png",
       "sha256": "3fd1b367dcd9df67abd602ee12c460ffdb99f2d60129e17e628f96ff8ef20cd5",
       "size": 2607545
     },
     "LAYOUT/menu_online.png": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/LAYOUT/menu_online.png",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/LAYOUT/menu_online.png",
       "sha256": "799da325d8ca088adbb08802b5c97f2285f4383114925af6dbd127b954b9b31b",
       "size": 2444737
     },
     "SONS/BGM/jardim suspensso_theme.mp3": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/SONS/BGM/jardim%20suspensso_theme.mp3",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/SONS/BGM/jardim%20suspensso_theme.mp3",
       "sha256": "54ae9a25f2e2dc685cfe43fa1ed5a2dcfd6703c98954d9ddab766d1bf82da377",
       "size": 7392768
     },
     "SONS/SFX/aquiles_atack.mp3": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/SONS/SFX/aquiles_atack.mp3",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/SONS/SFX/aquiles_atack.mp3",
       "sha256": "e049589508d4a4c97f65b5eb20b8faf505cad33bd1274532d6115e2900e2b114",
       "size": 70217
     },
     "SONS/SFX/dracula_atack.wav": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/SONS/SFX/dracula_atack.wav",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/SONS/SFX/dracula_atack.wav",
       "sha256": "01f61ed3f018c16ccf10aa4edb067c2b1bfefb96363ed54899070a0a3c30c469",
       "size": 202900
     },
     "SONS/SFX/genio_atack.mp3": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/SONS/SFX/genio_atack.mp3",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/SONS/SFX/genio_atack.mp3",
       "sha256": "d527b2abe7dcdcce7f0a9145b98d6545060367f89260e5b4384799a554e2f35d",
       "size": 90624
     },
     "SONS/SFX/houdini_atack.mp3": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/SONS/SFX/houdini_atack.mp3",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/SONS/SFX/houdini_atack.mp3",
       "sha256": "dcdafc35803d41565022cf6c2c1d664e8d62ae47ec97c6d929492ce929f9824d",
       "size": 188160
     },
     "SONS/SFX/maria sangrenta atack.mp3": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/SONS/SFX/maria%20sangrenta%20atack.mp3",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/SONS/SFX/maria%20sangrenta%20atack.mp3",
       "sha256": "1b9ade4ddba8992d49c139b06532a9ab9f1afbe974ddf385062a167d8f7918e1",
       "size": 59136
     },
     "SONS/SFX/sun wukong_atack.mp3": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/SONS/SFX/sun%20wukong_atack.mp3",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/SONS/SFX/sun%20wukong_atack.mp3",
       "sha256": "d3c161d09ec2b5c310d757f20ca8ae222efae84ffb821e8d5b4e4e53e435e176",
       "size": 111804
     },
     "SONS/SFX/yennenga_atack.mp3": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/SONS/SFX/yennenga_atack.mp3",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/SONS/SFX/yennenga_atack.mp3",
       "sha256": "e6e9a97e5b3b6ac76c839ee5a5c556c6c45f5d3fd7d4c4f0eda54144a4da26d7",
       "size": 21504
     },
     "animacoes_beta3.css": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/animacoes_beta3.css",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/animacoes_beta3.css",
       "sha256": "f7004ef15e8907beb9b59368bb1ff3d14c5c74e008db1f9ed47988843b46d07c",
       "size": 35538
     },
     "animacoes_v96_10.css": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/animacoes_v96_10.css",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/animacoes_v96_10.css",
       "sha256": "8197fa220adea23211b4d47b51d2c4507558a71ff1a83a73cc8fc6d5b0157f09",
       "size": 5380
     },
     "animacoes_v96_10.js": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/animacoes_v96_10.js",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/animacoes_v96_10.js",
       "sha256": "2563274f28730364eb04cf7d1fb898c0c98c434247c04381eba9f3a20ea96657",
       "size": 5942
     },
     "animacoes_v96_11.css": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/animacoes_v96_11.css",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/animacoes_v96_11.css",
       "sha256": "2c9d7a478a6ea3664b267477ad8ba0af99811c3089ceeb014fa988c93bd8414d",
       "size": 1810
     },
     "animacoes_v96_11.js": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/animacoes_v96_11.js",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/animacoes_v96_11.js",
       "sha256": "5fdcb618e9e60706782cbb4e74e5322bca76e1d19692467cd3c32dba067d68f0",
       "size": 3023
     },
     "animacoes_v96_4.css": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/animacoes_v96_4.css",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/animacoes_v96_4.css",
       "sha256": "1f6e8734db47510fcba3c5eec9961d84c6e31419d0744cf933233b0deb158e48",
       "size": 2674
     },
     "animacoes_v96_5.css": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/animacoes_v96_5.css",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/animacoes_v96_5.css",
       "sha256": "085f17b298ae925ac1a0c2b79ced25659a339010a36d953bfbd0250bee6e0866",
       "size": 5764
     },
     "animacoes_v96_7.css": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/animacoes_v96_7.css",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/animacoes_v96_7.css",
       "sha256": "da8d5a51515b6af5c900ba46badbca1d249f2f6d7a0adc591b0f9a48b6d07441",
       "size": 3552
     },
     "animacoes_v96_7.js": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/animacoes_v96_7.js",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/animacoes_v96_7.js",
       "sha256": "242507031603531097e7747cfea3660084a1549144809eff89c3fe8844e86be7",
       "size": 3751
     },
     "animacoes_v96_8.css": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/animacoes_v96_8.css",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/animacoes_v96_8.css",
       "sha256": "dbcd91a8493c2a600cb10c7bb4029edf64fc27db00db4e5113411e11d61b9cb4",
       "size": 7055
     },
     "animacoes_v96_8.js": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/animacoes_v96_8.js",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/animacoes_v96_8.js",
       "sha256": "961acb312b032bc74b87edd2f19f74be8f33f2ea3c41330218c1bffd5eefa510",
       "size": 11700
     },
     "animacoes_v96_9.css": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/animacoes_v96_9.css",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/animacoes_v96_9.css",
       "sha256": "8dcd97da60e321d55fa4e05b8061f953442eefaefa572d42c6d4bcae91f82009",
       "size": 4127
     },
     "animacoes_v96_9.js": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/animacoes_v96_9.js",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/animacoes_v96_9.js",
       "sha256": "6a9e347a90b5dc6f4a20b06ca7d22946a75658e61171d883d1bd10f13b5e7aa3",
       "size": 7136
     },
     "assets_v98_4_5.js": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/assets_v98_4_5.js",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/assets_v98_4_5.js",
       "sha256": "38815cf45bf8170711ab7de7102ae9b4e7896124e1f01074e2ead3a7e905d8bd",
       "size": 2349
     },
     "atualizador_ui.js": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/atualizador_ui.js",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/atualizador_ui.js",
       "sha256": "f34107461937023f25b32321ce0b8efb59cf011a93cb96a0bc138f59e186d825",
       "size": 7996
     },
     "audio_catalogo_v96_12.js": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/audio_catalogo_v96_12.js",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/audio_catalogo_v96_12.js",
       "sha256": "6d0eaeeb486d2409c3e6cfae4aa5e3beaed4569db96d60b0ecd4abd54f3369ca",
       "size": 4101
     },
     "audio_v96_12.css": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/audio_v96_12.css",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/audio_v96_12.css",
       "sha256": "6c559ee69af3f31a441b45ccfb773096bb25fa254e804956bd9b30bc6757efda",
       "size": 853
     },
     "audio_v96_12.js": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/audio_v96_12.js",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/audio_v96_12.js",
       "sha256": "e843485b93b43e90f2688f10ea76a604c6c272301665194e3c25178fc6db875f",
       "size": 14678
     },
     "auditoria_cartas_v98.js": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/auditoria_cartas_v98.js",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/auditoria_cartas_v98.js",
       "sha256": "bc17a57ab9f9a623b56962864f3d5b0a64a1c88f596d862a9c9d5ef55f198b74",
       "size": 2628
     },
     "beta5/audio_beta5_sfx.js": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/beta5/audio_beta5_sfx.js",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/beta5/audio_beta5_sfx.js",
       "sha256": "d8f49bc8a2c193df5c84ea6bf382dfec709a3268ab51a49109c629db0df69098",
       "size": 9864
     },
     "beta5/engine_beta5_bridge.js": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/beta5/engine_beta5_bridge.js",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/beta5/engine_beta5_bridge.js",
       "sha256": "a76df6335eee3ea8067dfe10a4fb1c3eb124b3a58c01dee436ff4e22127cbe7f",
       "size": 101092
     },
     "beta5/ia_beta5.js": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/beta5/ia_beta5.js",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/beta5/ia_beta5.js",
       "sha256": "5bdd106cb60ee09e69870afabfe17657a7a4aadc8451e2793846a3a2a876c2cf",
       "size": 21500
     },
     "beta5/modais_beta5.js": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/beta5/modais_beta5.js",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/beta5/modais_beta5.js",
       "sha256": "3912902c53945ea23b19e1d894b07f6167d7f7e8ef32bb348675b64bd99a5ddf",
       "size": 10672
     },
     "beta5/online_client_beta5.js": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/beta5/online_client_beta5.js",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/beta5/online_client_beta5.js",
       "sha256": "b6bf7c20315c9c8e42263fe05073b17fb66b26b7e62234258c96841ce4c7f89e",
       "size": 10064
     },
     "beta5/online_sync_beta5.js": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/beta5/online_sync_beta5.js",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/beta5/online_sync_beta5.js",
       "sha256": "88a62d4a87e197f8f9a6be4fa5ad9c449afe9ff856993b3a23aa1a76f82506b2",
       "size": 11833
     },
     "beta5/regras_beta5.js": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/beta5/regras_beta5.js",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/beta5/regras_beta5.js",
       "sha256": "176fb25a5aebe31c38ac89eec4aa275be4b78a1060be9b530da81b17051bdd78",
       "size": 53559
     },
     "beta5/ui_hud_beta5.css": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/beta5/ui_hud_beta5.css",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/beta5/ui_hud_beta5.css",
       "sha256": "f9b29ef4561b0556849f4d923471af5e257f6cd91f477f31824a6283cff2695e",
       "size": 7353
     },
     "beta5/ui_hud_beta5.js": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/beta5/ui_hud_beta5.js",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/beta5/ui_hud_beta5.js",
       "sha256": "43c420c3e7c1419195695efc4f599ac3b77fb6476e266d860ab6b6a28f4cbeeb",
       "size": 7072
     },
     "brm_ui_theme_v4.css": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/brm_ui_theme_v4.css",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/brm_ui_theme_v4.css",
       "sha256": "bf262ed191e759987a0184ff58970a4f498281a376145b98db7ae659accb0bc1",
       "size": 102240
     },
     "calibrador_mapas_v98_4_9.js": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/calibrador_mapas_v98_4_9.js",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/calibrador_mapas_v98_4_9.js",
       "sha256": "f7b5e7224569829985e059ad34c723d1ee6a79e43e7e96a097b318066a0c9a39",
       "size": 14652
     },
     "dados.js": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/dados.js",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/dados.js",
       "sha256": "8b5000b12aabecf08f2bd7eb036f02605c4cf739ad91b3452989c73908fee486",
       "size": 124130
     },
     "desfecho.js": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/desfecho.js",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/desfecho.js",
       "sha256": "6b5765eece3bd5ff796b7321d564158542e2ddfb8f50c74dc12ac6361644f406",
       "size": 2708
     },
     "efeitos.js": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/efeitos.js",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/efeitos.js",
       "sha256": "fc5591dfdf2c4daaa7209fa7c1243fcb2a8b8bcc12dd862453723792583318ce",
       "size": 49401
     },
     "engine.js": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/engine.js",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/engine.js",
       "sha256": "c2276f2e02d05fda9563f4d3c1bb79188a907ffbc6afa5e70b8dcd1230adea3e",
       "size": 634979
     },
     "graficos.js": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/graficos.js",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/graficos.js",
       "sha256": "dfd7f4ffa53601590fbec4e7544133d3b14fc74e3b6f9f3e87c794cf2589520b",
       "size": 13544
     },
     "ia_aprendizado_v98_2_3.js": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/ia_aprendizado_v98_2_3.js",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/ia_aprendizado_v98_2_3.js",
       "sha256": "2a2e04a578b07aca8ada239201bee47bb2c95d481fd30f9bd8b6e5dfdc902658",
       "size": 7791
     },
     "index.html": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/index.html",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/index.html",
       "sha256": "c9ca8032ce2dfbc073f8aecf9309baaf7455416600f72db5459ca65a2416afcd",
       "size": 96182
     },
     "interface_v62.css": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/interface_v62.css",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/interface_v62.css",
       "sha256": "65a412e74cc07132996adeb6adbae4566724f7aab7719704d96ceda338250056",
       "size": 5906
     },
     "interface_v94.css": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/interface_v94.css",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/interface_v94.css",
       "sha256": "aa5380d73d7927ac8ddab103980533156c70a9cbeb0671c144826abe2bff21a8",
       "size": 4568
     },
     "interface_v94.js": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/interface_v94.js",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/interface_v94.js",
       "sha256": "ebc1697dc876e635f54465743acd229b04f2892508d5f3fe375052dc39215ca6",
       "size": 740
     },
     "online_multiplayer.css": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/online_multiplayer.css",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/online_multiplayer.css",
       "sha256": "262b19fe9365643004ec1c7ca56eeccb6f82f05a569d38a469a706ae5ac79736",
       "size": 43827
     },
     "online_multiplayer.js": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/online_multiplayer.js",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/online_multiplayer.js",
       "sha256": "d9c4f995ee795a25744cfc25440ac49b5f59696b67d2e221b6edf8a66d835f19",
       "size": 76587
     },
     "opcoes_jogo.js": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/opcoes_jogo.js",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/opcoes_jogo.js",
       "sha256": "0da19f0c72bec7783d3caf9287c68ad3db3b161b210c886df6c3614a5419a52f",
       "size": 3725
     },
     "partidas.js": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/partidas.js",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/partidas.js",
       "sha256": "3e87cb2b4684a5ec79252cf23209448e0342366668539f9896f548783787af45",
       "size": 13578
     },
     "render_v64.js": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/render_v64.js",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/render_v64.js",
       "sha256": "838ed87a877a9deb87c78b12231c566f0ff138795e071a3536dc10d60add56fa",
       "size": 866
     },
     "resources_v98_4_5.js": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/resources_v98_4_5.js",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/resources_v98_4_5.js",
       "sha256": "f3c5cbce359ef9ce37520069a91a97d1ed90d322124cf2dc18d22d64f467df3e",
       "size": 1969
     },
     "style.css": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/style.css",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/style.css",
       "sha256": "b7304da3115b8a907424ca6b8ab1baa03a8aba0e049085953e7c001d75027389",
       "size": 211521
     },
     "tutorial.js": {
-      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.22/tutorial.js",
+      "url": "https://raw.githubusercontent.com/brmatched/brmatched-game/v5.0.23/tutorial.js",
       "sha256": "802b4379277e2e8bc5104d2778de30d0406f63daa5f850d58bbfafd7a128da21",
       "size": 18990
     }
