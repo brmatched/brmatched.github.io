@@ -593,21 +593,21 @@ export default function Home() {
       {/* ---------- EDITORIAL MARQUEE RIBBON ---------- */}
       <div className="marquee-wrap" aria-hidden="true">
         <div className="marquee-track">
-          <span>EM BATALHA, NÃO HÁ IGUAIS</span>
+          <span style={{ color: '#c084fc' }}>✨ PRÉVIA BETA 6.0 EM BREVE • 🎩 HOUDINI × 🧞‍♂️ O GÊNIO • 💎 MINA DO REI SALOMÃO</span>
           <span className="marquee-sep" />
           <span style={{ color: '#f5c542' }}>BETA 5.0 NO AR • AQUILES × BLOODY MARY × SUN WUKONG × YENNENGA × JARDINS SUSPENSOS • ONLINE 24H</span>
           <span className="marquee-sep" />
-          <span>MEDUSA × REI ARTHUR × ALICE × SINBAD × PÉ-GRANDE × ROBIN HOOD × SHERLOCK × DRÁCULA × HOMEM INVISÍVEL × JEKYLL &amp; HYDE × BEOWULF × CHAPEUZINHO × AQUILES × BLOODY MARY × SUN WUKONG × YENNENGA</span>
+          <span>EM BATALHA, NÃO HÁ IGUAIS</span>
           <span className="marquee-sep" />
-          <span style={{ color: '#10d876' }}>BARALHOS ASSIMÉTRICOS DE 30 CARTAS</span>
+          <span style={{ color: '#10d876' }}>16 HERÓIS JOGÁVEIS HOJE • 18 NO BETA 6.0 • BARALHOS ASSIMÉTRICOS DE 30 CARTAS</span>
           <span className="marquee-sep" />
           <span>ARTES OFICIAIS ESTILO GRAPHIC NOVEL</span>
           <span className="marquee-sep" />
-          <span>EM BATALHA, NÃO HÁ IGUAIS</span>
+          <span style={{ color: '#c084fc' }}>✨ PRÉVIA BETA 6.0 EM BREVE • 🎩 HOUDINI × 🧞‍♂️ O GÊNIO • 💎 MINA DO REI SALOMÃO</span>
           <span className="marquee-sep" />
           <span style={{ color: '#f5c542' }}>BETA 5.0 NO AR • AQUILES × BLOODY MARY × SUN WUKONG × YENNENGA × JARDINS SUSPENSOS • ONLINE 24H</span>
           <span className="marquee-sep" />
-          <span>MEDUSA × REI ARTHUR × ALICE × SINBAD × PÉ-GRANDE × ROBIN HOOD × SHERLOCK × DRÁCULA × HOMEM INVISÍVEL × JEKYLL &amp; HYDE × BEOWULF × CHAPEUZINHO × AQUILES × BLOODY MARY × SUN WUKONG × YENNENGA</span>
+          <span>EM BATALHA, NÃO HÁ IGUAIS</span>
         </div>
       </div>
 

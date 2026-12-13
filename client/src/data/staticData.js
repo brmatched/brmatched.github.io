@@ -1,5 +1,17 @@
 export const STATIC_POSTS = [
   {
+    id: 8,
+    issue_number: 8,
+    title: 'PRÉVIA OFICIAL DO BETA 6.0: HOUDINI × O GÊNIO & MINA DO REI SALOMÃO!',
+    tag: 'BETA 6.0 • EM BREVE',
+    summary:
+      'O ilusionismo encontra a magia cósmica! Conheça a prévia da próxima expansão gratuita do BRMatched: Harry Houdini & Bess contra O Gênio e a 9ª arena, Mina do Rei Salomão!',
+    content:
+      'A próxima grande expansão gratuita do BRMatched já está oficialmente anunciada e em desenvolvimento: BETA 6.0 — HOUDINI × O GÊNIO!\n\nO elenco vai saltar de 16 para 18 heróis lendários (540 cartas oficiais em PT-BR!) com dois duelistas icônicos de estilos completamente opostos e uma nova arena cheia de tesouros e emboscadas:\n\n🎩 HARRY HOUDINI & BESS (20 PV / 5 PV • Corpo a corpo • Mov. 2): O maior escapista da história chega acompanhado de Bess! Sempre que você Reforçar (Boost) uma Manobra, Houdini pode desaparecer e ser posicionado em QUALQUER espaço do tabuleiro! Além disso, diversas cartas do seu baralho disparam efeitos especiais quando são descartadas como Reforço (Boost) — transformando cada movimento em uma armadilha imprevisível.\n\n🧞‍♂️ O GÊNIO (16 PV • Solo • À Distância • Mov. 3): Um furacão de poder arcano! No início do seu turno, O Gênio pode descartar 1 carta para ganhar +1 ação — permitindo sequências devastadoras de 3 ações por turno! Seu baralho traz a lendária carta TRÊS DESEJOS (escolha entre comprar 5 cartas, ganhar +2 em todos os valores neste turno ou forçar o oponente a descartar 2 cartas!).\n\n💎 NOVA ARENA (9ª ARENA) — MINA DO REI SALOMÃO: Uma caverna ancestral repleta de montanhas de ouro, cristais místicos e Passagens Secretas conectando câmaras estratégicas para fugas impossíveis e cercos cinematográficos!\n\n🚀 Enquanto o Beta 6.0 está em produção (cartas em PT-BR, calibração da arena, efeitos visuais e IA dedicada), você já pode baixar e jogar gratuitamente o Beta 5.0.21/5.0.22 com 16 heróis, 8 arenas, IA Mestre, Salas Públicas 24h, Revanche em 1 clique e Emotes táticos!',
+    author: 'DevBRMatched',
+    created_at: '2026-12-13 02:10:00',
+  },
+  {
     id: 7,
     issue_number: 7,
     title: 'BETA 5.0 NO AR: AQUILES, BLOODY MARY, SUN WUKONG, YENNENGA E JARDINS SUSPENSOS!',

@@ -17,49 +17,49 @@ import { assetUrl } from '../utils/assets';
 
 const ROADMAP_UPDATES = [
   {
+    version: 'BETA 6.0 • PRÓXIMO',
+    status: 'EM BREVE',
+    statusColor: '#a855f7',
+    statusText: '#ffffff',
+    title: 'Houdini × O Gênio (18 Heróis & 9 Arenas!)',
+    icon: Sparkles,
+    items: [
+      '🎩 HARRY HOUDINI & BESS (20/5 PV): Teleporte para qualquer espaço do mapa ao Reforçar (Boost) uma Manobra + cartas com efeitos bônus de Reforço!',
+      '🧞‍♂️ O GÊNIO (16 PV • À Distância): Descarte 1 carta no início do turno para ganhar +1 ação e desbloquear combos de Três Desejos!',
+      '💎 NOVA ARENA (9ª): Mina do Rei Salomão — caverna ancestral repleta de tesouros e Passagens Secretas!',
+    ],
+  },
+  {
     version: 'BETA 5.0 • NO AR',
     status: 'DISPONÍVEL',
     statusColor: '#10d876',
     statusText: '#05150e',
-    title: 'Batalha das Lendas Vol. 2 (16 Heróis & 8 Arenas!)',
+    title: 'Batalha das Lendas Vol. 2 (16 Heróis & Online 24h)',
     icon: Rocket,
     items: [
-      'JÁ JOGÁVEL: Aquiles & Pátroclo, Bloody Mary, Sun Wukong & 3 Clones e Yennenga & 2 Arqueiras — 120 novas cartas em PT-BR!',
-      'NOVA ARENA: Jardins Suspensos da Babilônia com Terreno Elevado (+1 de ataque incancelável seguindo as setas douradas!).',
-      'Disponível agora no Solo vs IA, 1v1 Local e Salas Online 24h v5.0!',
+      'JÁ JOGÁVEL: Aquiles & Pátroclo, Bloody Mary, Sun Wukong & 3 Clones e Yennenga & 2 Arqueiras + Jardins Suspensos (Terreno Elevado +1 ATK)!',
+      'ONLINE 24H TURBINADO: Salas Públicas em 1 clique, Revanche instantânea, Emotes táticos na arena e Relógio de Turno (Livre / 60s / 90s)!',
+      'NOVO NÍVEL IA MESTRE + Modo Histórico Pós-Partida, FX completos nos 16 heróis e clima animado nas 8 arenas!',
     ],
   },
   {
-    version: 'BETA 4.0 • INCLUSO',
+    version: 'BETA 1.0–4.0 • INCLUSO',
     status: 'COMPLETO',
     statusColor: '#f5c542',
     statusText: '#08101a',
-    title: 'Beowulf vs Chapeuzinho + Salas Online 24h',
-    icon: Flame,
-    items: [
-      'Beowulf (com Wiglaf e pontos de Fúria) e Chapeuzinho Vermelho (com Caçador e mecânica da Cesta) — 60 cartas em PT-BR!',
-      'Arena Heorot (Salão de Hidromel) com 5 Portas Táticas fecháveis que bloqueiam movimento e dividem zonas!',
-      '🌐 Salas Online 24h com código de 6 dígitos, chat, revanche e privacidade total das cartas na mão!',
-    ],
-  },
-  {
-    version: 'BETA 3.0 & CLÁSSICOS',
-    status: 'COMPLETO',
-    statusColor: '#24d1ff',
-    statusText: '#05121d',
-    title: 'Londres Meia-Noite + Lendas Vol. 1',
+    title: 'Heorot, Londres Meia-Noite & Clássicos',
     icon: Swords,
     items: [
-      'Todos os 16 heróis já desbloqueados grátis: Aquiles, Bloody Mary, Sun Wukong, Yennenga, Beowulf, Chapeuzinho, Sherlock, Drácula, Homem Invisível, Jekyll & Hyde, Robin Hood, Pé-Grande, Medusa, Rei Arthur, Alice e Sinbad.',
-      '8 arenas ilustradas gratuitas: Jardins Suspensos, Heorot, Soho, Mansão Baskerville, Sherwood, Yukon, Marmoreal e Sarpedon.',
-      '480 cartas oficiais em PT-BR com efeitos visuais e trilhas sonoras exclusivas.',
+      '12 heróis já desbloqueados grátis: Beowulf, Chapeuzinho, Sherlock, Drácula, Homem Invisível, Jekyll & Hyde, Robin Hood, Pé-Grande, Medusa, Rei Arthur, Alice e Sinbad.',
+      '7 arenas clássicas com Portas Táticas (Heorot), Passagens Secretas (Baskerville) e Névoa (Soho).',
+      '480 cartas oficiais em PT-BR (subindo para 540 no Beta 6.0!) com trilhas sonoras e dublagens exclusivas.',
     ],
   },
 ];
 
 const NEWS_FILTERS = [
   { key: 'ALL', label: 'Todas' },
-  { key: 'FUTURO UPDATE', label: 'Beta 5.0 & Updates' },
+  { key: 'FUTURO UPDATE', label: 'Beta 6.0 & Updates' },
   { key: 'BETA 3.0', label: 'Lançamentos' },
   { key: 'ARTE', label: 'Arte & Bastidores' },
 ];
@@ -68,7 +68,7 @@ function matchesFilter(post, filterKey) {
   if (filterKey === 'ALL') return true;
   const tag = String(post.tag || '').toUpperCase();
   if (filterKey === 'FUTURO UPDATE') {
-    return tag.includes('5.0') || tag.includes('4.0') || tag.includes('EM BREVE') || tag.includes('UPDATE') || tag.includes('FUTURO') || tag.includes('ROADMAP') || tag.includes('NOTÍCIA');
+    return tag.includes('6.0') || tag.includes('5.0') || tag.includes('4.0') || tag.includes('EM BREVE') || tag.includes('PRÉVIA') || tag.includes('UPDATE') || tag.includes('FUTURO') || tag.includes('ROADMAP') || tag.includes('NOTÍCIA');
   }
   if (filterKey === 'BETA 3.0') {
     return tag.includes('BETA') || tag.includes('PATCH') || tag.includes('ANÚNCIO') || tag.includes('LANÇAMENTO');
@@ -111,14 +111,15 @@ export default function NewsSection({ posts = [], onOpenPost }) {
           ) : null}
         </div>
 
-        {/* FEATURED UPCOMING EXPANSION PREVIEW */}
+        {/* FEATURED UPCOMING EXPANSION PREVIEW — BETA 6.0: HOUDINI × O GÊNIO */}
         <div
           className="comic-panel halftone-dark"
           data-reveal="delay-1"
           style={{
             padding: 'clamp(1.5rem, 3.2vw, 2.3rem)',
             marginBottom: '2rem',
-            borderColor: 'rgba(245, 197, 66, 0.32)',
+            borderColor: 'rgba(168, 85, 247, 0.5)',
+            boxShadow: '0 22px 54px -18px rgba(168, 85, 247, 0.35)',
           }}
         >
           <div
@@ -132,58 +133,74 @@ export default function NewsSection({ posts = [], onOpenPost }) {
           >
             <div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.85rem' }}>
-                <span className="comic-tag" style={{ background: '#10d876', color: '#05150e' }}>
-                  <Rocket size={13} /> BETA 5.0 NO AR • DISPONÍVEL AGORA!
+                <span className="comic-tag" style={{ background: 'linear-gradient(135deg, #a855f7, #06b6d4)', color: '#ffffff' }}>
+                  <Sparkles size={13} /> PRÉVIA OFICIAL • BETA 6.0 EM BREVE!
                 </span>
                 <span className="stat-pill" style={{ color: '#f5c542', borderColor: 'rgba(245, 197, 66, 0.45)' }}>
-                  16 HERÓIS • 8 ARENAS • 480 CARTAS PT-BR
+                  18 HERÓIS • 9 ARENAS • 540 CARTAS PT-BR
                 </span>
               </div>
 
-              <h3 className="comic-title" style={{ fontSize: 'clamp(2rem, 3.4vw, 2.85rem)', margin: '0 0 0.7rem' }}>
-                BETA 5.0 DISPONÍVEL AGORA:{' '}
-                <span style={{ color: '#f5c542' }}>AQUILES, BLOODY MARY, SUN WUKONG &amp; YENNENGA!</span>
+              <h3 className="comic-title" style={{ fontSize: 'clamp(2rem, 3.5vw, 2.95rem)', margin: '0 0 0.7rem' }}>
+                PRÓXIMA EXPANSÃO — BETA 6.0:{' '}
+                <span style={{ color: '#c084fc' }}>HOUDINI</span>{' '}
+                <span style={{ color: '#f5c542' }}>×</span>{' '}
+                <span style={{ color: '#22d3ee' }}>O GÊNIO!</span>
               </h3>
 
               <p style={{ margin: '0 0 1rem', color: 'var(--text-soft)', lineHeight: 1.65, fontSize: '0.97rem' }}>
-                A nova expansão gratuita do <strong style={{ color: '#10d876' }}>BRMatched</strong> já está{' '}
-                <strong style={{ color: '#f5c542' }}>liberada para download no Windows PC e Online 24h</strong>! São{' '}
-                <strong style={{ color: '#f5c542' }}>4 novos heróis lendários</strong> (120 novas cartas em PT-BR),
-                elevando o elenco para <strong>16 heróis</strong>, junto da 8ª arena ilustrada:{' '}
-                <strong style={{ color: '#24d1ff' }}>Jardins Suspensos da Babilônia</strong> com a mecânica inédita de{' '}
-                <strong style={{ color: '#fbbf24' }}>Terreno Elevado (+1 ATK incancelável)</strong>!
+                O ilusionismo encontra a magia cósmica na próxima grande expansão gratuita do{' '}
+                <strong style={{ color: '#f5c542' }}>BRMatched</strong>! O{' '}
+                <strong style={{ color: '#c084fc' }}>Beta 6.0 — Houdini vs. O Gênio</strong> está em produção e vai
+                elevar o elenco para <strong>18 heróis jogáveis</strong> (<strong>540 cartas</strong> em PT-BR),
+                inaugurando também a 9ª arena ilustrada:{' '}
+                <strong style={{ color: '#fbbf24' }}>Mina do Rei Salomão</strong> com{' '}
+                <strong style={{ color: '#22d3ee' }}>Passagens Secretas</strong>!
               </p>
 
               <div
                 style={{
                   display: 'grid',
-                  gap: '0.5rem',
+                  gap: '0.58rem',
                   marginBottom: '1.15rem',
-                  padding: '0.85rem 1rem',
+                  padding: '0.95rem 1.05rem',
                   borderRadius: '12px',
-                  background: 'rgba(6, 11, 22, 0.72)',
-                  border: '1px solid rgba(168, 85, 247, 0.35)',
-                  fontSize: '0.86rem',
+                  background: 'rgba(6, 11, 22, 0.78)',
+                  border: '1px solid rgba(168, 85, 247, 0.42)',
+                  fontSize: '0.88rem',
                   color: 'var(--text-soft)',
-                  lineHeight: 1.5,
+                  lineHeight: 1.55,
                 }}
               >
-                <div><strong style={{ color: '#f5c542' }}>⚔️ Aquiles &amp; Pátroclo (18/6 PV):</strong> Quando Pátroclo cai, Aquiles entra em Fúria (+2 ATK incancelável e compra 1 carta ao vencer combates).</div>
-                <div><strong style={{ color: '#ef4444' }}>🪞 Bloody Mary (16 PV • Solo):</strong> Começar o turno com exatamente 3 cartas concede +1 ação (3 ações!) e ativa combos explosivos na 3ª ação.</div>
-                <div><strong style={{ color: '#fb923c' }}>🐒 Sun Wukong &amp; 3 Clones (17 PV):</strong> Começa sem Clones e pode sofrer 1 de dano no início do turno para invocar Clones adjacentes; qualquer carta pode ser jogada por eles!</div>
-                <div><strong style={{ color: '#22c55e' }}>🏹 Yennenga &amp; 2 Arqueiras (15/2 PV • Distância):</strong> Redireciona qualquer dano sofrido para Arqueiras na mesma zona e encadeia Ataques Bônus!</div>
+                <div>
+                  <strong style={{ color: '#c084fc' }}>🎩 Harry Houdini &amp; Bess (20/5 PV • Corpo a corpo • Mov. 2):</strong>{' '}
+                  Ao <strong>Reforçar (Boost)</strong> uma Manobra, Houdini desaparece e pode ser posicionado em{' '}
+                  <strong style={{ color: '#f5c542' }}>qualquer espaço do tabuleiro</strong>! Várias de suas cartas
+                  ainda disparam efeitos bônus secretos quando descartadas como Reforço!
+                </div>
+                <div>
+                  <strong style={{ color: '#22d3ee' }}>🧞‍♂️ O Gênio (16 PV • Solo • À Distância • Mov. 3):</strong>{' '}
+                  No início do seu turno, pode <strong>descartar 1 carta para ganhar +1 ação</strong> (turnos explosivos
+                  de 3 ações!) — com a carta icônica <strong style={{ color: '#f5c542' }}>Três Desejos</strong>{' '}
+                  (compre 5 cartas, +2 em todos os seus valores no turno ou force o rival a descartar 2!).
+                </div>
+                <div>
+                  <strong style={{ color: '#fbbf24' }}>💎 Nova Arena — Mina do Rei Salomão:</strong>{' '}
+                  Câmaras de tesouro ancestral interligadas por <strong>Passagens Secretas</strong> para fugas
+                  cinematográficas e emboscadas de alto risco!
+                </div>
               </div>
 
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.55rem', alignItems: 'center' }}>
                 <Link to="/downloads" className="comic-btn comic-btn-sm comic-btn-emerald">
-                  <Rocket size={14} /> Baixar Beta 5.0 Agora
+                  <Rocket size={14} /> Baixar Beta 5.0 Atual
                 </Link>
-                {['16 Heróis • 480 Cartas', 'Terreno Elevado (+1 ATK)', 'Ataques Bônus em Cadeia', 'Solo, 1v1 Local & Online 24h'].map(
+                {['Teleporte por Reforço', 'Turnos de 3 Ações', 'Três Desejos', 'Mina do Rei Salomão'].map(
                   (tag) => (
                     <span
                       key={tag}
                       className="pill-ghost"
-                      style={{ color: '#f4f1ea', borderColor: 'rgba(16, 216, 118, 0.38)' }}
+                      style={{ color: '#f4f1ea', borderColor: 'rgba(168, 85, 247, 0.42)' }}
                     >
                       <Sparkles size={12} color="#f5c542" /> {tag}
                     </span>
@@ -192,37 +209,23 @@ export default function NewsSection({ posts = [], onOpenPost }) {
               </div>
             </div>
 
-            {/* Beta 5.0 Heroes (4) + Jardins Suspensos Showcase */}
+            {/* Beta 6.0 Heroes (Houdini & O Gênio) + Mina do Rei Salomão Showcase */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
               <div className="news-preview-pair">
                 {[
                   {
-                    name: 'AQUILES & PÁTROCLO',
-                    subtitle: '18/6 PV • Fúria (+2 ATK) • Beta 5.0',
-                    image: assetUrl('/images/fighter-aquiles.jpg?v=501'),
-                    pos: '54% 24%',
-                    color: '#f5c542',
+                    name: 'HARRY HOUDINI & BESS',
+                    subtitle: '20/5 PV • Teleporte por Reforço • Beta 6.0',
+                    image: assetUrl('/images/news/beta6/houdini-preview.jpg'),
+                    pos: '50% 25%',
+                    color: '#c084fc',
                   },
                   {
-                    name: 'BLOODY MARY',
-                    subtitle: '16 PV • 3 Cartas = +1 Ação • Beta 5.0',
-                    image: assetUrl('/images/fighter-bloodymary.jpg?v=501'),
-                    pos: '47% 20%',
-                    color: '#ef4444',
-                  },
-                  {
-                    name: 'SUN WUKONG',
-                    subtitle: '17 PV • 3 Clones & Formas • Beta 5.0',
-                    image: assetUrl('/images/fighter-sunwukong.jpg?v=501'),
-                    pos: '58% 22%',
-                    color: '#fb923c',
-                  },
-                  {
-                    name: 'YENNENGA',
-                    subtitle: '15 PV • 2 Arqueiras (Escudo) • Beta 5.0',
-                    image: assetUrl('/images/fighter-yennenga.jpg?v=501'),
-                    pos: '36% 22%',
-                    color: '#22c55e',
+                    name: 'O GÊNIO',
+                    subtitle: '16 PV • +1 Ação & Três Desejos • Beta 6.0',
+                    image: assetUrl('/images/news/beta6/genio-preview.jpg'),
+                    pos: '50% 22%',
+                    color: '#22d3ee',
                   },
                 ].map((item) => (
                   <button
@@ -234,11 +237,11 @@ export default function NewsSection({ posts = [], onOpenPost }) {
                       padding: 0,
                       borderRadius: '14px',
                       overflow: 'hidden',
-                      border: `1.5px solid ${item.color}88`,
+                      border: `1.5px solid ${item.color}99`,
                       background: '#05080f',
                       cursor: 'zoom-in',
                       textAlign: 'left',
-                      boxShadow: '0 16px 32px -12px rgba(0,0,0,0.85)',
+                      boxShadow: `0 16px 32px -12px rgba(0,0,0,0.88), 0 0 18px -6px ${item.color}55`,
                       display: 'flex',
                       flexDirection: 'column',
                     }}
@@ -246,7 +249,7 @@ export default function NewsSection({ posts = [], onOpenPost }) {
                     <div style={{ position: 'relative', aspectRatio: '4 / 3', overflow: 'hidden', width: '100%' }}>
                       <img
                         src={item.image}
-                        alt={`Arte oficial do Beta 5.0: ${item.name}`}
+                        alt={`Prévia do Beta 6.0: ${item.name}`}
                         style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: item.pos || 'center top', display: 'block' }}
                       />
                       <span
@@ -254,26 +257,26 @@ export default function NewsSection({ posts = [], onOpenPost }) {
                           position: 'absolute',
                           top: '8px',
                           right: '8px',
-                          background: 'rgba(4, 7, 13, 0.85)',
+                          background: 'rgba(4, 7, 13, 0.88)',
                           color: item.color,
                           border: `1px solid ${item.color}`,
                           borderRadius: '8px',
-                          padding: '0.2rem 0.45rem',
+                          padding: '0.2rem 0.5rem',
                           display: 'inline-flex',
                           alignItems: 'center',
                           gap: '0.25rem',
                           fontSize: '0.68rem',
-                          fontWeight: 700,
+                          fontWeight: 800,
                         }}
                       >
-                        <ZoomIn size={12} /> 5.0
+                        <ZoomIn size={12} /> BETA 6.0
                       </span>
                     </div>
-                    <div style={{ padding: '0.6rem 0.72rem', background: 'rgba(10, 16, 28, 0.96)' }}>
-                      <div className="comic-title" style={{ fontSize: '1.05rem', color: item.color }}>
+                    <div style={{ padding: '0.65rem 0.78rem', background: 'rgba(10, 16, 28, 0.96)' }}>
+                      <div className="comic-title" style={{ fontSize: '1.12rem', color: item.color }}>
                         {item.name}
                       </div>
-                      <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: '0.1rem' }}>
+                      <div style={{ fontSize: '0.73rem', color: 'var(--text-muted)', marginTop: '0.12rem' }}>
                         {item.subtitle}
                       </div>
                     </div>
@@ -281,14 +284,14 @@ export default function NewsSection({ posts = [], onOpenPost }) {
                 ))}
               </div>
 
-              {/* Arena Jardins Suspensos Preview Banner */}
+              {/* Arena Mina do Rei Salomão Preview Banner */}
               <button
                 type="button"
                 onClick={() =>
                   setPreviewMap({
-                    name: 'JARDINS SUSPENSOS DA BABILÔNIA (BETA 5.0)',
-                    subtitle: '33 Espaços • 8 Zonas • Nova Mecânica: Terreno Elevado (+1 ATK)!',
-                    image: assetUrl('/images/news/beta5/jardins-suspensos-preview.jpg'),
+                    name: 'MINA DO REI SALOMÃO (PRÉVIA BETA 6.0)',
+                    subtitle: '9ª Arena Oficial • Câmaras de Tesouro & Passagens Secretas • Em Produção!',
+                    image: assetUrl('/images/news/beta6/mina-salomao-preview.jpg'),
                     color: '#fbbf24',
                   })
                 }
@@ -297,11 +300,11 @@ export default function NewsSection({ posts = [], onOpenPost }) {
                   padding: 0,
                   borderRadius: '14px',
                   overflow: 'hidden',
-                  border: '1.5px solid rgba(251, 191, 36, 0.6)',
+                  border: '1.5px solid rgba(251, 191, 36, 0.65)',
                   background: '#05080f',
                   cursor: 'zoom-in',
                   textAlign: 'left',
-                  boxShadow: '0 16px 32px -12px rgba(0,0,0,0.85)',
+                  boxShadow: '0 16px 32px -12px rgba(0,0,0,0.88)',
                   display: 'flex',
                   flexDirection: 'column',
                   width: '100%',
@@ -309,9 +312,9 @@ export default function NewsSection({ posts = [], onOpenPost }) {
               >
                 <div style={{ position: 'relative', aspectRatio: '16 / 7', overflow: 'hidden', width: '100%' }}>
                   <img
-                    src={assetUrl('/images/news/beta5/jardins-suspensos-preview.jpg')}
-                    alt="Prévia da Arena Jardins Suspensos da Babilônia do Beta 5.0"
-                    style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                    src={assetUrl('/images/news/beta6/mina-salomao-preview.jpg')}
+                    alt="Prévia da Arena Mina do Rei Salomão do Beta 6.0"
+                    style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 52%', display: 'block' }}
                   />
                   <span
                     style={{
@@ -322,23 +325,23 @@ export default function NewsSection({ posts = [], onOpenPost }) {
                       color: '#fbbf24',
                       border: '1px solid #fbbf24',
                       borderRadius: '8px',
-                      padding: '0.2rem 0.5rem',
+                      padding: '0.2rem 0.55rem',
                       display: 'inline-flex',
                       alignItems: 'center',
                       gap: '0.25rem',
                       fontSize: '0.68rem',
-                      fontWeight: 700,
+                      fontWeight: 800,
                     }}
                   >
-                    <ZoomIn size={12} /> NOVA ARENA 5.0
+                    <ZoomIn size={12} /> 9ª ARENA • EM BREVE
                   </span>
                 </div>
-                <div style={{ padding: '0.6rem 0.85rem', background: 'rgba(10, 16, 28, 0.96)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-                  <div className="comic-title" style={{ fontSize: '1.12rem', color: '#fbbf24' }}>
-                    JARDINS SUSPENSOS (JÁ NO AR!)
+                <div style={{ padding: '0.62rem 0.85rem', background: 'rgba(10, 16, 28, 0.96)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+                  <div className="comic-title" style={{ fontSize: '1.14rem', color: '#fbbf24' }}>
+                    MINA DO REI SALOMÃO (PRÉVIA 6.0)
                   </div>
-                  <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
-                    33 Espaços • Terreno Elevado (+1 ATK)
+                  <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>
+                    Passagens Secretas • Arte conceitual em desenvolvimento
                   </div>
                 </div>
               </button>
@@ -488,7 +491,9 @@ export default function NewsSection({ posts = [], onOpenPost }) {
           style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1.4rem' }}
         >
           {filteredPosts.map((post) => {
-            const isUpcoming = String(post.tag || '').toUpperCase().includes('UPDATE') || String(post.tag || '').toUpperCase().includes('4.0');
+            const tagUp = String(post.tag || '').toUpperCase();
+            const isBeta6 = tagUp.includes('6.0') || tagUp.includes('EM BREVE') || tagUp.includes('PRÉVIA');
+            const isUpcoming = isBeta6 || tagUp.includes('UPDATE') || tagUp.includes('4.0');
             return (
               <article
                 key={post.id}
@@ -498,15 +503,15 @@ export default function NewsSection({ posts = [], onOpenPost }) {
                   display: 'flex',
                   flexDirection: 'column',
                   gap: '0.85rem',
-                  borderColor: isUpcoming ? 'rgba(245, 197, 66, 0.3)' : undefined,
+                  borderColor: isBeta6 ? 'rgba(168, 85, 247, 0.55)' : (isUpcoming ? 'rgba(245, 197, 66, 0.3)' : undefined),
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
                   <span
                     className="comic-tag"
                     style={{
-                      background: isUpcoming ? '#f5c542' : '#24d1ff',
-                      color: '#060a11',
+                      background: isBeta6 ? 'linear-gradient(135deg, #a855f7, #06b6d4)' : (isUpcoming ? '#f5c542' : '#24d1ff'),
+                      color: isBeta6 ? '#ffffff' : '#060a11',
                     }}
                   >
                     {post.tag}
