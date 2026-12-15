@@ -25,6 +25,7 @@ import {
 import ArenasSection from '../components/ArenasSection';
 import DonateSection from '../components/DonateSection';
 import NewsSection from '../components/NewsSection';
+import OnlineLiveBadge from '../components/OnlineLiveBadge';
 import TiltCard from '../components/TiltCard';
 import { useAuth } from '../context/AuthContext';
 import { FIGHTER_EDITIONS, FIGHTERS } from '../data/fighters';
@@ -301,6 +302,8 @@ export default function Home() {
                 </span>
                 <span className="pill-ghost">PT-BR • Sistema DBT</span>
               </div>
+
+              <OnlineLiveBadge />
 
               <div className="hero-logo-wrap">
                 <h1 style={{ margin: 0 }}>
