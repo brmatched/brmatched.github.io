@@ -240,6 +240,35 @@ const RAW_HERO_DECKS = {
     { label: 'Impulso de Movimento', id: 'yennenga-impulso-de-movimento', image: '/images/decks/yennenga/impulso-de-movimento.jpg' },
     { label: 'Escaramuça', id: 'yennenga-escaramuca', image: '/images/decks/yennenga/escaramuca.jpg' },
   ],
+  houdini: [
+    { label: 'A Grande Fuga', id: 'houdini-a-grande-fuga', image: '/images/decks/houdini/a-grande-fuga.jpg' },
+    { label: 'A Grande Revelação', id: 'houdini-a-grande-revelacao', image: '/images/decks/houdini/a-grande-revelacao.jpg' },
+    { label: 'Parte do Espetáculo', id: 'houdini-parte-do-espetaculo', image: '/images/decks/houdini/parte-do-espetaculo.jpg' },
+    { label: 'Ato de Desaparecimento', id: 'houdini-ato-de-desaparecimento', image: '/images/decks/houdini/ato-de-desaparecimento.jpg' },
+    { label: 'E a Bela Bess!', id: 'houdini-e-a-bela-bess', image: '/images/decks/houdini/e-a-bela-bess.jpg' },
+    { label: 'Floreio', id: 'houdini-floreio', image: '/images/decks/houdini/floreio.jpg' },
+    { label: 'Desvio de Atenção', id: 'houdini-desvio-de-atencao', image: '/images/decks/houdini/desvio-de-atencao.jpg' },
+    { label: 'Fumaça e Espelhos', id: 'houdini-fumaca-e-espelhos', image: '/images/decks/houdini/fumaca-e-espelhos.jpg' },
+    { label: 'Prestidigitação', id: 'houdini-prestidigitacao', image: '/images/decks/houdini/prestidigitacao.jpg' },
+    { label: 'Para o Meu Próximo Truque', id: 'houdini-para-o-meu-proximo-truque', image: '/images/decks/houdini/para-o-meu-proximo-truque.jpg' },
+    { label: 'Preparar o Palco', id: 'houdini-preparar-o-palco', image: '/images/decks/houdini/preparar-o-palco.jpg' },
+    { label: 'Uma Ilusão do Meu Próprio Desenho', id: 'houdini-uma-ilusao', image: '/images/decks/houdini/uma-ilusao-proprio-desenho.jpg' },
+    { label: 'Um Mágico Nunca Revela Seus Segredos', id: 'houdini-um-magico-nunca-revela', image: '/images/decks/houdini/um-magico-nunca-revela.jpg' },
+  ],
+  genio: [
+    { label: 'Três Desejos', id: 'genio-tres-desejos', image: '/images/decks/genio/tres-desejos.jpg' },
+    { label: 'Eu Estou Livre', id: 'genio-eu-estou-livre', image: '/images/decks/genio/eu-estou-livre.jpg' },
+    { label: 'Eu Te Concedo... A Morte', id: 'genio-eu-te-concedo-a-morte', image: '/images/decks/genio/eu-te-concedo-a-morte.jpg' },
+    { label: 'Isso Não É Truque de Salão', id: 'genio-isso-nao-e-truque', image: '/images/decks/genio/isso-nao-e-truque-de-salao.jpg' },
+    { label: 'De Volta à Lâmpada', id: 'genio-de-volta-a-lampada', image: '/images/decks/genio/de-volta-a-lampada.jpg' },
+    { label: 'Cuidado Com o Que Deseja', id: 'genio-cuidado-com-o-que-deseja', image: '/images/decks/genio/cuidado-com-o-que-deseja.jpg' },
+    { label: 'Desejando Mais Desejos', id: 'genio-desejando-mais-desejos', image: '/images/decks/genio/desejando-mais-desejos.jpg' },
+    { label: 'O Seu Desejo É Uma Ordem', id: 'genio-seu-desejo-e-uma-ordem', image: '/images/decks/genio/o-seu-desejo-e-uma-ordem.jpg' },
+    { label: 'Faço Sultões de Menos', id: 'genio-faco-sultoes-de-menos', image: '/images/decks/genio/faco-sultoes-de-menos.jpg' },
+    { label: 'Ira Aprisionada', id: 'genio-ira-aprisionada', image: '/images/decks/genio/ira-aprisionada.jpg' },
+    { label: 'Tormento do Prisioneiro', id: 'genio-tormento-do-prisioneiro', image: '/images/decks/genio/tormento-do-prisioneiro.jpg' },
+    { label: 'Finta', id: 'genio-finta', image: '/images/decks/genio/finta.jpg' },
+  ],
 };
 
 const HERO_ABILITY_LABELS = {
@@ -259,6 +288,8 @@ const HERO_ABILITY_LABELS = {
   bloodymary: 'Carta de Habilidade — Bloody Mary (Três Cartas, Três Ações)',
   sunwukong: 'Carta de Habilidade — Sun Wukong (Clones do Rei Macaco)',
   yennenga: 'Carta de Habilidade — Yennenga (Escudo das Arqueiras)',
+  houdini: 'Carta de Habilidade — Houdini & Bess (Artista da Fuga)',
+  genio: 'Carta de Habilidade — O Gênio (Poder Infinito)',
 };
 
 export const HERO_DECKS = Object.fromEntries(

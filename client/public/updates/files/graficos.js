@@ -96,7 +96,7 @@
     const leftSide = $('hero-side-p1');
     const rightSide = $('hero-side-p2');
     const wRect = wrapper.getBoundingClientRect();
-    const accSel = '.brm4-rage-marker, .brm4-basket-marker, .alice-marker, .jekyll-form-marker';
+    const accSel = '.brm4-rage-marker, .brm4-basket-marker, .alice-marker, .jekyll-form-marker, .b5-hud-badges';
     const checkSide = (el, isLeft) => {
       if (!el) return safeSide;
       const cs = getComputedStyle(el);
@@ -162,6 +162,7 @@
     root.style.setProperty('--gfx-text-scale', String(state.text/100));
     root.style.setProperty('--gfx-board-brightness', String(state.brightness/100));
     root.style.setProperty('--gfx-board-contrast', String(state.contrast/100));
+    b.classList.toggle('gfx-board-filter-active', state.brightness !== 100 || state.contrast !== 100);
     boardScale(); handLayout(); controls(); updateInfo();
   }
   function updateInfo() {

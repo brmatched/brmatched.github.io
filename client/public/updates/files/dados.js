@@ -37,7 +37,13 @@ const HABILIDADES_ARTS = {
   invisible: 'LAYOUT/HABILIDADES/homem_invisivel_habilidade.png',
   jekyll: 'LAYOUT/HABILIDADES/jekyll e hyde_habilidade.png',
   beowulf: 'LAYOUT/HABILIDADES/beowulf_habilidade.png',
-  littlered: 'LAYOUT/HABILIDADES/chapeuzinho vermelho_habilidade.png'
+  littlered: 'LAYOUT/HABILIDADES/chapeuzinho vermelho_habilidade.png',
+  aquiles: 'LAYOUT/HABILIDADES/aquiles_habilidade.png',
+  maria_sangrenta: 'LAYOUT/HABILIDADES/bloody mary_habilidade.png',
+  sun_wukong: 'LAYOUT/HABILIDADES/sun wukong_habilidade.png',
+  yennenga: 'LAYOUT/HABILIDADES/yennenga_habilidade.png',
+  houdini: 'LAYOUT/HABILIDADES/houdini_habilidade.png',
+  genio: 'LAYOUT/HABILIDADES/genio_habilidade.png'
 };
 
 const MEDUSA_ARTS = {
@@ -259,7 +265,8 @@ const ZONE_COLORS = {
   'light_green': '#86efac',
   'light_brown': '#c69c6d',
   'dark_brown': '#5c4033',
-  'orange': '#f97316'
+  'orange': '#f97316',
+  'cream': '#f5e6c8'
 };
 
 let BOARD_NODES = [
@@ -271,7 +278,7 @@ let BOARD_NODES = [
   { id: 5 , x: 254, y: 229, zones: ['blue', 'green'], divisions: 2, colors: ['blue', 'green'] },
   { id: 6 , x: 159, y: 444, zones: ['brown'], divisions: 1, colors: ['brown'] },
   { id: 7 , x: 224, y: 45 , zones: ['white'], divisions: 1, colors: ['white'] },
-  { id: 8 , x: 442, y: 71 , zones: ['white', 'green', 'blue'], divisions: 3, colors: ['white', 'green', 'blue'] },
+  { id: 8 , x: 442, y: 71 , zones: ['blue', 'green', 'white'], divisions: 3, colors: ['blue', 'green', 'white'] },
   { id: 9 , x: 322, y: 154, zones: ['blue', 'green'], divisions: 2, colors: ['blue', 'green'] },
   { id: 10, x: 208, y: 326, zones: ['pink'], divisions: 1, colors: ['pink'] },
   { id: 11, x: 271, y: 467, zones: ['brown'], divisions: 1, colors: ['brown'] },
@@ -311,6 +318,7 @@ const ARENAS_DATA = {
     image: 'LAYOUT/MAPAS/MARMOREAL.png',
     width: 900,
     height: 520,
+    calibrationVersion: 2,
     nodes: BOARD_NODES,
     edges: BOARD_EDGES,
     startNodes: [P1_START_NODE, P2_START_NODE],
@@ -559,6 +567,1939 @@ HEROES_DATA.push(
       { name: 'What Big Eyes You Have', titlePt: 'Que Olhos Grandes Você Tem', type: 'VERSATIL', val: 3, boost: 2, count: 2, who: 'HERO', isFeint: true, basketIcon: 'lobo', brm4key: 'littlered', img: 'BARALHOS/chapeuzinho vermelho/what big eyes you have.png', desc: 'INSTANTÂNEO: Cancele todos os efeitos na carta do seu oponente. [FLOR]: Também ignore o valor da carta do seu oponente.' },
       { name: 'What Large Hands You Have', titlePt: 'Que Mãos Grandes Você Tem', type: 'ATAQUE', val: 2, boost: 3, count: 2, who: 'HERO', basketIcon: 'lobo', brm4key: 'littlered', img: 'BARALHOS/chapeuzinho vermelho/what large hands you have.png', desc: 'APÓS O COMBATE: Você pode retornar esta carta para a sua mão. [FLOR]: Em vez disso, você pode retornar a carta do topo da sua pilha de descarte para a sua mão.' },
       { name: "What's That in My Basket?", titlePt: 'O Que Tem Na Minha Cesta?', type: 'VERSATIL', val: 4, boost: 3, count: 4, who: 'HERO', basketIcon: 'curinga', brm4key: 'littlered', img: "BARALHOS/chapeuzinho vermelho/what's that in my bastket.png", desc: 'CORINGA: Conta como qualquer um símbolo na cesta (Lobo, Flor ou Lâminas).' }
+    ]
+  }
+);
+
+// === BETA 5.0 — BATTLE OF LEGENDS VOL. 2 (4 HERÓIS + JARDINS SUSPENSOS) ===
+Object.assign(HABILIDADES_ARTS, {
+  "aquiles": "LAYOUT/HABILIDADES/aquiles_habilidade.png",
+  "maria_sangrenta": "LAYOUT/HABILIDADES/bloody mary_habilidade.png",
+  "sun_wukong": "LAYOUT/HABILIDADES/sun wukong_habilidade.png",
+  "yennenga": "LAYOUT/HABILIDADES/yennenga_habilidade.png"
+});
+ARENAS_DATA.jardins_suspensos = {
+  "id": "jardins_suspensos",
+  "name": "Jardins Suspensos",
+  "subtitle": "Babilônia — Terreno Elevado (+1 ATK)",
+  "image": "LAYOUT/MAPAS/jardins suspensos.png",
+  "bgImage": "LAYOUT/MAPAS/fundo_jardins_suspensos.png",
+  "handArenaImage": "LAYOUT/MAPAS/handarena/jardimsuspenso_handarena.png",
+  "width": 900,
+  "height": 520,
+  "calibrationVersion": 2,
+  "calibrated": true,
+  "ready": true,
+  "mechanic": {
+    "id": "high_ground",
+    "label": "Terreno Elevado (+1)",
+    "description": "Ao atacar um lutador adjacente na direção de uma seta de Terreno Elevado, adicione +1 ao valor do ataque. Este bônus é do tabuleiro e não pode ser cancelado por cartas como Finta."
+  },
+  "highGroundEdges": [
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      7
+    ],
+    [
+      8,
+      3
+    ],
+    [
+      9,
+      3
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      4,
+      9
+    ],
+    [
+      6,
+      14
+    ],
+    [
+      13,
+      14
+    ],
+    [
+      15,
+      16
+    ],
+    [
+      15,
+      22
+    ],
+    [
+      15,
+      23
+    ],
+    [
+      16,
+      17
+    ],
+    [
+      11,
+      12
+    ],
+    [
+      11,
+      18
+    ],
+    [
+      17,
+      18
+    ],
+    [
+      24,
+      18
+    ],
+    [
+      22,
+      29
+    ],
+    [
+      26,
+      28
+    ],
+    [
+      28,
+      29
+    ],
+    [
+      29,
+      30
+    ]
+  ],
+  "nodes": [
+    {
+      "id": 0,
+      "x": 95,
+      "y": 62,
+      "zones": [
+        "pink"
+      ],
+      "colors": [
+        "pink"
+      ],
+      "divisions": 1,
+      "diameter": 9.1
+    },
+    {
+      "id": 1,
+      "x": 206,
+      "y": 51,
+      "zones": [
+        "light_gray",
+        "green"
+      ],
+      "colors": [
+        "light_gray",
+        "green"
+      ],
+      "divisions": 2,
+      "diameter": 9.1,
+      "highGround": true
+    },
+    {
+      "id": 2,
+      "x": 328,
+      "y": 48,
+      "zones": [
+        "light_gray",
+        "green"
+      ],
+      "colors": [
+        "light_gray",
+        "green"
+      ],
+      "divisions": 2,
+      "diameter": 9.1
+    },
+    {
+      "id": 3,
+      "x": 429,
+      "y": 49,
+      "zones": [
+        "light_gray"
+      ],
+      "colors": [
+        "light_gray"
+      ],
+      "divisions": 1,
+      "diameter": 9.1
+    },
+    {
+      "id": 4,
+      "x": 648,
+      "y": 54,
+      "zones": [
+        "light_gray",
+        "green",
+        "dark_green"
+      ],
+      "colors": [
+        "light_gray",
+        "green",
+        "dark_green"
+      ],
+      "divisions": 3,
+      "diameter": 9.1,
+      "highGround": true
+    },
+    {
+      "id": 5,
+      "x": 801,
+      "y": 63,
+      "zones": [
+        "dark_green"
+      ],
+      "colors": [
+        "dark_green"
+      ],
+      "divisions": 1,
+      "diameter": 9.1
+    },
+    {
+      "id": 6,
+      "x": 87,
+      "y": 165,
+      "zones": [
+        "pink"
+      ],
+      "colors": [
+        "pink"
+      ],
+      "divisions": 1,
+      "diameter": 9.1,
+      "highGround": true
+    },
+    {
+      "id": 7,
+      "x": 271,
+      "y": 163,
+      "zones": [
+        "green"
+      ],
+      "colors": [
+        "green"
+      ],
+      "divisions": 1,
+      "diameter": 9.1
+    },
+    {
+      "id": 8,
+      "x": 371,
+      "y": 162,
+      "zones": [
+        "green"
+      ],
+      "colors": [
+        "green"
+      ],
+      "divisions": 1,
+      "diameter": 9.1,
+      "highGround": true
+    },
+    {
+      "id": 9,
+      "x": 472,
+      "y": 175,
+      "zones": [
+        "light_gray",
+        "green",
+        "blue"
+      ],
+      "colors": [
+        "light_gray",
+        "green",
+        "blue"
+      ],
+      "divisions": 3,
+      "diameter": 9.1,
+      "highGround": true
+    },
+    {
+      "id": 10,
+      "x": 608,
+      "y": 161,
+      "zones": [
+        "light_gray"
+      ],
+      "colors": [
+        "light_gray"
+      ],
+      "divisions": 1,
+      "diameter": 9.1
+    },
+    {
+      "id": 11,
+      "x": 698,
+      "y": 205,
+      "zones": [
+        "light_gray",
+        "cream"
+      ],
+      "colors": [
+        "light_gray",
+        "cream"
+      ],
+      "divisions": 2,
+      "diameter": 9.1,
+      "highGround": true
+    },
+    {
+      "id": 12,
+      "x": 826,
+      "y": 158,
+      "zones": [
+        "dark_green"
+      ],
+      "colors": [
+        "dark_green"
+      ],
+      "divisions": 1,
+      "diameter": 9.1
+    },
+    {
+      "id": 13,
+      "x": 84,
+      "y": 257,
+      "zones": [
+        "pink",
+        "brown"
+      ],
+      "colors": [
+        "pink",
+        "brown"
+      ],
+      "divisions": 2,
+      "diameter": 9.1,
+      "highGround": true
+    },
+    {
+      "id": 14,
+      "x": 231,
+      "y": 240,
+      "zones": [
+        "green",
+        "pink",
+        "brown"
+      ],
+      "colors": [
+        "green",
+        "pink",
+        "brown"
+      ],
+      "divisions": 3,
+      "diameter": 9.1
+    },
+    {
+      "id": 15,
+      "x": 369,
+      "y": 259,
+      "zones": [
+        "green",
+        "brown",
+        "blue"
+      ],
+      "colors": [
+        "green",
+        "brown",
+        "blue"
+      ],
+      "divisions": 3,
+      "diameter": 9.1,
+      "highGround": true
+    },
+    {
+      "id": 16,
+      "x": 488,
+      "y": 256,
+      "zones": [
+        "blue"
+      ],
+      "colors": [
+        "blue"
+      ],
+      "divisions": 1,
+      "diameter": 9.1,
+      "highGround": true
+    },
+    {
+      "id": 17,
+      "x": 607,
+      "y": 256,
+      "zones": [
+        "blue",
+        "cream"
+      ],
+      "colors": [
+        "blue",
+        "cream"
+      ],
+      "divisions": 2,
+      "diameter": 9.1,
+      "highGround": true
+    },
+    {
+      "id": 18,
+      "x": 821,
+      "y": 265,
+      "zones": [
+        "dark_green"
+      ],
+      "colors": [
+        "dark_green"
+      ],
+      "divisions": 1,
+      "diameter": 9.1
+    },
+    {
+      "id": 19,
+      "x": 83,
+      "y": 354,
+      "zones": [
+        "pink",
+        "brown"
+      ],
+      "colors": [
+        "pink",
+        "brown"
+      ],
+      "divisions": 2,
+      "diameter": 9.1
+    },
+    {
+      "id": 20,
+      "x": 178,
+      "y": 314,
+      "zones": [
+        "pink",
+        "brown"
+      ],
+      "colors": [
+        "pink",
+        "brown"
+      ],
+      "divisions": 2,
+      "diameter": 9.1
+    },
+    {
+      "id": 21,
+      "x": 271,
+      "y": 334,
+      "zones": [
+        "brown",
+        "gold"
+      ],
+      "colors": [
+        "brown",
+        "gold"
+      ],
+      "divisions": 2,
+      "diameter": 9.1
+    },
+    {
+      "id": 22,
+      "x": 369,
+      "y": 364,
+      "zones": [
+        "blue",
+        "gold"
+      ],
+      "colors": [
+        "blue",
+        "gold"
+      ],
+      "divisions": 2,
+      "diameter": 9.1,
+      "highGround": true
+    },
+    {
+      "id": 23,
+      "x": 463,
+      "y": 337,
+      "zones": [
+        "blue",
+        "gold"
+      ],
+      "colors": [
+        "blue",
+        "gold"
+      ],
+      "divisions": 2,
+      "diameter": 9.1
+    },
+    {
+      "id": 24,
+      "x": 689,
+      "y": 309,
+      "zones": [
+        "cream"
+      ],
+      "colors": [
+        "cream"
+      ],
+      "divisions": 1,
+      "diameter": 9.1,
+      "highGround": true
+    },
+    {
+      "id": 25,
+      "x": 827,
+      "y": 366,
+      "zones": [
+        "dark_green"
+      ],
+      "colors": [
+        "dark_green"
+      ],
+      "divisions": 1,
+      "diameter": 9.1
+    },
+    {
+      "id": 26,
+      "x": 113,
+      "y": 444,
+      "zones": [
+        "pink",
+        "gold"
+      ],
+      "colors": [
+        "pink",
+        "gold"
+      ],
+      "divisions": 2,
+      "diameter": 9.1,
+      "highGround": true
+    },
+    {
+      "id": 27,
+      "x": 633,
+      "y": 400,
+      "zones": [
+        "cream"
+      ],
+      "colors": [
+        "cream"
+      ],
+      "divisions": 1,
+      "diameter": 9.1
+    },
+    {
+      "id": 28,
+      "x": 254,
+      "y": 463,
+      "zones": [
+        "gold"
+      ],
+      "colors": [
+        "gold"
+      ],
+      "divisions": 1,
+      "diameter": 9.1,
+      "highGround": true
+    },
+    {
+      "id": 29,
+      "x": 372,
+      "y": 463,
+      "zones": [
+        "gold"
+      ],
+      "colors": [
+        "gold"
+      ],
+      "divisions": 1,
+      "diameter": 9.1,
+      "highGround": true
+    },
+    {
+      "id": 30,
+      "x": 540,
+      "y": 461,
+      "zones": [
+        "cream",
+        "gold"
+      ],
+      "colors": [
+        "cream",
+        "gold"
+      ],
+      "divisions": 2,
+      "diameter": 9.1
+    },
+    {
+      "id": 31,
+      "x": 814,
+      "y": 455,
+      "zones": [
+        "dark_green"
+      ],
+      "colors": [
+        "dark_green"
+      ],
+      "divisions": 1,
+      "diameter": 9.1
+    },
+    {
+      "id": 32,
+      "x": 531,
+      "y": 67,
+      "zones": [
+        "light_gray"
+      ],
+      "colors": [
+        "light_gray"
+      ],
+      "divisions": 1,
+      "diameter": 9.1
+    }
+  ],
+  "edges": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      6
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      7
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      3,
+      8
+    ],
+    [
+      3,
+      9
+    ],
+    [
+      3,
+      32
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      4,
+      9
+    ],
+    [
+      5,
+      12
+    ],
+    [
+      6,
+      13
+    ],
+    [
+      6,
+      14
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      7,
+      14
+    ],
+    [
+      8,
+      9
+    ],
+    [
+      9,
+      16
+    ],
+    [
+      10,
+      11
+    ],
+    [
+      11,
+      12
+    ],
+    [
+      11,
+      17
+    ],
+    [
+      11,
+      18
+    ],
+    [
+      12,
+      18
+    ],
+    [
+      13,
+      14
+    ],
+    [
+      13,
+      19
+    ],
+    [
+      13,
+      20
+    ],
+    [
+      14,
+      20
+    ],
+    [
+      15,
+      16
+    ],
+    [
+      15,
+      22
+    ],
+    [
+      15,
+      23
+    ],
+    [
+      16,
+      17
+    ],
+    [
+      16,
+      23
+    ],
+    [
+      17,
+      18
+    ],
+    [
+      17,
+      24
+    ],
+    [
+      18,
+      24
+    ],
+    [
+      18,
+      25
+    ],
+    [
+      19,
+      20
+    ],
+    [
+      19,
+      26
+    ],
+    [
+      20,
+      21
+    ],
+    [
+      21,
+      22
+    ],
+    [
+      22,
+      23
+    ],
+    [
+      22,
+      29
+    ],
+    [
+      24,
+      27
+    ],
+    [
+      25,
+      27
+    ],
+    [
+      25,
+      31
+    ],
+    [
+      26,
+      28
+    ],
+    [
+      27,
+      30
+    ],
+    [
+      27,
+      31
+    ],
+    [
+      28,
+      29
+    ],
+    [
+      29,
+      30
+    ]
+  ],
+  "startNodes": [
+    3,
+    29
+  ],
+  "allStartNodes": [
+    3,
+    29,
+    6,
+    25
+  ]
+};
+HEROES_DATA.push(...[
+  {
+    "id": "aquiles",
+    "name": "Aquiles",
+    "iconImg": "LAYOUT/ICONES DOS HEROIS/aquiles.png",
+    "iconFallback": "⚔️",
+    "hp": 18,
+    "move": 2,
+    "range": 1,
+    "colorClass": "color-aquiles",
+    "cardBack": "LAYOUT/VERSO DO BARALHO/aquiles_verso.png",
+    "abilityCard": "LAYOUT/HABILIDADES/aquiles_habilidade.png",
+    "passive": "Quando Pátroclo for derrotado, descarte 2 cartas aleatórias. Pelo resto da partida, adicione +2 ao valor de todos os ataques de Aquiles e, sempre que Aquiles vencer um combate, compre 1 carta.",
+    "sidekick": {
+      "name": "Pátroclo",
+      "count": 1,
+      "hp": 6,
+      "range": 1,
+      "iconImg": "LAYOUT/ICONES DOS HEROIS/patroclo.png",
+      "iconFallback": "🛡️"
+    },
+    "cards": [
+      {
+        "name": "Brothers in Arms",
+        "titlePt": "Irmãos de Armas",
+        "type": "ATAQUE",
+        "val": 4,
+        "boost": 2,
+        "count": 3,
+        "who": "ANY",
+        "brm5key": "aquiles",
+        "img": "BARALHOS/aquiles/BROTHER IN ARMS.PNG",
+        "desc": "APÓS O COMBATE: Se Pátroclo não foi derrotado, ganhe 1 ação."
+      },
+      {
+        "name": "Test for Weakness",
+        "titlePt": "Teste de Fraqueza",
+        "type": "ATAQUE",
+        "val": 1,
+        "boost": 3,
+        "count": 3,
+        "who": "ANY",
+        "brm5key": "aquiles",
+        "bonusAttack": {
+          "name": "Relentless Assault",
+          "titlePt": "Investida Implacável",
+          "val": 3
+        },
+        "img": "BARALHOS/aquiles/TEST FOR WEAKNESS.PNG",
+        "desc": "APÓS O COMBATE: INVESTIDA IMPLACÁVEL (Ataque Bônus de valor 3)."
+      },
+      {
+        "name": "The Day of Your Doom",
+        "titlePt": "O Dia da Sua Ruína",
+        "type": "ATAQUE",
+        "val": 3,
+        "boost": 2,
+        "count": 2,
+        "who": "SIDEKICK",
+        "brm5key": "aquiles",
+        "img": "BARALHOS/aquiles/THE DAY OF YOUT DOOM.PNG",
+        "desc": "DURANTE O COMBATE: Você pode causar 2 de dano a Pátroclo. Se fizer isso, o valor deste ataque passa a ser 5."
+      },
+      {
+        "name": "Battle Frenzy",
+        "titlePt": "Frenesi de Batalha",
+        "type": "ATAQUE",
+        "val": 3,
+        "boost": 2,
+        "count": 2,
+        "who": "SIDEKICK",
+        "brm5key": "aquiles",
+        "img": "BARALHOS/aquiles/BATTLE FRENZY.PNG",
+        "desc": "APÓS O COMBATE: Cause 2 de dano a ambos os lutadores envolvidos no combate."
+      },
+      {
+        "name": "Achilles' Heel",
+        "titlePt": "Calcanhar de Aquiles",
+        "type": "DEFESA",
+        "val": 4,
+        "boost": 2,
+        "count": 3,
+        "who": "HERO",
+        "brm5key": "aquiles",
+        "img": "BARALHOS/aquiles/ACHILLES'HELL.PNG",
+        "desc": "APÓS O COMBATE: Se você perdeu o combate, seu oponente ganha 1 ação."
+      },
+      {
+        "name": "Under Achilles' Helm",
+        "titlePt": "Sob o Elmo de Aquiles",
+        "type": "DEFESA",
+        "val": 2,
+        "boost": 4,
+        "count": 3,
+        "who": "HERO",
+        "brm5key": "aquiles",
+        "img": "BARALHOS/aquiles/UNDER ACHILLES' HELM.PNG",
+        "desc": "INSTANTÂNEO: Se Pátroclo não tiver sido derrotado, Aquiles pode trocar de espaço com ele. Se o fizer, Pátroclo agora é o defensor."
+      },
+      {
+        "name": "Blessed by Hermes",
+        "titlePt": "Bênção de Hermes",
+        "type": "VERSATIL",
+        "val": 3,
+        "boost": 1,
+        "count": 2,
+        "who": "ANY",
+        "brm5key": "aquiles",
+        "img": "BARALHOS/aquiles/BLESSED BY HERMES.PNG",
+        "desc": "APÓS O COMBATE: Mova cada um dos seus combatentes em até 3 espaços. Eles podem se mover através de combatentes oponentes."
+      },
+      {
+        "name": "Battle Hardened",
+        "titlePt": "Batalha Endurecida",
+        "type": "VERSATIL",
+        "val": 2,
+        "boost": 2,
+        "count": 2,
+        "who": "ANY",
+        "brm5key": "aquiles",
+        "img": "BARALHOS/aquiles/BATTLE HARDENED.PNG",
+        "desc": "APÓS O COMBATE: Escolha uma carta na sua pilha de descarte e devolva-a para a sua mão."
+      },
+      {
+        "name": "Wily Fighting",
+        "titlePt": "Combate Astuto",
+        "type": "VERSATIL",
+        "val": 3,
+        "boost": 1,
+        "count": 2,
+        "who": "ANY",
+        "brm5key": "aquiles",
+        "img": "BARALHOS/aquiles/WILY FIGHTING.PNG",
+        "desc": "APÓS O COMBATE: Cause 1 de dano a cada lutador oponente adjacente ao seu lutador."
+      },
+      {
+        "name": "Skirmish",
+        "titlePt": "Escaramuça",
+        "type": "VERSATIL",
+        "val": 4,
+        "boost": 1,
+        "count": 3,
+        "who": "ANY",
+        "isSkirmish": true,
+        "brm5key": "aquiles",
+        "img": "BARALHOS/aquiles/SKIRMISH.PNG",
+        "desc": "APÓS O COMBATE: Se você venceu o combate, escolha um dos combatentes do combate e mova-o em até 2 espaços."
+      },
+      {
+        "name": "Feint",
+        "titlePt": "Finta",
+        "type": "VERSATIL",
+        "val": 2,
+        "boost": 1,
+        "count": 3,
+        "who": "ANY",
+        "isFeint": true,
+        "brm5key": "aquiles",
+        "img": "BARALHOS/aquiles/FEINT.PNG",
+        "desc": "INSTANTÂNEO: Cancele todos os efeitos na carta do seu oponente."
+      },
+      {
+        "name": "Spear Throw",
+        "titlePt": "Arremesso de Lança",
+        "type": "ESQUEMA",
+        "val": 0,
+        "boost": 1,
+        "count": 2,
+        "who": "HERO",
+        "brm5key": "aquiles",
+        "img": "BARALHOS/aquiles/SPEAR THROW.PNG",
+        "desc": "Cause 2 de dano a um combatente oponente na zona de Aquiles."
+      }
+    ]
+  },
+  {
+    "id": "maria_sangrenta",
+    "name": "Bloody Mary",
+    "iconImg": "LAYOUT/ICONES DOS HEROIS/bloody mary.png",
+    "iconFallback": "🪞",
+    "hp": 16,
+    "move": 3,
+    "range": 1,
+    "colorClass": "color-maria-sangrenta",
+    "cardBack": "LAYOUT/VERSO DO BARALHO/verso_bloodymary.png",
+    "abilityCard": "LAYOUT/HABILIDADES/bloody mary_habilidade.png",
+    "passive": "No início do seu turno, se você tiver exatamente 3 cartas na mão, ganhe 1 ação.",
+    "sidekick": null,
+    "cards": [
+      {
+        "name": "Bloody Requiem",
+        "titlePt": "Réquiem Sangrento",
+        "type": "ATAQUE",
+        "val": 3,
+        "boost": 4,
+        "count": 3,
+        "who": "HERO",
+        "brm5key": "maria_sangrenta",
+        "bonusAttack": {
+          "name": "Bloody Reprise",
+          "titlePt": "Reprise Sangrenta",
+          "val": 0,
+          "copyOpponentPrintedVal": true
+        },
+        "img": "BARALHOS/bloody mary/bloody requiem.png",
+        "desc": "APÓS O COMBATE: REPRISE SANGRENTA (Ataque Bônus valor 0. DURANTE O COMBATE: Se o oponente jogou uma carta contra Réquiem Sangrento, o valor deste ataque é igual ao valor impresso daquela carta)."
+      },
+      {
+        "name": "Speak Three Times",
+        "titlePt": "Diga Três Vezes",
+        "type": "ATAQUE",
+        "val": 3,
+        "boost": 2,
+        "count": 2,
+        "who": "HERO",
+        "brm5key": "maria_sangrenta",
+        "img": "BARALHOS/bloody mary/speak three times.png",
+        "desc": "DURANTE O COMBATE: Se esta for sua terceira ação neste turno, o valor desta carta é 7."
+      },
+      {
+        "name": "Out of the Mirror",
+        "titlePt": "Fora do Espelho",
+        "type": "ATAQUE",
+        "val": 1,
+        "boost": 2,
+        "count": 2,
+        "who": "HERO",
+        "brm5key": "maria_sangrenta",
+        "img": "BARALHOS/bloody mary/out of the mirror.png",
+        "desc": "DURANTE O COMBATE: Seu oponente descarta 1 carta aleatória. Adicione o valor de REFORÇO dela ao valor desta carta. APÓS O COMBATE: Se esta for sua terceira ação, compre 1 carta."
+      },
+      {
+        "name": "Ghostly Touch",
+        "titlePt": "Toque Espectral",
+        "type": "ATAQUE",
+        "val": 1,
+        "boost": 2,
+        "count": 2,
+        "who": "HERO",
+        "canBoostAtk": true,
+        "brm5key": "maria_sangrenta",
+        "img": "BARALHOS/bloody mary/ghostly touch.png",
+        "desc": "DURANTE O COMBATE: Você pode REFORÇAR este ataque. APÓS O COMBATE: Se esta for sua terceira ação neste turno, recupere 3 de vida."
+      },
+      {
+        "name": "Jump Scare",
+        "titlePt": "Susto Repentino",
+        "type": "VERSATIL",
+        "val": 3,
+        "boost": 2,
+        "count": 2,
+        "who": "HERO",
+        "brm5key": "maria_sangrenta",
+        "img": "BARALHOS/bloody mary/jump scare.png",
+        "desc": "DURANTE O COMBATE: Se Bloody Mary não compartilhar zonas com o espaço onde começou este turno, o valor desta carta passa a ser 6."
+      },
+      {
+        "name": "Mirror Image",
+        "titlePt": "Imagem no Espelho",
+        "type": "DEFESA",
+        "val": 0,
+        "boost": 2,
+        "count": 2,
+        "who": "HERO",
+        "brm5key": "maria_sangrenta",
+        "img": "BARALHOS/bloody mary/mirror image.png",
+        "desc": "DURANTE O COMBATE: O valor desta carta é igual ao valor impresso da carta do seu oponente."
+      },
+      {
+        "name": "Infinity Mirror",
+        "titlePt": "Espelho Infinito",
+        "type": "VERSATIL",
+        "val": 4,
+        "boost": 2,
+        "count": 2,
+        "who": "HERO",
+        "brm5key": "maria_sangrenta",
+        "img": "BARALHOS/bloody mary/infinity mirror.png",
+        "desc": "APÓS O COMBATE: Escolha um dos combatentes envolvidos no combate e mova-o em até 4 espaços."
+      },
+      {
+        "name": "Broken Glass",
+        "titlePt": "Vidro Estilhaçado",
+        "type": "VERSATIL",
+        "val": 3,
+        "boost": 2,
+        "count": 3,
+        "who": "HERO",
+        "brm5key": "maria_sangrenta",
+        "img": "BARALHOS/bloody mary/broken glass.png",
+        "desc": "DURANTE O COMBATE: Você pode aumentar ou diminuir o valor desta carta em 1. APÓS O COMBATE: Se o valor desta carta for igual ao da carta do seu oponente, compre 1 carta e o lutador oponente sofre 2 de dano."
+      },
+      {
+        "name": "Trick of the Light",
+        "titlePt": "Truque da Luz",
+        "type": "VERSATIL",
+        "val": 2,
+        "boost": 3,
+        "count": 3,
+        "who": "HERO",
+        "brm5key": "maria_sangrenta",
+        "img": "BARALHOS/bloody mary/trick of the light.png",
+        "desc": "APÓS O COMBATE: Você pode colocar Bloody Mary em um espaço vazio adjacente ao lutador oposto."
+      },
+      {
+        "name": "Evade",
+        "titlePt": "Esquiva",
+        "type": "DEFESA",
+        "val": 3,
+        "boost": 1,
+        "count": 3,
+        "who": "HERO",
+        "draw": 1,
+        "brm5key": "maria_sangrenta",
+        "img": "BARALHOS/bloody mary/evade.png",
+        "desc": "APÓS O COMBATE: Compre 1 carta."
+      },
+      {
+        "name": "Feint",
+        "titlePt": "Finta",
+        "type": "VERSATIL",
+        "val": 2,
+        "boost": 2,
+        "count": 2,
+        "who": "HERO",
+        "isFeint": true,
+        "brm5key": "maria_sangrenta",
+        "img": "BARALHOS/bloody mary/feint.png",
+        "desc": "IMEDIATAMENTE: Cancele todos os efeitos na carta do seu oponente."
+      },
+      {
+        "name": "Closer Than She Appears",
+        "titlePt": "Mais Perto do Que Parece",
+        "type": "ESQUEMA",
+        "val": 0,
+        "boost": 2,
+        "count": 2,
+        "who": "HERO",
+        "brm5key": "maria_sangrenta",
+        "img": "BARALHOS/bloody mary/closer than she appears.png",
+        "desc": "Mova Bloody Mary em até 1 espaço. Compre 1 carta. Ganhe 1 ação."
+      },
+      {
+        "name": "Stolen Memories",
+        "titlePt": "Memórias Roubadas",
+        "type": "ESQUEMA",
+        "val": 0,
+        "boost": 3,
+        "count": 2,
+        "who": "HERO",
+        "brm5key": "maria_sangrenta",
+        "img": "BARALHOS/bloody mary/stolen memories.png",
+        "desc": "Veja a mão de um oponente e escolha 1 carta. Seu oponente pode descartá-la. Caso não descarte, o herói dele sofre dano igual ao valor de REFORÇO dessa carta."
+      }
+    ]
+  },
+  {
+    "id": "sun_wukong",
+    "name": "Sun Wukong",
+    "iconImg": "LAYOUT/ICONES DOS HEROIS/sun wukong.png",
+    "iconFallback": "🐒",
+    "hp": 17,
+    "move": 2,
+    "range": 1,
+    "colorClass": "color-sun-wukong",
+    "cardBack": "LAYOUT/VERSO DO BARALHO/sunwukong_verso.png",
+    "abilityCard": "LAYOUT/HABILIDADES/sun wukong_habilidade.png",
+    "passive": "Você começa a partida sem nenhum Clone no tabuleiro. No início do seu turno, você pode sofrer 1 de dano para invocar um Clone em um espaço vazio adjacente a Sun Wukong. (Qualquer carta do seu baralho pode ser jogada por Sun Wukong ou por um Clone.)",
+    "sidekick": {
+      "name": "Clones",
+      "count": 3,
+      "hp": 1,
+      "range": 1,
+      "startsOffBoard": true,
+      "iconImg": "LAYOUT/ICONES DOS HEROIS/sun wukong clone.png",
+      "iconFallback": "🐵"
+    },
+    "cards": [
+      {
+        "name": "Ox Form",
+        "titlePt": "Forma de Boi",
+        "type": "ATAQUE",
+        "val": 7,
+        "boost": 2,
+        "count": 2,
+        "who": "ANY",
+        "uncancellable": true,
+        "wukongForm": "ox",
+        "brm5key": "sun_wukong",
+        "img": "BARALHOS/sun wukong/forma de boi.png",
+        "desc": "Os efeitos desta carta não podem ser cancelados. DURANTE O COMBATE: Se o seu oponente jogou uma carta, ele pode REFORÇÁ-LA."
+      },
+      {
+        "name": "Taunting Laughter",
+        "titlePt": "Risos Zombeteiros",
+        "type": "ATAQUE",
+        "val": 3,
+        "boost": 2,
+        "count": 3,
+        "who": "ANY",
+        "brm5key": "sun_wukong",
+        "img": "BARALHOS/sun wukong/risos zombeteiros.png",
+        "desc": "INSTANTÂNEO: Seu oponente pode descartar 1 carta da mão. Se não o fizer, ignore o valor da carta dele."
+      },
+      {
+        "name": "Infinite Strikes",
+        "titlePt": "Golpes Infinitos",
+        "type": "ATAQUE",
+        "val": 2,
+        "boost": 2,
+        "count": 3,
+        "who": "ANY",
+        "brm5key": "sun_wukong",
+        "img": "BARALHOS/sun wukong/golpes infinitos.png",
+        "desc": "DURANTE O COMBATE: Para cada outro combatente aliado adjacente ao combatente oponente, aumente o valor desta carta em +1. APÓS O COMBATE: Ganhe 1 ação."
+      },
+      {
+        "name": "Ruyi Jingu Bang",
+        "titlePt": "Ruyi Jingu Bang",
+        "type": "ATAQUE",
+        "val": 0,
+        "boost": 3,
+        "count": 3,
+        "who": "ANY",
+        "brm5key": "sun_wukong",
+        "bonusAttack": {
+          "name": "Tricked You",
+          "titlePt": "Você Foi Enganado",
+          "val": 4,
+          "requiresOpponentDefense": true
+        },
+        "img": "BARALHOS/sun wukong/ruyi jingo bang.png",
+        "desc": "APÓS O COMBATE: Se seu oponente jogou uma carta de defesa, VOCÊ FOI ENGANADO (Ataque Bônus de valor 4)."
+      },
+      {
+        "name": "Tortoise Form",
+        "titlePt": "Forma de Tartaruga",
+        "type": "DEFESA",
+        "val": 5,
+        "boost": 2,
+        "count": 2,
+        "who": "ANY",
+        "wukongForm": "tortoise",
+        "brm5key": "sun_wukong",
+        "img": "BARALHOS/sun wukong/forma de tartaruga.png",
+        "desc": "DURANTE O COMBATE: Seu oponente pode REFORÇAR o ataque dele."
+      },
+      {
+        "name": "Golden Chain Mail",
+        "titlePt": "Cota de Malha Dourada",
+        "type": "DEFESA",
+        "val": 4,
+        "boost": 2,
+        "count": 2,
+        "who": "ANY",
+        "brm5key": "sun_wukong",
+        "img": "BARALHOS/sun wukong/cota de malha dourada.png",
+        "desc": "DURANTE O COMBATE: Qualquer dano de combate que você sofreria é causado ao lutador oponente em vez disso."
+      },
+      {
+        "name": "Bewilderment",
+        "titlePt": "Duplicidade",
+        "type": "DEFESA",
+        "val": 0,
+        "boost": 2,
+        "count": 2,
+        "who": "ANY",
+        "isBewildermentNew": true,
+        "brm5key": "sun_wukong",
+        "img": "BARALHOS/sun wukong/duplicidade.png",
+        "desc": "DURANTE O COMBATE: Previna todo o dano deste combate. APÓS O COMBATE: Você pode posicionar seu lutador em qualquer espaço."
+      },
+      {
+        "name": "Sly Monkey",
+        "titlePt": "Macaco Astuto",
+        "type": "VERSATIL",
+        "val": 2,
+        "boost": 3,
+        "count": 4,
+        "who": "ANY",
+        "brm5key": "sun_wukong",
+        "img": "BARALHOS/sun wukong/macaco astuto.png",
+        "desc": "APÓS O COMBATE: Se Sun Wukong jogou esta carta, invoque um Clone no espaço de Sun Wukong e, em seguida, coloque Sun Wukong em um espaço na zona dele."
+      },
+      {
+        "name": "72 Transformations",
+        "titlePt": "72 Transformações",
+        "type": "VERSATIL",
+        "val": 2,
+        "boost": 2,
+        "count": 3,
+        "who": "ANY",
+        "brm5key": "sun_wukong",
+        "img": "BARALHOS/sun wukong/72 transformações.png",
+        "desc": "APÓS O COMBATE: Pegue uma Forma de Boi, Forma de Tartaruga ou Forma de Fênix da sua pilha de descarte e retorne-a para a sua mão."
+      },
+      {
+        "name": "Wily Fighting",
+        "titlePt": "Luta Astuta",
+        "type": "VERSATIL",
+        "val": 3,
+        "boost": 1,
+        "count": 3,
+        "who": "ANY",
+        "brm5key": "sun_wukong",
+        "img": "BARALHOS/sun wukong/luta astuta.png",
+        "desc": "APÓS O COMBATE: Cause 1 ponto de dano a cada lutador oponente adjacente ao seu lutador."
+      },
+      {
+        "name": "Fiery Eyes That See",
+        "titlePt": "Olhos Ardentes Que Veem",
+        "type": "ESQUEMA",
+        "val": 0,
+        "boost": 1,
+        "count": 2,
+        "who": "ANY",
+        "brm5key": "sun_wukong",
+        "img": "BARALHOS/sun wukong/olhos ardentes que veem.png",
+        "desc": "Olhe a mão de um oponente e escolha uma carta. Coloque essa carta no fundo do baralho dele. Cada um de vocês compra 1 carta."
+      },
+      {
+        "name": "Phoenix Form",
+        "titlePt": "Forma de Fênix",
+        "type": "ESQUEMA",
+        "val": 0,
+        "boost": 1,
+        "count": 1,
+        "who": "ANY",
+        "wukongForm": "phoenix",
+        "brm5key": "sun_wukong",
+        "img": "BARALHOS/sun wukong/FORMA DE FENIX.png",
+        "desc": "Sun Wukong recupera 1 ponto de vida para cada Clone no tabuleiro."
+      }
+    ]
+  },
+  {
+    "id": "yennenga",
+    "name": "Yennenga",
+    "iconImg": "LAYOUT/ICONES DOS HEROIS/yennenga.png",
+    "iconFallback": "🏹",
+    "hp": 15,
+    "move": 2,
+    "range": 2,
+    "colorClass": "color-yennenga",
+    "cardBack": "LAYOUT/VERSO DO BARALHO/yennenga_verso.png",
+    "abilityCard": "LAYOUT/HABILIDADES/yennenga_habilidade.png",
+    "passive": "Sempre que Yennenga sofrer dano, você pode atribuir qualquer parte desse dano a uma ou mais Arqueiras na zona dela (não podendo atribuir mais dano do que os pontos de vida restantes de cada Arqueira).",
+    "sidekick": {
+      "name": "Arqueiras",
+      "count": 2,
+      "hp": 2,
+      "range": 2,
+      "iconImg": "LAYOUT/ICONES DOS HEROIS/arqueiro ajudante yennenga.png",
+      "iconFallback": "🎯"
+    },
+    "cards": [
+      {
+        "name": "Rain of Arrows",
+        "titlePt": "Chuva de Flechas",
+        "type": "ATAQUE",
+        "val": 3,
+        "boost": 3,
+        "count": 3,
+        "who": "HERO",
+        "brm5key": "yennenga",
+        "bonusAttack": {
+          "name": "Volley",
+          "titlePt": "Projétil",
+          "val": 3
+        },
+        "img": "BARALHOS/yennenga/rain of arrows.png",
+        "desc": "APÓS O COMBATE: PROJÉTIL (Ataque Bônus de valor 3)."
+      },
+      {
+        "name": "Surprise Volley",
+        "titlePt": "Voleio Surpresa",
+        "type": "ATAQUE",
+        "val": 3,
+        "boost": 3,
+        "count": 3,
+        "who": "ANY",
+        "brm5key": "yennenga",
+        "img": "BARALHOS/yennenga/voleio surpresa.png",
+        "desc": "INSTANTÂNEO: Você pode retornar um Arqueiro derrotado para um espaço na zona do lutador oponente. Se fizer isso, esse Arqueiro passa a ser o atacante. Caso contrário, ganhe 1 ação."
+      },
+      {
+        "name": "Pin the Prey",
+        "titlePt": "Prende a Presa",
+        "type": "VERSATIL",
+        "val": 1,
+        "boost": 2,
+        "count": 2,
+        "who": "SIDEKICK",
+        "brm5key": "yennenga",
+        "img": "BARALHOS/yennenga/prende a presa.png",
+        "desc": "APÓS O COMBATE: Mova o lutador adversário até 4 espaços. Seu oponente descarta 1 carta."
+      },
+      {
+        "name": "Shield Formation",
+        "titlePt": "Escudo Protetor",
+        "type": "DEFESA",
+        "val": 3,
+        "boost": 3,
+        "count": 2,
+        "who": "HERO",
+        "brm5key": "yennenga",
+        "img": "BARALHOS/yennenga/escudo protetor.png",
+        "desc": "INSTANTÂNEO: Seu oponente pode descartar uma carta. Se não o fizer, retorne um Arqueiro derrotado para um espaço na zona de Yennenga."
+      },
+      {
+        "name": "Stallion Charge",
+        "titlePt": "Carga do Garanhão",
+        "type": "VERSATIL",
+        "val": 3,
+        "boost": 3,
+        "count": 3,
+        "who": "HERO",
+        "brm5key": "yennenga",
+        "img": "BARALHOS/yennenga/carga do garanhão.png",
+        "desc": "APÓS O COMBATE: Mova Yennenga até 5 espaços. Ela pode atravessar lutadores oponentes. Em seguida, cause 1 ponto de dano a cada lutador oponente que ela atravessou."
+      },
+      {
+        "name": "Jaws of the Beast",
+        "titlePt": "Passos da Besta",
+        "type": "VERSATIL",
+        "val": 3,
+        "boost": 3,
+        "count": 3,
+        "who": "HERO",
+        "brm5key": "yennenga",
+        "img": "BARALHOS/yennenga/passos da besta.png",
+        "desc": "DURANTE O COMBATE: Para cada zona em que o lutador oponente estiver, aumente o valor desta carta em +1."
+      },
+      {
+        "name": "Point Blank",
+        "titlePt": "Ponto Certo",
+        "type": "VERSATIL",
+        "val": 2,
+        "boost": 2,
+        "count": 3,
+        "who": "HERO",
+        "brm5key": "yennenga",
+        "img": "BARALHOS/yennenga/ponto certo.png",
+        "desc": "APÓS O COMBATE: Se o lutador oponente estiver adjacente a Yennenga, cause-lhe 2 pontos de dano."
+      },
+      {
+        "name": "Divide and Conquer",
+        "titlePt": "Dividir e Conquistar",
+        "type": "VERSATIL",
+        "val": 2,
+        "boost": 1,
+        "count": 2,
+        "who": "SIDEKICK",
+        "brm5key": "yennenga",
+        "img": "BARALHOS/yennenga/divida e conquiste.png",
+        "desc": "DURANTE O COMBATE: Se o seu lutador não estiver na zona de Yennenga, o valor desta carta será 4."
+      },
+      {
+        "name": "Momentous Shift",
+        "titlePt": "Impulso de Movimento",
+        "type": "VERSATIL",
+        "val": 3,
+        "boost": 2,
+        "count": 3,
+        "who": "ANY",
+        "isMomentous": true,
+        "brm5key": "yennenga",
+        "img": "BARALHOS/yennenga/impulso de movimento.png",
+        "desc": "DURANTE O COMBATE: Se o seu lutador começou este turno em um espaço diferente, o valor desta carta é 5."
+      },
+      {
+        "name": "Skirmish",
+        "titlePt": "Escaramuça",
+        "type": "VERSATIL",
+        "val": 4,
+        "boost": 2,
+        "count": 2,
+        "who": "ANY",
+        "isSkirmish": true,
+        "brm5key": "yennenga",
+        "img": "BARALHOS/yennenga/escaramuça.png",
+        "desc": "APÓS O COMBATE: Se você venceu o combate, escolha um dos lutadores envolvidos e mova-o até 2 espaços."
+      },
+      {
+        "name": "Master of the Hunt",
+        "titlePt": "Mestra da Caça",
+        "type": "ESQUEMA",
+        "val": 0,
+        "boost": 3,
+        "count": 2,
+        "who": "HERO",
+        "brm5key": "yennenga",
+        "img": "BARALHOS/yennenga/master of the hunt.png",
+        "desc": "Ganhe 2 ações."
+      },
+      {
+        "name": "One With the Land",
+        "titlePt": "Um Com a Terra",
+        "type": "ESQUEMA",
+        "val": 0,
+        "boost": 2,
+        "count": 2,
+        "who": "HERO",
+        "brm5key": "yennenga",
+        "img": "BARALHOS/yennenga/um com a terra.png",
+        "desc": "Mova cada um de seus lutadores até 2 espaços. Cada um de seus lutadores recupera 1 ponto de vida. Compre 1 carta."
+      }
+    ]
+  }
+]);
+
+// ============================================================================
+// BETA 6.0 — HOUDINI × O GÊNIO & MINA DO REI SALOMÃO (18 HERÓIS / 9 ARENAS)
+// ============================================================================
+ARENAS_DATA.mina_rei_salomao = {
+  id: 'mina_rei_salomao',
+  name: 'Mina do Rei Salomão',
+  subtitle: 'Caverna Ancestral — 6 Passagens Secretas',
+  image: 'LAYOUT/MAPAS/mina do rei salomão.png',
+  bgImage: 'LAYOUT/MAPAS/fundo_mina do rei salomão.png',
+  handArenaImage: 'LAYOUT/MAPAS/handarena/minadoreisalomao_handarena.png',
+  width: 900,
+  height: 520,
+  calibrationVersion: 1,
+  calibrated: true,
+  ready: true,
+  secretPassages: [0, 1, 4, 5, 17, 25],
+  mechanic: {
+    id: 'secret_passages',
+    label: 'Passagens Secretas (6 Túneis)',
+    description: 'Espaços marcados com fechadura são adjacentes entre si para movimento (1 passo), permitindo cruzar a mina rapidamente — mas não contam como adjacentes para ataques corpo a corpo.'
+  },
+  nodes: [
+    { id: 0,  x: 76,  y: 90,  zones: ['gold'],                    colors: ['gold'],                    divisions: 1, diameter: 9.0, secretPassage: true },
+    { id: 1,  x: 176, y: 72,  zones: ['gold'],                    colors: ['gold'],                    divisions: 1, diameter: 9.0, secretPassage: true },
+    { id: 2,  x: 132, y: 187, zones: ['gold'],                    colors: ['gold'],                    divisions: 1, diameter: 9.0 },
+    { id: 3,  x: 240, y: 187, zones: ['gold'],                    colors: ['gold'],                    divisions: 1, diameter: 9.0 },
+    { id: 4,  x: 100, y: 282, zones: ['gold', 'brown'],           colors: ['gold', 'brown'],           divisions: 2, diameter: 9.0, secretPassage: true },
+    { id: 5,  x: 80,  y: 424, zones: ['brown'],                   colors: ['brown'],                   divisions: 1, diameter: 9.0, secretPassage: true },
+    { id: 6,  x: 160, y: 364, zones: ['brown'],                   colors: ['brown'],                   divisions: 1, diameter: 9.0 },
+    { id: 7,  x: 230, y: 306, zones: ['brown', 'blue'],           colors: ['brown', 'blue'],           divisions: 2, diameter: 9.0 },
+    { id: 8,  x: 229, y: 437, zones: ['brown', 'blue'],           colors: ['brown', 'blue'],           divisions: 2, diameter: 9.0 },
+    { id: 9,  x: 299, y: 80,  zones: ['gold', 'cream', 'red'],    colors: ['gold', 'cream', 'red'],    divisions: 3, diameter: 9.0 },
+    { id: 10, x: 363, y: 158, zones: ['cream', 'red'],            colors: ['cream', 'red'],            divisions: 2, diameter: 9.0 },
+    { id: 11, x: 460, y: 86,  zones: ['cream', 'red'],            colors: ['cream', 'red'],            divisions: 2, diameter: 9.0 },
+    { id: 12, x: 454, y: 198, zones: ['red', 'blue'],             colors: ['red', 'blue'],             divisions: 2, diameter: 9.0 },
+    { id: 13, x: 347, y: 285, zones: ['brown', 'red', 'blue'],    colors: ['brown', 'red', 'blue'],    divisions: 3, diameter: 9.0 },
+    { id: 14, x: 350, y: 398, zones: ['brown', 'blue'],           colors: ['brown', 'blue'],           divisions: 2, diameter: 9.0 },
+    { id: 15, x: 443, y: 325, zones: ['red', 'blue'],             colors: ['red', 'blue'],             divisions: 2, diameter: 9.0 },
+    { id: 16, x: 440, y: 456, zones: ['blue'],                    colors: ['blue'],                    divisions: 1, diameter: 9.0 },
+    { id: 17, x: 551, y: 196, zones: ['red'],                     colors: ['red'],                     divisions: 1, diameter: 9.0, secretPassage: true },
+    { id: 18, x: 555, y: 342, zones: ['blue'],                    colors: ['blue'],                    divisions: 1, diameter: 9.0 },
+    { id: 19, x: 562, y: 448, zones: ['blue'],                    colors: ['blue'],                    divisions: 1, diameter: 9.0 },
+    { id: 20, x: 580, y: 95,  zones: ['cream', 'gray'],           colors: ['cream', 'gray'],           divisions: 2, diameter: 9.0 },
+    { id: 21, x: 703, y: 79,  zones: ['cream', 'gray'],           colors: ['cream', 'gray'],           divisions: 2, diameter: 9.0 },
+    { id: 22, x: 818, y: 84,  zones: ['cream', 'gray'],           colors: ['cream', 'gray'],           divisions: 2, diameter: 9.0 },
+    { id: 23, x: 708, y: 196, zones: ['gray', 'green'],           colors: ['gray', 'green'],           divisions: 2, diameter: 9.0 },
+    { id: 24, x: 828, y: 202, zones: ['gray', 'green'],           colors: ['gray', 'green'],           divisions: 2, diameter: 9.0 },
+    { id: 25, x: 680, y: 338, zones: ['blue', 'green'],           colors: ['blue', 'green'],           divisions: 2, diameter: 9.0, secretPassage: true },
+    { id: 26, x: 819, y: 336, zones: ['gray', 'green'],           colors: ['gray', 'green'],           divisions: 2, diameter: 9.0 },
+    { id: 27, x: 707, y: 443, zones: ['blue', 'green'],           colors: ['blue', 'green'],           divisions: 2, diameter: 9.0 },
+    { id: 28, x: 824, y: 449, zones: ['green'],                   colors: ['green'],                   divisions: 1, diameter: 9.0 }
+  ],
+  edges: [
+    [0, 1], [0, 2], [1, 2], [1, 3], [2, 3], [2, 4], [3, 9],
+    [4, 5], [4, 6], [4, 7], [5, 6], [5, 8], [6, 7], [6, 8], [7, 8], [8, 14],
+    [9, 10], [10, 11], [10, 12], [11, 12], [11, 17], [12, 13], [12, 17], [12, 18],
+    [13, 14], [14, 15], [14, 16], [15, 16], [16, 19], [17, 20], [18, 19],
+    [20, 21], [21, 22], [21, 23], [22, 23], [22, 24], [23, 24], [24, 26],
+    [25, 26], [25, 27], [26, 27], [26, 28], [27, 28]
+  ],
+  startNodes: [6, 22],
+  allStartNodes: [6, 22]
+};
+
+HEROES_DATA.push(
+  {
+    id: 'houdini',
+    name: 'Houdini',
+    iconImg: 'LAYOUT/ICONES DOS HEROIS/houdini.png',
+    iconFallback: '🎩',
+    hp: 14,
+    move: 2,
+    range: 1,
+    colorClass: 'color-houdini',
+    cardBack: 'LAYOUT/VERSO DO BARALHO/houdini_verso.png',
+    abilityCard: HABILIDADES_ARTS.houdini,
+    passive: 'ARTISTA DA FUGA: Quando você realizar a ação de manobra e usar REFORÇO, você pode colocar Houdini em qualquer espaço em vez de movê-lo. (Isso não conta como movimento.)',
+    sidekick: {
+      name: 'Bess',
+      count: 1,
+      hp: 5,
+      range: 1,
+      iconImg: 'LAYOUT/ICONES DOS HEROIS/bess.png',
+      iconFallback: '🎭'
+    },
+    cards: [
+      {
+        name: 'A Magician Never Reveals His Secrets',
+        titlePt: 'Um Mágico Nunca Revela Seus Segredos',
+        type: 'ESQUEMA',
+        val: 0,
+        boost: 4,
+        count: 1,
+        who: 'HERO',
+        brm6key: 'houdini',
+        img: 'BARALHOS/houdini/a magician never reveals his secrets.png',
+        desc: 'Compre 2 cartas. Ganhe 1 ação. Se um efeito permitir que um oponente olhe a sua mão, você pode revelar esta carta e cancelar aquele efeito.'
+      },
+      {
+        name: 'All Part of the Show',
+        titlePt: 'Parte do Espetáculo',
+        type: 'DEFESA',
+        val: 2,
+        boost: 2,
+        boostEffect: 'HEAL_HOUDINI_2',
+        boostDesc: 'REFORÇO: Houdini recupera 2 de vida.',
+        uncancellable: true,
+        count: 2,
+        who: 'ANY',
+        brm6key: 'houdini',
+        img: 'BARALHOS/houdini/all part of the show.png',
+        desc: 'REFORÇO: Houdini recupera 2 de vida. Os efeitos desta carta não podem ser cancelados. APÓS O COMBATE: Se o seu lutador foi derrotado, defina a vida dele como 4 em vez disso e coloque-o em qualquer espaço.'
+      },
+      {
+        name: 'An Illusion of My Own Design',
+        titlePt: 'Uma Ilusão do Meu Próprio Desenho',
+        type: 'ATAQUE',
+        val: 4,
+        boost: 1,
+        count: 2,
+        who: 'HERO',
+        brm6key: 'houdini',
+        img: 'BARALHOS/houdini/an illusion of my own desing.png',
+        desc: 'INSTANTÂNEO: Seu oponente pode REFORÇAR a carta dele. DURANTE O COMBATE: Você pode REFORÇAR esta carta.'
+      },
+      {
+        name: 'And the Beautiful Bess!',
+        titlePt: 'E a Bela Bess!',
+        type: 'VERSATIL',
+        val: 3,
+        boost: 1,
+        boostEffect: 'GAIN_ACTION_ON_TURN',
+        boostDesc: 'REFORÇO: Se for o seu turno, ganhe 1 ação.',
+        count: 2,
+        who: 'SIDEKICK',
+        brm6key: 'houdini',
+        img: 'BARALHOS/houdini/and the beatiful bess.png',
+        desc: 'REFORÇO: Se for o seu turno, ganhe 1 ação. Se você descartar esta carta como resultado de um efeito de um oponente, compre 1 carta.'
+      },
+      {
+        name: 'Flourish',
+        titlePt: 'Floreio',
+        type: 'ATAQUE',
+        val: 3,
+        boost: 2,
+        boostEffect: 'DRAW_1',
+        boostDesc: 'REFORÇO: Compre 1 carta.',
+        count: 4,
+        who: 'ANY',
+        brm6key: 'houdini',
+        img: 'BARALHOS/houdini/flourish.png',
+        desc: 'REFORÇO: Compre 1 carta. DURANTE O COMBATE: Você pode REFORÇAR esta carta.'
+      },
+      {
+        name: 'For My Next Trick',
+        titlePt: 'Para o Meu Próximo Truque',
+        type: 'ATAQUE',
+        val: 2,
+        boost: 2,
+        count: 2,
+        who: 'ANY',
+        brm6key: 'houdini',
+        img: 'BARALHOS/houdini/for my next trick.png',
+        desc: 'APÓS O COMBATE: Mova um dos seus lutadores em até 1 espaço. Compre 1 carta. Ganhe 1 ação.'
+      },
+      {
+        name: 'Grand Escape',
+        titlePt: 'A Grande Fuga',
+        type: 'DEFESA',
+        val: 2,
+        boost: 3,
+        count: 3,
+        who: 'HERO',
+        brm6key: 'houdini',
+        img: 'BARALHOS/houdini/grand escape.png',
+        desc: 'DURANTE O COMBATE: Você pode REFORÇAR esta carta. APÓS O COMBATE: Se você venceu o combate, coloque o seu lutador em qualquer espaço.'
+      },
+      {
+        name: 'Misdirection',
+        titlePt: 'Desvio de Atenção',
+        type: 'VERSATIL',
+        val: 2,
+        boost: 1,
+        boostEffect: 'DEAL_2_ANY',
+        boostDesc: 'REFORÇO: Cause 2 de dano a qualquer lutador.',
+        isFeint: true,
+        count: 3,
+        who: 'ANY',
+        brm6key: 'houdini',
+        img: 'BARALHOS/houdini/misdirection.png',
+        desc: 'REFORÇO: Cause 2 de dano a qualquer lutador. INSTANTÂNEO: Cancele todos os efeitos na carta do seu oponente.'
+      },
+      {
+        name: 'Set the Stage',
+        titlePt: 'Preparar o Palco',
+        type: 'ESQUEMA',
+        val: 0,
+        boost: 2,
+        boostEffect: 'LOOK_DISCARD_OPP',
+        boostDesc: 'REFORÇO: Olhe a mão de um oponente e escolha uma carta para ele descartar.',
+        count: 2,
+        who: 'SIDEKICK',
+        brm6key: 'houdini',
+        img: 'BARALHOS/houdini/set the stage.png',
+        desc: 'REFORÇO: Olhe a mão de um oponente e escolha uma carta para ele descartar. Compre 3 cartas. Em seguida, coloque uma carta da sua mão no topo do seu baralho.'
+      },
+      {
+        name: 'Sleight of Hand',
+        titlePt: 'Prestidigitação',
+        type: 'ATAQUE',
+        val: 1,
+        boost: 3,
+        boostEffect: 'DRAW_1',
+        boostDesc: 'REFORÇO: Compre 1 carta.',
+        count: 2,
+        who: 'ANY',
+        brm6key: 'houdini',
+        img: 'BARALHOS/houdini/sleight of hand.png',
+        desc: 'REFORÇO: Compre 1 carta. INSTANTÂNEO: Você pode retornar esta carta para a sua mão e escolher uma carta diferente para jogar. Resolva todos os efeitos desta carta como o normal.'
+      },
+      {
+        name: 'Smoke and Mirrors',
+        titlePt: 'Fumaça e Espelhos',
+        type: 'VERSATIL',
+        val: 3,
+        boost: 1,
+        count: 2,
+        who: 'ANY',
+        brm6key: 'houdini',
+        img: 'BARALHOS/houdini/smoke and mirrors.png',
+        desc: 'INSTANTÂNEO: Houdini e Bess podem trocar de espaço. Se o fizerem, seu outro lutador agora está no combate.'
+      },
+      {
+        name: 'The Big Reveal',
+        titlePt: 'A Grande Revelação',
+        type: 'ATAQUE',
+        val: 2,
+        boost: 3,
+        count: 2,
+        who: 'HERO',
+        brm6key: 'houdini',
+        img: 'BARALHOS/houdini/the big reveal.png',
+        desc: 'DURANTE O COMBATE: Você pode REFORÇAR esta carta duas vezes. APÓS O COMBATE: Retorne para sua mão uma das cartas que você usou para REFORÇAR.'
+      },
+      {
+        name: 'Vanishing Act',
+        titlePt: 'Ato de Desaparecimento',
+        type: 'VERSATIL',
+        val: 2,
+        boost: 2,
+        count: 3,
+        who: 'HERO',
+        brm6key: 'houdini',
+        img: 'BARALHOS/houdini/vanishing act.png',
+        desc: 'APÓS O COMBATE: Escolha um dos lutadores no combate e mova-o em até 3 espaços. Ele pode se mover através de lutadores adversários.'
+      }
+    ]
+  },
+  {
+    id: 'genio',
+    name: 'O Gênio',
+    iconImg: 'LAYOUT/ICONES DOS HEROIS/genio.png',
+    iconFallback: '🧞',
+    hp: 16,
+    move: 3,
+    range: 2,
+    colorClass: 'color-genio',
+    cardBack: 'LAYOUT/VERSO DO BARALHO/genio_verso.png',
+    abilityCard: HABILIDADES_ARTS.genio,
+    passive: 'PODER INFINITO: No início do seu turno, você pode descartar 1 carta para ganhar 1 ação.',
+    sidekick: null,
+    cards: [
+      {
+        name: 'Back in the Lamp',
+        titlePt: 'De Volta à Lâmpada',
+        type: 'DEFESA',
+        val: 0,
+        boost: 1,
+        count: 3,
+        who: 'HERO',
+        brm6key: 'genio',
+        img: 'BARALHOS/genio/back in the lamp.png',
+        desc: 'INSTANTÂNEO: O Gênio recupera 4 pontos de vida.'
+      },
+      {
+        name: 'Careful What You Wish For',
+        titlePt: 'Cuidado Com o Que Deseja',
+        type: 'ATAQUE',
+        val: 4,
+        boost: 2,
+        count: 3,
+        who: 'HERO',
+        brm6key: 'genio',
+        img: 'BARALHOS/genio/careful what you wish for.png',
+        desc: 'APÓS O COMBATE: Se você perdeu o combate, cause 1 de dano a um lutador oponente adjacente.'
+      },
+      {
+        name: 'Feint',
+        titlePt: 'Finta',
+        type: 'VERSATIL',
+        val: 2,
+        boost: 1,
+        isFeint: true,
+        count: 3,
+        who: 'HERO',
+        brm6key: 'genio',
+        img: 'BARALHOS/genio/feint.png',
+        desc: 'INSTANTÂNEO: Cancele todos os efeitos na carta de seu oponente.'
+      },
+      {
+        name: 'I Am Freed',
+        titlePt: 'Eu Estou Livre',
+        type: 'ATAQUE',
+        val: 3,
+        boost: 2,
+        count: 2,
+        who: 'HERO',
+        brm6key: 'genio',
+        img: 'BARALHOS/genio/i am freed.png',
+        desc: 'APÓS O COMBATE: Coloque o Gênio em qualquer espaço vazio. Em seguida, cause 1 de dano a cada lutador adjacente.'
+      },
+      {
+        name: 'I Grant You Death',
+        titlePt: 'Eu Te Concedo... A Morte',
+        type: 'VERSATIL',
+        val: 2,
+        boost: 1,
+        count: 3,
+        who: 'HERO',
+        brm6key: 'genio',
+        img: 'BARALHOS/genio/i grant you death.png',
+        desc: 'APÓS O COMBATE: Você pode causar 1 de dano a um lutador adjacente.'
+      },
+      {
+        name: "I've Made Sultans Out of Less",
+        titlePt: 'Faço Sultões de Menos',
+        type: 'VERSATIL',
+        val: 2,
+        boost: 1,
+        count: 2,
+        who: 'HERO',
+        brm6key: 'genio',
+        img: "BARALHOS/genio/i've made sultans out of less.png",
+        desc: 'APÓS O COMBATE: Olhe a mão de seu oponente e escolha uma carta para que ele descarte.'
+      },
+      {
+        name: 'Imprisoned Wrath',
+        titlePt: 'Ira Aprisionada',
+        type: 'ATAQUE',
+        val: 3,
+        boost: 1,
+        count: 2,
+        who: 'HERO',
+        brm6key: 'genio',
+        img: 'BARALHOS/genio/imprisoned whath.png',
+        desc: 'APÓS O COMBATE: Você pode descartar 2 cartas para causar 2 de dano a um lutador oponente adjacente.'
+      },
+      {
+        name: "Prisoner's Torment",
+        titlePt: 'Tormento do Prisioneiro',
+        type: 'DEFESA',
+        val: 1,
+        boost: 2,
+        count: 2,
+        who: 'HERO',
+        brm6key: 'genio',
+        img: "BARALHOS/genio/prisoner's torment.png",
+        desc: 'APÓS O COMBATE: Compre cartas iguais à quantidade de dano de combate que você sofreu.'
+      },
+      {
+        name: 'This Is No Parlor Trick',
+        titlePt: 'Isso Não É Truque de Salão',
+        type: 'VERSATIL',
+        val: 1,
+        boost: 2,
+        count: 2,
+        who: 'HERO',
+        brm6key: 'genio',
+        img: 'BARALHOS/genio/this is no parlor trick.png',
+        desc: 'DURANTE O COMBATE: O valor da carta do seu oponente é igual ao valor de REFORÇO dela.'
+      },
+      {
+        name: 'Three Wishes',
+        titlePt: 'Três Desejos',
+        type: 'ESQUEMA',
+        val: 0,
+        boost: 3,
+        count: 3,
+        who: 'HERO',
+        brm6key: 'genio',
+        img: 'BARALHOS/genio/three wishes.png',
+        desc: 'Ganhe 1 ação e escolha um efeito: ► Compre 5 cartas. ► Pelo restante do seu turno, os valores das suas cartas são 4 e não podem ser alterados. ► Cada oponente descarta 2 cartas.'
+      },
+      {
+        name: 'Wishing for More Wishes',
+        titlePt: 'Desejando Mais Desejos',
+        type: 'VERSATIL',
+        val: 3,
+        boost: 2,
+        count: 3,
+        who: 'HERO',
+        brm6key: 'genio',
+        img: 'BARALHOS/genio/wishing for more wishes.png',
+        desc: 'APÓS O COMBATE: Seu oponente compra 1 carta. Compre 3 cartas.'
+      },
+      {
+        name: 'Your Wish Is My Command',
+        titlePt: 'O Seu Desejo É Uma Ordem',
+        type: 'ATAQUE',
+        val: 3,
+        boost: 1,
+        count: 2,
+        who: 'HERO',
+        brm6key: 'genio',
+        img: 'BARALHOS/genio/your wish is my command.png',
+        desc: 'APÓS O COMBATE: Se você venceu o combate, você pode descartar 2 cartas para ganhar 1 ação.'
+      }
     ]
   }
 );

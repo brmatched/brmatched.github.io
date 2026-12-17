@@ -405,6 +405,54 @@ const RAW_FIGHTERS = [
       { name: 'MESTRA DA CAÇA', image: '/images/decks/yennenga/master-of-the-hunt.jpg' },
     ],
   },
+  {
+    id: 'houdini',
+    name: 'HOUDINI',
+    subtitle: 'O Mestre do Ilusionismo & Bess',
+    collection: 'Beta 6.0 • Houdini × O Gênio',
+    image: '/images/fighter-houdini.jpg',
+    color: '#F5C542',
+    accentSoft: 'rgba(245, 197, 66, 0.22)',
+    accentGlow: 'rgba(245, 197, 66, 0.5)',
+    textColor: '#120d02',
+    hp: 14,
+    move: 2,
+    range: 'Corpo a Corpo',
+    sidekick: 'Bess (5 de Vida • Corpo a Corpo)',
+    abilityTitle: 'ARTISTA DA FUGA',
+    abilityText:
+      'Quando você realizar a ação de Manobra e usar REFORÇO, pode colocar Houdini em qualquer espaço vazio do tabuleiro em vez de movê-lo — além de disparar efeitos extras poderosos sempre que usar cartas com faixa de REFORÇO!',
+    quote: '"Nenhuma corrente me prende — e o verdadeiro truque acontece quando você pisca!"',
+    cards: [
+      { name: 'A GRANDE FUGA', image: '/images/decks/houdini/a-grande-fuga.jpg' },
+      { name: 'A GRANDE REVELAÇÃO', image: '/images/decks/houdini/a-grande-revelacao.jpg' },
+      { name: 'PARTE DO ESPETÁCULO', image: '/images/decks/houdini/parte-do-espetaculo.jpg' },
+    ],
+  },
+  {
+    id: 'genio',
+    name: 'O GÊNIO',
+    subtitle: 'Entidade Cósmica da Lâmpada',
+    collection: 'Beta 6.0 • Houdini × O Gênio',
+    image: '/images/fighter-genio.jpg',
+    color: '#A855F7',
+    accentSoft: 'rgba(168, 85, 247, 0.24)',
+    accentGlow: 'rgba(168, 85, 247, 0.52)',
+    textColor: '#ffffff',
+    hp: 16,
+    move: 3,
+    range: 'À Distância',
+    sidekick: 'Lutador Solo (Poder Infinito)',
+    abilityTitle: 'PODER INFINITO',
+    abilityText:
+      'No início do seu turno, você pode descartar 1 carta para ganhar +1 ação extra! Combine turnos explosivos com TRÊS DESEJOS (comprar 5 cartas, travar todas as suas cartas em valor 4 inalterável ou fazer o rival descartar 2 cartas).',
+    quote: '"Cuidado com o que deseja — meu poder não conhece limites!"',
+    cards: [
+      { name: 'TRÊS DESEJOS', image: '/images/decks/genio/tres-desejos.jpg' },
+      { name: 'EU ESTOU LIVRE', image: '/images/decks/genio/eu-estou-livre.jpg' },
+      { name: 'ISSO NÃO É TRUQUE DE SALÃO', image: '/images/decks/genio/isso-nao-e-truque-de-salao.jpg' },
+    ],
+  },
 ];
 
 export const FIGHTERS = RAW_FIGHTERS.map((f) => {
@@ -413,8 +461,13 @@ export const FIGHTERS = RAW_FIGHTERS.map((f) => {
   let isNewBeta3 = false;
   let isNewBeta4 = false;
   let isNewBeta5 = false;
+  let isNewBeta6 = false;
 
-  if (f.collection.includes('Beta 5.0')) {
+  if (f.collection.includes('Beta 6.0')) {
+    editionKey = 'beta-6-0';
+    editionShort = 'Beta 6.0';
+    isNewBeta6 = true;
+  } else if (f.collection.includes('Beta 5.0')) {
     editionKey = 'beta-5-0';
     editionShort = 'Beta 5.0';
     isNewBeta5 = true;
@@ -438,6 +491,7 @@ export const FIGHTERS = RAW_FIGHTERS.map((f) => {
     isNewBeta3,
     isNewBeta4,
     isNewBeta5,
+    isNewBeta6,
     image: assetUrl(f.image),
     cards: f.cards.map((c) => ({ ...c, image: assetUrl(c.image) })),
   };
@@ -446,10 +500,15 @@ export const FIGHTERS = RAW_FIGHTERS.map((f) => {
 export const FIGHTER_EDITIONS = [
   { id: 'all', label: 'Todos os Heróis', count: FIGHTERS.length },
   {
+    id: 'beta-6-0',
+    label: 'Houdini × O Gênio • Beta 6.0',
+    count: FIGHTERS.filter((f) => f.editionKey === 'beta-6-0').length,
+    highlight: true,
+  },
+  {
     id: 'beta-5-0',
     label: 'Lendas Vol. 2 • Beta 5.0',
     count: FIGHTERS.filter((f) => f.editionKey === 'beta-5-0').length,
-    highlight: true,
   },
   {
     id: 'beta-4-0',

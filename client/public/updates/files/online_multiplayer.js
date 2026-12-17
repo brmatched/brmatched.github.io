@@ -43,10 +43,21 @@
     pollTimer: null,
     turnTimerLoop: null,
     lastTimerWarnAt: 0,
+    lastTimerCritAt: 0,
     lastTimerAutoEndAt: 0,
     inMatch: false,
     chatOpen: false,
+    emoteTrayOpen: false,
+    lastEmoteSentAt: 0,
+    lastEmoteToastChatId: 0,
+    lastAutoRematchId: 0,
+    afkClaimBusy: false,
     unreadChat: 0,
+    isPublicMode: true,
+    createTurnTimerSec: 0,
+    publicRooms: [],
+    publicListTimer: null,
+    publicListLoading: false,
   };
 
   try {
@@ -255,20 +266,39 @@
 
   function updateTurnTimerUI() {
     const el = $('ol-hud-timer');
+    const txtEl = $('ol-hud-timer-text');
+    const fillEl = $('ol-hud-timer-fill');
+    const afkBtn = $('ol-hud-afk-btn');
     if (!el) return;
     const sec = Number(state.room?.turnTimerSec || 0);
     const startedAt = Number(state.room?.turnStartedAt || 0);
     const active = state.inMatch && state.room?.phase === 'PLAYING' && sec > 0 && startedAt > 0 && !(typeof isGameOver !== 'undefined' && isGameOver);
     el.hidden = !active;
-    if (!active) return;
+    if (!active) {
+      if (afkBtn) afkBtn.hidden = true;
+      return;
+    }
     const nowSynced = Date.now() + (Number(state.clockOffsetMs) || 0);
-    const rem = Math.max(0, Math.ceil((startedAt + sec * 1000 - nowSynced) / 1000));
-    el.textContent = `⏱️ ${rem}s`;
-    el.dataset.level = rem <= 5 ? 'crit' : (rem <= 15 ? 'warn' : 'ok');
+    const elapsedMs = Math.max(0, nowSynced - startedAt);
+    const remMs = Math.max(0, sec * 1000 - elapsedMs);
+    const rem = Math.ceil(remMs / 1000);
+    const pct = Math.max(0, Math.min(100, (remMs / (sec * 1000)) * 100));
     const isMyControl = !state.isSpectator && state.seat > 0 && typeof onlineControllingSeat === 'function' && onlineControllingSeat() === state.seat;
-    if (isMyControl && rem <= 5 && rem > 0 && state.lastTimerWarnAt !== startedAt) {
+    const prefix = state.isSpectator ? '⏱️' : (isMyControl ? '⏱️ SEU TURNO:' : '⏱️ OPONENTE:');
+    if (txtEl) txtEl.textContent = `${prefix} ${rem}s`;
+    else el.textContent = `${prefix} ${rem}s`;
+    if (fillEl) fillEl.style.width = `${pct.toFixed(1)}%`;
+    el.dataset.level = rem <= 10 ? 'crit' : (rem <= 20 ? 'warn' : 'ok');
+    el.dataset.mine = isMyControl ? '1' : '0';
+
+    if (isMyControl && rem <= 10 && rem > 0 && state.lastTimerWarnAt !== startedAt) {
       state.lastTimerWarnAt = startedAt;
-      if (typeof playSoundEffect === 'function') playSoundEffect('click.mp3', 920, 'triangle', 0.16);
+      if (typeof playSoundEffect === 'function') playSoundEffect('click.mp3', 860, 'triangle', 0.16);
+      if (typeof brmOnlineShowTurnToast === 'function') brmOnlineShowTurnToast('⏱️ Últimos 10 segundos do seu turno!', 'turn');
+    }
+    if (isMyControl && rem <= 3 && rem > 0 && state.lastTimerCritAt !== startedAt) {
+      state.lastTimerCritAt = startedAt;
+      if (typeof playSoundEffect === 'function') playSoundEffect('error.mp3', 980, 'square', 0.14);
     }
     if (isMyControl && rem === 0 && state.lastTimerAutoEndAt !== startedAt) {
       if (typeof interactionState !== 'undefined' && typeof brmOnlineHandleTurnTimeout === 'function') {
@@ -278,6 +308,30 @@
           if (typeof brmOnlineShowTurnToast === 'function') brmOnlineShowTurnToast('⏱️ Tempo esgotado! Ação automática aplicada.', 'turn');
         }
       }
+    }
+    if (afkBtn) {
+      const canClaimAfk = !state.isSpectator && state.seat > 0 && !isMyControl && elapsedMs >= (sec * 1000 + 5000);
+      afkBtn.hidden = !canClaimAfk;
+      afkBtn.disabled = !!state.afkClaimBusy;
+    }
+  }
+
+  async function claimAfkTimeout() {
+    if (!state.roomCode || !state.token || state.isSpectator || state.afkClaimBusy) return;
+    state.afkClaimBusy = true;
+    const btn = $('ol-hud-afk-btn');
+    if (btn) { btn.disabled = true; btn.textContent = '⏳ Pulando...'; }
+    try {
+      const res = await api('POST', `/api/rooms/${encodeURIComponent(state.roomCode)}/claim-timeout`, {});
+      if (res?.room) onRoomUpdate(res.room, 'state');
+      if (typeof playSoundEffect === 'function') playSoundEffect('confirm.mp3', 640, 'sine', 0.15);
+      if (typeof brmOnlineShowTurnToast === 'function') brmOnlineShowTurnToast('⏭️ Turno AFK do adversário pulado!', 'turn');
+    } catch (err) {
+      if (typeof brmOnlineShowTurnToast === 'function') brmOnlineShowTurnToast(`⏱️ ${err?.message || 'Aguarde mais alguns segundos.'}`, 'info');
+    } finally {
+      state.afkClaimBusy = false;
+      if (btn) { btn.disabled = false; btn.textContent = '⏭️ Pular AFK'; }
+      updateTurnTimerUI();
     }
   }
 
@@ -301,6 +355,9 @@
     if (bar) bar.hidden = true;
     const chatBox = $('online-arena-chat');
     if (chatBox) chatBox.hidden = true;
+    const emoteTray = $('online-arena-emote-tray');
+    if (emoteTray) emoteTray.hidden = true;
+    state.emoteTrayOpen = false;
     renderLobbyUI();
   }
 
@@ -335,18 +392,30 @@
       setStatus('🎉 Os dois jogadores estão na sala! Escolham seus heróis (ou 🎲 Aleatório), a arena e cliquem em CONFIRMAR PRONTO.', 'ok');
     }
 
-    if ((kind === 'chat' || kind === 'poll') && state.inMatch && !state.chatOpen && (room.chat?.length || 0) > prevChatLen) {
+    if (state.inMatch && (room.chat?.length || 0) > prevChatLen) {
       const added = (room.chat || []).slice(prevChatLen);
       const fromOther = added.filter((m) => m && m.seat !== state.seat && m.seat !== 0);
-      state.unreadChat += added.length;
-      if (fromOther.length && typeof playSoundEffect === 'function') {
-        playSoundEffect('click.mp3', 780, 'sine', 0.14);
+      if ((kind === 'chat' || kind === 'poll') && !state.chatOpen) {
+        state.unreadChat += added.length;
+        if (fromOther.length && typeof playSoundEffect === 'function') {
+          playSoundEffect('click.mp3', 780, 'sine', 0.14);
+        }
+      }
+      for (const msg of added) {
+        if (!msg || msg.seat === 0) continue;
+        const msgId = Number(msg.id || 0);
+        if (msgId > 0 && msgId <= state.lastEmoteToastChatId) continue;
+        if (msg.isEmote || (msg.seat !== state.seat && !state.chatOpen && String(msg.text || '').length <= 48)) {
+          if (msgId > state.lastEmoteToastChatId) state.lastEmoteToastChatId = msgId;
+          showEmoteBubble(msg);
+        }
       }
     }
 
     renderLobbyUI();
     renderArenaBar();
     renderChatMessages();
+    syncGameOverUI();
 
     if (room.phase === 'LOBBY' && state.inMatch) {
       // Voltou para o lobby (ex.: revanche aceita ou convidado saiu)
@@ -354,12 +423,42 @@
       state.lastAppliedRevision = -1;
       state.lastSyncHash = '';
       state.lastTimerWarnAt = 0;
+      state.lastTimerCritAt = 0;
       state.lastTimerAutoEndAt = 0;
+      state.emoteTrayOpen = false;
+      const goOverlay = $('game-over-overlay');
+      if (goOverlay) goOverlay.style.display = 'none';
+      if (typeof window !== 'undefined') window.BRMatchedFinalFX?.reset?.();
       const bar = $('online-arena-bar');
       if (bar) bar.hidden = true;
+      const emoteTray = $('online-arena-emote-tray');
+      if (emoteTray) emoteTray.hidden = true;
+      const chatBox = $('online-arena-chat');
+      if (chatBox) chatBox.hidden = true;
+      // Revanche em 1 clique: se ambos escolheram instantânea, o Host inicia automaticamente sem cliques extras!
+      const instantId = Number(room.rematchInstantId || 0);
+      if (instantId > 0 && instantId !== state.lastAutoRematchId && state.seat === 1 && hasBothPlayers(room) && room.players[0]?.ready && room.players[1]?.ready) {
+        state.lastAutoRematchId = instantId;
+        setStatus('⚡ Revanche aceita! Iniciando nova batalha automaticamente...', 'ok');
+        setTimeout(() => { if (state.room?.phase === 'LOBBY') startMatch(); }, 180);
+        return;
+      }
+      if (instantId > 0) {
+        setStatus('⚡ Revanche aceita! Aguardando o anfitrião iniciar a nova batalha...', 'ok');
+        if (typeof showScreen === 'function') showScreen('online-lobby-screen');
+        return;
+      }
       if (typeof showScreen === 'function') showScreen('online-lobby-screen');
-      setStatus('De volta ao lobby da sala!', 'ok');
+      setStatus('De volta ao lobby da sala! Escolham os heróis para a revanche.', 'ok');
       return;
+    }
+
+    if (room.phase === 'LOBBY' && !state.inMatch) {
+      const instantId = Number(room.rematchInstantId || 0);
+      if (instantId > 0 && instantId !== state.lastAutoRematchId && state.seat === 1 && hasBothPlayers(room) && room.players[0]?.ready && room.players[1]?.ready) {
+        state.lastAutoRematchId = instantId;
+        setTimeout(() => { if (state.room?.phase === 'LOBBY') startMatch(); }, 180);
+      }
     }
 
     if ((room.phase === 'PLAYING' || room.phase === 'FINISHED') && room.gameState) {
@@ -394,6 +493,16 @@
     state.applyingRemote = true;
     state.lastSyncHash = '';
     state.lastTimerWarnAt = 0;
+    state.lastTimerCritAt = 0;
+    state.lastTimerAutoEndAt = 0;
+    state.emoteTrayOpen = false;
+    const goOverlay = $('game-over-overlay');
+    if (goOverlay) goOverlay.style.display = 'none';
+    if (typeof window !== 'undefined') window.BRMatchedFinalFX?.reset?.();
+    const emoteTray = $('online-arena-emote-tray');
+    if (emoteTray) emoteTray.hidden = true;
+    const tailMsg = Array.isArray(room.chat) && room.chat.length ? room.chat[room.chat.length - 1] : null;
+    if (tailMsg?.id) state.lastEmoteToastChatId = Math.max(state.lastEmoteToastChatId, Number(tailMsg.id) || 0);
     state.lastTimerAutoEndAt = 0;
     try {
       if (typeof window.onlineStartFromServer === 'function') {
@@ -458,8 +567,8 @@
     const hash = JSON.stringify({
       ap: exported.activePlayer, al: exported.actionsLeft, is: exported.interactionState,
       cd: exported.closedDoors || [],
-      f1: [exported.fighter1?.hp, exported.fighter1?.pos, exported.fighter1?.form, exported.fighter1?.rage, exported.fighter1?.size, !!exported.fighter1?.vanished, exported.fighter1?.hand?.length, exported.fighter1?.deck?.length, exported.fighter1?.discard?.length, exported.fighter1?.discard?.slice(-1)?.[0]?.name || null, exported.fighter1?.fogNodes],
-      f2: [exported.fighter2?.hp, exported.fighter2?.pos, exported.fighter2?.form, exported.fighter2?.rage, exported.fighter2?.size, !!exported.fighter2?.vanished, exported.fighter2?.hand?.length, exported.fighter2?.deck?.length, exported.fighter2?.discard?.length, exported.fighter2?.discard?.slice(-1)?.[0]?.name || null, exported.fighter2?.fogNodes],
+      f1: [exported.fighter1?.hp, exported.fighter1?.pos, exported.fighter1?.form, exported.fighter1?.rage, exported.fighter1?.size, !!exported.fighter1?.vanished, !!exported.fighter1?.patroclusFallen, Number(exported.fighter1?.actionsTakenThisTurn || 0), Number(exported.fighter1?.clonesInReserve || 0), exported.fighter1?.hand?.length, exported.fighter1?.deck?.length, exported.fighter1?.discard?.length, exported.fighter1?.discard?.slice(-1)?.[0]?.name || null, exported.fighter1?.fogNodes],
+      f2: [exported.fighter2?.hp, exported.fighter2?.pos, exported.fighter2?.form, exported.fighter2?.rage, exported.fighter2?.size, !!exported.fighter2?.vanished, !!exported.fighter2?.patroclusFallen, Number(exported.fighter2?.actionsTakenThisTurn || 0), Number(exported.fighter2?.clonesInReserve || 0), exported.fighter2?.hand?.length, exported.fighter2?.deck?.length, exported.fighter2?.discard?.length, exported.fighter2?.discard?.slice(-1)?.[0]?.name || null, exported.fighter2?.fogNodes],
       sk1: (exported.fighter1?.sidekicks || []).map(s => [s.hp, s.pos]),
       sk2: (exported.fighter2?.sidekicks || []).map(s => [s.hp, s.pos]),
       pa: exported.pendingAttackCard?.name || null,
@@ -522,6 +631,189 @@
     return Array.isArray(res?.hand) ? res.hand : [];
   }
 
+  // ==================== SALAS PÚBLICAS ====================
+  function escapeHtml(raw) {
+    return String(raw ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function mapNameById(id) {
+    if (id === 'random') return '🎲 Aleatória';
+    if (typeof ARENAS_DATA !== 'undefined' && ARENAS_DATA[id]?.name) return ARENAS_DATA[id].name;
+    return id || 'Soho';
+  }
+
+  function formatAgo(ts, now = Date.now()) {
+    const diffSec = Math.max(0, Math.floor((now - Number(ts || now)) / 1000));
+    if (diffSec < 15) return 'agora mesmo';
+    if (diffSec < 60) return `há ${diffSec}s`;
+    const mins = Math.floor(diffSec / 60);
+    if (mins < 60) return `há ${mins} min`;
+    return `há ${Math.floor(mins / 60)}h`;
+  }
+
+  function setCreateTurnTimer(sec) {
+    const allowed = [0, 60, 90];
+    const next = allowed.includes(Number(sec)) ? Number(sec) : 0;
+    state.createTurnTimerSec = next;
+    document.querySelectorAll('#ol-create-timer-switch [data-create-timer]').forEach((btn) => {
+      btn.classList.toggle('active', Number(btn.dataset.createTimer) === next);
+    });
+    const hint = $('ol-create-timer-hint');
+    if (hint) {
+      hint.textContent = next > 0
+        ? `Relógio de ${next}s por turno ativo — pula automaticamente ou permite pular adversário AFK.`
+        : 'Modo Livre: jogue sem relógio (ou escolha 60s/90s contra jogadores AFK).';
+    }
+    if (typeof playSoundEffect === 'function') playSoundEffect('click.mp3', 520, 'sine', 0.08);
+  }
+
+  function setCreateVisibility(isPublic) {
+    state.isPublicMode = !!isPublic;
+    const pubBtn = $('ol-vis-public');
+    const privBtn = $('ol-vis-private');
+    const hint = $('ol-vis-hint');
+    const createBtn = $('ol-create-room-btn');
+    if (pubBtn) pubBtn.classList.toggle('active', state.isPublicMode);
+    if (privBtn) privBtn.classList.toggle('active', !state.isPublicMode);
+    if (hint) {
+      hint.textContent = state.isPublicMode
+        ? 'Aparece na lista abaixo para qualquer duelista entrar na hora (e também gera código).'
+        : 'Sala fechada: só entra quem tiver o código de 6 números.';
+    }
+    if (createBtn) {
+      createBtn.innerHTML = state.isPublicMode
+        ? '<span>🌐</span> CRIAR SALA PÚBLICA'
+        : '<span>🔒</span> CRIAR SALA PRIVADA';
+    }
+  }
+
+  function stopPublicRoomsPolling() {
+    if (state.publicListTimer) {
+      clearInterval(state.publicListTimer);
+      state.publicListTimer = null;
+    }
+  }
+
+  function startPublicRoomsPolling() {
+    stopPublicRoomsPolling();
+    state.publicListTimer = setInterval(() => {
+      const lobbyScreen = $('online-lobby-screen');
+      const isVisible = !!(lobbyScreen && lobbyScreen.classList.contains('active'));
+      if (!isVisible || state.roomCode) {
+        stopPublicRoomsPolling();
+        return;
+      }
+      refreshPublicRooms(true);
+    }, 6000);
+  }
+
+  function renderPublicRoomsList(serverNow = Date.now(), errorMsg = '') {
+    const listEl = $('ol-public-rooms-list');
+    const countEl = $('ol-public-count');
+    if (!listEl) return;
+
+    const list = Array.isArray(state.publicRooms) ? state.publicRooms : [];
+    const openCount = list.filter((r) => r.canJoin).length;
+    if (countEl) {
+      countEl.textContent = openCount === 1 ? '1 aberta' : `${openCount} abertas`;
+      countEl.dataset.hasOpen = openCount > 0 ? '1' : '0';
+    }
+
+    if (errorMsg) {
+      listEl.innerHTML = `<div class="ol-public-empty">${escapeHtml(errorMsg)}</div>`;
+      return;
+    }
+    if (!list.length) {
+      listEl.innerHTML =
+        `<div class="ol-public-empty">` +
+          `<div>Nenhuma sala pública aberta neste instante. Seja o primeiro!</div>` +
+          `<button type="button" class="ol-btn ol-btn-gold" onclick="BRMatchedOnline.createRoom(true)">🌐 Criar Sala Pública Agora</button>` +
+        `</div>`;
+      return;
+    }
+
+    listEl.innerHTML = list.map((r) => {
+      const code = String(r.code || '').replace(/[^A-Z0-9]/gi, '');
+      const host = escapeHtml(r.hostName || 'Duelista');
+      const mapLabel = escapeHtml(mapNameById(r.mapId));
+      const ago = escapeHtml(formatAgo(r.createdAt, serverNow));
+      const timerBadge = Number(r.turnTimerSec) > 0
+        ? `<span class="ol-pub-tag ol-pub-tag-timer">⏱️ ${Number(r.turnTimerSec)}s/turno</span>`
+        : `<span class="ol-pub-tag">∞ Livre</span>`;
+      const specBadge = Number(r.spectatorsCount) > 0 ? `<span class="ol-pub-tag">👁️ ${Number(r.spectatorsCount)}</span>` : '';
+      const statusHtml = r.canJoin
+        ? `<span class="ol-pub-status open">🟢 Aguardando Jogador 2</span>`
+        : `<span class="ol-pub-status live">🔥 Em Duelo (${host} vs ${escapeHtml(r.guestName || 'J2')})</span>`;
+      const actionBtn = r.canJoin
+        ? `<button type="button" class="ol-pub-join-btn" onclick="BRMatchedOnline.joinPublicRoom('${code}', false)">🚀 ENTRAR</button>`
+        : `<button type="button" class="ol-pub-spec-btn" onclick="BRMatchedOnline.joinPublicRoom('${code}', true)">👁️ ASSISTIR</button>`;
+      return (
+        `<div class="ol-public-item ${r.canJoin ? 'is-open' : 'is-live'}">` +
+          `<div class="ol-pub-main">` +
+            `<div class="ol-pub-top">` +
+              `<span class="ol-pub-host">⚔️ ${host}</span>` +
+              `<span class="ol-pub-code">#${code}</span>` +
+              `${statusHtml}` +
+            `</div>` +
+            `<div class="ol-pub-meta">` +
+              `<span class="ol-pub-tag">🗺️ ${mapLabel}</span>` +
+              `${timerBadge}${specBadge}` +
+              `<span class="ol-pub-time">${ago}</span>` +
+            `</div>` +
+          `</div>` +
+          `<div class="ol-pub-actions">${actionBtn}</div>` +
+        `</div>`
+      );
+    }).join('');
+  }
+
+  async function refreshPublicRooms(silent = true) {
+    if (state.publicListLoading) return;
+    const urlInput = $('ol-server-url');
+    if (urlInput?.value) state.serverUrl = normalizeServerUrl(urlInput.value);
+    state.publicListLoading = true;
+    const btn = $('ol-public-refresh-btn');
+    if (btn && !silent) { btn.disabled = true; btn.textContent = '⏳...'; }
+    try {
+      const res = await api('GET', '/api/rooms/public?protocol=6');
+      state.publicRooms = Array.isArray(res?.rooms) ? res.rooms : [];
+      renderPublicRoomsList(res?.serverNow || Date.now());
+    } catch (err) {
+      if (!silent) {
+        renderPublicRoomsList(Date.now(), `⏳ Servidor 24h acordando ou indisponível (${err.message}). Tente atualizar em alguns segundos.`);
+      }
+    } finally {
+      state.publicListLoading = false;
+      if (btn && !silent) { btn.disabled = false; btn.textContent = '🔄 Atualizar'; }
+    }
+  }
+
+  function joinPublicRoom(code, asSpectator = false) {
+    return joinRoom(!!asSpectator, code);
+  }
+
+  async function toggleRoomVisibility() {
+    if (!state.roomCode || !state.token || state.seat !== 1 || !state.room) return;
+    const nextPublic = !state.room.isPublic;
+    try {
+      const res = await api('POST', `/api/rooms/${encodeURIComponent(state.roomCode)}/lobby`, { isPublic: nextPublic });
+      if (res?.room) onRoomUpdate(res.room, 'room');
+      setStatus(
+        nextPublic
+          ? '🌐 Sua sala agora está na lista de Salas Públicas!'
+          : '🔒 Sua sala agora é Privada (apenas por código).',
+        'ok'
+      );
+    } catch (err) {
+      setStatus(err.message, 'err');
+    }
+  }
+
   // ==================== AÇÕES DO LOBBY ====================
   async function openLobby() {
     if (typeof showScreen === 'function') showScreen('online-lobby-screen');
@@ -529,6 +821,8 @@
     if (urlInput) urlInput.value = state.serverUrl;
     const nameInput = $('ol-player-name');
     if (nameInput && !nameInput.value) nameInput.value = state.playerName || '';
+    setCreateVisibility(state.isPublicMode);
+    setCreateTurnTimer(state.createTurnTimerSec);
     renderHeroAndMapPickers();
     renderLobbyUI();
     await checkServerHealth(true);
@@ -554,23 +848,34 @@
         leaveLocalState();
       }
     }
+    if (!state.roomCode) {
+      await refreshPublicRooms(true);
+      startPublicRoomsPolling();
+    }
   }
 
-  async function createRoom() {
+  async function createRoom(overridePublic) {
     const urlInput = $('ol-server-url');
     const nameInput = $('ol-player-name');
     state.serverUrl = normalizeServerUrl(urlInput?.value || state.serverUrl);
     state.playerName = String(nameInput?.value || '').trim() || 'Jogador 1';
+    const isPublic = typeof overridePublic === 'boolean' ? overridePublic : !!state.isPublicMode;
     try {
       localStorage.setItem(STORAGE_SERVER_KEY, state.serverUrl);
       localStorage.setItem(STORAGE_NAME_KEY, state.playerName);
     } catch {}
-    setStatus('Criando sala online...', 'info');
+    setStatus(isPublic ? 'Criando sala pública online...' : 'Criando sala privada online...', 'info');
     const slowTimer = setTimeout(() => {
       setStatus('⏳ Acordando servidor oficial 24h (na primeira conexão do dia leva ~20s)...', 'info');
     }, 3000);
     try {
-      const res = await api('POST', '/api/rooms', { playerName: state.playerName });
+      const res = await api('POST', '/api/rooms', {
+        playerName: state.playerName,
+        protocolVersion: 6,
+        isPublic,
+        turnTimerSec: Number(state.createTurnTimerSec || 0),
+      });
+      stopPublicRoomsPolling();
       state.roomCode = res.roomCode;
       state.seat = res.seat;
       state.token = res.token;
@@ -579,7 +884,12 @@
       saveSession();
       connectStream();
       renderLobbyUI();
-      setStatus(`Sala ${state.roomCode} criada! Envie este código para seu amigo entrar.`, 'ok');
+      setStatus(
+        isPublic
+          ? `🌐 Sala pública ${state.roomCode} criada! Ela já aparece na lista aberta (e você também pode compartilhar o código).`
+          : `🔒 Sala privada ${state.roomCode} criada! Envie este código para seu amigo entrar.`,
+        'ok'
+      );
     } catch (err) {
       setStatus(`Erro ao criar sala: ${err.message}`, 'err');
     } finally {
@@ -587,13 +897,14 @@
     }
   }
 
-  async function joinRoom(asSpectator = false) {
+  async function joinRoom(asSpectator = false, explicitCode = null) {
     const urlInput = $('ol-server-url');
     const nameInput = $('ol-player-name');
     const codeInput = $('ol-room-code');
     state.serverUrl = normalizeServerUrl(urlInput?.value || state.serverUrl);
     state.playerName = String(nameInput?.value || '').trim() || (asSpectator ? 'Espectador' : 'Jogador 2');
-    const code = String(codeInput?.value || '').replace(/\D/g, '');
+    const rawCode = explicitCode !== null && explicitCode !== undefined ? explicitCode : codeInput?.value;
+    const code = String(rawCode || '').replace(/\D/g, '');
     if (code.length !== 6) {
       setStatus('Digite um código de sala válido com 6 números.', 'err');
       return;
@@ -611,7 +922,9 @@
         roomCode: code,
         playerName: state.playerName,
         spectate: !!asSpectator,
+        protocolVersion: 6,
       });
+      stopPublicRoomsPolling();
       state.roomCode = res.roomCode;
       state.seat = res.seat;
       state.isSpectator = !!asSpectator || res.seat === 0;
@@ -634,6 +947,7 @@
       );
     } catch (err) {
       setStatus(`Não foi possível entrar: ${err.message}`, 'err');
+      if (explicitCode) refreshPublicRooms(true);
     } finally {
       clearTimeout(slowTimer);
     }
@@ -823,12 +1137,51 @@
     } catch {}
   }
 
-  async function sendQuickChat(text) {
+  function toggleEmoteTray() {
+    state.emoteTrayOpen = !state.emoteTrayOpen;
+    const tray = $('online-arena-emote-tray');
+    if (tray) tray.hidden = !state.emoteTrayOpen;
+    const btn = $('ol-hud-emote-btn');
+    if (btn) btn.classList.toggle('is-open', state.emoteTrayOpen);
+    if (typeof playSoundEffect === 'function') playSoundEffect('click.mp3', 560, 'sine', 0.08);
+  }
+
+  function showEmoteBubble(msg) {
+    const layer = $('ol-emote-toast-layer');
+    if (!layer || !msg?.text) return;
+    const bubble = document.createElement('div');
+    const seatNum = Number(msg.seat || 0);
+    const isMine = seatNum > 0 && seatNum === state.seat;
+    bubble.className = `ol-emote-bubble seat-${seatNum}${isMine ? ' is-mine' : ''}`;
+    bubble.innerHTML = `<span class="ol-emote-author">${escapeHtml(msg.author || 'Duelista')}</span><span class="ol-emote-text">${escapeHtml(msg.text)}</span>`;
+    layer.appendChild(bubble);
+    while (layer.children.length > 4) layer.removeChild(layer.firstChild);
+    if (!isMine && typeof playSoundEffect === 'function') playSoundEffect('click.mp3', 760, 'sine', 0.12);
+    setTimeout(() => {
+      bubble.classList.add('is-fading');
+      setTimeout(() => bubble.remove(), 350);
+    }, 3200);
+  }
+
+  async function sendQuickChat(text, isEmote = true) {
     const msg = String(text || '').trim();
     if (!msg || !state.roomCode || !state.token) return;
-    if (typeof playSoundEffect === 'function') playSoundEffect('click.mp3', 620, 'sine', 0.1);
+    const now = Date.now();
+    if (isEmote && (now - state.lastEmoteSentAt) < 2200) {
+      if (typeof brmOnlineShowTurnToast === 'function') brmOnlineShowTurnToast('⏳ Aguarde 2s para enviar outro emote.', 'info');
+      return;
+    }
+    if (isEmote) state.lastEmoteSentAt = now;
+    if (state.emoteTrayOpen) {
+      state.emoteTrayOpen = false;
+      const tray = $('online-arena-emote-tray');
+      if (tray) tray.hidden = true;
+      const btn = $('ol-hud-emote-btn');
+      if (btn) btn.classList.remove('is-open');
+    }
+    if (typeof playSoundEffect === 'function') playSoundEffect('click.mp3', 660, 'sine', 0.11);
     try {
-      await api('POST', `/api/rooms/${encodeURIComponent(state.roomCode)}/chat`, { text: msg });
+      await api('POST', `/api/rooms/${encodeURIComponent(state.roomCode)}/chat`, { text: msg, isEmote: !!isEmote });
     } catch {}
   }
 
@@ -842,7 +1195,10 @@
         state.room = res.room;
         state.revision = res.room.revision || state.revision;
         state.lastAppliedRevision = Math.max(state.lastAppliedRevision, state.revision);
-        if (res.room.gameState) applyRemoteState(res.room.gameState);
+        if ((res.room.phase === 'PLAYING' || res.room.phase === 'FINISHED') && res.room.gameState) {
+          if (!state.inMatch) enterOnlineArenaFromRoom(res.room);
+          else applyRemoteState(res.room.gameState);
+        }
         renderArenaBar();
         renderChatMessages();
       }
@@ -854,12 +1210,99 @@
     }
   }
 
-  async function requestRematch() {
-    if (!state.roomCode || !state.token) return;
+  function syncGameOverUI() {
+    const rematchBtn = $('btn-game-over-rematch');
+    const lobbyBtn = $('btn-game-over-lobby');
+    const statusBox = $('game-over-rematch-status');
+    const hudRematchBtn = $('ol-hud-rematch-btn');
+    if (!state.inMatch || !state.room) {
+      if (lobbyBtn) lobbyBtn.hidden = true;
+      if (statusBox) statusBox.hidden = true;
+      return;
+    }
+    const isSpec = !!state.isSpectator || state.seat === 0;
+    const s1 = Number(state.room.score?.[1] || 0);
+    const s2 = Number(state.room.score?.[2] || 0);
+    const p1 = state.room.players?.[0];
+    const p2 = state.room.players?.[1];
+    const me = state.seat === 1 ? p1 : p2;
+    const opp = state.seat === 1 ? p2 : p1;
+    const myVoted = !!me?.rematchVote;
+    const oppVoted = !!opp?.rematchVote;
+    const oppMode = opp?.rematchMode === 'lobby' ? 'lobby' : 'instant';
+
+    if (isSpec) {
+      if (rematchBtn) rematchBtn.hidden = true;
+      if (lobbyBtn) lobbyBtn.hidden = true;
+      if (statusBox) {
+        statusBox.hidden = false;
+        statusBox.dataset.state = 'info';
+        statusBox.textContent = `🏆 Placar da Sala: ${p1?.name || 'J1'} ${s1} × ${s2} ${p2?.name || 'J2'}`;
+      }
+      return;
+    }
+
+    if (rematchBtn) {
+      rematchBtn.hidden = false;
+      rematchBtn.classList.toggle('is-accept-ready', !myVoted && oppVoted);
+      rematchBtn.classList.toggle('is-waiting', myVoted && !oppVoted);
+      if (myVoted && !oppVoted) {
+        rematchBtn.textContent = me?.rematchMode === 'lobby'
+          ? '⏳ AGUARDANDO TROCAR HERÓIS (1/2)...'
+          : '⏳ AGUARDANDO REVANCHE (1/2)...';
+        rematchBtn.disabled = true;
+      } else if (!myVoted && oppVoted) {
+        rematchBtn.disabled = false;
+        rematchBtn.textContent = oppMode === 'lobby'
+          ? '✅ ACEITAR REVANCHE (LOBBY)'
+          : '✅ ACEITAR REVANCHE AGORA!';
+      } else {
+        rematchBtn.disabled = false;
+        rematchBtn.textContent = '🔄 JOGAR NOVAMENTE';
+      }
+    }
+    if (lobbyBtn) {
+      lobbyBtn.hidden = false;
+      lobbyBtn.disabled = myVoted && me?.rematchMode === 'lobby';
+    }
+    if (statusBox) {
+      statusBox.hidden = false;
+      const scoreTxt = `🏆 Placar: ${p1?.name || 'J1'} ${s1} × ${s2} ${p2?.name || 'J2'}`;
+      if (!myVoted && oppVoted) {
+        statusBox.dataset.state = 'ready';
+        statusBox.textContent = oppMode === 'lobby'
+          ? `🔔 ${opp?.name || 'Adversário'} quer trocar heróis e jogar de novo! (${scoreTxt})`
+          : `🔔 ${opp?.name || 'Adversário'} pediu revanche! Clique em ACEITAR para iniciar na hora! (${scoreTxt})`;
+      } else if (myVoted && !oppVoted) {
+        statusBox.dataset.state = 'waiting';
+        statusBox.textContent = `⏳ Pedido de revanche enviado (1/2) — aguardando ${opp?.name || 'Adversário'}... (${scoreTxt})`;
+      } else {
+        statusBox.dataset.state = 'info';
+        statusBox.textContent = `${scoreTxt} · 1 clique em "Jogar Novamente" inicia a revanche na mesma sala!`;
+      }
+    }
+    if (hudRematchBtn) {
+      hudRematchBtn.classList.toggle('is-accept-ready', !myVoted && oppVoted);
+      hudRematchBtn.textContent = !myVoted && oppVoted
+        ? '✅ Aceitar Revanche!'
+        : (myVoted ? '⏳ Revanche (1/2)' : '🔄 Revanche');
+    }
+  }
+
+  async function requestRematch(mode = 'instant') {
+    if (!state.roomCode || !state.token || state.isSpectator) return;
+    const opp = state.room?.players?.[state.seat === 1 ? 1 : 0];
+    // Se o adversário já pediu revanche no lobby e o jogador clicou no botão principal de Aceitar, respeita o modo dele
+    const effectiveMode = (!state.room?.players?.[state.seat - 1]?.rematchVote && opp?.rematchVote && opp?.rematchMode === 'lobby' && mode === 'instant')
+      ? 'lobby'
+      : (mode === 'lobby' ? 'lobby' : 'instant');
+    if (typeof playSoundEffect === 'function') playSoundEffect('confirm.mp3', 620, 'sine', 0.14);
     try {
-      const res = await api('POST', `/api/rooms/${encodeURIComponent(state.roomCode)}/rematch`, {});
+      const res = await api('POST', `/api/rooms/${encodeURIComponent(state.roomCode)}/rematch`, { mode: effectiveMode });
       if (res?.room) onRoomUpdate(res.room, 'room');
-    } catch {}
+    } catch (err) {
+      if (typeof brmOnlineShowTurnToast === 'function') brmOnlineShowTurnToast(`⚠️ ${err?.message || 'Erro ao pedir revanche.'}`, 'info');
+    }
   }
 
   async function leaveRoom(goMenu = false) {
@@ -869,7 +1312,13 @@
     const goOverlay = document.getElementById('game-over-overlay');
     if (goOverlay) goOverlay.style.display = 'none';
     leaveLocalState();
-    if (goMenu && typeof showScreen === 'function') showScreen('main-menu');
+    if (goMenu) {
+      stopPublicRoomsPolling();
+      if (typeof showScreen === 'function') showScreen('main-menu');
+    } else {
+      refreshPublicRooms(true);
+      startPublicRoomsPolling();
+    }
   }
 
   function copyRoomCode() {
@@ -983,7 +1432,7 @@
           `<div class="ol-random-art-card">` +
             `<div class="ol-random-dice">🎲</div>` +
             `<div class="ol-random-title">ALEATÓRIO</div>` +
-            `<div class="ol-random-sub">Um dos 12 heróis será sorteado automaticamente ao iniciar a batalha!</div>` +
+            `<div class="ol-random-sub">Um dos ${typeof HEROES_DATA !== 'undefined' ? HEROES_DATA.length : 16} heróis será sorteado automaticamente ao iniciar a batalha!</div>` +
           `</div>`;
       } else if (hero) {
         cardArt.innerHTML = '';
@@ -1027,7 +1476,7 @@
           `<div class="ol-random-art-card">` +
             `<div class="ol-random-dice">🎲</div>` +
             `<div class="ol-random-title">MAPA ALEATÓRIO</div>` +
-            `<div class="ol-random-sub">Uma das 7 arenas será sorteada ao iniciar a partida!</div>` +
+            `<div class="ol-random-sub">Uma das ${typeof ARENAS_DATA !== 'undefined' ? Object.values(ARENAS_DATA).filter((m) => m && m.ready !== false).length : 8} arenas será sorteada ao iniciar a partida!</div>` +
           `</div>`;
       }
       return;
@@ -1084,6 +1533,23 @@
       seatEl.textContent = state.isSpectator
         ? '👁️ Modo Espectador (somente visualização)'
         : (state.seat === 1 ? 'Jogador 1 (Anfitrião)' : 'Jogador 2 (Convidado)');
+    }
+    const visPill = $('ol-lobby-visibility');
+    if (visPill) {
+      visPill.hidden = false;
+      visPill.textContent = state.room.isPublic ? '🌐 SALA PÚBLICA' : '🔒 SALA PRIVADA';
+      visPill.dataset.public = state.room.isPublic ? '1' : '0';
+    }
+    const visBtn = $('ol-btn-toggle-public');
+    if (visBtn) {
+      visBtn.hidden = !(state.seat === 1 && state.room.phase === 'LOBBY');
+      visBtn.textContent = state.room.isPublic ? '🔒 Tornar Privada' : '🌐 Tornar Pública';
+    }
+    const waitSub = $('ol-waiting-p2-sub');
+    if (waitSub) {
+      waitSub.innerHTML = state.room.isPublic
+        ? 'Sua sala já aparece na lista de <strong>🌐 Salas Públicas</strong> para qualquer duelista entrar na hora (ou compartilhe o código com um amigo)!'
+        : 'Compartilhe o código da sala com seu amigo. Assim que os dois jogadores estiverem conectados, a seleção de <strong>Heróis (ou 🎲 Aleatório)</strong> e da <strong>Arena</strong> será liberada!';
     }
     const scoreLobby = $('ol-lobby-score');
     if (scoreLobby) {
@@ -1290,6 +1756,7 @@
       const over = !state.isSpectator && (state.room.phase === 'FINISHED' || (typeof isGameOver !== 'undefined' && isGameOver));
       rematchBtn.hidden = !over;
     }
+    syncGameOverUI();
   }
 
   window.brmSelectSettingsTab = function brmSelectSettingsTab(tabKey) {
@@ -1333,6 +1800,11 @@
   window.BRMatchedOnline = {
     openLobby,
     checkServerHealth,
+    setCreateVisibility,
+    setCreateTurnTimer,
+    refreshPublicRooms,
+    joinPublicRoom,
+    toggleRoomVisibility,
     createRoom,
     joinRoom,
     selectHero,
@@ -1348,6 +1820,9 @@
     startMatch,
     sendChat,
     sendQuickChat,
+    toggleEmoteTray,
+    claimAfkTimeout,
+    syncGameOverUI,
     forceSyncNow,
     requestRematch,
     leaveRoom,

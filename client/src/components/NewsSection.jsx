@@ -17,29 +17,29 @@ import { assetUrl } from '../utils/assets';
 
 const ROADMAP_UPDATES = [
   {
-    version: 'BETA 6.0 • PRÓXIMO',
-    status: 'EM BREVE',
-    statusColor: '#a855f7',
-    statusText: '#ffffff',
-    title: 'Houdini × O Gênio (18 Heróis & 9 Arenas!)',
-    icon: Sparkles,
-    items: [
-      '🎩 HOUDINI & BESS (14/5 PV • Artista da Fuga): Ao Reforçar uma Manobra, coloque Houdini em qualquer espaço do mapa!',
-      '🧞‍♂️ O GÊNIO (16 PV • Poder Infinito): Descarte 1 carta no início do turno para ganhar +1 ação e ativar combos de Três Desejos!',
-      '💎 NOVA ARENA (9ª): Mina do Rei Salomão — caverna ancestral repleta de tesouros e Passagens Secretas!',
-    ],
-  },
-  {
-    version: 'BETA 5.0 • NO AR',
+    version: 'BETA 6.0 • NO AR',
     status: 'DISPONÍVEL',
     statusColor: '#10d876',
     statusText: '#05150e',
+    title: 'Houdini × O Gênio (18 Heróis & 9 Arenas!)',
+    icon: Sparkles,
+    items: [
+      '🎩 JÁ JOGÁVEL — HOUDINI & BESS (14/5 PV • Artista da Fuga): Ao Reforçar uma Manobra, coloque Houdini em qualquer espaço vazio + efeitos extras de REFORÇO em 6 cartas!',
+      '🧞‍♂️ JÁ JOGÁVEL — O GÊNIO (16 PV • Poder Infinito): Descarte 1 carta no início do turno para ganhar +1 ação e domine o jogo com Três Desejos!',
+      '💎 9ª ARENA NO AR: Mina do Rei Salomão — 29 espaços, 7 zonas, 6 Passagens Secretas, clima de ouro cintilante e trilha sonora própria!',
+    ],
+  },
+  {
+    version: 'BETA 5.0 • INCLUSO',
+    status: 'COMPLETO',
+    statusColor: '#f5c542',
+    statusText: '#08101a',
     title: 'Batalha das Lendas Vol. 2 (16 Heróis & Online 24h)',
     icon: Rocket,
     items: [
-      'JÁ JOGÁVEL: Aquiles & Pátroclo, Bloody Mary, Sun Wukong & 3 Clones e Yennenga & 2 Arqueiras + Jardins Suspensos (Terreno Elevado +1 ATK)!',
+      'INCLUSO: Aquiles & Pátroclo, Bloody Mary, Sun Wukong & 3 Clones e Yennenga & 2 Arqueiras + Jardins Suspensos (Terreno Elevado +1 ATK)!',
       'ONLINE 24H TURBINADO: Salas Públicas em 1 clique, Revanche instantânea, Emotes táticos na arena e Relógio de Turno (Livre / 60s / 90s)!',
-      'NOVO NÍVEL IA MESTRE + Modo Histórico Pós-Partida, FX completos nos 16 heróis e clima animado nas 8 arenas!',
+      'NOVO NÍVEL IA MESTRE + Modo Histórico Pós-Partida, FX completos e clima animado em todas as 9 arenas!',
     ],
   },
   {
@@ -116,8 +116,8 @@ export default function NewsSection({ posts = [], onOpenPost }) {
           >
             <div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.85rem' }}>
-                <span className="comic-tag" style={{ background: 'linear-gradient(135deg, #a855f7, #06b6d4)', color: '#ffffff' }}>
-                  <Sparkles size={13} /> PRÉVIA OFICIAL • BETA 6.0 EM BREVE!
+                <span className="comic-tag" style={{ background: 'linear-gradient(135deg, #10d876, #06b6d4)', color: '#04190e' }}>
+                  <Sparkles size={13} /> LANÇAMENTO OFICIAL • BETA 6.0 NO AR!
                 </span>
                 <span className="stat-pill" style={{ color: '#f5c542', borderColor: 'rgba(245, 197, 66, 0.45)' }}>
                   18 HERÓIS • 9 ARENAS • 540 CARTAS PT-BR
@@ -125,20 +125,20 @@ export default function NewsSection({ posts = [], onOpenPost }) {
               </div>
 
               <h3 className="comic-title" style={{ fontSize: 'clamp(2rem, 3.5vw, 2.95rem)', margin: '0 0 0.7rem' }}>
-                PRÓXIMA EXPANSÃO — BETA 6.0:{' '}
+                JÁ DISPONÍVEL — BETA 6.0:{' '}
                 <span style={{ color: '#c084fc' }}>HOUDINI</span>{' '}
                 <span style={{ color: '#f5c542' }}>×</span>{' '}
                 <span style={{ color: '#22d3ee' }}>O GÊNIO!</span>
               </h3>
 
               <p style={{ margin: '0 0 1rem', color: 'var(--text-soft)', lineHeight: 1.65, fontSize: '0.97rem' }}>
-                O ilusionismo encontra a magia cósmica na próxima grande expansão gratuita do{' '}
+                O ilusionismo encontra a magia cósmica na nova grande expansão gratuita do{' '}
                 <strong style={{ color: '#f5c542' }}>BRMatched</strong>! O{' '}
-                <strong style={{ color: '#c084fc' }}>Beta 6.0 — Houdini vs. O Gênio</strong> está em produção e vai
-                elevar o elenco para <strong>18 heróis jogáveis</strong> (<strong>540 cartas</strong> em PT-BR),
-                inaugurando também a 9ª arena ilustrada:{' '}
+                <strong style={{ color: '#10d876' }}>Beta 6.0 — Houdini vs. O Gênio</strong> já está{' '}
+                <strong>disponível para download</strong> e eleva o elenco para <strong>18 heróis jogáveis</strong>{' '}
+                (<strong>540 cartas</strong> em PT-BR), inaugurando também a 9ª arena ilustrada:{' '}
                 <strong style={{ color: '#fbbf24' }}>Mina do Rei Salomão</strong> com{' '}
-                <strong style={{ color: '#22d3ee' }}>Passagens Secretas</strong>!
+                <strong style={{ color: '#22d3ee' }}>6 Passagens Secretas</strong>!
               </p>
 
               <div

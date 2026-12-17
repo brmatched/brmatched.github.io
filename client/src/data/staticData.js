@@ -2,14 +2,14 @@ export const STATIC_POSTS = [
   {
     id: 8,
     issue_number: 8,
-    title: 'PRÉVIA OFICIAL DO BETA 6.0: HOUDINI × O GÊNIO & MINA DO REI SALOMÃO!',
-    tag: 'BETA 6.0 • EM BREVE',
+    title: 'BETA 6.0 NO AR: HOUDINI × O GÊNIO & MINA DO REI SALOMÃO (18 HERÓIS E 9 ARENAS)!',
+    tag: 'BETA 6.0 • NO AR',
     summary:
-      'O ilusionismo encontra a magia cósmica! Conheça a prévia da próxima expansão gratuita do BRMatched: Harry Houdini & Bess contra O Gênio e a 9ª arena, Mina do Rei Salomão!',
+      'O ilusionismo encontra a magia cósmica! O BRMatched Beta 6.0 já está disponível para download grátis no PC Windows com Harry Houdini & Bess, O Gênio e a 9ª arena, Mina do Rei Salomão!',
     content:
-      'A próxima grande expansão gratuita do BRMatched já está oficialmente anunciada e com as artes das cartas prontas: BETA 6.0 — HOUDINI × O GÊNIO!\n\nO elenco vai saltar de 16 para 18 heróis lendários (540 cartas oficiais em PT-BR!) com dois duelistas icônicos de estilos completamente opostos e uma nova arena cheia de tesouros e emboscadas:\n\n🎩 HOUDINI & BESS (14 PV / 5 PV • Corpo a corpo • Mov. 2 — Artista da Fuga): O maior escapista da história chega acompanhado de Bess! Quando você realizar a ação de Manobra e usar REFORÇO, pode colocar Houdini em QUALQUER espaço do tabuleiro em vez de movê-lo! Seu baralho inclui A Grande Fuga, A Grande Revelação (reforço duplo!), Ato de Desaparecimento e E a Bela Bess! (+1 ação!).\n\n🧞‍♂️ O GÊNIO (16 PV • Solo • À Distância • Mov. 3 — Poder Infinito): Um furacão de poder arcano! No início do seu turno, O Gênio pode descartar 1 carta para ganhar +1 ação! Seu baralho traz a lendária carta TRÊS DESEJOS (ganhe 1 ação e escolha: comprar 5 cartas, tornar todos os seus valores 4 inalteráveis pelo resto do turno ou fazer cada oponente descartar 2 cartas!), além de Eu Estou Livre e Isso Não é Truque de Salão.\n\n💎 NOVA ARENA (9ª ARENA) — MINA DO REI SALOMÃO: Uma caverna ancestral repleta de montanhas de ouro, cristais místicos e Passagens Secretas conectando câmaras estratégicas para fugas impossíveis e cercos cinematográficos!\n\n🚀 Enquanto finalizamos a implementação e o balanceamento do Beta 6.0, você já pode baixar e jogar gratuitamente o Beta 5.0.21/5.0.22 com 16 heróis, 8 arenas, IA Mestre, Salas Públicas 24h, Revanche em 1 clique e Emotes táticos!',
+      'O BRMatched BETA 6.0 — HOUDINI × O GÊNIO já está oficialmente NO AR para download gratuito no Windows PC e no servidor Online 24h!\n\nO elenco saltou de 16 para 18 heróis lendários (540 cartas oficiais em PT-BR, todas padronizadas em HD 5:7!) com dois duelistas icônicos e uma nova arena cheia de passagens secretas:\n\n🎩 HOUDINI & BESS (14 PV / 5 PV • Corpo a corpo • Mov. 2 — Artista da Fuga): Quando você realizar a ação de Manobra e usar REFORÇO, pode colocar Houdini em QUALQUER espaço vazio do tabuleiro em vez de movê-lo — além de disparar efeitos extras poderosos sempre que usar cartas com faixa de REFORÇO (curar 2, +1 ação, comprar carta, 2 de dano em qualquer lutador ou descartar carta rival)! Inclui Parte do Espetáculo (incancelável, evita derrota com 4 PV!), A Grande Fuga e A Grande Revelação (reforço duplo!).\n\n🧞‍♂️ O GÊNIO (16 PV • Solo • À Distância • Mov. 3 — Poder Infinito): No início do seu turno, você pode descartar 1 carta para ganhar +1 ação! Seu baralho traz TRÊS DESEJOS (ganhe 1 ação e escolha: comprar 5 cartas, tornar todos os seus valores 4 inalteráveis pelo resto do turno ou fazer o oponente descartar 2 cartas!), além de Eu Estou Livre, De Volta à Lâmpada e Isso Não É Truque de Salão.\n\n💎 NOVA ARENA (9ª ARENA) — MINA DO REI SALOMÃO: 29 espaços calibrados, 7 zonas, 6 Passagens Secretas, fundo exclusivo, clima animado de poeira de ouro e trilha sonora própria!\n\n🚀 Baixe agora gratuitamente o BRMatched Beta 6.0 para Windows 10/11 e entre no nosso Servidor Oficial do Discord para combinar duelos no Online 24h!',
     author: 'DevBRMatched',
-    created_at: '2026-12-13 02:10:00',
+    created_at: '2026-12-16 23:55:00',
   },
   {
     id: 7,
@@ -27,6 +27,27 @@ export const STATIC_POSTS = [
 
 export const FALLBACK_RELEASES = [
   {
+    id: 'beta-6.0.0',
+    version: 'v6.0.0-beta',
+    title: 'Beta 6.0 — Houdini × O Gênio & Mina do Rei Salomão (18 Heróis, 9 Arenas, 540 Cartas PT-BR)',
+    channel: 'beta',
+    platform: 'Windows 10/11 (x64)',
+    file_name: 'BRMATCHED-Beta-6.0.0-Setup-Windows-x64.exe',
+    file_size: 1442737401,
+    sha256: '94c6fa76f4439b16d59e81f13bce10b517b5beb342b9cca2e409bf6729777c56',
+    changelog: [
+      'NOVO (v6.0.0) — HOUDINI & BESS (14/5 PV): Passiva Artista da Fuga (ao reforçar Manobra, coloque Houdini em qualquer espaço vazio!) + efeitos exclusivos de REFORÇO em 6 cartas + Parte do Espetáculo incancelável (4 PV + teleporte) e A Grande Revelação (duplo reforço)!',
+      'NOVO (v6.0.0) — O GÊNIO (16 PV, Mov. 3, À Distância): Passiva Poder Infinito (descarte 1 carta no início do turno para ganhar +1 ação) + Três Desejos (comprar 5, travar cartas em valor 4 inalterável ou descartar 2 do rival) + Eu Estou Livre e Isso Não É Truque de Salão!',
+      'NOVO (v6.0.0) — 9ª ARENA: MINA DO REI SALOMÃO: 29 espaços calibrados, 7 zonas, 6 Passagens Secretas, fundo exclusivo, clima animado de ouro cintilante e trilha sonora própria!',
+      'ONLINE 24H v6.0: Suporte completo aos 18 heróis e 9 arenas (retrocompatível com Beta 4 e Beta 5) + Salas Públicas, Revanche em 1 clique, Emotes e Relógio de Turno!',
+      'COMPLETO: 18 heróis jogáveis, 540 cartas PT-BR padronizadas 5:7, 9 arenas ilustradas, Tutorial atualizado, Solo vs IA (Fácil / Médio / Difícil Mestre), 1v1 Local e Online 24h.',
+    ].join('\n'),
+    download_count: 0,
+    is_latest: 1,
+    external_url: 'https://github.com/brmatched/brmatched.github.io/releases/download/v6.0.0-beta/BRMATCHED-Beta-6.0.0-Setup-Windows-x64.exe',
+    created_at: '2026-12-16 23:55:00',
+  },
+  {
     id: 'beta-5.0.23',
     version: 'v5.0.23-beta',
     title: 'Beta 5.0.23 — Cartas 100% Padronizadas 5:7, Revanche 1-Clique, Emotes & Timer AFK Online 24h',
@@ -43,7 +64,7 @@ export const FALLBACK_RELEASES = [
       'COMPLETO: 16 heróis jogáveis, 480 cartas oficiais em PT-BR (padronizadas 5:7), 8 arenas ilustradas, ícone oficial no Windows, Tutorial Interativo (23 passos + 12 exercícios), Solo vs IA, 2 Jogadores no mesmo PC, Salas Online 24h e Live Patch SHA-256.',
     ].join('\n'),
     download_count: 0,
-    is_latest: 1,
+    is_latest: 0,
     external_url: 'https://github.com/brmatched/brmatched.github.io/releases/download/v5.0.23-beta/BRMATCHED-Beta-5.0.23-Setup-Windows-x64.exe',
     created_at: '2026-12-13 16:20:00',
   },

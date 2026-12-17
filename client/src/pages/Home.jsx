@@ -115,10 +115,10 @@ export default function Home() {
   const location = useLocation();
   const [stats, setStats] = useState(null);
   const [posts, setPosts] = useState([]);
-  const [heroActiveIdx, setHeroActiveIdx] = useState(12); // Aquiles (Beta 5.0) spotlight by default
+  const [heroActiveIdx, setHeroActiveIdx] = useState(16); // Houdini (Beta 6.0) spotlight by default
   const [heroPaused, setHeroPaused] = useState(false);
   const [rosterEdition, setRosterEdition] = useState('all');
-  const [selectedFighter, setSelectedFighter] = useState(FIGHTERS[12] || FIGHTERS[0]);
+  const [selectedFighter, setSelectedFighter] = useState(FIGHTERS[16] || FIGHTERS[0]);
   const [showFullDeck, setShowFullDeck] = useState(false);
   const [activePost, setActivePost] = useState(null);
   const [lightboxState, setLightboxState] = useState(null);
@@ -324,8 +324,8 @@ export default function Home() {
                 <strong style={{ color: '#10d876' }}>100% gratuito para PC Windows</strong> de{' '}
                 <strong>Deck-Building com Tabuleiro (Sistema DBT)</strong>, com artes em estilo{' '}
                 <em>graphic novel</em> e baralhos assimétricos em português. Jogue agora o{' '}
-                <strong>Beta 5.0 — Batalha das Lendas Vol. 2</strong> com{' '}
-                <strong style={{ color: '#38bdf8' }}>Salas Online 24h</strong>, 16 heróis e 8 arenas!
+                <strong>Beta 6.0 — Houdini × O Gênio</strong> com{' '}
+                <strong style={{ color: '#38bdf8' }}>Salas Online 24h</strong>, 18 heróis e 9 arenas!
               </p>
 
               <div className="hero-cta-row">
@@ -374,11 +374,11 @@ export default function Home() {
                   <div className="hero-stat-label">Downloads PC</div>
                 </div>
                 <div className="hero-stat-card" style={{ '--stat-color': '#24d1ff' }}>
-                  <div className="hero-stat-value">16 HERÓIS</div>
-                  <div className="hero-stat-label">No Beta 5.0</div>
+                  <div className="hero-stat-value">18 HERÓIS</div>
+                  <div className="hero-stat-label">No Beta 6.0</div>
                 </div>
                 <div className="hero-stat-card" style={{ '--stat-color': '#10d876' }}>
-                  <div className="hero-stat-value">480</div>
+                  <div className="hero-stat-value">540</div>
                   <div className="hero-stat-label">Cartas PT-BR</div>
                 </div>
               </div>
@@ -406,7 +406,7 @@ export default function Home() {
               }}
             >
               <div className="sfx-badge hero-float-badge">
-                <Sparkles size={14} /> 16 HERÓIS • BETA 5.0 NO AR!
+                <Sparkles size={14} /> 18 HERÓIS • BETA 6.0 NO AR!
               </div>
 
               <div className="hero-slash-frame" style={{ '--active-color': heroSpotlight.color }}>

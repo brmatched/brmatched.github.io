@@ -80,6 +80,14 @@ export default function Footer() {
               <Link to="/bugs" className="footer-link">
                 <ChevronRight size={15} /> Reportar Bugs &amp; Opiniões
               </Link>
+              <a
+                href="https://discord.gg/QJt2bXkNsU"
+                target="_blank"
+                rel="noreferrer"
+                className="footer-link"
+              >
+                <ChevronRight size={15} /> Discord Oficial da Comunidade
+              </a>
               {!IS_STATIC_SITE && (
                 <Link to="/dashboard" className="footer-link">
                   <ChevronRight size={15} /> Área de Membros
@@ -93,12 +101,23 @@ export default function Footer() {
               Entre na Arena
             </h4>
             <p style={{ color: 'var(--text-soft)', fontSize: '0.93rem', lineHeight: 1.6, margin: '0 0 1.2rem' }}>
-              Baixe o Beta 5.0 do BRMatched para Windows 10/11 e duele offline ou nas Salas Online 24h com todos os 16 heróis e 8 arenas!
+              Baixe o Beta 6.0 do BRMatched para Windows 10/11 e duele offline ou nas Salas Online 24h com todos os 18 heróis e 9 arenas!
             </p>
-            <Link to="/downloads" className="comic-btn comic-btn-sm comic-btn-emerald">
-              <Download size={16} />
-              Ir para Downloads
-            </Link>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem' }}>
+              <Link to="/downloads" className="comic-btn comic-btn-sm comic-btn-emerald">
+                <Download size={16} />
+                Ir para Downloads
+              </Link>
+              <a
+                href="https://discord.gg/QJt2bXkNsU"
+                target="_blank"
+                rel="noreferrer"
+                className="comic-btn comic-btn-sm comic-btn-white"
+                style={{ borderColor: 'rgba(129, 140, 248, 0.5)', color: '#c7d2fe' }}
+              >
+                💬 Entrar no Discord
+              </a>
+            </div>
           </div>
         </div>
 
@@ -108,7 +127,7 @@ export default function Footer() {
             BRMatched © {new Date().getFullYear()} — Sistema DBT (Deck-Building com Tabuleiro)
           </span>
           <span className="mono" style={{ fontSize: '0.76rem', letterSpacing: '0.06em' }}>
-            WINDOWS PC (x64) • BETA 5.0 (ONLINE 24H) • 16 HERÓIS &amp; 8 ARENAS
+            WINDOWS PC (x64) • BETA 6.0 (ONLINE 24H) • 18 HERÓIS &amp; 9 ARENAS
           </span>
         </div>
       </div>

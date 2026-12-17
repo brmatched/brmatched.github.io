@@ -4,6 +4,18 @@ import { assetUrl } from '../utils/assets';
 
 const ARENAS = [
   {
+    id: 'mina_rei_salomao',
+    name: 'MINA DO REI SALOMÃO',
+    collection: 'Beta 6.0 • Houdini × O Gênio',
+    image: assetUrl('/images/arenas/mina-rei-salomao.jpg'),
+    color: '#F59E0B',
+    zones: '7 Zonas + 6 Passagens Secretas',
+    players: '2 Jogadores',
+    style: 'Caverna Dourada, Pontes & 6 Túneis Secretos',
+    description:
+      'A 9ª arena oficial leva a batalha para uma mina ancestral repleta de ouro, águas cristalinas e 6 Passagens Secretas! Atravesse qualquer fechadura em 1 passo para escapar de cercos ou surpreender o adversário pelo flanco.',
+  },
+  {
     id: 'jardins_suspensos',
     name: 'JARDINS SUSPENSOS',
     collection: 'Beta 5.0 • Batalha das Lendas Vol. 2',
@@ -111,7 +123,7 @@ export default function ArenasSection() {
         <div className="section-header" data-reveal="">
           <div>
             <span className="eyebrow" style={{ color: '#24d1ff' }}>
-              <Compass size={13} /> Tabuleiros Oficiais • Beta 5.0 (8 Arenas)
+              <Compass size={13} /> Tabuleiros Oficiais • Beta 6.0 (9 Arenas)
             </span>
             <h2 className="comic-title section-heading">ARENAS DE BATALHA ILUSTRADAS</h2>
           </div>

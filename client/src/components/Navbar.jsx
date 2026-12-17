@@ -150,6 +150,15 @@ export default function Navbar() {
             Bugs
           </NavLink>
           <a
+            href="https://discord.gg/QJt2bXkNsU"
+            target="_blank"
+            rel="noreferrer"
+            className="nav-link"
+            style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', color: '#818cf8' }}
+          >
+            Discord
+          </a>
+          <a
             href="#apoiar"
             className={`nav-link ${location.pathname === '/' && activeHash === '#apoiar' ? 'active' : ''}`}
             onClick={(e) => handleSectionClick(e, 'apoiar')}
@@ -238,6 +247,15 @@ export default function Navbar() {
             <Link to="/bugs" className="nav-link nav-mobile-link" onClick={() => setMenuOpen(false)}>
               🐛 Bugs &amp; Opiniões
             </Link>
+            <a
+              href="https://discord.gg/QJt2bXkNsU"
+              target="_blank"
+              rel="noreferrer"
+              className="nav-link nav-mobile-link"
+              onClick={() => setMenuOpen(false)}
+            >
+              💬 Discord Oficial
+            </a>
             <a href="#apoiar" className="nav-link nav-mobile-link" onClick={(e) => handleSectionClick(e, 'apoiar')}>
               Apoiar (PIX)
             </a>
@@ -286,7 +304,7 @@ export default function Navbar() {
                   onClick={() => setMenuOpen(false)}
                 >
                   <Download size={15} />
-                  Baixar Grátis • Beta 5.0 (Online)
+                  Baixar Grátis • Beta 6.0 (Online)
                 </Link>
               )}
             </div>
