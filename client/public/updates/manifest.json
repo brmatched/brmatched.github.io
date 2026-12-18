@@ -1,17 +1,17 @@
 {
-  "baseVersion": "6.0.2",
-  "patchVersion": "6.0.2",
-  "publishedAt": "2026-12-18T19:24:41.578Z",
+  "baseVersion": "6.0.3",
+  "patchVersion": "6.0.3",
+  "publishedAt": "2026-12-18T19:35:30.154Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "FX assinatura de Houdini e O Gênio, IA de Houdini usando Artista da Fuga na manobra e selo Três Desejos (Valor 4 inalterável) no preview de ataque"
+    "Botão Discord Oficial no Menu e Lobby Online, Estatísticas por Herói (taxa de vitória) no Histórico Pós-Partida e Ranking Comunitário Online 24h"
   ],
   "files": {
     "index.html": {
       "url": "files/index.html",
-      "sha256": "f4ef49232ecd7e2616a44fd5517bd8587301cc9d8e562243e0d8bb5fb413adb0",
-      "size": 96456
+      "sha256": "0302c7abb8be2c0dac52ffac1f3fe8366d083f998029a1996944c9463e63f5eb",
+      "size": 98816
     },
     "style.css": {
       "url": "files/style.css",
@@ -80,8 +80,8 @@
     },
     "brm_ui_theme_v4.css": {
       "url": "files/brm_ui_theme_v4.css",
-      "sha256": "bf262ed191e759987a0184ff58970a4f498281a376145b98db7ae659accb0bc1",
-      "size": 102240
+      "sha256": "7bac85b77badcf5155002dbb28906a3e3db47249561bd4b5ba62adfca9d05ec3",
+      "size": 106014
     },
     "beta5/ui_hud_beta5.css": {
       "url": "files/beta5/ui_hud_beta5.css",
@@ -160,8 +160,8 @@
     },
     "engine.js": {
       "url": "files/engine.js",
-      "sha256": "965d75326a0c99af5a9ea27ccb4980cddb3f347c7c354f2c9a0b7fb580ee3d69",
-      "size": 640540
+      "sha256": "e5d43891667d21f7164081a6068b65223aa9f5b6bb40043e4165438d878c7f48",
+      "size": 649616
     },
     "beta5/audio_beta5_sfx.js": {
       "url": "files/beta5/audio_beta5_sfx.js",
