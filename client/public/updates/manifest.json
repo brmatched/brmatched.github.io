@@ -1,11 +1,11 @@
 {
-  "baseVersion": "6.0.1",
-  "patchVersion": "6.0.1",
-  "publishedAt": "2026-12-18T00:04:32.579Z",
+  "baseVersion": "6.0.2",
+  "patchVersion": "6.0.2",
+  "publishedAt": "2026-12-18T19:24:41.578Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "Correções Beta 6.0: Mina do Rei Salomão, Artista da Fuga, Parte do Espetáculo, escolhas Online 24h de defensor e ordem oficial de combate"
+    "FX assinatura de Houdini e O Gênio, IA de Houdini usando Artista da Fuga na manobra e selo Três Desejos (Valor 4 inalterável) no preview de ataque"
   ],
   "files": {
     "index.html": {
@@ -65,8 +65,8 @@
     },
     "animacoes_beta3.css": {
       "url": "files/animacoes_beta3.css",
-      "sha256": "176ef86c8c5debb002ad03cd8f384532b21234590944b2dc8de9c13e59f4c181",
-      "size": 36018
+      "sha256": "2a129d8b2ddfb7ad6f67c16f4fe3dfcd93f8fe537bd7284ad1199dd157afc013",
+      "size": 42324
     },
     "online_multiplayer.css": {
       "url": "files/online_multiplayer.css",
@@ -85,8 +85,8 @@
     },
     "beta5/ui_hud_beta5.css": {
       "url": "files/beta5/ui_hud_beta5.css",
-      "sha256": "f9b29ef4561b0556849f4d923471af5e257f6cd91f477f31824a6283cff2695e",
-      "size": 7353
+      "sha256": "a4769a5b811a03feccd3196c4d04ec7d381e524e79779af0a642d3b0bcb5a0b0",
+      "size": 7542
     },
     "dados.js": {
       "url": "files/dados.js",
@@ -160,8 +160,8 @@
     },
     "engine.js": {
       "url": "files/engine.js",
-      "sha256": "ede19e7a75d9e244eba95447fb970fad0c2babc49a77c6b79a9851c4fd683a67",
-      "size": 639689
+      "sha256": "965d75326a0c99af5a9ea27ccb4980cddb3f347c7c354f2c9a0b7fb580ee3d69",
+      "size": 640540
     },
     "beta5/audio_beta5_sfx.js": {
       "url": "files/beta5/audio_beta5_sfx.js",
@@ -170,8 +170,8 @@
     },
     "beta5/engine_beta5_bridge.js": {
       "url": "files/beta5/engine_beta5_bridge.js",
-      "sha256": "a76df6335eee3ea8067dfe10a4fb1c3eb124b3a58c01dee436ff4e22127cbe7f",
-      "size": 101092
+      "sha256": "0429bbdda8f675d86cd80a9117552f4deafdaa76c5f08d2094dffacc63461f57",
+      "size": 102023
     },
     "beta6/audio_beta6_sfx.js": {
       "url": "files/beta6/audio_beta6_sfx.js",
@@ -180,8 +180,8 @@
     },
     "beta6/engine_beta6_bridge.js": {
       "url": "files/beta6/engine_beta6_bridge.js",
-      "sha256": "d546244c6538c1745cf262ba9ec56ea9c9c9ccface0f5d57faac49d5257eba3c",
-      "size": 59220
+      "sha256": "ef53215e1700b5a0b337b08bc01f558e062d221e61fbdafec6acce68b41f41db",
+      "size": 64662
     },
     "online_multiplayer.js": {
       "url": "files/online_multiplayer.js",
@@ -205,8 +205,8 @@
     },
     "efeitos.js": {
       "url": "files/efeitos.js",
-      "sha256": "fc5591dfdf2c4daaa7209fa7c1243fcb2a8b8bcc12dd862453723792583318ce",
-      "size": 49401
+      "sha256": "be93763b6224817d503823d6898b1a0055f73f401eb05002742c144598ff6c4d",
+      "size": 58999
     },
     "partidas.js": {
       "url": "files/partidas.js",
@@ -240,8 +240,8 @@
     },
     "animacoes_v96_8.js": {
       "url": "files/animacoes_v96_8.js",
-      "sha256": "b4d6689774a6af8e6bd7bc7c194cb3e9fb5d26e0088251c7b1a23e31574a2981",
-      "size": 11744
+      "sha256": "0908d458ce74981e3116690aab983834f7f1e962847bffea61c6323ae6c2a898",
+      "size": 12111
     },
     "animacoes_v96_9.js": {
       "url": "files/animacoes_v96_9.js",
