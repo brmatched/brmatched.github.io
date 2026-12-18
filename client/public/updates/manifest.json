@@ -1,12 +1,11 @@
 {
-  "baseVersion": "6.0.0",
-  "patchVersion": "6.0.0",
-  "publishedAt": "2026-12-17T04:25:14.603Z",
-  "requiresFullInstaller": true,
+  "baseVersion": "6.0.1",
+  "patchVersion": "6.0.1",
+  "publishedAt": "2026-12-18T00:04:32.579Z",
+  "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "Expansão Beta 6.0: Houdini & Bess, O Gênio e 9ª Arena Mina do Rei Salomão (18 heróis, 540 cartas PT-BR)!",
-    "Novo instalador completo 6.0.0 com 60 novas cartas, trilha sonora da Mina e protocolo Online 24h v6!"
+    "Correções Beta 6.0: Mina do Rei Salomão, Artista da Fuga, Parte do Espetáculo, escolhas Online 24h de defensor e ordem oficial de combate"
   ],
   "files": {
     "index.html": {
@@ -91,7 +90,7 @@
     },
     "dados.js": {
       "url": "files/dados.js",
-      "sha256": "1e6f24a1902d4b8e59e4d8f33ada858673351b22ad1e45f4e7030aed64fa5da5",
+      "sha256": "51864eae32253e45421ceccc48ce72b703d18b945b47acd4e63fa3f6e4674c84",
       "size": 141924
     },
     "beta5/regras_beta5.js": {
@@ -161,8 +160,8 @@
     },
     "engine.js": {
       "url": "files/engine.js",
-      "sha256": "8cd738d7c6d852d4c5927b44ab5f84300a87192e103c1d08365aad2d05ff30d4",
-      "size": 639438
+      "sha256": "ede19e7a75d9e244eba95447fb970fad0c2babc49a77c6b79a9851c4fd683a67",
+      "size": 639689
     },
     "beta5/audio_beta5_sfx.js": {
       "url": "files/beta5/audio_beta5_sfx.js",
@@ -181,8 +180,8 @@
     },
     "beta6/engine_beta6_bridge.js": {
       "url": "files/beta6/engine_beta6_bridge.js",
-      "sha256": "e1a8547ba9cb4a897251f48bcbe401669cd0666a185bc45ebba14d4a7e2f16d3",
-      "size": 53223
+      "sha256": "d546244c6538c1745cf262ba9ec56ea9c9c9ccface0f5d57faac49d5257eba3c",
+      "size": 59220
     },
     "online_multiplayer.js": {
       "url": "files/online_multiplayer.js",

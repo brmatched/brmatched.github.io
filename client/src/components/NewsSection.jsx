@@ -52,7 +52,7 @@ const ROADMAP_UPDATES = [
     items: [
       '12 heróis já desbloqueados grátis: Beowulf, Chapeuzinho, Sherlock, Drácula, Homem Invisível, Jekyll & Hyde, Robin Hood, Pé-Grande, Medusa, Rei Arthur, Alice e Sinbad.',
       '7 arenas clássicas com Portas Táticas (Heorot), Passagens Secretas (Baskerville) e Névoa (Soho).',
-      '480 cartas oficiais em PT-BR (subindo para 540 no Beta 6.0!) com trilhas sonoras e dublagens exclusivas.',
+      '540 cartas oficiais em PT-BR (todas padronizadas em HD 5:7!) com trilhas sonoras e efeitos exclusivos.',
     ],
   },
 ];
@@ -177,7 +177,7 @@ export default function NewsSection({ posts = [], onOpenPost }) {
 
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.55rem', alignItems: 'center' }}>
                 <Link to="/downloads" className="comic-btn comic-btn-sm comic-btn-emerald">
-                  <Rocket size={14} /> Baixar Beta 5.0 Atual
+                  <Rocket size={14} /> Baixar Beta 6.0 Agora!
                 </Link>
                 {['Artista da Fuga', 'Poder Infinito (+1 Ação)', 'Três Desejos', 'Mina do Rei Salomão'].map(
                   (tag) => (

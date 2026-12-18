@@ -3917,6 +3917,482 @@ const CARD_SPECS_BY_HERO = {
         "desc": "APÓS O COMBATE: Se você venceu o combate, escolha um dos lutadores envolvidos e mova-o até 2 espaços."
       }
     }
+  },
+  "houdini": {
+    "ability": {
+      "title": "Carta de Habilidade — Houdini",
+      "type": "HABILIDADE",
+      "hp": 14,
+      "move": 2,
+      "range": "Corpo a Corpo",
+      "sidekick": "Bess (5 PV)",
+      "desc": "ARTISTA DA FUGA: Quando você realizar a ação de manobra e usar REFORÇO, você pode colocar Houdini em qualquer espaço em vez de movê-lo. (Isso não conta como movimento.)"
+    },
+    "cards": {
+      "um-magico-nunca-revela-seus-segredos": {
+        "title": "Um Mágico Nunca Revela Seus Segredos",
+        "type": "ESQUEMA",
+        "val": 0,
+        "boost": 4,
+        "who": "Houdini",
+        "count": 1,
+        "desc": "Compre 2 cartas. Ganhe 1 ação. Se um efeito permitir que um oponente olhe a sua mão, você pode revelar esta carta e cancelar aquele efeito."
+      },
+      "houdini-um-magico-nunca-revela-seus-segredos": {
+        "title": "Um Mágico Nunca Revela Seus Segredos",
+        "type": "ESQUEMA",
+        "val": 0,
+        "boost": 4,
+        "who": "Houdini",
+        "count": 1,
+        "desc": "Compre 2 cartas. Ganhe 1 ação. Se um efeito permitir que um oponente olhe a sua mão, você pode revelar esta carta e cancelar aquele efeito."
+      },
+      "parte-do-espetaculo": {
+        "title": "Parte do Espetáculo",
+        "type": "DEFESA",
+        "val": 2,
+        "boost": 2,
+        "who": "Qualquer",
+        "count": 2,
+        "desc": "REFORÇO: Houdini recupera 2 de vida. Os efeitos desta carta não podem ser cancelados. APÓS O COMBATE: Se o seu lutador foi derrotado, defina a vida dele como 4 em vez disso e coloque-o em qualquer espaço."
+      },
+      "houdini-parte-do-espetaculo": {
+        "title": "Parte do Espetáculo",
+        "type": "DEFESA",
+        "val": 2,
+        "boost": 2,
+        "who": "Qualquer",
+        "count": 2,
+        "desc": "REFORÇO: Houdini recupera 2 de vida. Os efeitos desta carta não podem ser cancelados. APÓS O COMBATE: Se o seu lutador foi derrotado, defina a vida dele como 4 em vez disso e coloque-o em qualquer espaço."
+      },
+      "uma-ilusao-do-meu-proprio-desenho": {
+        "title": "Uma Ilusão do Meu Próprio Desenho",
+        "type": "ATAQUE",
+        "val": 4,
+        "boost": 1,
+        "who": "Houdini",
+        "count": 2,
+        "desc": "INSTANTÂNEO: Seu oponente pode REFORÇAR a carta dele. DURANTE O COMBATE: Você pode REFORÇAR esta carta."
+      },
+      "houdini-uma-ilusao-do-meu-proprio-desenho": {
+        "title": "Uma Ilusão do Meu Próprio Desenho",
+        "type": "ATAQUE",
+        "val": 4,
+        "boost": 1,
+        "who": "Houdini",
+        "count": 2,
+        "desc": "INSTANTÂNEO: Seu oponente pode REFORÇAR a carta dele. DURANTE O COMBATE: Você pode REFORÇAR esta carta."
+      },
+      "e-a-bela-bess": {
+        "title": "E a Bela Bess!",
+        "type": "VERSATIL",
+        "val": 3,
+        "boost": 1,
+        "who": "Bess",
+        "count": 2,
+        "desc": "REFORÇO: Se for o seu turno, ganhe 1 ação. Se você descartar esta carta como resultado de um efeito de um oponente, compre 1 carta."
+      },
+      "houdini-e-a-bela-bess": {
+        "title": "E a Bela Bess!",
+        "type": "VERSATIL",
+        "val": 3,
+        "boost": 1,
+        "who": "Bess",
+        "count": 2,
+        "desc": "REFORÇO: Se for o seu turno, ganhe 1 ação. Se você descartar esta carta como resultado de um efeito de um oponente, compre 1 carta."
+      },
+      "floreio": {
+        "title": "Floreio",
+        "type": "ATAQUE",
+        "val": 3,
+        "boost": 2,
+        "who": "Qualquer",
+        "count": 4,
+        "desc": "REFORÇO: Compre 1 carta. DURANTE O COMBATE: Você pode REFORÇAR esta carta."
+      },
+      "houdini-floreio": {
+        "title": "Floreio",
+        "type": "ATAQUE",
+        "val": 3,
+        "boost": 2,
+        "who": "Qualquer",
+        "count": 4,
+        "desc": "REFORÇO: Compre 1 carta. DURANTE O COMBATE: Você pode REFORÇAR esta carta."
+      },
+      "para-o-meu-proximo-truque": {
+        "title": "Para o Meu Próximo Truque",
+        "type": "ATAQUE",
+        "val": 2,
+        "boost": 2,
+        "who": "Qualquer",
+        "count": 2,
+        "desc": "APÓS O COMBATE: Mova um dos seus lutadores em até 1 espaço. Compre 1 carta. Ganhe 1 ação."
+      },
+      "houdini-para-o-meu-proximo-truque": {
+        "title": "Para o Meu Próximo Truque",
+        "type": "ATAQUE",
+        "val": 2,
+        "boost": 2,
+        "who": "Qualquer",
+        "count": 2,
+        "desc": "APÓS O COMBATE: Mova um dos seus lutadores em até 1 espaço. Compre 1 carta. Ganhe 1 ação."
+      },
+      "a-grande-fuga": {
+        "title": "A Grande Fuga",
+        "type": "DEFESA",
+        "val": 2,
+        "boost": 3,
+        "who": "Houdini",
+        "count": 3,
+        "desc": "DURANTE O COMBATE: Você pode REFORÇAR esta carta. APÓS O COMBATE: Se você venceu o combate, coloque o seu lutador em qualquer espaço."
+      },
+      "houdini-a-grande-fuga": {
+        "title": "A Grande Fuga",
+        "type": "DEFESA",
+        "val": 2,
+        "boost": 3,
+        "who": "Houdini",
+        "count": 3,
+        "desc": "DURANTE O COMBATE: Você pode REFORÇAR esta carta. APÓS O COMBATE: Se você venceu o combate, coloque o seu lutador em qualquer espaço."
+      },
+      "desvio-de-atencao": {
+        "title": "Desvio de Atenção",
+        "type": "VERSATIL",
+        "val": 2,
+        "boost": 1,
+        "who": "Qualquer",
+        "count": 3,
+        "desc": "REFORÇO: Cause 2 de dano a qualquer lutador. INSTANTÂNEO: Cancele todos os efeitos na carta do seu oponente."
+      },
+      "houdini-desvio-de-atencao": {
+        "title": "Desvio de Atenção",
+        "type": "VERSATIL",
+        "val": 2,
+        "boost": 1,
+        "who": "Qualquer",
+        "count": 3,
+        "desc": "REFORÇO: Cause 2 de dano a qualquer lutador. INSTANTÂNEO: Cancele todos os efeitos na carta do seu oponente."
+      },
+      "preparar-o-palco": {
+        "title": "Preparar o Palco",
+        "type": "ESQUEMA",
+        "val": 0,
+        "boost": 2,
+        "who": "Bess",
+        "count": 2,
+        "desc": "REFORÇO: Olhe a mão de um oponente e escolha uma carta para ele descartar. Compre 3 cartas. Em seguida, coloque uma carta da sua mão no topo do seu baralho."
+      },
+      "houdini-preparar-o-palco": {
+        "title": "Preparar o Palco",
+        "type": "ESQUEMA",
+        "val": 0,
+        "boost": 2,
+        "who": "Bess",
+        "count": 2,
+        "desc": "REFORÇO: Olhe a mão de um oponente e escolha uma carta para ele descartar. Compre 3 cartas. Em seguida, coloque uma carta da sua mão no topo do seu baralho."
+      },
+      "prestidigitacao": {
+        "title": "Prestidigitação",
+        "type": "ATAQUE",
+        "val": 1,
+        "boost": 3,
+        "who": "Qualquer",
+        "count": 2,
+        "desc": "REFORÇO: Compre 1 carta. INSTANTÂNEO: Você pode retornar esta carta para a sua mão e escolher uma carta diferente para jogar. Resolva todos os efeitos desta carta como o normal."
+      },
+      "houdini-prestidigitacao": {
+        "title": "Prestidigitação",
+        "type": "ATAQUE",
+        "val": 1,
+        "boost": 3,
+        "who": "Qualquer",
+        "count": 2,
+        "desc": "REFORÇO: Compre 1 carta. INSTANTÂNEO: Você pode retornar esta carta para a sua mão e escolher uma carta diferente para jogar. Resolva todos os efeitos desta carta como o normal."
+      },
+      "fumaca-e-espelhos": {
+        "title": "Fumaça e Espelhos",
+        "type": "VERSATIL",
+        "val": 3,
+        "boost": 1,
+        "who": "Qualquer",
+        "count": 2,
+        "desc": "INSTANTÂNEO: Houdini e Bess podem trocar de espaço. Se o fizerem, seu outro lutador agora está no combate."
+      },
+      "houdini-fumaca-e-espelhos": {
+        "title": "Fumaça e Espelhos",
+        "type": "VERSATIL",
+        "val": 3,
+        "boost": 1,
+        "who": "Qualquer",
+        "count": 2,
+        "desc": "INSTANTÂNEO: Houdini e Bess podem trocar de espaço. Se o fizerem, seu outro lutador agora está no combate."
+      },
+      "a-grande-revelacao": {
+        "title": "A Grande Revelação",
+        "type": "ATAQUE",
+        "val": 2,
+        "boost": 3,
+        "who": "Houdini",
+        "count": 2,
+        "desc": "DURANTE O COMBATE: Você pode REFORÇAR esta carta duas vezes. APÓS O COMBATE: Retorne para sua mão uma das cartas que você usou para REFORÇAR."
+      },
+      "houdini-a-grande-revelacao": {
+        "title": "A Grande Revelação",
+        "type": "ATAQUE",
+        "val": 2,
+        "boost": 3,
+        "who": "Houdini",
+        "count": 2,
+        "desc": "DURANTE O COMBATE: Você pode REFORÇAR esta carta duas vezes. APÓS O COMBATE: Retorne para sua mão uma das cartas que você usou para REFORÇAR."
+      },
+      "ato-de-desaparecimento": {
+        "title": "Ato de Desaparecimento",
+        "type": "VERSATIL",
+        "val": 2,
+        "boost": 2,
+        "who": "Houdini",
+        "count": 3,
+        "desc": "APÓS O COMBATE: Escolha um dos lutadores no combate e mova-o em até 3 espaços. Ele pode se mover através de lutadores adversários."
+      },
+      "houdini-ato-de-desaparecimento": {
+        "title": "Ato de Desaparecimento",
+        "type": "VERSATIL",
+        "val": 2,
+        "boost": 2,
+        "who": "Houdini",
+        "count": 3,
+        "desc": "APÓS O COMBATE: Escolha um dos lutadores no combate e mova-o em até 3 espaços. Ele pode se mover através de lutadores adversários."
+      }
+    }
+  },
+  "genio": {
+    "ability": {
+      "title": "Carta de Habilidade — O Gênio",
+      "type": "HABILIDADE",
+      "hp": 16,
+      "move": 3,
+      "range": "À Distância",
+      "sidekick": "Lutador Solo",
+      "desc": "PODER INFINITO: No início do seu turno, você pode descartar 1 carta para ganhar 1 ação."
+    },
+    "cards": {
+      "de-volta-a-lampada": {
+        "title": "De Volta à Lâmpada",
+        "type": "DEFESA",
+        "val": 0,
+        "boost": 1,
+        "who": "O Gênio",
+        "count": 3,
+        "desc": "INSTANTÂNEO: O Gênio recupera 4 pontos de vida."
+      },
+      "genio-de-volta-a-lampada": {
+        "title": "De Volta à Lâmpada",
+        "type": "DEFESA",
+        "val": 0,
+        "boost": 1,
+        "who": "O Gênio",
+        "count": 3,
+        "desc": "INSTANTÂNEO: O Gênio recupera 4 pontos de vida."
+      },
+      "cuidado-com-o-que-deseja": {
+        "title": "Cuidado Com o Que Deseja",
+        "type": "ATAQUE",
+        "val": 4,
+        "boost": 2,
+        "who": "O Gênio",
+        "count": 3,
+        "desc": "APÓS O COMBATE: Se você perdeu o combate, cause 1 de dano a um lutador oponente adjacente."
+      },
+      "genio-cuidado-com-o-que-deseja": {
+        "title": "Cuidado Com o Que Deseja",
+        "type": "ATAQUE",
+        "val": 4,
+        "boost": 2,
+        "who": "O Gênio",
+        "count": 3,
+        "desc": "APÓS O COMBATE: Se você perdeu o combate, cause 1 de dano a um lutador oponente adjacente."
+      },
+      "finta": {
+        "title": "Finta",
+        "type": "VERSATIL",
+        "val": 2,
+        "boost": 1,
+        "who": "O Gênio",
+        "count": 3,
+        "desc": "INSTANTÂNEO: Cancele todos os efeitos na carta de seu oponente."
+      },
+      "genio-finta": {
+        "title": "Finta",
+        "type": "VERSATIL",
+        "val": 2,
+        "boost": 1,
+        "who": "O Gênio",
+        "count": 3,
+        "desc": "INSTANTÂNEO: Cancele todos os efeitos na carta de seu oponente."
+      },
+      "eu-estou-livre": {
+        "title": "Eu Estou Livre",
+        "type": "ATAQUE",
+        "val": 3,
+        "boost": 2,
+        "who": "O Gênio",
+        "count": 2,
+        "desc": "APÓS O COMBATE: Coloque o Gênio em qualquer espaço vazio. Em seguida, cause 1 de dano a cada lutador adjacente."
+      },
+      "genio-eu-estou-livre": {
+        "title": "Eu Estou Livre",
+        "type": "ATAQUE",
+        "val": 3,
+        "boost": 2,
+        "who": "O Gênio",
+        "count": 2,
+        "desc": "APÓS O COMBATE: Coloque o Gênio em qualquer espaço vazio. Em seguida, cause 1 de dano a cada lutador adjacente."
+      },
+      "eu-te-concedo-a-morte": {
+        "title": "Eu Te Concedo... A Morte",
+        "type": "VERSATIL",
+        "val": 2,
+        "boost": 1,
+        "who": "O Gênio",
+        "count": 3,
+        "desc": "APÓS O COMBATE: Você pode causar 1 de dano a um lutador adjacente."
+      },
+      "genio-eu-te-concedo-a-morte": {
+        "title": "Eu Te Concedo... A Morte",
+        "type": "VERSATIL",
+        "val": 2,
+        "boost": 1,
+        "who": "O Gênio",
+        "count": 3,
+        "desc": "APÓS O COMBATE: Você pode causar 1 de dano a um lutador adjacente."
+      },
+      "faco-sultoes-de-menos": {
+        "title": "Faço Sultões de Menos",
+        "type": "VERSATIL",
+        "val": 2,
+        "boost": 1,
+        "who": "O Gênio",
+        "count": 2,
+        "desc": "APÓS O COMBATE: Olhe a mão de seu oponente e escolha uma carta para que ele descarte."
+      },
+      "genio-faco-sultoes-de-menos": {
+        "title": "Faço Sultões de Menos",
+        "type": "VERSATIL",
+        "val": 2,
+        "boost": 1,
+        "who": "O Gênio",
+        "count": 2,
+        "desc": "APÓS O COMBATE: Olhe a mão de seu oponente e escolha uma carta para que ele descarte."
+      },
+      "ira-aprisionada": {
+        "title": "Ira Aprisionada",
+        "type": "ATAQUE",
+        "val": 3,
+        "boost": 1,
+        "who": "O Gênio",
+        "count": 2,
+        "desc": "APÓS O COMBATE: Você pode descartar 2 cartas para causar 2 de dano a um lutador oponente adjacente."
+      },
+      "genio-ira-aprisionada": {
+        "title": "Ira Aprisionada",
+        "type": "ATAQUE",
+        "val": 3,
+        "boost": 1,
+        "who": "O Gênio",
+        "count": 2,
+        "desc": "APÓS O COMBATE: Você pode descartar 2 cartas para causar 2 de dano a um lutador oponente adjacente."
+      },
+      "tormento-do-prisioneiro": {
+        "title": "Tormento do Prisioneiro",
+        "type": "DEFESA",
+        "val": 1,
+        "boost": 2,
+        "who": "O Gênio",
+        "count": 2,
+        "desc": "APÓS O COMBATE: Compre cartas iguais à quantidade de dano de combate que você sofreu."
+      },
+      "genio-tormento-do-prisioneiro": {
+        "title": "Tormento do Prisioneiro",
+        "type": "DEFESA",
+        "val": 1,
+        "boost": 2,
+        "who": "O Gênio",
+        "count": 2,
+        "desc": "APÓS O COMBATE: Compre cartas iguais à quantidade de dano de combate que você sofreu."
+      },
+      "isso-nao-e-truque-de-salao": {
+        "title": "Isso Não É Truque de Salão",
+        "type": "VERSATIL",
+        "val": 1,
+        "boost": 2,
+        "who": "O Gênio",
+        "count": 2,
+        "desc": "DURANTE O COMBATE: O valor da carta do seu oponente é igual ao valor de REFORÇO dela."
+      },
+      "genio-isso-nao-e-truque-de-salao": {
+        "title": "Isso Não É Truque de Salão",
+        "type": "VERSATIL",
+        "val": 1,
+        "boost": 2,
+        "who": "O Gênio",
+        "count": 2,
+        "desc": "DURANTE O COMBATE: O valor da carta do seu oponente é igual ao valor de REFORÇO dela."
+      },
+      "tres-desejos": {
+        "title": "Três Desejos",
+        "type": "ESQUEMA",
+        "val": 0,
+        "boost": 3,
+        "who": "O Gênio",
+        "count": 3,
+        "desc": "Ganhe 1 ação e escolha um efeito: ► Compre 5 cartas. ► Pelo restante do seu turno, os valores das suas cartas são 4 e não podem ser alterados. ► Cada oponente descarta 2 cartas."
+      },
+      "genio-tres-desejos": {
+        "title": "Três Desejos",
+        "type": "ESQUEMA",
+        "val": 0,
+        "boost": 3,
+        "who": "O Gênio",
+        "count": 3,
+        "desc": "Ganhe 1 ação e escolha um efeito: ► Compre 5 cartas. ► Pelo restante do seu turno, os valores das suas cartas são 4 e não podem ser alterados. ► Cada oponente descarta 2 cartas."
+      },
+      "desejando-mais-desejos": {
+        "title": "Desejando Mais Desejos",
+        "type": "VERSATIL",
+        "val": 3,
+        "boost": 2,
+        "who": "O Gênio",
+        "count": 3,
+        "desc": "APÓS O COMBATE: Seu oponente compra 1 carta. Compre 3 cartas."
+      },
+      "genio-desejando-mais-desejos": {
+        "title": "Desejando Mais Desejos",
+        "type": "VERSATIL",
+        "val": 3,
+        "boost": 2,
+        "who": "O Gênio",
+        "count": 3,
+        "desc": "APÓS O COMBATE: Seu oponente compra 1 carta. Compre 3 cartas."
+      },
+      "o-seu-desejo-e-uma-ordem": {
+        "title": "O Seu Desejo É Uma Ordem",
+        "type": "ATAQUE",
+        "val": 3,
+        "boost": 1,
+        "who": "O Gênio",
+        "count": 2,
+        "desc": "APÓS O COMBATE: Se você venceu o combate, você pode descartar 2 cartas para ganhar 1 ação."
+      },
+      "genio-o-seu-desejo-e-uma-ordem": {
+        "title": "O Seu Desejo É Uma Ordem",
+        "type": "ATAQUE",
+        "val": 3,
+        "boost": 1,
+        "who": "O Gênio",
+        "count": 2,
+        "desc": "APÓS O COMBATE: Se você venceu o combate, você pode descartar 2 cartas para ganhar 1 ação."
+      }
+    }
   }
 };
 

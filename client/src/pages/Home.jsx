@@ -534,7 +534,7 @@ export default function Home() {
                 </div>
 
                 {/* 16-HERO QUICK-SELECT PORTRAIT STRIP */}
-                <div className="hero-slash-roster" role="tablist" aria-label="Selecionar qualquer um dos 16 heróis">
+                <div className="hero-slash-roster" role="tablist" aria-label="Selecionar qualquer um dos 18 heróis">
                   {FIGHTERS.map((f, idx) => {
                     const isActive = idx === heroActiveIdx;
                     return (
@@ -596,19 +596,19 @@ export default function Home() {
       {/* ---------- EDITORIAL MARQUEE RIBBON ---------- */}
       <div className="marquee-wrap" aria-hidden="true">
         <div className="marquee-track">
-          <span style={{ color: '#c084fc' }}>✨ PRÉVIA BETA 6.0 EM BREVE • 🎩 HOUDINI × 🧞‍♂️ O GÊNIO • 💎 MINA DO REI SALOMÃO</span>
+          <span style={{ color: '#c084fc' }}>🔥 BETA 6.0 NO AR • 🎩 HOUDINI × 🧞‍♂️ O GÊNIO • 💎 MINA DO REI SALOMÃO</span>
           <span className="marquee-sep" />
-          <span style={{ color: '#f5c542' }}>BETA 5.0 NO AR • AQUILES × BLOODY MARY × SUN WUKONG × YENNENGA × JARDINS SUSPENSOS • ONLINE 24H</span>
+          <span style={{ color: '#f5c542' }}>18 HERÓIS JOGÁVEIS • 9 ARENAS ILUSTRADAS • 540 CARTAS PT-BR • ONLINE 24H</span>
           <span className="marquee-sep" />
           <span>EM BATALHA, NÃO HÁ IGUAIS</span>
           <span className="marquee-sep" />
-          <span style={{ color: '#10d876' }}>16 HERÓIS JOGÁVEIS HOJE • 18 NO BETA 6.0 • BARALHOS ASSIMÉTRICOS DE 30 CARTAS</span>
+          <span style={{ color: '#10d876' }}>100% GRATUITO PARA WINDOWS PC • BARALHOS ASSIMÉTRICOS DE 30 CARTAS</span>
           <span className="marquee-sep" />
           <span>ARTES OFICIAIS ESTILO GRAPHIC NOVEL</span>
           <span className="marquee-sep" />
-          <span style={{ color: '#c084fc' }}>✨ PRÉVIA BETA 6.0 EM BREVE • 🎩 HOUDINI × 🧞‍♂️ O GÊNIO • 💎 MINA DO REI SALOMÃO</span>
+          <span style={{ color: '#c084fc' }}>🔥 BETA 6.0 NO AR • 🎩 HOUDINI × 🧞‍♂️ O GÊNIO • 💎 MINA DO REI SALOMÃO</span>
           <span className="marquee-sep" />
-          <span style={{ color: '#f5c542' }}>BETA 5.0 NO AR • AQUILES × BLOODY MARY × SUN WUKONG × YENNENGA × JARDINS SUSPENSOS • ONLINE 24H</span>
+          <span style={{ color: '#f5c542' }}>18 HERÓIS JOGÁVEIS • 9 ARENAS ILUSTRADAS • 540 CARTAS PT-BR • ONLINE 24H</span>
           <span className="marquee-sep" />
           <span>EM BATALHA, NÃO HÁ IGUAIS</span>
         </div>
@@ -623,15 +623,15 @@ export default function Home() {
           <div className="section-header" data-reveal="">
             <div>
               <span className="eyebrow" style={{ color: '#e63946' }}>
-                Catálogo Oficial • Beta 5.0 (16 Heróis Jogáveis)
+                Catálogo Oficial • Beta 6.0 (18 Heróis Jogáveis)
               </span>
-              <h2 className="comic-title section-heading">OS 16 LUTADORES DO BETA 5.0</h2>
+              <h2 className="comic-title section-heading">OS 18 LUTADORES DO BETA 6.0</h2>
             </div>
             <p className="section-subtitle">
               De <strong style={{ color: 'var(--text-main)' }}>Lendas Vol. 1</strong> e{' '}
-              <strong style={{ color: '#10d876' }}>Londres Meia-Noite</strong> até{' '}
-              <strong style={{ color: '#f5c542' }}>Batalha das Lendas Vol. 2 (Beta 5.0)</strong>: cada um
-              dos 16 heróis traz estilo próprio, ajudantes e um baralho completo de{' '}
+              <strong style={{ color: '#10d876' }}>Batalha das Lendas Vol. 2</strong> até{' '}
+              <strong style={{ color: '#c084fc' }}>Houdini × O Gênio (Beta 6.0)</strong>: cada um
+              dos 18 heróis traz estilo próprio, ajudantes e um baralho completo de{' '}
               <strong style={{ color: 'var(--text-main)' }}>30 cartas oficiais em PT-BR</strong>.
               Selecione qualquer cartão para abrir a ficha tática e o baralho completo.
             </p>
@@ -943,13 +943,13 @@ export default function Home() {
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', flexWrap: 'wrap' }}>
               <span className="comic-tag" style={{ background: '#10d876', color: '#05150e' }}>
-                BETA 5.0 NO AR • JÁ DISPONÍVEL!
+                BETA 6.0 NO AR • JÁ DISPONÍVEL!
               </span>
               <span style={{ color: 'var(--text-soft)', fontSize: '0.95rem' }}>
-                <strong style={{ color: 'var(--text-main)' }}>Novo no Beta 5.0:</strong>{' '}
-                Aquiles &amp; Pátroclo, Bloody Mary, Sun Wukong &amp; 3 Clones, Yennenga &amp; 2 Arqueiras e a arena Jardins Suspensos (Terreno Elevado +1)!{' '}
+                <strong style={{ color: 'var(--text-main)' }}>Novo no Beta 6.0:</strong>{' '}
+                Houdini &amp; Bess (Artista da Fuga + efeitos de Reforço), O Gênio (Poder Infinito + Três Desejos) e a 9ª arena Mina do Rei Salomão (6 Passagens Secretas)!{' '}
                 <Link to="/downloads" style={{ color: '#f5c542', fontWeight: 700, textDecoration: 'underline' }}>
-                  Baixar Beta 5.0 agora →
+                  Baixar Beta 6.0 agora →
                 </Link>
               </span>
             </div>
@@ -1078,8 +1078,8 @@ export default function Home() {
                 PRONTO PARA TESTAR ESSAS ESTRATÉGIAS NA ARENA?
               </div>
               <p style={{ margin: 0, color: 'var(--text-soft)', fontSize: '0.94rem' }}>
-                Baixe o <strong style={{ color: '#f5c542' }}>BRMatched Beta 5.0</strong> grátis para
-                Windows PC e jogue com os 16 heróis, 8 arenas oficiais (incl. Jardins Suspensos) e Salas Online 24h!
+                Baixe o <strong style={{ color: '#f5c542' }}>BRMatched Beta 6.0</strong> grátis para
+                Windows PC e jogue com os 18 heróis, 9 arenas oficiais (incl. Mina do Rei Salomão e Jardins Suspensos) e Salas Online 24h!
               </p>
             </div>
             {latest ? (
@@ -1122,7 +1122,7 @@ export default function Home() {
                 </h2>
                 <p style={{ fontSize: '1.03rem', lineHeight: 1.65, color: 'var(--text-soft)', margin: '0 0 1.6rem' }}>
                   {latest
-                    ? `Versão atual: ${latest.version} — "${latest.title}". Todos os 16 heróis jogáveis (incluindo Aquiles, Bloody Mary, Sun Wukong, Yennenga, Beowulf e Chapeuzinho Vermelho), 8 arenas e Salas Online 24h prontos para Windows 10 e 11.`
+                    ? `Versão atual: ${latest.version} — "${latest.title}". Todos os 18 heróis jogáveis (incluindo Houdini & Bess, O Gênio, Aquiles, Bloody Mary, Sun Wukong e Yennenga), 9 arenas e Salas Online 24h prontos para Windows 10 e 11.`
                     : 'Baixe a build mais recente do BRMatched para Windows PC com atualizações diretas pelo portal.'}
                 </p>
 

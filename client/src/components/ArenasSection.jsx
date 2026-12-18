@@ -299,7 +299,7 @@ export default function ArenasSection() {
                 }}
               >
                 <Shield size={15} color="#10d876" style={{ flexShrink: 0 }} />
-                Todas as 8 arenas (incluindo Jardins Suspensos com Terreno Elevado +1, Heorot com Portas Táticas e Mansão Baskerville) já vêm desbloqueadas gratuitamente no Beta 5.0!
+                Todas as 9 arenas (incluindo Mina do Rei Salomão com 6 Passagens Secretas, Jardins Suspensos com Terreno Elevado +1, Heorot com Portas Táticas e Mansão Baskerville) já vêm desbloqueadas gratuitamente no Beta 6.0!
               </div>
             </div>
           </div>
