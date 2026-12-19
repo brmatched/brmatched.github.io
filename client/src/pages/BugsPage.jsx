@@ -69,7 +69,7 @@ export default function BugsPage() {
   const [author, setAuthor] = useState(getSavedNick());
   const [category, setCategory] = useState('bug');
   const [hero, setHero] = useState('Geral');
-  const [version, setVersion] = useState('v6.0.1');
+  const [version, setVersion] = useState('v6.0.3');
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -513,7 +513,7 @@ export default function BugsPage() {
                   maxLength={20}
                   value={version}
                   onChange={(e) => setVersion(e.target.value)}
-                  placeholder="Ex.: v6.0.1"
+                  placeholder="Ex.: v6.0.3"
                   className="input-field"
                   style={{ width: '100%' }}
                 />
