@@ -3,8 +3,6 @@ import { Link } from 'react-router-dom';
 import {
   Calendar,
   Check,
-  ChevronDown,
-  ChevronUp,
   Copy,
   Download,
   FileArchive,
@@ -49,9 +47,7 @@ function parseChangelogLines(changelog) {
 export default function Downloads() {
   const { user } = useAuth();
   const [releases, setReleases] = useState(FALLBACK_RELEASES);
-  const [filter, setFilter] = useState('all');
   const [copiedId, setCopiedId] = useState(null);
-  const [expandedHistoryId, setExpandedHistoryId] = useState(null);
 
   function loadReleases() {
     api
@@ -69,10 +65,6 @@ export default function Downloads() {
   }, []);
 
   const latest = releases.find((r) => r.is_latest) || releases[0];
-  const availableChannels = Array.from(new Set(releases.map((r) => r.channel).filter(Boolean)));
-  const showChannelFilters = availableChannels.length > 1;
-  const filtered =
-    filter === 'all' ? releases : releases.filter((r) => r.channel === filter);
 
   const latestSha = extractSha256(latest);
   const latestNotes = parseChangelogLines(latest?.changelog);
@@ -276,131 +268,9 @@ export default function Downloads() {
           </div>
         )}
 
-        {/* Simplified Version History Below */}
-        <section className="dl-history-section" aria-label="Histórico de versões">
-          <div className="dl-history-header">
-            <div>
-              <h2 className="comic-title" style={{ fontSize: '2.05rem', margin: 0 }}>
-                HISTÓRICO DE VERSÕES ({filtered.length})
-              </h2>
-              <p style={{ margin: '0.25rem 0 0', fontSize: '0.88rem', color: 'var(--text-soft)' }}>
-                Todas as compilações oficiais lançadas para Windows PC.
-              </p>
-            </div>
-
-            {showChannelFilters && (
-              <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap' }}>
-                {[
-                  { key: 'all', label: 'Todas' },
-                  { key: 'stable', label: 'Estável' },
-                  { key: 'beta', label: 'Beta' },
-                  { key: 'alpha', label: 'Alpha' },
-                ]
-                  .filter((item) => item.key === 'all' || availableChannels.includes(item.key))
-                  .map((item) => (
-                    <button
-                      key={item.key}
-                      type="button"
-                      onClick={() => setFilter(item.key)}
-                      className={`roster-filter-pill ${filter === item.key ? 'is-active' : ''}`}
-                    >
-                      {item.label}
-                    </button>
-                  ))}
-              </div>
-            )}
-          </div>
-
-          <div className="dl-history-list">
-            {filtered.map((rel) => {
-              const st = CHANNEL_STYLE[rel.channel] || CHANNEL_STYLE.beta;
-              const isCurrent = latest && rel.id === latest.id;
-              const isExpanded = expandedHistoryId === rel.id;
-              const notes = parseChangelogLines(rel.changelog);
-              const hasDownload = Boolean(api.getDownloadUrl(rel));
-
-              return (
-                <div key={rel.id} className={`comic-panel dl-history-row ${isCurrent ? 'is-current' : ''}`}>
-                  <div className="dl-history-main">
-                    <div className="dl-history-badges">
-                      <span className="stat-pill" style={{ color: '#f5c542' }}>
-                        {rel.version}
-                      </span>
-                      <span className="comic-tag" style={{ background: st.bg, color: st.color }}>
-                        {st.label}
-                      </span>
-                      {isCurrent && (
-                        <span className="comic-tag" style={{ background: '#10d876', color: '#04190e' }}>
-                          ATUAL
-                        </span>
-                      )}
-                      {rel.created_at && (
-                        <span className="mono dl-history-date">
-                          <Calendar size={12} /> {formatDateBR(rel.created_at)}
-                        </span>
-                      )}
-                    </div>
-
-                    <h3 className="comic-title dl-history-title">{rel.title}</h3>
-
-                    <div className="mono dl-history-meta">
-                      <span>{rel.platform || 'Windows 10/11 (x64)'}</span>
-                      {rel.file_size > 0 && (
-                        <>
-                          <span>•</span>
-                          <span>{formatBytes(rel.file_size)}</span>
-                        </>
-                      )}
-                      {rel.download_count > 0 && (
-                        <>
-                          <span>•</span>
-                          <span>{rel.download_count} downloads</span>
-                        </>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="dl-history-actions">
-                    {notes.length > 0 && (
-                      <button
-                        type="button"
-                        onClick={() => setExpandedHistoryId(isExpanded ? null : rel.id)}
-                        className="dl-history-toggle"
-                        aria-expanded={isExpanded}
-                      >
-                        {isExpanded ? 'Ocultar notas' : 'Ver notas'}
-                        {isExpanded ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
-                      </button>
-                    )}
-
-                    {hasDownload && (
-                      <button
-                        type="button"
-                        onClick={() => handleDownload(rel)}
-                        className="comic-btn comic-btn-sm comic-btn-emerald"
-                      >
-                        <Download size={16} />
-                        Baixar
-                      </button>
-                    )}
-                  </div>
-
-                  {isExpanded && notes.length > 0 && (
-                    <div className="dl-history-notes">
-                      <ul className="dl-notes-list">
-                        {notes.map((line, i) => (
-                          <li key={i}>{line}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </section>
-
-        <DonateBannerCompact />
+        <div style={{ marginTop: '2.4rem' }}>
+          <DonateBannerCompact />
+        </div>
       </div>
     </div>
   );
