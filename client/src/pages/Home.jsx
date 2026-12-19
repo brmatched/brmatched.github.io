@@ -2,10 +2,12 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
   ArrowRight,
+  Check,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
   Compass,
+  Copy,
   Cpu,
   Download,
   Footprints,
@@ -23,7 +25,7 @@ import {
   ZoomIn,
 } from 'lucide-react';
 import ArenasSection from '../components/ArenasSection';
-import DonateSection from '../components/DonateSection';
+import DonateSection, { PIX_KEY } from '../components/DonateSection';
 import NewsSection from '../components/NewsSection';
 import OnlineLiveBadge from '../components/OnlineLiveBadge';
 import TiltCard from '../components/TiltCard';
@@ -124,6 +126,23 @@ export default function Home() {
   const [lightboxState, setLightboxState] = useState(null);
   const [heroTouchStartX, setHeroTouchStartX] = useState(null);
   const [lightboxTouchStartX, setLightboxTouchStartX] = useState(null);
+  const [heroPixCopied, setHeroPixCopied] = useState(false);
+
+  function handleHeroCopyPix() {
+    navigator.clipboard?.writeText(PIX_KEY).then(() => {
+      setHeroPixCopied(true);
+      setTimeout(() => setHeroPixCopied(false), 2200);
+    });
+  }
+
+  function scrollToSupport(e) {
+    e.preventDefault();
+    const el = document.getElementById('apoiar');
+    if (el) {
+      el.querySelectorAll('[data-reveal]').forEach((node) => node.classList.add('is-revealed'));
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
 
   useScrollReveal();
 
@@ -380,6 +399,40 @@ export default function Home() {
                 <div className="hero-stat-card" style={{ '--stat-color': '#10d876' }}>
                   <div className="hero-stat-value">540</div>
                   <div className="hero-stat-label">Cartas PT-BR</div>
+                </div>
+              </div>
+
+              {/* HERO SUPPORT / PIX CALLOUT STRIP */}
+              <div className="hero-support-strip">
+                <div className="hero-support-copy">
+                  <span className="hero-support-icon" aria-hidden="true">
+                    <Heart size={18} fill="currentColor" className="donate-heart-pulse" />
+                  </span>
+                  <div className="hero-support-text">
+                    <div className="hero-support-title">
+                      Curtiu o projeto? <span>Apoie o BRMatched via PIX!</span>
+                    </div>
+                    <div className="hero-support-sub">
+                      100% gratuito • ajude a criar novos heróis e manter o Online 24h no ar
+                    </div>
+                  </div>
+                </div>
+                <div className="hero-support-actions">
+                  <button
+                    type="button"
+                    onClick={handleHeroCopyPix}
+                    className={`comic-btn comic-btn-sm ${heroPixCopied ? 'comic-btn-emerald' : 'comic-btn-yellow'}`}
+                  >
+                    {heroPixCopied ? <Check size={14} /> : <Copy size={14} />}
+                    {heroPixCopied ? 'PIX Copiado!' : 'Copiar PIX'}
+                  </button>
+                  <a
+                    href="#apoiar"
+                    onClick={scrollToSupport}
+                    className="hero-support-more"
+                  >
+                    Apoiar <ArrowRight size={13} />
+                  </a>
                 </div>
               </div>
             </div>

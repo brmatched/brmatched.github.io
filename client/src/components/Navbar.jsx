@@ -160,11 +160,10 @@ export default function Navbar() {
           </a>
           <a
             href="#apoiar"
-            className={`nav-link ${location.pathname === '/' && activeHash === '#apoiar' ? 'active' : ''}`}
+            className={`nav-link nav-apoiar-pill ${location.pathname === '/' && activeHash === '#apoiar' ? 'active' : ''}`}
             onClick={(e) => handleSectionClick(e, 'apoiar')}
-            style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}
           >
-            <Heart size={13} color="#ff5a60" fill="#ff5a60" />
+            <Heart size={13} color="#ff5a60" fill="#ff5a60" className="donate-heart-pulse" />
             Apoiar
           </a>
         </nav>
@@ -256,8 +255,13 @@ export default function Navbar() {
             >
               💬 Discord Oficial
             </a>
-            <a href="#apoiar" className="nav-link nav-mobile-link" onClick={(e) => handleSectionClick(e, 'apoiar')}>
-              Apoiar (PIX)
+            <a
+              href="#apoiar"
+              className="nav-link nav-mobile-link nav-mobile-apoiar"
+              onClick={(e) => handleSectionClick(e, 'apoiar')}
+            >
+              <Heart size={15} color="#ff5a60" fill="#ff5a60" className="donate-heart-pulse" />
+              Apoiar o Projeto (PIX)
             </a>
             <div className="nav-mobile-actions">
               {!IS_STATIC_SITE && user ? (

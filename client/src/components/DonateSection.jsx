@@ -55,19 +55,9 @@ export function DonateBannerCompact() {
     <div className="comic-panel halftone-dark donate-compact-banner">
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.9rem', flexWrap: 'wrap' }}>
         <span
-          style={{
-            width: '44px',
-            height: '44px',
-            borderRadius: '12px',
-            background: 'rgba(230, 36, 41, 0.16)',
-            border: '1px solid rgba(230, 36, 41, 0.45)',
-            color: '#ff5a60',
-            display: 'grid',
-            placeItems: 'center',
-            flexShrink: 0,
-          }}
+          className="donate-compact-heart-wrap"
         >
-          <Heart size={21} fill="currentColor" />
+          <Heart size={22} fill="currentColor" className="donate-heart-pulse" />
         </span>
         <div>
           <div className="comic-title" style={{ fontSize: '1.55rem', color: '#f5c542', margin: 0 }}>
@@ -115,14 +105,13 @@ export default function DonateSection() {
     <section id="apoiar" className="section" style={{ paddingTop: '1.5rem' }}>
       <div className="container">
         <div
-          className="comic-panel halftone-dark"
+          className="comic-panel halftone-dark donate-spotlight-panel"
           data-reveal=""
-          style={{
-            padding: 'clamp(1.7rem, 3.8vw, 2.8rem)',
-            borderColor: 'rgba(245, 197, 66, 0.3)',
-            overflow: 'hidden',
-          }}
         >
+          <div className="donate-spotlight-ribbon">
+            <Heart size={13} fill="currentColor" className="donate-heart-pulse" />
+            MANTENHA O BRMATCHED 100% GRATUITO &amp; ONLINE 24H • APOIE VIA PIX
+          </div>
           <div
             className="grid-2-col"
             style={{
