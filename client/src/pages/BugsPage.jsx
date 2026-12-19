@@ -325,8 +325,8 @@ export default function BugsPage() {
               </p>
             </div>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem', alignItems: 'flex-end' }}>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.55rem', justifyContent: 'flex-end' }}>
+            <div className="bugs-header-actions" style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem', alignItems: 'flex-end' }}>
+              <div className="bugs-header-btns" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.55rem', justifyContent: 'flex-end' }}>
                 <button
                   type="button"
                   onClick={() => setFormOpen((o) => !o)}
@@ -360,12 +360,14 @@ export default function BugsPage() {
                 <button
                   type="button"
                   onClick={() => { setAdminModalOpen(true); setAdminAuthErr(''); }}
+                  className="bugs-admin-btn"
                   style={{
                     background: 'rgba(15, 23, 42, 0.85)',
                     border: '1px solid rgba(245, 197, 66, 0.45)',
                     color: '#f5c542',
                     borderRadius: '999px',
-                    padding: '0.35rem 0.85rem',
+                    padding: '0.45rem 0.95rem',
+                    minHeight: '38px',
                     fontSize: '0.78rem',
                     fontWeight: 800,
                     cursor: 'pointer',
@@ -382,19 +384,20 @@ export default function BugsPage() {
 
           {/* RESUMO DE STATUS */}
           <div
+            className="bugs-stats-grid"
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
-              gap: '0.85rem',
-              marginTop: '1.35rem',
-              paddingTop: '1.15rem',
+              gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
+              gap: '0.75rem',
+              marginTop: '1.25rem',
+              paddingTop: '1.1rem',
               borderTop: '1px solid rgba(255,255,255,0.1)',
             }}
           >
             {[
               { label: 'Total de Relatos', val: summary.total, color: '#f4f1ea' },
               { label: 'Abertos', val: summary.open, color: '#f5c542' },
-              { label: 'Em Análise / Correção', val: summary.inProgress, color: '#24d1ff' },
+              { label: 'Em Análise', val: summary.inProgress, color: '#24d1ff' },
               { label: 'Corrigidos ✓', val: summary.fixed, color: '#10d876' },
             ].map((s) => (
               <div
@@ -403,13 +406,13 @@ export default function BugsPage() {
                   background: 'rgba(4, 9, 20, 0.7)',
                   border: '1px solid rgba(148, 163, 184, 0.2)',
                   borderRadius: '12px',
-                  padding: '0.7rem 0.95rem',
+                  padding: '0.68rem 0.85rem',
                 }}
               >
-                <div className="comic-title" style={{ fontSize: '1.75rem', color: s.color, lineHeight: 1 }}>
+                <div className="comic-title" style={{ fontSize: '1.65rem', color: s.color, lineHeight: 1 }}>
                   {s.val}
                 </div>
-                <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', marginTop: '0.2rem', fontWeight: 700 }}>
+                <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', marginTop: '0.2rem', fontWeight: 700, whiteSpace: 'nowrap' }}>
                   {s.label}
                 </div>
               </div>
@@ -531,7 +534,7 @@ export default function BugsPage() {
                 maxLength={120}
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                placeholder="Ex.: Carta X do herói Y não ativou o efeito após combate"
+                placeholder="Ex.: Carta X não ativou o efeito"
                 className="input-field"
                 style={{ width: '100%' }}
               />
