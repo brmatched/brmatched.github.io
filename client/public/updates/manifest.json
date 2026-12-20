@@ -1,13 +1,12 @@
 {
   "baseVersion": "6.0.0",
-  "patchVersion": "6.0.4",
-  "publishedAt": "2026-12-20T02:54:07.558Z",
+  "patchVersion": "6.0.5",
+  "publishedAt": "2026-12-20T03:04:26.544Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "Correções Beta 6.0 (loop infinito em Prestidigitação, duplicação de cartas Online, combate duplo em Cumpra Minhas Ordens, defesa da Chapeuzinho contra Houdini e interações de Segredos do Mágico e E a Bela Bess!)",
-    "Nova calibragem da Mina do Rei Salomão (29 espaços e 44 ligações) e galeria visual com cartas reais em Faço Sultões de Menos, Preparar o Palco e A Grande Revelação",
-    "Botões do Discord removidos de dentro do jogo (mantidos no site oficial)"
+    "Nova arte oficial do Menu Inicial Beta 6.0 (Houdini × O Gênio)",
+    "Inclui todas as correções da v6.0.4 (Prestidigitação, Online, Mina do Rei Salomão v2, galeria de cartas reveladas e menu limpo)"
   ],
   "files": {
     "index.html": {
@@ -259,6 +258,11 @@
       "url": "files/animacoes_v96_11.js",
       "sha256": "5fdcb618e9e60706782cbb4e74e5322bca76e1d19692467cd3c32dba067d68f0",
       "size": 3023
+    },
+    "LAYOUT/fundo_menu.png": {
+      "url": "files/LAYOUT/fundo_menu.png",
+      "sha256": "befedfdc7b71eddf47d5be1d17dd6b23ca86304fd482d836ef4e5d6f69f748d5",
+      "size": 2304581
     }
   }
 }
