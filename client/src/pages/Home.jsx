@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
   ArrowRight,
@@ -15,6 +15,7 @@ import {
   Heart,
   Layers,
   Monitor,
+  Search,
   Shield,
   Sparkles,
   Swords,
@@ -120,6 +121,7 @@ export default function Home() {
   const [heroActiveIdx, setHeroActiveIdx] = useState(16); // Houdini (Beta 6.0) spotlight by default
   const [heroPaused, setHeroPaused] = useState(false);
   const [rosterEdition, setRosterEdition] = useState('all');
+  const [rosterSearch, setRosterSearch] = useState('');
   const [selectedFighter, setSelectedFighter] = useState(FIGHTERS[16] || FIGHTERS[0]);
   const [showFullDeck, setShowFullDeck] = useState(false);
   const [activePost, setActivePost] = useState(null);
@@ -146,10 +148,56 @@ export default function Home() {
 
   useScrollReveal();
 
-  const filteredFighters =
-    rosterEdition === 'all'
-      ? FIGHTERS
-      : FIGHTERS.filter((f) => f.editionKey === rosterEdition);
+  const normalizedSearch = rosterSearch
+    .trim()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+
+  const filteredFighters = useMemo(() => {
+    const byEd =
+      rosterEdition === 'all'
+        ? FIGHTERS
+        : FIGHTERS.filter((f) => f.editionKey === rosterEdition);
+    if (!normalizedSearch) return byEd;
+    return byEd.filter((f) => {
+      const hay = [f.name, f.subtitle, f.collection, f.sidekick, f.ability, f.abilityTitle]
+        .filter(Boolean)
+        .join(' ')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase();
+      if (hay.includes(normalizedSearch)) return true;
+      const deck = HERO_DECKS[f.id] || [];
+      return deck.some((c) =>
+        String(c.label || '')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase()
+          .includes(normalizedSearch)
+      );
+    });
+  }, [rosterEdition, normalizedSearch]);
+
+  const matchedSearchCards = useMemo(() => {
+    if (normalizedSearch.length < 2) return [];
+    const results = [];
+    for (const f of FIGHTERS) {
+      const deck = HERO_DECKS[f.id] || [];
+      for (let i = 0; i < deck.length; i += 1) {
+        const card = deck[i];
+        const normLabel = String(card.label || '')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase();
+        if (normLabel.includes(normalizedSearch)) {
+          results.push({ fighter: f, card, deck, deckIndex: i });
+          if (results.length >= 16) return results;
+        }
+      }
+    }
+    return results;
+  }, [normalizedSearch]);
   const fullDeck = HERO_DECKS[selectedFighter.id] || [];
   const heroSpotlight = FIGHTERS[heroActiveIdx] || FIGHTERS[6] || FIGHTERS[0];
   const heroGroupStart =
@@ -710,7 +758,83 @@ export default function Home() {
             })}
           </div>
 
+          {/* Fast Hero & Card Search */}
+          <div className="roster-search-wrap" data-reveal="delay-1">
+            <Search size={18} className="roster-search-icon" aria-hidden="true" />
+            <input
+              type="search"
+              value={rosterSearch}
+              onChange={(e) => setRosterSearch(e.target.value)}
+              placeholder="Buscar herói ou carta (ex.: Houdini, Três Desejos, Finta, Excalibur)..."
+              aria-label="Buscar herói ou carta"
+              className="roster-search-input"
+            />
+            {rosterSearch && (
+              <button
+                type="button"
+                onClick={() => setRosterSearch('')}
+                className="roster-search-clear"
+                aria-label="Limpar busca"
+                title="Limpar busca"
+              >
+                <X size={16} />
+              </button>
+            )}
+          </div>
+
+          {matchedSearchCards.length > 0 && (
+            <div className="roster-search-results">
+              <div className="roster-search-results-head mono">
+                <span>
+                  CARTAS ENCONTRADAS PARA &ldquo;{rosterSearch.trim().toUpperCase()}&rdquo; ({matchedSearchCards.length})
+                </span>
+                <span style={{ color: 'var(--text-muted)' }}>Clique na carta para ampliar</span>
+              </div>
+              <div className="roster-search-cards-grid">
+                {matchedSearchCards.map((item) => (
+                  <button
+                    key={`${item.fighter.id}-${item.card.id}`}
+                    type="button"
+                    className="roster-search-card-item"
+                    style={{ '--card-accent': item.fighter.color }}
+                    onClick={() => {
+                      handleSelectHero(item.fighter, false, false);
+                      openCardLightbox(
+                        item.deck.map((c) => ({ name: c.label, image: c.image })),
+                        item.deckIndex,
+                        item.fighter.id
+                      );
+                    }}
+                    title={`${item.card.label} — ${item.fighter.name}`}
+                  >
+                    <img src={item.card.image} alt={`${item.card.label} (${item.fighter.name})`} loading="lazy" />
+                    <span className="roster-search-card-caption">
+                      <strong>{item.card.label}</strong>
+                      <small>{item.fighter.name}</small>
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
           {/* Standardized 10-Hero Character Cards Grid */}
+          {filteredFighters.length === 0 ? (
+            <div className="comic-panel" style={{ padding: '1.6rem', textAlign: 'center', marginBottom: '2.2rem', color: 'var(--text-soft)' }}>
+              Nenhum herói ou carta encontrado para <strong>&ldquo;{rosterSearch}&rdquo;</strong>.{' '}
+              <button
+                type="button"
+                onClick={() => {
+                  setRosterSearch('');
+                  setRosterEdition('all');
+                }}
+                className="comic-btn comic-btn-sm comic-btn-yellow"
+                style={{ marginLeft: '0.6rem' }}
+              >
+                Mostrar todos os 18 heróis
+              </button>
+            </div>
+          ) : (
           <div className="fighters-grid" style={{ marginBottom: '2.2rem' }} data-reveal="delay-1">
             {filteredFighters.map((fighter) => {
               const active = selectedFighter.id === fighter.id;
@@ -760,6 +884,7 @@ export default function Home() {
               );
             })}
           </div>
+          )}
 
           {/* Dynamic-Aura Fighter Dossier */}
           <div

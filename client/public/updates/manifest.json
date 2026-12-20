@@ -1,18 +1,19 @@
 {
   "baseVersion": "6.0.0",
-  "patchVersion": "6.0.5",
-  "publishedAt": "2026-12-20T03:04:26.544Z",
+  "patchVersion": "6.0.6",
+  "publishedAt": "2026-12-20T03:27:07.371Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "Nova arte oficial do Menu Inicial Beta 6.0 (Houdini × O Gênio)",
-    "Inclui todas as correções da v6.0.4 (Prestidigitação, Online, Mina do Rei Salomão v2, galeria de cartas reveladas e menu limpo)"
+    "Alerta sonoro e piscar na barra do Windows quando adversário entra na sala ou inicia seu turno no Online 24h",
+    "Nova arte oficial do Menu Inicial Beta 6.0 (Houdini × O Gênio) e resumo da Mina do Rei Salomão nas Regras",
+    "Inclui todas as correções v6.0.4 (Prestidigitação, Online, Mina v2, galeria de cartas reveladas e menu limpo)"
   ],
   "files": {
     "index.html": {
       "url": "files/index.html",
-      "sha256": "6291abd5a5a6092d59d22eba55c87fe708daadd6d828bf89392cf47b9957987e",
-      "size": 98227
+      "sha256": "faa293fe707a2115a55c4ba7776f41074bbe77626ab2715eaa968f8e56908bd9",
+      "size": 98589
     },
     "style.css": {
       "url": "files/style.css",
@@ -161,8 +162,8 @@
     },
     "engine.js": {
       "url": "files/engine.js",
-      "sha256": "df979a28fd86bd5198c2e5fea507b1cc1e0a5b53e550cd06d051bdaaaac4729c",
-      "size": 652103
+      "sha256": "ac936c57373a92735fe1c5cfd9f01700e2221b9d9fc8a62683e3a12d7cf9e303",
+      "size": 652530
     },
     "beta5/audio_beta5_sfx.js": {
       "url": "files/beta5/audio_beta5_sfx.js",
@@ -186,8 +187,8 @@
     },
     "online_multiplayer.js": {
       "url": "files/online_multiplayer.js",
-      "sha256": "e470fce7c7186ffad42d9b2892fc6116006139ef6563bf27d3969798feb79f31",
-      "size": 76587
+      "sha256": "89db77611fb04723e89d01afe46943305a46ae5b4ab53c9f4ef27b3000dfeff0",
+      "size": 76922
     },
     "atualizador_ui.js": {
       "url": "files/atualizador_ui.js",

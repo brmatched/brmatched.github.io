@@ -1,8 +1,44 @@
-import { useState } from 'react';
-import { Check, Coffee, Copy, Heart, Palette, Server, Sparkles } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { Check, Coffee, Copy, Heart, Palette, QrCode, Server, Sparkles } from 'lucide-react';
+import QRCode from 'qrcode';
 
 export const PIX_KEY = '31992713847';
+const PIX_KEY_BRCODE = '+5531992713847';
 const MIN_DONATE = 10;
+
+function pixTlv(id, value) {
+  const str = String(value);
+  return `${id}${String(str.length).padStart(2, '0')}${str}`;
+}
+
+function crc16Ccitt(payload) {
+  let crc = 0xffff;
+  for (let i = 0; i < payload.length; i += 1) {
+    crc ^= (payload.charCodeAt(i) & 0xff) << 8;
+    for (let b = 0; b < 8; b += 1) {
+      crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) : (crc << 1);
+      crc &= 0xffff;
+    }
+  }
+  return crc.toString(16).toUpperCase().padStart(4, '0');
+}
+
+function buildPixBrCode(amountValue) {
+  const merchantAccount = pixTlv('26', pixTlv('00', 'br.gov.bcb.pix') + pixTlv('01', PIX_KEY_BRCODE));
+  const hasValidAmount = Number.isFinite(amountValue) && amountValue >= MIN_DONATE;
+  const base =
+    pixTlv('00', '01') +
+    merchantAccount +
+    pixTlv('52', '0000') +
+    pixTlv('53', '986') +
+    (hasValidAmount ? pixTlv('54', amountValue.toFixed(2)) : '') +
+    pixTlv('58', 'BR') +
+    pixTlv('59', 'BRMATCHED') +
+    pixTlv('60', 'BELO HORIZONTE') +
+    pixTlv('62', pixTlv('05', 'BRMATCHED')) +
+    '6304';
+  return base + crc16Ccitt(base);
+}
 
 const SUPPORT_TIERS = [
   {
@@ -87,17 +123,38 @@ export function DonateBannerCompact() {
 }
 
 export default function DonateSection() {
-  const [customAmount, setCustomAmount] = useState('10');
-  const [copied, setCopied] = useState(false);
+  const [customAmount, setCustomAmount] = useState('25');
+  const [copiedMode, setCopiedMode] = useState('');
+  const [qrDataUrl, setQrDataUrl] = useState('');
 
   const parsedValue = Number(String(customAmount).replace(',', '.'));
   const isBelowMin = customAmount !== '' && (Number.isNaN(parsedValue) || parsedValue < MIN_DONATE);
+  const effectiveAmount = !isBelowMin && !Number.isNaN(parsedValue) && parsedValue >= MIN_DONATE ? parsedValue : MIN_DONATE;
   const activeTier = getTierDescription(parsedValue);
 
-  function handleCopyPix() {
-    navigator.clipboard?.writeText(PIX_KEY).then(() => {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2400);
+  const pixBrCode = useMemo(() => buildPixBrCode(effectiveAmount), [effectiveAmount]);
+
+  useEffect(() => {
+    let active = true;
+    QRCode.toDataURL(pixBrCode, {
+      width: 220,
+      margin: 2,
+      errorCorrectionLevel: 'M',
+      color: { dark: '#08101a', light: '#ffffff' },
+    })
+      .then((url) => {
+        if (active) setQrDataUrl(url);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [pixBrCode]);
+
+  function handleCopyText(text, mode) {
+    navigator.clipboard?.writeText(text).then(() => {
+      setCopiedMode(mode);
+      setTimeout(() => setCopiedMode(''), 2400);
     });
   }
 
@@ -331,75 +388,78 @@ export default function DonateSection() {
                 </div>
               )}
 
-              {/* PIX Key Box */}
-              <div className="mono" style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginBottom: '0.35rem', letterSpacing: '0.08em' }}>
-                CHAVE PIX OFICIAL DO CRIADOR
-              </div>
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  gap: '0.75rem',
-                  padding: '0.82rem 1rem',
-                  borderRadius: '12px',
-                  background: '#05080f',
-                  border: copied
-                    ? '1.5px solid #10d876'
-                    : '1.5px solid rgba(245, 197, 66, 0.38)',
-                  marginBottom: '0.9rem',
-                  transition: 'border-color 0.2s ease',
-                }}
-              >
-                <span
-                  className="mono"
-                  style={{
-                    fontSize: 'clamp(1.05rem, 2.2vw, 1.32rem)',
-                    fontWeight: 700,
-                    letterSpacing: '0.06em',
-                    color: '#f4f1ea',
-                    userSelect: 'all',
-                  }}
-                >
-                  {PIX_KEY}
-                </span>
-                <span
-                  className="mono"
-                  style={{
-                    fontSize: '0.7rem',
-                    fontWeight: 700,
-                    color: '#10d876',
-                    background: 'rgba(16, 216, 118, 0.12)',
-                    padding: '0.2rem 0.5rem',
-                    borderRadius: '6px',
-                  }}
-                >
-                  PIX
-                </span>
+              {/* Dynamic Official PIX QR Code + Key */}
+              <div className="donate-qr-box">
+                <div className="donate-qr-img-wrap">
+                  {qrDataUrl ? (
+                    <img
+                      src={qrDataUrl}
+                      alt={`QR Code PIX oficial para apoiar o BRMatched com R$ ${effectiveAmount.toFixed(2).replace('.', ',')}`}
+                      width={168}
+                      height={168}
+                    />
+                  ) : (
+                    <div className="donate-qr-loading">
+                      <QrCode size={32} color="#08101a" />
+                    </div>
+                  )}
+                </div>
+                <div className="donate-qr-info">
+                  <div className="mono donate-qr-kicker">
+                    <QrCode size={13} color="#10d876" /> QR CODE PIX OFICIAL (BANCO CENTRAL)
+                  </div>
+                  <div className="donate-qr-amount">
+                    R$ {effectiveAmount.toFixed(2).replace('.', ',')}
+                  </div>
+                  <p className="donate-qr-hint">
+                    Aponte a câmera do app do seu banco para doar na hora — o valor já entra preenchido!
+                  </p>
+                  <div className="donate-qr-key-pill">
+                    <span className="mono" style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+                      CHAVE:
+                    </span>
+                    <strong className="mono" style={{ color: '#f4f1ea', userSelect: 'all', fontSize: '0.9rem' }}>
+                      {PIX_KEY}
+                    </strong>
+                  </div>
+                </div>
               </div>
 
-              <button
-                type="button"
-                disabled={isBelowMin}
-                onClick={handleCopyPix}
-                className={`comic-btn ${copied ? 'comic-btn-emerald' : 'comic-btn-yellow'}`}
-                style={{ width: '100%' }}
-              >
-                {copied ? <Check size={19} strokeWidth={2.75} /> : <Copy size={18} />}
-                {copied ? 'CHAVE PIX COPIADA! OBRIGADO PELO APOIO!' : `COPIAR CHAVE PIX (${PIX_KEY})`}
-              </button>
+              <div className="donate-copy-row">
+                <button
+                  type="button"
+                  disabled={isBelowMin}
+                  onClick={() => handleCopyText(pixBrCode, 'brcode')}
+                  className={`comic-btn ${copiedMode === 'brcode' ? 'comic-btn-emerald' : 'comic-btn-yellow'}`}
+                  style={{ width: '100%' }}
+                >
+                  {copiedMode === 'brcode' ? <Check size={18} strokeWidth={2.75} /> : <QrCode size={17} />}
+                  {copiedMode === 'brcode'
+                    ? 'PIX COPIA E COLA COPIADO!'
+                    : `COPIAR PIX COPIA E COLA (R$ ${effectiveAmount.toFixed(0)})`}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleCopyText(PIX_KEY, 'key')}
+                  className={`comic-btn comic-btn-sm ${copiedMode === 'key' ? 'comic-btn-emerald' : 'comic-btn-white'}`}
+                  style={{ width: '100%' }}
+                >
+                  {copiedMode === 'key' ? <Check size={16} strokeWidth={2.75} /> : <Copy size={15} />}
+                  {copiedMode === 'key' ? 'CHAVE PIX COPIADA!' : `COPIAR SÓ A CHAVE (${PIX_KEY})`}
+                </button>
+              </div>
 
               <p
                 style={{
-                  margin: '0.78rem 0 0',
-                  fontSize: '0.78rem',
+                  margin: '0.72rem 0 0',
+                  fontSize: '0.77rem',
                   color: 'var(--text-muted)',
                   textAlign: 'center',
                   lineHeight: 1.5,
                 }}
               >
-                Abra o app do seu banco → <strong>Área Pix</strong> → <strong>Transferir</strong>,
-                cole a chave e envie qualquer valor a partir de <strong>R$ 10</strong>. Muito obrigado!
+                No celular, use <strong>PIX Copia e Cola</strong> ou copie a chave. No PC, escaneie o{' '}
+                <strong>QR Code</strong> direto na tela. Muito obrigado!
               </p>
             </div>
           </div>
