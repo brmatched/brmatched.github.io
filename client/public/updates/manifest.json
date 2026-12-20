@@ -1,17 +1,19 @@
 {
-  "baseVersion": "6.0.3",
-  "patchVersion": "6.0.3",
-  "publishedAt": "2026-12-18T19:35:30.154Z",
+  "baseVersion": "6.0.0",
+  "patchVersion": "6.0.4",
+  "publishedAt": "2026-12-20T02:54:07.558Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "Botão Discord Oficial no Menu e Lobby Online, Estatísticas por Herói (taxa de vitória) no Histórico Pós-Partida e Ranking Comunitário Online 24h"
+    "Correções Beta 6.0 (loop infinito em Prestidigitação, duplicação de cartas Online, combate duplo em Cumpra Minhas Ordens, defesa da Chapeuzinho contra Houdini e interações de Segredos do Mágico e E a Bela Bess!)",
+    "Nova calibragem da Mina do Rei Salomão (29 espaços e 44 ligações) e galeria visual com cartas reais em Faço Sultões de Menos, Preparar o Palco e A Grande Revelação",
+    "Botões do Discord removidos de dentro do jogo (mantidos no site oficial)"
   ],
   "files": {
     "index.html": {
       "url": "files/index.html",
-      "sha256": "0302c7abb8be2c0dac52ffac1f3fe8366d083f998029a1996944c9463e63f5eb",
-      "size": 98816
+      "sha256": "6291abd5a5a6092d59d22eba55c87fe708daadd6d828bf89392cf47b9957987e",
+      "size": 98227
     },
     "style.css": {
       "url": "files/style.css",
@@ -80,8 +82,8 @@
     },
     "brm_ui_theme_v4.css": {
       "url": "files/brm_ui_theme_v4.css",
-      "sha256": "7bac85b77badcf5155002dbb28906a3e3db47249561bd4b5ba62adfca9d05ec3",
-      "size": 106014
+      "sha256": "39b647f296bb1aab3df751d2d15b03075b66cc203de256e49311a785c4384ccf",
+      "size": 105487
     },
     "beta5/ui_hud_beta5.css": {
       "url": "files/beta5/ui_hud_beta5.css",
@@ -90,8 +92,8 @@
     },
     "dados.js": {
       "url": "files/dados.js",
-      "sha256": "51864eae32253e45421ceccc48ce72b703d18b945b47acd4e63fa3f6e4674c84",
-      "size": 141924
+      "sha256": "8c3092864de50bda628b8c1d59801cebb1c07861de7ab385e070a4ac60d963ce",
+      "size": 141934
     },
     "beta5/regras_beta5.js": {
       "url": "files/beta5/regras_beta5.js",
@@ -160,8 +162,8 @@
     },
     "engine.js": {
       "url": "files/engine.js",
-      "sha256": "e5d43891667d21f7164081a6068b65223aa9f5b6bb40043e4165438d878c7f48",
-      "size": 649616
+      "sha256": "df979a28fd86bd5198c2e5fea507b1cc1e0a5b53e550cd06d051bdaaaac4729c",
+      "size": 652103
     },
     "beta5/audio_beta5_sfx.js": {
       "url": "files/beta5/audio_beta5_sfx.js",
@@ -170,8 +172,8 @@
     },
     "beta5/engine_beta5_bridge.js": {
       "url": "files/beta5/engine_beta5_bridge.js",
-      "sha256": "0429bbdda8f675d86cd80a9117552f4deafdaa76c5f08d2094dffacc63461f57",
-      "size": 102023
+      "sha256": "6773100d41d215d5c3bd99f343a499e08d07706353d86aac363194bb85a3b48c",
+      "size": 102906
     },
     "beta6/audio_beta6_sfx.js": {
       "url": "files/beta6/audio_beta6_sfx.js",
@@ -180,8 +182,8 @@
     },
     "beta6/engine_beta6_bridge.js": {
       "url": "files/beta6/engine_beta6_bridge.js",
-      "sha256": "ef53215e1700b5a0b337b08bc01f558e062d221e61fbdafec6acce68b41f41db",
-      "size": 64662
+      "sha256": "c1934b8d872d42e576a5d60b36d93dda90e930f474b1aa2e85db1719d858f6ba",
+      "size": 65515
     },
     "online_multiplayer.js": {
       "url": "files/online_multiplayer.js",
