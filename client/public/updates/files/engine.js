@@ -3392,6 +3392,7 @@ function launchBattle(forcedStartingPlayer = null) {
     const inspModal = document.getElementById('inspect-hand-modal'); if (inspModal) inspModal.classList.remove('active');
     window.BRMatchedLearning?.newGame?.();
     brmResetHistory();
+    brmHandSortMode = '';
     
     addBattleLog(`⚔️ Preparação da Batalha em ${ARENAS_DATA[activeArenaId]?.name || 'Marmoreal'}!`, 'sys');
     const total = getTotalNodes();
@@ -6180,6 +6181,17 @@ function brmHandleArenaShortcut(event) {
     return false;
   }
 
+  // O — organiza as cartas da mão do jogador (Tipo → Valor → Reforço)
+  if (lower === 'o') {
+    const sortBtn = document.getElementById('btn-sort-hand');
+    if (sortBtn && !sortBtn.disabled && !sortBtn.hidden && typeof brmSortPlayerHand === 'function') {
+      if (brmSortPlayerHand()) {
+        event.preventDefault(); return true;
+      }
+    }
+    return false;
+  }
+
   // M — inicia Manobra (somente se botão habilitado e permitido)
   if (lower === 'm') {
     const manBtn = document.getElementById('btn-maneuver');
@@ -7730,8 +7742,8 @@ function finalizeCombatPhaseTwo(state) {
       combatLog += ' 👣 Escaramuça: defesa venceu (inclusive por empate). Escolha quem mover até 2 espaços.';
     } else if (dCard.isLeapAwaySinbad && state.defenderWonCombat) {
       brmMarkCardEffect(state, 'def', 'venceu: move combatente até 4 espaços');
-      pendingChoiceAfterModals = { player: state.tempTarget.player, unitA: state.tempTarget, unitB: state.tempAttacker, dist: 4, label: 'Leap Away' };
-      combatLog += ` Leap Away: Escolha quem mover!`;
+      pendingChoiceAfterModals = { player: state.tempTarget.player, unitA: state.tempTarget, unitB: state.tempAttacker, dist: 4, label: 'Salto Distante' };
+      combatLog += ` 👣 Salto Distante: Escolha quem mover até 4 espaços!`;
     } else if (dCard.isMadAsAHatter || dCard.name === 'Mad as a Hatter') {
       // Defender com Coelho (ou Alice) dá a CADA lutador vivo até 2 casas.
       // Não depende de quem está com a vez: o defensor decide cada movimento.
@@ -7833,6 +7845,10 @@ function finalizeCombatPhaseTwo(state) {
     if (aCard.isSkirmish && state.attackerWonCombat && !pendingChoiceAfterModals) {
       brmMarkCardEffect(state, 'atk', 'venceu: move combatente até 2 espaços');
       pendingChoiceAfterModals = { player: state.tempAttacker.player, unitA: state.tempAttacker, unitB: state.tempTarget, dist: 2, label: 'Escaramuça' };
+    } else if (aCard.isLeapAwaySinbad && state.attackerWonCombat && !pendingChoiceAfterModals) {
+      brmMarkCardEffect(state, 'atk', 'venceu: move combatente até 4 espaços');
+      pendingChoiceAfterModals = { player: state.tempAttacker.player, unitA: state.tempAttacker, unitB: state.tempTarget, dist: 4, label: 'Salto Distante' };
+      combatLog += ` 👣 Salto Distante: Escolha quem mover até 4 espaços!`;
     }
     if (aCard.heal && state.owner.hp > 0) { const recovered = Math.max(0, Math.min(state.owner.maxHp, state.owner.hp + aCard.heal) - state.owner.hp); state.owner.hp += recovered; brmMarkCardEffect(state, 'atk', recovered ? `recuperou ${recovered} PV` : 'vida já estava no máximo'); if (recovered) { spawnFloatingText(state.tempAttacker.obj.pos, `+${recovered}`, '#2ed573'); triggerCellAnimation(state.tempAttacker.obj.pos, 'heal-anim'); playSoundEffect('healing.mp3'); window.BRMatchedFX?.heal?.(state.tempAttacker.obj.pos, recovered); } }
     if (aCard.isRegroupNew || aCard.isRegroup) { let drawCount = state.attackerWonCombat ? 2 : 1; for (let d = 0; d < drawCount; d++) { if (!drawCard(state.owner)) break; } brmMarkCardEffect(state, 'atk', `comprou ${drawCount} carta(s)`); } else if (aCard.draw && !aCard.isAidChosen) { for (let i = 0; i < aCard.draw; i++) { if (!drawCard(state.owner)) break; } brmMarkCardEffect(state, 'atk', `comprou ${aCard.draw} carta(s)`); }
@@ -9520,6 +9536,141 @@ function loadHeroLibrary(heroId) {
   document.getElementById('lib-count-sch').innerText = tSch;
 }
 
+// =========================================================================
+// ORGANIZAÇÃO DA MÃO DO JOGADOR (Tipo → Valor ↓ → Reforço ↓)
+// Reordena somente o array da mão local visível, nunca cria/remove cartas e
+// bloqueia automaticamente durante estados sensíveis a índices pendentes.
+// =========================================================================
+let brmHandSortMode = '';
+const BRM_HAND_SORT_ORDER = ['type', 'val', 'boost'];
+const BRM_HAND_SORT_META = {
+  type:  { btnLabel: '⇅ Tipo',      desc: 'Organizado por Tipo (Ataque → Versátil → Defesa → Esquema)' },
+  val:   { btnLabel: '⇅ Valor ↓',   desc: 'Organizado por Valor de combate (maior primeiro)' },
+  boost: { btnLabel: '⇅ Reforço ↓', desc: 'Organizado por Valor de Reforço (maior primeiro)' },
+};
+const BRM_CARD_TYPE_PRIORITY = {
+  ATAQUE: 0,
+  VERSATIL: 1,
+  DEFESA: 2,
+  ESQUEMA: 3,
+};
+const BRM_SORT_BLOCKED_STATES = new Set([
+  'HAND_CARD_PICK',
+  'ATTACK_SELECT_TARGET',
+  'ATTACK_SELECT_ATTACKER',
+  'ARTHUR_PRE_BOOST_SELECT',
+  'SETUP_SIDEKICKS',
+  'SETUP_ALICE_SIZE',
+  'SETUP_FOG',
+  'SETUP_MULLIGAN',
+]);
+
+function brmGetSortableHandOwner() {
+  if (currentGameMode === 'online') {
+    if (onlineMySeat === 1) return fighter1;
+    if (onlineMySeat === 2) return fighter2;
+    return null;
+  }
+  if (currentGameMode === 'solo') return fighter1;
+  if (currentGameMode === 'multi') return localHandViewer() === 1 ? fighter1 : fighter2;
+  return activePlayer === 1 ? fighter1 : fighter2;
+}
+
+function brmCanSortPlayerHand(handOwner) {
+  if (!handOwner || !Array.isArray(handOwner.hand) || handOwner.hand.length < 2) return false;
+  if (handOwner.hand.some(c => !c || c.hidden)) return false;
+  if (isGameOver || isProcessingTurn || localHandLocked() || v59ChoiceActive) return false;
+  if (pendingHandPick || tempAttackCardIdx >= 0 || pendingArthurBoostCard) return false;
+  if (BRM_SORT_BLOCKED_STATES.has(interactionState)) return false;
+  return true;
+}
+
+function brmCompareHandCards(a, b, mode) {
+  const typeA = BRM_CARD_TYPE_PRIORITY[a?.type] ?? 9;
+  const typeB = BRM_CARD_TYPE_PRIORITY[b?.type] ?? 9;
+  const isSchemeA = a?.type === 'ESQUEMA';
+  const isSchemeB = b?.type === 'ESQUEMA';
+  const valA = isSchemeA ? -1 : (Number(a?.val) || 0);
+  const valB = isSchemeB ? -1 : (Number(b?.val) || 0);
+  const boostA = Number(a?.boost) || 0;
+  const boostB = Number(b?.boost) || 0;
+  const titleA = String(a?.titlePt || a?.name || '');
+  const titleB = String(b?.titlePt || b?.name || '');
+
+  if (mode === 'val') {
+    if (valB !== valA) return valB - valA;
+    if (typeA !== typeB) return typeA - typeB;
+    if (boostB !== boostA) return boostB - boostA;
+    return titleA.localeCompare(titleB, 'pt-BR');
+  }
+  if (mode === 'boost') {
+    if (boostB !== boostA) return boostB - boostA;
+    if (valB !== valA) return valB - valA;
+    if (typeA !== typeB) return typeA - typeB;
+    return titleA.localeCompare(titleB, 'pt-BR');
+  }
+  // Padrão: 'type' (Ataque → Versátil → Defesa → Esquema, depois Valor ↓, Reforço ↓, Título)
+  if (typeA !== typeB) return typeA - typeB;
+  if (valB !== valA) return valB - valA;
+  if (boostB !== boostA) return boostB - boostA;
+  return titleA.localeCompare(titleB, 'pt-BR');
+}
+
+function brmUpdateSortHandButton(handOwner) {
+  const btn = document.getElementById('btn-sort-hand');
+  if (!btn) return;
+  const isSpectator = (currentGameMode === 'online' && onlineMySeat === 0);
+  btn.hidden = isSpectator;
+  if (isSpectator) return;
+
+  const canSort = brmCanSortPlayerHand(handOwner);
+  btn.disabled = !canSort;
+  const meta = BRM_HAND_SORT_META[brmHandSortMode];
+  btn.textContent = meta ? meta.btnLabel : '⇅ Organizar';
+  if (meta) btn.setAttribute?.('data-sort-mode', brmHandSortMode);
+  else btn.removeAttribute?.('data-sort-mode');
+
+  const nextIdx = (BRM_HAND_SORT_ORDER.indexOf(brmHandSortMode) + 1) % BRM_HAND_SORT_ORDER.length;
+  const nextMeta = BRM_HAND_SORT_META[BRM_HAND_SORT_ORDER[nextIdx]];
+  btn.title = canSort
+    ? `${meta ? `${meta.desc}. ` : ''}Clique ou aperte O → próximo: ${nextMeta.btnLabel.replace('⇅ ', '')}`
+    : (handOwner?.hand?.length < 2
+      ? 'Tenha ao menos 2 cartas na mão para organizar'
+      : 'Organização indisponível durante esta escolha');
+}
+
+function brmSortPlayerHand(explicitMode = null) {
+  const handOwner = brmGetSortableHandOwner();
+  if (!brmCanSortPlayerHand(handOwner)) {
+    brmUpdateSortHandButton(handOwner);
+    return false;
+  }
+  const nextMode = (explicitMode && BRM_HAND_SORT_META[explicitMode])
+    ? explicitMode
+    : BRM_HAND_SORT_ORDER[(BRM_HAND_SORT_ORDER.indexOf(brmHandSortMode) + 1) % BRM_HAND_SORT_ORDER.length];
+
+  brmHandSortMode = nextMode;
+  handOwner.hand.sort((a, b) => brmCompareHandCards(a, b, nextMode));
+  hideCardPreview();
+  if (typeof playSoundEffect === 'function') {
+    playSoundEffect('card_flip.mp3', 520, 'sine', 0.12);
+  }
+  updateArenaUI();
+
+  const btn = document.getElementById('btn-sort-hand');
+  if (btn && btn.classList) {
+    btn.classList.remove('is-just-sorted');
+    void btn.offsetWidth;
+    btn.classList.add('is-just-sorted');
+  }
+
+  // No modo Online, sincroniza a ordem quando o jogador local detém o controle do turno/ação.
+  if (currentGameMode === 'online' && onlineMySeat > 0 && onlineControllingSeat() === onlineMySeat) {
+    window.BRMatchedOnline?.scheduleSync?.('sort-hand');
+  }
+  return true;
+}
+
 // ==========================================
 // ATUALIZAÇÃO DA INTERFACE DA ARENA
 // ==========================================
@@ -9571,6 +9722,7 @@ function updateArenaUI(forceInitNodes = false) {
   const botIsActing = waitingOnline || (currentGameMode === 'solo' && activePlayer === 2 && !isSetupState && !isDefendingState && !(isHandPickState && pendingHandPick.controller === 1));
   const handCountLabel = document.getElementById('hand-count-display');
   if (handCountLabel) handCountLabel.textContent = `${handOwner.hand.length} ${handOwner.hand.length === 1 ? 'carta' : 'cartas'}`;
+  brmUpdateSortHandButton(handOwner);
   const actionMaxDisplay = Math.max(2, actionsLeft);
   const actionLabel=`Ações: ${actionsLeft} / ${actionMaxDisplay}`;
   const actionElement=document.getElementById('hud-actions-pill');
@@ -10393,6 +10545,7 @@ function onlineApplyServerState(remote, mySeat, forceInitNodes = false) {
   const targetArena = (remote.activeArenaId && ARENAS_DATA[remote.activeArenaId]) ? remote.activeArenaId : activeArenaId;
   const arenaChanged = !!(targetArena && targetArena !== activeArenaId);
   if (arenaChanged || forceInitNodes) {
+    if (forceInitNodes) brmHandSortMode = '';
     selectedBattleArena = targetArena || 'marmoreal';
     applyArenaMap(selectedBattleArena);
     drawBoardSvg();

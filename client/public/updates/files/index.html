@@ -695,7 +695,11 @@
 
       <!-- Bloco Central: Leque de Cartas da Mão -->
       <div class="deck-area">
-        <div class="hand-header" aria-hidden="true">SUA MÃO <span id="hand-count-display">0 cartas</span></div>
+        <div class="hand-header">
+          <span class="hand-header-label">SUA MÃO</span>
+          <span id="hand-count-display">0 cartas</span>
+          <button type="button" id="btn-sort-hand" class="btn-sort-hand" onclick="brmSortPlayerHand()" title="Organizar cartas da mão (tecla O) — alterna entre Tipo, Valor e Reforço" aria-label="Organizar cartas da mão">⇅ Organizar</button>
+        </div>
         <div class="cards-rack" id="cards-hand-rack"></div>
       </div>
 

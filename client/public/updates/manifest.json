@@ -1,24 +1,24 @@
 {
   "baseVersion": "6.0.0",
-  "patchVersion": "6.0.6",
-  "publishedAt": "2026-12-20T03:27:07.371Z",
+  "patchVersion": "6.0.7",
+  "publishedAt": "2026-12-20T21:21:12.809Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "Alerta sonoro e piscar na barra do Windows quando adversário entra na sala ou inicia seu turno no Online 24h",
-    "Nova arte oficial do Menu Inicial Beta 6.0 (Houdini × O Gênio) e resumo da Mina do Rei Salomão nas Regras",
-    "Inclui todas as correções v6.0.4 (Prestidigitação, Online, Mina v2, galeria de cartas reveladas e menu limpo)"
+    "Novo botão \"⇅ Organizar\" na mão do jogador na arena (alterna entre Tipo, Valor ↓ e Reforço ↓, também na tecla O)",
+    "Correção da carta Salto Distante (Sinbad): agora permite escolher qual lutador mover em até 4 espaços também ao vencer atacando",
+    "Inclui todas as melhorias e correções anteriores do Beta 6.0 (alertas Online 24h, nova tela inicial e correções v6.0.4–v6.0.6)"
   ],
   "files": {
     "index.html": {
       "url": "files/index.html",
-      "sha256": "faa293fe707a2115a55c4ba7776f41074bbe77626ab2715eaa968f8e56908bd9",
-      "size": 98589
+      "sha256": "68775f6a947eccb06bd129efb24e768c3293034c4dd1e9d382d4b45ff5075bc5",
+      "size": 98887
     },
     "style.css": {
       "url": "files/style.css",
-      "sha256": "b7304da3115b8a907424ca6b8ab1baa03a8aba0e049085953e7c001d75027389",
-      "size": 211521
+      "sha256": "1d80210b179c74f4c97c73688109b47c5c7ae2860145ab4e3b7917685709a784",
+      "size": 216739
     },
     "interface_v62.css": {
       "url": "files/interface_v62.css",
@@ -67,13 +67,13 @@
     },
     "animacoes_beta3.css": {
       "url": "files/animacoes_beta3.css",
-      "sha256": "2a129d8b2ddfb7ad6f67c16f4fe3dfcd93f8fe537bd7284ad1199dd157afc013",
-      "size": 42324
+      "sha256": "7a3b8fd387546ec1ec3a6c8d9acad65963caa379019dd9269c90d544a5c4dcc1",
+      "size": 43227
     },
     "online_multiplayer.css": {
       "url": "files/online_multiplayer.css",
-      "sha256": "262b19fe9365643004ec1c7ca56eeccb6f82f05a569d38a469a706ae5ac79736",
-      "size": 43827
+      "sha256": "7694632bde9a2bb777d0b37b9c9f91ffdceff9c6ba134721bfd2b2f08d56f122",
+      "size": 45504
     },
     "audio_v96_12.css": {
       "url": "files/audio_v96_12.css",
@@ -82,8 +82,8 @@
     },
     "brm_ui_theme_v4.css": {
       "url": "files/brm_ui_theme_v4.css",
-      "sha256": "39b647f296bb1aab3df751d2d15b03075b66cc203de256e49311a785c4384ccf",
-      "size": 105487
+      "sha256": "305f9694375a7738626b41d4e9cd973b2c88452584ff08f1ec7dec4796f71f73",
+      "size": 108231
     },
     "beta5/ui_hud_beta5.css": {
       "url": "files/beta5/ui_hud_beta5.css",
@@ -92,8 +92,8 @@
     },
     "dados.js": {
       "url": "files/dados.js",
-      "sha256": "8c3092864de50bda628b8c1d59801cebb1c07861de7ab385e070a4ac60d963ce",
-      "size": 141934
+      "sha256": "f0f552d4497694c1115470b7121cfda624935615e45796f71d88f69c3dd63965",
+      "size": 141935
     },
     "beta5/regras_beta5.js": {
       "url": "files/beta5/regras_beta5.js",
@@ -142,8 +142,8 @@
     },
     "audio_catalogo_v96_12.js": {
       "url": "files/audio_catalogo_v96_12.js",
-      "sha256": "9cca5c4f7003f3cdeeb6af8074a3c8802dc66dec0a91ea290fdd314683a4dfe6",
-      "size": 4303
+      "sha256": "7f6b1eac3dffd2521ba3cf1616c6eb4a8182d7dfa288c65991ed49f191b46a17",
+      "size": 4393
     },
     "audio_v96_12.js": {
       "url": "files/audio_v96_12.js",
@@ -162,8 +162,8 @@
     },
     "engine.js": {
       "url": "files/engine.js",
-      "sha256": "ac936c57373a92735fe1c5cfd9f01700e2221b9d9fc8a62683e3a12d7cf9e303",
-      "size": 652530
+      "sha256": "20409fb459c93dfea4065e7a60146b7ef61e8d8db83ddc8b2c9994371258c913",
+      "size": 658865
     },
     "beta5/audio_beta5_sfx.js": {
       "url": "files/beta5/audio_beta5_sfx.js",
@@ -207,8 +207,8 @@
     },
     "efeitos.js": {
       "url": "files/efeitos.js",
-      "sha256": "be93763b6224817d503823d6898b1a0055f73f401eb05002742c144598ff6c4d",
-      "size": 58999
+      "sha256": "803c6825a383138299ba0f2b5b3d504cac2caad441333446e5c25a144ab698e4",
+      "size": 60190
     },
     "partidas.js": {
       "url": "files/partidas.js",
