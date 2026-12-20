@@ -431,7 +431,9 @@ function showValueTag(nodeId, before, after) {
     aquiles:         { cls: 'brm-hero-aquiles',         icon: '⚡', description: 'Fúria de Aquiles' },
     maria_sangrenta: { cls: 'brm-hero-maria_sangrenta', icon: '🪞', description: 'Espelho Sombrio de Bloody Mary' },
     sun_wukong:      { cls: 'brm-hero-sun_wukong',      icon: '☁️', description: 'Clones do Rei Macaco' },
-    yennenga:        { cls: 'brm-hero-yennenga',        icon: '🏹', description: 'Guarda Real de Yennenga' }
+    yennenga:        { cls: 'brm-hero-yennenga',        icon: '🏹', description: 'Guarda Real de Yennenga' },
+    houdini:         { cls: 'brm-hero-houdini',         icon: '🎩', description: 'Ilusionismo de Houdini' },
+    genio:           { cls: 'brm-hero-genio',           icon: '🧞', description: 'Poder Cósmico d\'O Gênio' }
   });
   function heroAbility(hero, nodeId, abilityKind = '') {
     if (!allowed() || !Number.isInteger(nodeId)) return false;
@@ -673,6 +675,9 @@ function showValueTag(nodeId, before, after) {
     svg.appendChild(line);
     document.body.appendChild(svg);
     window.setTimeout(() => svg.remove(), 820);
+    if (typeof window.playSoundEffect === 'function') {
+      try { window.playSoundEffect('teleport.mp3', 620, 'sine', 0.16); } catch {}
+    }
     toast('🚪 Passagem Secreta atravessada!', 'brm-toast-turn', 1200);
     return true;
   }

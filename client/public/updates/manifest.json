@@ -1,13 +1,13 @@
 {
   "baseVersion": "6.0.0",
-  "patchVersion": "6.0.7",
-  "publishedAt": "2026-12-20T21:21:12.809Z",
+  "patchVersion": "6.0.8",
+  "publishedAt": "2026-12-20T23:17:22.855Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "Novo botão \"⇅ Organizar\" na mão do jogador na arena (alterna entre Tipo, Valor ↓ e Reforço ↓, também na tecla O)",
-    "Correção da carta Salto Distante (Sinbad): agora permite escolher qual lutador mover em até 4 espaços também ao vencer atacando",
-    "Inclui todas as melhorias e correções anteriores do Beta 6.0 (alertas Online 24h, nova tela inicial e correções v6.0.4–v6.0.6)"
+    "Efeitos visuais completos para todos os 18/18 heróis: banners de vitória e auras de Houdini & O Gênio + cores de cartas especiais",
+    "Novos FX em cartas icônicas: Prestidigitação, A Grande Revelação, Segredos do Mágico, Truque de Salão, Eu Te Concedo... a Morte, Ira Aprisionada, Bloody Mary, Sun Wukong, Yennenga e Pé Grande",
+    "Efeito sonoro nas Passagens Secretas (Mina do Rei Salomão e Mansão Baskerville) + todas as melhorias v6.0.7 (Organizar Mão e Salto Distante)"
   ],
   "files": {
     "index.html": {
@@ -57,8 +57,8 @@
     },
     "animacoes_v96_10.css": {
       "url": "files/animacoes_v96_10.css",
-      "sha256": "8197fa220adea23211b4d47b51d2c4507558a71ff1a83a73cc8fc6d5b0157f09",
-      "size": 5380
+      "sha256": "8fc88f8b15b0abbf312b5909da76b9bb315879dd34ff6dfc614a3fe1b5c4ce69",
+      "size": 5838
     },
     "animacoes_v96_11.css": {
       "url": "files/animacoes_v96_11.css",
@@ -67,8 +67,8 @@
     },
     "animacoes_beta3.css": {
       "url": "files/animacoes_beta3.css",
-      "sha256": "7a3b8fd387546ec1ec3a6c8d9acad65963caa379019dd9269c90d544a5c4dcc1",
-      "size": 43227
+      "sha256": "6107ad6ca65fcee30de39ee42db42a5ebd1f4bc57870b26d6e5cf355d8599452",
+      "size": 43361
     },
     "online_multiplayer.css": {
       "url": "files/online_multiplayer.css",
@@ -162,8 +162,8 @@
     },
     "engine.js": {
       "url": "files/engine.js",
-      "sha256": "20409fb459c93dfea4065e7a60146b7ef61e8d8db83ddc8b2c9994371258c913",
-      "size": 658865
+      "sha256": "25558b17f6b785aac6a672cca17df72561df8a32df0accbcd1a55640093b7eab",
+      "size": 659286
     },
     "beta5/audio_beta5_sfx.js": {
       "url": "files/beta5/audio_beta5_sfx.js",
@@ -172,8 +172,8 @@
     },
     "beta5/engine_beta5_bridge.js": {
       "url": "files/beta5/engine_beta5_bridge.js",
-      "sha256": "6773100d41d215d5c3bd99f343a499e08d07706353d86aac363194bb85a3b48c",
-      "size": 102906
+      "sha256": "38e21bc4f3966572acc2f270bc7c69585a70004a1cd33ea83c22c53edbe9cbcb",
+      "size": 103584
     },
     "beta6/audio_beta6_sfx.js": {
       "url": "files/beta6/audio_beta6_sfx.js",
@@ -182,8 +182,8 @@
     },
     "beta6/engine_beta6_bridge.js": {
       "url": "files/beta6/engine_beta6_bridge.js",
-      "sha256": "c1934b8d872d42e576a5d60b36d93dda90e930f474b1aa2e85db1719d858f6ba",
-      "size": 65515
+      "sha256": "fdf5d6f06a064a2231013debcbceef4565cedd9a883d99caab6eefb518086b51",
+      "size": 67311
     },
     "online_multiplayer.js": {
       "url": "files/online_multiplayer.js",
@@ -207,8 +207,8 @@
     },
     "efeitos.js": {
       "url": "files/efeitos.js",
-      "sha256": "803c6825a383138299ba0f2b5b3d504cac2caad441333446e5c25a144ab698e4",
-      "size": 60190
+      "sha256": "e2ac5699298e496e0c43d872e940e28ca5d0f76485f3c0398da66a6762b5d441",
+      "size": 60565
     },
     "partidas.js": {
       "url": "files/partidas.js",
@@ -252,8 +252,8 @@
     },
     "animacoes_v96_10.js": {
       "url": "files/animacoes_v96_10.js",
-      "sha256": "2563274f28730364eb04cf7d1fb898c0c98c434247c04381eba9f3a20ea96657",
-      "size": 5942
+      "sha256": "ad077a71e67c9ce439cb1cd9c98f0c0ec1d688b0bfb151582fbcbba88e7384e1",
+      "size": 5998
     },
     "animacoes_v96_11.js": {
       "url": "files/animacoes_v96_11.js",

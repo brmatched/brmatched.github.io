@@ -727,6 +727,8 @@
 /* === BETA 6.0 — EFEITOS EXCLUSIVOS DE HOUDINI & BESS E O GÊNIO === */
 .brm-strike-houdini { --strike-color: #f5c542; }
 .brm-strike-genio   { --strike-color: #a855f7; }
+.brm-hero-houdini   { --hero-fx-color: #f5c542; color: #fef08a; }
+.brm-hero-genio     { --hero-fx-color: #a855f7; color: #e9d5ff; }
 .brm9610-victory.houdini { border-color: #f5c542; color: #fef08a; }
 .brm9610-victory.genio   { border-color: #a855f7; color: #e9d5ff; }
 

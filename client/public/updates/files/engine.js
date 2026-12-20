@@ -5438,6 +5438,10 @@ function playCardAction(idx) {
       }
       actionsLeft--; owner.hand.splice(idx,1); owner.discard.push(card);
       playSoundEffect('scheme.mp3',700,'square',0.15);
+      if (unit.pos >= 0) {
+        window.BRMatchedFX?.heroAbility?.('bigfoot', unit.pos, card.isBigfootTreeCrash ? 'trees' : 'jackalope');
+        window.BRMatchedFX?.areaBurst?.(unit.pos, 'crimson');
+      }
       addBattleLog(`[AÇÃO] ${owner.name} jogou [${card.titlePt||card.name}].`,activePlayer===1?'p1':'p2');
       if (card.isJackalopeHorns) pendingJackalopeHorns={unit,player:activePlayer};
       postCombatQueue.push({unit:{player:activePlayer,obj:unit,isHero:unit===owner,owner},dist:5,ignoreEnemies:true,effect:card.name});
@@ -7839,6 +7843,10 @@ function finalizeCombatPhaseTwo(state) {
       brmMarkCardEffect(state, 'atk', 'venceu: dano em lutadores adjacentes');
       const adjacent=[...getAllMyFighters(1),...getAllMyFighters(2)]
         .filter(f=>f.obj!==state.tempAttacker.obj&&f.obj.hp>0&&f.obj.pos>=0&&calcDistance(f.obj.pos,state.tempAttacker.obj.pos)===1);
+      if (adjacent.length) {
+        window.BRMatchedFX?.heroAbility?.('bigfoot', state.tempAttacker.obj.pos, 'savagery');
+        window.BRMatchedFX?.areaBurst?.(state.tempAttacker.obj.pos, 'crimson');
+      }
       adjacent.forEach(f=>v59ApplyDamage(f.obj,1,'Selvageria',state.tempAttacker.player));
       addBattleLog(`🌲 Selvageria: ${adjacent.length} lutador(es) adjacente(s) receberam 1 de dano.`,'sys');
     }

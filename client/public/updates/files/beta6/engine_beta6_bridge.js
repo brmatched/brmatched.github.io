@@ -129,6 +129,9 @@ function brm6CheckRevealHandCancel(viewerPlayer, targetOwner, sourceLabel, onPro
     if (pick?.cancel) {
       const pTag = targetPlayer === 1 ? 'p1' : 'p2';
       if (typeof playBeta6Sfx === 'function') playBeta6Sfx('houdini_escape');
+      if (typeof playSoundEffect === 'function') playSoundEffect('block.mp3', 420, 'triangle', 0.16);
+      window.BRMatchedFX?.houdiniBoostFX?.(targetOwner.pos, '🎩 Segredo do Mágico! Revelação cancelada!');
+      window.BRMatchedFX?.cancel?.(targetOwner.pos, `${sourceLabel} cancelado!`);
       spawnFloatingText(targetOwner.pos, 'SEGREDO!', '#f5c542');
       addBattleLog(`🎩 UM MÁGICO NUNCA REVELA SEUS SEGREDOS! ${targetOwner.name} revelou a carta e CANCELOU [${sourceLabel}]!`, pTag);
       setBannerLog(`🎩 ${targetOwner.name} revelou Um Mágico Nunca Revela Seus Segredos e cancelou ${sourceLabel}!`, pTag, true);
@@ -674,8 +677,12 @@ function brm6CheckPreCombatChoices(card, defCardUsed, owner, defender, atkCancel
             owner.discard.push(newCard);
             pendingAttackCard = newCard;
             if (typeof playBeta6Sfx === 'function') playBeta6Sfx('houdini_escape');
+            if (typeof playSoundEffect === 'function') playSoundEffect('card_flip.mp3', 560, 'sine', 0.16);
             const fxPos = tempAttacker?.obj?.pos ?? owner.pos;
-            if (Number.isInteger(fxPos) && fxPos >= 0) spawnFloatingText(fxPos, 'PRESTIDIGITAÇÃO!', '#f5c542');
+            if (Number.isInteger(fxPos) && fxPos >= 0) {
+              window.BRMatchedFX?.houdiniBoostFX?.(fxPos, `🎩 Prestidigitação → ${newCard.titlePt || newCard.name}!`);
+              spawnFloatingText(fxPos, 'PRESTIDIGITAÇÃO!', '#f5c542');
+            }
             addBattleLog(`🎩 [Prestidigitação]: ${owner.name} devolveu Prestidigitação à mão e jogou [${newCard.titlePt || newCard.name}]!`, atkP === 1 ? 'p1' : 'p2');
             updateArenaUI();
             checkAttackBoostPhase(newCard, defCardUsed);
@@ -773,6 +780,7 @@ function brm6CheckPreCombatChoices(card, defCardUsed, owner, defender, atkCancel
           const b1 = Number(chosen1.boost) || 0;
           card._b6CombatBoostVal = Number(card._b6CombatBoostVal || 0) + b1;
           card._b6RevealBoostCards.push(chosen1);
+          window.BRMatchedFX?.houdiniBoostFX?.(tempAttacker?.obj?.pos ?? owner.pos, `🎩 Grande Revelação: 1º Reforço (+${b1})!`);
           addBattleLog(`🎩 [A Grande Revelação — 1º Reforço]: +${b1} com [${chosen1.titlePt || chosen1.name}]!`, atkP === 1 ? 'p1' : 'p2');
           brm6TriggerBoostEffect(owner, chosen1, atkP, 'combat', () => {
             if (isGameOver || !owner.hand.length) { resume(); return; }
@@ -781,6 +789,7 @@ function brm6CheckPreCombatChoices(card, defCardUsed, owner, defender, atkCancel
               const b2 = Number(chosen2.boost) || 0;
               card._b6CombatBoostVal = Number(card._b6CombatBoostVal || 0) + b2;
               card._b6RevealBoostCards.push(chosen2);
+              window.BRMatchedFX?.houdiniBoostFX?.(tempAttacker?.obj?.pos ?? owner.pos, `🎩 Grande Revelação: 2º Reforço (+${b2})!`);
               addBattleLog(`🎩 [A Grande Revelação — 2º Reforço]: +${b2} com [${chosen2.titlePt || chosen2.name}]!`, atkP === 1 ? 'p1' : 'p2');
               brm6TriggerBoostEffect(owner, chosen2, atkP, 'combat', resume);
             });
@@ -886,8 +895,11 @@ function brm6ApplyCombatCalculation(ctx) {
       visualLogs.push(`${defCardUsed.titlePt || defCardUsed.name}: defesa reforçada em +${b}!`);
     }
     if (defCardUsed.name === 'This Is No Parlor Trick' && enemyOwner?.id === 'genio' && card && !owner?.genioWishesVal4) {
+      const prevAtk = ctx.atkPower;
       const boostVal = Number(card.boost) || 0;
       ctx.atkPower = boostVal;
+      window.BRMatchedFX?.genioWishFX?.(enemyOwner.pos, `🧞 Truque de Salão: ataque ${prevAtk} → ${boostVal}!`);
+      if (Number.isInteger(ctx.tempAttacker?.obj?.pos)) window.BRMatchedFX?.combatValue?.(ctx.tempAttacker.obj.pos, prevAtk, boostVal);
       defEffectNotes.push(`ataque do oponente = Reforço (${boostVal})`);
       visualLogs.push(`Isso Não É Truque de Salão: valor do ataque ajustado para o Reforço (${boostVal})!`);
     }
@@ -902,8 +914,11 @@ function brm6ApplyCombatCalculation(ctx) {
       visualLogs.push(`${card.titlePt || card.name}: reforçado em +${b}!`);
     }
     if (card.name === 'This Is No Parlor Trick' && owner?.id === 'genio' && defCardUsed && !enemyOwner?.genioWishesVal4) {
+      const prevDef = ctx.defPower;
       const boostVal = Number(defCardUsed.boost) || 0;
       ctx.defPower = boostVal;
+      window.BRMatchedFX?.genioWishFX?.(owner.pos, `🧞 Truque de Salão: defesa ${prevDef} → ${boostVal}!`);
+      if (Number.isInteger(ctx.tempTarget?.obj?.pos)) window.BRMatchedFX?.combatValue?.(ctx.tempTarget.obj.pos, prevDef, boostVal);
       atkEffectNotes.push(`defesa do oponente = Reforço (${boostVal})`);
       visualLogs.push(`Isso Não É Truque de Salão: valor da defesa ajustado para o Reforço (${boostVal})!`);
     }
@@ -1130,7 +1145,11 @@ function brm6AfterCombatCard(card, state, cardOwner, player, isAttacking, choice
         { label: 'Não causar dano (opcional)', target: null, score: 0 }
       ];
       v59Choose(opts, player, '🧞 Eu Te Concedo... A Morte: causar 1 de dano a um lutador adjacente?', pick => {
-        if (pick?.target) v59ApplyDamage(pick.target, 1, 'Eu Te Concedo... A Morte', player);
+        if (pick?.target) {
+          window.BRMatchedFX?.genioWishFX?.(pick.target.pos, '💀 Eu Te Concedo... A Morte!');
+          window.BRMatchedFX?.areaBurst?.(pick.target.pos, 'spectral');
+          v59ApplyDamage(pick.target, 1, 'Eu Te Concedo... A Morte', player);
+        }
         done();
       });
     });
@@ -1157,7 +1176,11 @@ function brm6AfterCombatCard(card, state, cardOwner, player, isAttacking, choice
         v59ChooseDiscard(cardOwner, player, 'Ira Aprisionada (1/2)', () => {
           if (isGameOver || !cardOwner.hand.length) { done(); return; }
           v59ChooseDiscard(cardOwner, player, 'Ira Aprisionada (2/2)', () => {
-            if (!isGameOver && targetObj.hp > 0) v59ApplyDamage(targetObj, 2, 'Ira Aprisionada', player);
+            if (!isGameOver && targetObj.hp > 0) {
+              window.BRMatchedFX?.genioWishFX?.(targetObj.pos, '🔥 Ira Aprisionada! (-2 PV)');
+              window.BRMatchedFX?.areaBurst?.(targetObj.pos, 'crimson');
+              v59ApplyDamage(targetObj, 2, 'Ira Aprisionada', player);
+            }
             done();
           });
         });

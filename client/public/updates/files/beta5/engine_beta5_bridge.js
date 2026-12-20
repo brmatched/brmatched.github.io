@@ -1253,6 +1253,8 @@ function brm5AfterCombatCard(card, state, cardOwner, player, isAttacking, choice
               const idx = brmFindCardIndexInPile(cardOwner.discard, pick.card);
               if (idx >= 0) {
                 cardOwner.hand.push(cardOwner.discard.splice(idx, 1)[0]);
+                window.BRMatchedFX?.heroAbility?.('sun_wukong', cardOwner.pos, '72_transformations');
+                window.BRMatchedFX?.wukongCloneFX?.(cardOwner.pos, cardOwner.pos, `🐒 72 Transformações: recuperou ${pick.card.titlePt || pick.card.name}!`);
                 addBattleLog(`🐒 72 Transformações: Sun Wukong recuperou [${pick.card.titlePt || pick.card.name}] para a mão!`, pTag);
                 updateArenaUI();
               }
@@ -1440,6 +1442,7 @@ function brm5ResolveScheme(owner, card, player) {
   // 2. BLOODY MARY — Closer Than She Appears
   if (owner.id === 'maria_sangrenta' && card.name === 'Closer Than She Appears') {
     if (typeof playBeta5Sfx === 'function') playBeta5Sfx('maria_third_action');
+    if (owner.pos >= 0) window.BRMatchedFX?.mirrorShatterFX?.(owner.pos, '🪞 Mais Perto do Que Parece! (+1 Ação)');
     drawCard(owner);
     actionsLeft += 1;
     addBattleLog(`🪞 Mais Perto do Que Parece: Bloody Mary comprou 1 carta, ganhou +1 ação e pode mover até 1 espaço!`, pTag);
@@ -1605,15 +1608,20 @@ function brm5ResolveScheme(owner, card, player) {
   // 7. YENNENGA — One With the Land
   if (owner.id === 'yennenga' && card.name === 'One With the Land') {
     const units = getAllMyFighters(player);
+    let healedAny = false;
     units.forEach(u => {
       const maxH = u.obj.maxHp || (u.isHero ? owner.maxHp : 2);
       if (u.obj.hp < maxH) {
         u.obj.hp += 1;
+        healedAny = true;
         spawnFloatingText(u.obj.pos, '+1', '#2ed573');
         triggerCellAnimation(u.obj.pos, 'heal-anim');
+        window.BRMatchedFX?.heal?.(u.obj.pos, 1);
       }
       postCombatQueue.push({ unit: u, dist: 2, controllerPlayer: player });
     });
+    if (healedAny && typeof playSoundEffect === 'function') playSoundEffect('healing.mp3');
+    if (owner.pos >= 0) window.BRMatchedFX?.heroAbility?.('yennenga', owner.pos, 'one_with_land');
     drawCard(owner);
     addBattleLog(`🌿 Um Com a Terra: cada lutador de Yennenga recuperou +1 PV, comprou 1 carta e pode mover até 2 espaços!`, pTag);
     if (postCombatQueue.length) processNextPostCombatMove();
