@@ -1,0 +1,24 @@
+name: Keep Alive — Servidor Online 24h (Render)
+
+on:
+  schedule:
+    # Mantém o servidor Online 24h acordado a cada 10 minutos (evita cold-start de ~25s no plano free do Render)
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: keep-alive-brmatched-online
+  cancel-in-progress: true
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Ping /api/health do Servidor Online 24h
+        run: |
+          echo "Pingando https://brmatched-online.onrender.com/api/health ..."
+          RESP=$(curl -fsS --retry 2 --retry-delay 5 --max-time 60 "https://brmatched-online.onrender.com/api/health")
+          echo "Resposta: $RESP"
+          echo "$RESP" | grep -q '"ok":true'
+          echo "✅ Servidor Online 24h acordado e respondendo normalmente!"

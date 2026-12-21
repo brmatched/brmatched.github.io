@@ -25,17 +25,29 @@ export const STATIC_POSTS = [
   },
 ];
 
+export const LIVE_PATCH_INFO = {
+  version: 'v6.0.8',
+  baseVersion: 'v6.0.0+',
+  publishedAt: '2026-12-20',
+  highlights: [
+    'Botão "⇅ Organizar" na mão do jogador na arena (alterna entre Tipo, Valor ↓ e Reforço ↓, também na tecla O)',
+    'Correção da carta Salto Distante (Sinbad): agora permite escolher qual lutador mover em até 4 espaços também ao vencer atacando',
+    'Efeitos visuais (FX) completos para os 18/18 heróis — banners de vitória e auras de Houdini & O Gênio, cartas icônicas Beta 5/6 e som nas Passagens Secretas',
+  ],
+};
+
 export const FALLBACK_RELEASES = [
   {
     id: 'beta-6.0.6',
     version: 'v6.0.6-beta',
-    title: 'Beta 6.0.6 — Houdini × O Gênio, Nova Tela Inicial, Alerta Windows Online 24h & Correções Completas',
+    title: 'Beta 6.0.6 — Houdini × O Gênio, Nova Tela Inicial, Alerta Windows Online 24h & Live Patch v6.0.8',
     channel: 'beta',
     platform: 'Windows 10/11 (x64)',
     file_name: 'BRMATCHED-Beta-6.0.6-Setup-Windows-x64.exe',
     file_size: 1442028500,
     sha256: 'ebcaf9aa37ea40bd8c299f259e03bf3eaf98416eeecfb7ae5c238508444d8919',
     changelog: [
+      'LIVE PATCH AUTOMÁTICO (v6.0.7–v6.0.8 — 1 clique dentro do jogo): Novo botão "⇅ Organizar Mão" (Tipo / Valor ↓ / Reforço ↓ e atalho tecla O), correção da carta Salto Distante (Sinbad) ao vencer atacando, efeitos visuais completos para os 18/18 heróis (banners/auras de Houdini & O Gênio + cartas icônicas) e efeito sonoro nas Passagens Secretas!',
       'NOVO (v6.0.6) — ONLINE 24H & NOVA TELA INICIAL: Nova arte oficial do Menu Inicial (Houdini × O Gênio), alerta sonoro + piscar na barra de tarefas do Windows quando adversário entra na sala ou inicia seu turno no Online 24h, e resumo da Mina do Rei Salomão nas regras!',
       'NOVO (v6.0.4–6.0.5) — CORREÇÕES & POLIMENTO BETA 6.0: Correção do loop de Prestidigitação, duplicação de cartas Online, combate duplo em Cumpra Minhas Ordens, defesa da Chapeuzinho contra Houdini, interações completas de Segredos do Mágico e E a Bela Bess!, nova calibragem da Mina do Rei Salomão (44 ligações) e galeria visual de cartas reveladas!',
       'NOVO (v6.0.2–6.0.3) — FX, IA & RANKING: Efeitos visuais exclusivos para Houdini & O Gênio, IA usando Artista da Fuga na manobra, selo ✨ TRÊS DESEJOS: VALOR 4 INALTERÁVEL no preview, Estatísticas por Herói e Ranking Comunitário Online 24h ao vivo!',

@@ -27,6 +27,7 @@ import {
 } from 'lucide-react';
 import ArenasSection from '../components/ArenasSection';
 import DonateSection, { PIX_KEY } from '../components/DonateSection';
+import LeaderboardSection from '../components/LeaderboardSection';
 import NewsSection from '../components/NewsSection';
 import OnlineLiveBadge from '../components/OnlineLiveBadge';
 import TiltCard from '../components/TiltCard';
@@ -1405,6 +1406,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* ---------- RANKING COMUNITÁRIO AO VIVO (ONLINE 24H) ---------- */}
+      <LeaderboardSection />
 
       {/* ---------- DONATE / APOIE VIA PIX ---------- */}
       <DonateSection />

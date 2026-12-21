@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { DonateBannerCompact } from '../components/DonateSection';
-import { FALLBACK_RELEASES } from '../data/staticData';
+import { FALLBACK_RELEASES, LIVE_PATCH_INFO } from '../data/staticData';
 import { api, formatBytes, formatDateBR } from '../services/api';
 
 const CHANNEL_STYLE = {
@@ -48,6 +48,7 @@ export default function Downloads() {
   const { user } = useAuth();
   const [releases, setReleases] = useState(FALLBACK_RELEASES);
   const [copiedId, setCopiedId] = useState(null);
+  const [livePatch, setLivePatch] = useState(LIVE_PATCH_INFO);
 
   function loadReleases() {
     api
@@ -62,6 +63,19 @@ export default function Downloads() {
 
   useEffect(() => {
     loadReleases();
+    fetch(`${import.meta.env.BASE_URL}updates/manifest.json?t=${Date.now()}`, { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((m) => {
+        if (m && m.patchVersion) {
+          setLivePatch({
+            version: m.patchVersion.startsWith('v') ? m.patchVersion : `v${m.patchVersion}`,
+            baseVersion: m.baseVersion ? `v${m.baseVersion}+` : LIVE_PATCH_INFO.baseVersion,
+            publishedAt: m.publishedAt || LIVE_PATCH_INFO.publishedAt,
+            highlights: Array.isArray(m.notes) && m.notes.length ? m.notes : LIVE_PATCH_INFO.highlights,
+          });
+        }
+      })
+      .catch(() => {});
   }, []);
 
   const latest = releases.find((r) => r.is_latest) || releases[0];
@@ -122,6 +136,12 @@ export default function Downloads() {
                     {(CHANNEL_STYLE[latest.channel] || CHANNEL_STYLE.beta).label}
                   </span>
                   <span className="stat-pill">{latest.version}</span>
+                  <span
+                    className="comic-tag"
+                    style={{ background: 'rgba(36, 209, 255, 0.16)', color: '#67e8f9', border: '1px solid rgba(36, 209, 255, 0.45)' }}
+                  >
+                    ⚡ LIVE PATCH {livePatch.version} NO AR
+                  </span>
                 </div>
 
                 <h2
@@ -194,6 +214,26 @@ export default function Downloads() {
                       {copiedId === latest.id ? 'SHA-256 COPIADO!' : `SHA-256: ${latestSha.slice(0, 10)}…`}
                     </button>
                   )}
+                </div>
+
+                {/* Live Patch Automático Banner */}
+                <div className="dl-live-patch-box">
+                  <div className="dl-live-patch-head">
+                    <span className="mono dl-live-patch-title">
+                      ⚡ LIVE PATCH AUTOMÁTICO: {livePatch.version} (1 CLIQUE DENTRO DO JOGO)
+                    </span>
+                    <span className="mono dl-live-patch-meta">SHA-256 verificado • compatível com {livePatch.baseVersion}</span>
+                  </div>
+                  <p className="dl-live-patch-sub">
+                    Após instalar o <strong>{latest.version}</strong>, basta abrir o jogo e clicar em{' '}
+                    <strong>Atualizar</strong> no menu inicial para receber instantaneamente as novidades da{' '}
+                    <strong>{livePatch.version}</strong>:
+                  </p>
+                  <ul className="dl-notes-list">
+                    {livePatch.highlights.map((line, i) => (
+                      <li key={`lp-${i}`}>{line}</li>
+                    ))}
+                  </ul>
                 </div>
 
                 {/* Clean Release Highlights */}
