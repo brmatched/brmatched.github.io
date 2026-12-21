@@ -17,6 +17,19 @@ import { assetUrl } from '../utils/assets';
 
 const ROADMAP_UPDATES = [
   {
+    version: 'BETA 7.0 • EM BREVE',
+    status: 'EM BREVE',
+    statusColor: '#24d1ff',
+    statusText: '#04141d',
+    title: 'Aventuras Incríveis (22 Heróis & 11 Arenas!)',
+    icon: Flame,
+    items: [
+      '⚡ NIKOLA TESLA (14 PV • Bobinas) & 🔬 DRA. JILL TRENT + DAISY (13/6 PV • Dispositivos) chegando com mecânicas exclusivas!',
+      '⚓ ANNIE CHRISTMAS + CHARLIE (14/8 PV • Colar de Pérolas) & 💀 FANTOMAS (18 PV • Primeiro Super-Herói +2 ATK)!',
+      '🗺️ 2 NOVAS ARENAS ILUSTRADAS: Point Pleasant (42 espaços / 7 zonas) e McMinnville (42 espaços / 10 zonas)!',
+    ],
+  },
+  {
     version: 'BETA 6.0 • NO AR',
     status: 'DISPONÍVEL',
     statusColor: '#10d876',
@@ -24,41 +37,29 @@ const ROADMAP_UPDATES = [
     title: 'Houdini × O Gênio (18 Heróis & 9 Arenas!)',
     icon: Sparkles,
     items: [
-      '🎩 JÁ JOGÁVEL — HOUDINI & BESS (14/5 PV • Artista da Fuga): Ao Reforçar uma Manobra, coloque Houdini em qualquer espaço vazio + efeitos extras de REFORÇO em 6 cartas!',
-      '🧞‍♂️ JÁ JOGÁVEL — O GÊNIO (16 PV • Poder Infinito): Descarte 1 carta no início do turno para ganhar +1 ação e domine o jogo com Três Desejos!',
-      '💎 9ª ARENA NO AR: Mina do Rei Salomão — 29 espaços, 7 zonas, 6 Passagens Secretas, clima de ouro cintilante e trilha sonora própria!',
+      '🎩 JÁ JOGÁVEL — HOUDINI & BESS (14/5 PV • Artista da Fuga) e 🧞‍♂️ O GÊNIO (16 PV • Poder Infinito + Três Desejos)!',
+      '💎 9ª ARENA NO AR: Mina do Rei Salomão (6 Passagens Secretas) + Live Patch v6.0.8 (Organizar Mão e FX 18/18)!',
+      '🌐 ONLINE 24H TURBINADO: Salas Públicas, Ranking Comunitário ao vivo, Revanche 1 clique, Emotes e Relógio de Turno!',
     ],
   },
   {
-    version: 'BETA 5.0 • INCLUSO',
+    version: 'BETA 1.0–5.0 • INCLUSO',
     status: 'COMPLETO',
     statusColor: '#f5c542',
     statusText: '#08101a',
-    title: 'Batalha das Lendas Vol. 2 (16 Heróis & Online 24h)',
-    icon: Rocket,
-    items: [
-      'INCLUSO: Aquiles & Pátroclo, Bloody Mary, Sun Wukong & 3 Clones e Yennenga & 2 Arqueiras + Jardins Suspensos (Terreno Elevado +1 ATK)!',
-      'ONLINE 24H TURBINADO: Salas Públicas em 1 clique, Revanche instantânea, Emotes táticos na arena e Relógio de Turno (Livre / 60s / 90s)!',
-      'NOVO NÍVEL IA MESTRE + Modo Histórico Pós-Partida, FX completos e clima animado em todas as 9 arenas!',
-    ],
-  },
-  {
-    version: 'BETA 1.0–4.0 • INCLUSO',
-    status: 'COMPLETO',
-    statusColor: '#f5c542',
-    statusText: '#08101a',
-    title: 'Heorot, Londres Meia-Noite & Clássicos',
+    title: 'Vol. 2, Heorot, Londres & Clássicos (16 Heróis)',
     icon: Swords,
     items: [
-      '12 heróis já desbloqueados grátis: Beowulf, Chapeuzinho, Sherlock, Drácula, Homem Invisível, Jekyll & Hyde, Robin Hood, Pé-Grande, Medusa, Rei Arthur, Alice e Sinbad.',
-      '7 arenas clássicas com Portas Táticas (Heorot), Passagens Secretas (Baskerville) e Névoa (Soho).',
-      '540 cartas oficiais em PT-BR (todas padronizadas em HD 5:7!) com trilhas sonoras e efeitos exclusivos.',
+      '16 heróis anteriores já liberados grátis: Aquiles, Bloody Mary, Sun Wukong, Yennenga, Beowulf, Chapeuzinho, Sherlock, Drácula, Homem Invisível, Jekyll & Hyde, Robin Hood, Pé-Grande, Medusa, Rei Arthur, Alice e Sinbad.',
+      '8 arenas clássicas com Terreno Elevado (Jardins Suspensos), Portas Táticas (Heorot), Passagens Secretas (Baskerville) e Névoa (Soho).',
+      '540 cartas atuais em PT-BR (subindo para 660 cartas no Beta 7.0!), todas padronizadas em HD 5:7.',
     ],
   },
 ];
 
 const NEWS_FILTERS = [
   { key: 'ALL', label: 'Todas' },
+  { key: 'BETA 7.0', label: 'Beta 7.0' },
   { key: 'BETA 6.0', label: 'Beta 6.0' },
   { key: 'BETA 5.0', label: 'Beta 5.0' },
 ];
@@ -66,7 +67,8 @@ const NEWS_FILTERS = [
 function matchesFilter(post, filterKey) {
   if (filterKey === 'ALL') return true;
   const tag = String(post.tag || '').toUpperCase();
-  if (filterKey === 'BETA 6.0') return tag.includes('6.0') || tag.includes('EM BREVE') || tag.includes('PRÉVIA');
+  if (filterKey === 'BETA 7.0') return tag.includes('7.0') || tag.includes('EM BREVE') || tag.includes('PRÉVIA');
+  if (filterKey === 'BETA 6.0') return tag.includes('6.0');
   if (filterKey === 'BETA 5.0') return tag.includes('5.0');
   return tag.includes(filterKey);
 }
@@ -94,97 +96,101 @@ export default function NewsSection({ posts = [], onOpenPost }) {
           </Link>
         </div>
 
-        {/* FEATURED UPCOMING EXPANSION PREVIEW — BETA 6.0: HOUDINI × O GÊNIO */}
+        {/* FEATURED UPCOMING EXPANSION PREVIEW — BETA 7.0: AVENTURAS INCRÍVEIS */}
         <div
           className="comic-panel halftone-dark"
           data-reveal="delay-1"
           style={{
             padding: 'clamp(1.5rem, 3.2vw, 2.3rem)',
             marginBottom: '2rem',
-            borderColor: 'rgba(168, 85, 247, 0.5)',
-            boxShadow: '0 22px 54px -18px rgba(168, 85, 247, 0.35)',
+            borderColor: 'rgba(36, 209, 255, 0.55)',
+            boxShadow: '0 22px 54px -18px rgba(36, 209, 255, 0.3)',
           }}
         >
           <div
             className="grid-2-col"
             style={{
               display: 'grid',
-              gridTemplateColumns: '1.05fr 0.95fr',
+              gridTemplateColumns: '1.02fr 0.98fr',
               gap: '2rem',
               alignItems: 'center',
             }}
           >
             <div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.85rem' }}>
-                <span className="comic-tag" style={{ background: 'linear-gradient(135deg, #10d876, #06b6d4)', color: '#04190e' }}>
-                  <Sparkles size={13} /> LANÇAMENTO OFICIAL • BETA 6.0 NO AR!
+                <span className="comic-tag" style={{ background: 'linear-gradient(135deg, #24d1ff, #a855f7)', color: '#050914' }}>
+                  <Flame size={13} /> PRÉVIA OFICIAL • BETA 7.0 EM BREVE!
                 </span>
                 <span className="stat-pill" style={{ color: '#f5c542', borderColor: 'rgba(245, 197, 66, 0.45)' }}>
-                  18 HERÓIS • 9 ARENAS • 540 CARTAS PT-BR
+                  22 HERÓIS • 11 ARENAS • 660 CARTAS PT-BR
                 </span>
               </div>
 
-              <h3 className="comic-title" style={{ fontSize: 'clamp(2rem, 3.5vw, 2.95rem)', margin: '0 0 0.7rem' }}>
-                JÁ DISPONÍVEL — BETA 6.0:{' '}
-                <span style={{ color: '#c084fc' }}>HOUDINI</span>{' '}
-                <span style={{ color: '#f5c542' }}>×</span>{' '}
-                <span style={{ color: '#22d3ee' }}>O GÊNIO!</span>
+              <h3 className="comic-title" style={{ fontSize: 'clamp(1.95rem, 3.4vw, 2.85rem)', margin: '0 0 0.7rem' }}>
+                EM BREVE — BETA 7.0:{' '}
+                <span style={{ color: '#c084fc' }}>NIKOLA TESLA</span>,{' '}
+                <span style={{ color: '#22d3ee' }}>DRA. JILL TRENT</span>,{' '}
+                <span style={{ color: '#f472b6' }}>ANNIE CHRISTMAS</span>{' '}
+                <span style={{ color: '#f5c542' }}>&amp;</span>{' '}
+                <span style={{ color: '#fbbf24' }}>FANTOMAS!</span>
               </h3>
 
-              <p style={{ margin: '0 0 1rem', color: 'var(--text-soft)', lineHeight: 1.65, fontSize: '0.97rem' }}>
-                O ilusionismo encontra a magia cósmica na nova grande expansão gratuita do{' '}
-                <strong style={{ color: '#f5c542' }}>BRMatched</strong>! O{' '}
-                <strong style={{ color: '#10d876' }}>Beta 6.0 — Houdini vs. O Gênio</strong> já está{' '}
-                <strong>disponível para download</strong> e eleva o elenco para <strong>18 heróis jogáveis</strong>{' '}
-                (<strong>540 cartas</strong> em PT-BR), inaugurando também a 9ª arena ilustrada:{' '}
-                <strong style={{ color: '#fbbf24' }}>Mina do Rei Salomão</strong> com{' '}
-                <strong style={{ color: '#22d3ee' }}>6 Passagens Secretas</strong>!
+              <p style={{ margin: '0 0 1rem', color: 'var(--text-soft)', lineHeight: 1.65, fontSize: '0.96rem' }}>
+                A maior expansão gratuita da história do <strong style={{ color: '#f5c542' }}>BRMatched</strong> está
+                chegando! O <strong style={{ color: '#24d1ff' }}>Beta 7.0</strong> vai elevar o elenco de 18 para{' '}
+                <strong>22 heróis jogáveis</strong> (<strong>660 cartas</strong> em PT-BR padronizadas em HD 5:7!) e
+                inaugurar <strong>2 arenas inéditas</strong>:{' '}
+                <strong style={{ color: '#38bdf8' }}>Point Pleasant</strong> e{' '}
+                <strong style={{ color: '#fbbf24' }}>McMinnville</strong>!
               </p>
 
               <div
                 style={{
                   display: 'grid',
-                  gap: '0.58rem',
+                  gap: '0.55rem',
                   marginBottom: '1.15rem',
                   padding: '0.95rem 1.05rem',
                   borderRadius: '12px',
-                  background: 'rgba(6, 11, 22, 0.78)',
-                  border: '1px solid rgba(168, 85, 247, 0.42)',
-                  fontSize: '0.88rem',
+                  background: 'rgba(6, 11, 22, 0.8)',
+                  border: '1px solid rgba(36, 209, 255, 0.36)',
+                  fontSize: '0.86rem',
                   color: 'var(--text-soft)',
-                  lineHeight: 1.55,
+                  lineHeight: 1.52,
                 }}
               >
                 <div>
-                  <strong style={{ color: '#c084fc' }}>🎩 Houdini &amp; Bess (14/5 PV • Corpo a corpo • Mov. 2 — Artista da Fuga):</strong>{' '}
-                  Quando realizar a ação de Manobra e usar <strong>REFORÇO</strong>, você pode colocar Houdini em{' '}
-                  <strong style={{ color: '#f5c542' }}>qualquer espaço do tabuleiro</strong> em vez de movê-lo — além
-                  de combos de duplo reforço com <strong>A Grande Revelação</strong> e ações extras com{' '}
-                  <strong>E a Bela Bess!</strong>
+                  <strong style={{ color: '#c084fc' }}>⚡ Nikola Tesla (14 PV • À Distância • Mov. 2 — Sobrecarga Elétrica):</strong>{' '}
+                  Gerencie <strong>2 Bobinas</strong> (carrega 1 por turno) para disparar sobrecarga adjacente e
+                  descarregar energia em cartas devastadoras como <strong>Raio da Morte (Valor 7!)</strong>.
                 </div>
                 <div>
-                  <strong style={{ color: '#22d3ee' }}>🧞‍♂️ O Gênio (16 PV • Solo • À Distância • Mov. 3 — Poder Infinito):</strong>{' '}
-                  No início do seu turno, pode <strong>descartar 1 carta para ganhar +1 ação</strong> — com a carta
-                  icônica <strong style={{ color: '#f5c542' }}>Três Desejos</strong> (+1 ação e escolha: <em>Compre 5 cartas</em>,{' '}
-                  <em>seus valores são 4 inalteráveis no turno</em> ou <em>cada oponente descarta 2 cartas</em>!).
+                  <strong style={{ color: '#22d3ee' }}>🔬 Dra. Jill Trent &amp; Daisy (13/6 PV • Corpo a corpo — Tecnologia de Combate):</strong>{' '}
+                  Ative um dispositivo no início do turno (<em>Hypnoray Blaster</em> ou <em>Ultrabiotic Tonic</em>) e
+                  aplique seu efeito nos ataques, com invenções como <strong>Difusor de Estase</strong>.
                 </div>
                 <div>
-                  <strong style={{ color: '#fbbf24' }}>💎 Nova Arena — Mina do Rei Salomão:</strong>{' '}
-                  Câmaras de tesouro ancestral interligadas por <strong>Passagens Secretas</strong> para fugas
-                  cinematográficas e emboscadas de alto risco!
+                  <strong style={{ color: '#f472b6' }}>⚓ Annie Christmas &amp; Charlie (14/8 PV • Charlie À Distância — Colar de Pérolas):</strong>{' '}
+                  Ganhe <strong style={{ color: '#f5c542' }}>+2 de ataque</strong> sempre que Annie tiver menos vida que
+                  o defensor, usando riscos táticos como <strong>Um Extra de Brinde</strong>!
+                </div>
+                <div>
+                  <strong style={{ color: '#fbbf24' }}>💀 Fantomas (18 PV • Solo • Mov. 3 — O Primeiro Super-Herói):</strong>{' '}
+                  Ganhe <strong style={{ color: '#f5c542' }}>+2 de ataque</strong> se ainda não fez Manobra no turno —
+                  pressão explosiva com <strong>Raios Oculares Vaporizantes</strong> e{' '}
+                  <strong>Um Soco Para Tremer a Terra</strong>!
                 </div>
               </div>
 
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.55rem', alignItems: 'center' }}>
                 <Link to="/downloads" className="comic-btn comic-btn-sm comic-btn-emerald">
-                  <Rocket size={14} /> Baixar Beta 6.0 Agora!
+                  <Rocket size={14} /> Jogar Beta 6.0 Enquanto Chega!
                 </Link>
-                {['Artista da Fuga', 'Poder Infinito (+1 Ação)', 'Três Desejos', 'Mina do Rei Salomão'].map(
+                {['2 Bobinas (Tesla)', 'Dispositivos (Jill Trent)', 'Colar de Pérolas (+2)', 'Point Pleasant & McMinnville'].map(
                   (tag) => (
                     <span
                       key={tag}
                       className="pill-ghost"
-                      style={{ color: '#f4f1ea', borderColor: 'rgba(168, 85, 247, 0.42)' }}
+                      style={{ color: '#f4f1ea', borderColor: 'rgba(36, 209, 255, 0.38)' }}
                     >
                       <Sparkles size={12} color="#f5c542" /> {tag}
                     </span>
@@ -193,25 +199,41 @@ export default function NewsSection({ posts = [], onOpenPost }) {
               </div>
             </div>
 
-            {/* Beta 6.0 Heroes (Houdini & O Gênio — Official Card Art!) + Mina do Rei Salomão Showcase */}
+            {/* Beta 7.0: 4 Heroes Showcase (2x2) + 2 New Arenas Showcase (Point Pleasant & McMinnville) */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
               <div className="news-preview-pair">
                 {[
                   {
-                    name: 'HOUDINI & BESS',
-                    subtitle: '14/5 PV • Artista da Fuga • Clique p/ Habilidade',
-                    image: assetUrl('/images/news/beta6/houdini-preview.jpg?v=604'),
-                    lightboxImage: assetUrl('/images/news/beta6/houdini-habilidade.jpg?v=604'),
-                    pos: '50% 25%',
+                    name: 'NIKOLA TESLA',
+                    subtitle: '14 PV • Sobrecarga Elétrica • Ver Habilidade',
+                    image: assetUrl('/images/news/beta7/tesla-preview.jpg?v=700'),
+                    lightboxImage: assetUrl('/images/news/beta7/tesla-habilidade.jpg?v=700'),
+                    pos: '50% 20%',
                     color: '#c084fc',
                   },
                   {
-                    name: 'O GÊNIO',
-                    subtitle: '16 PV • Poder Infinito • Clique p/ Habilidade',
-                    image: assetUrl('/images/news/beta6/genio-preview.jpg?v=604'),
-                    lightboxImage: assetUrl('/images/news/beta6/genio-habilidade.jpg?v=604'),
-                    pos: '50% 22%',
+                    name: 'DRA. JILL TRENT & DAISY',
+                    subtitle: '13/6 PV • Tecnologia de Combate • Ver Habilidade',
+                    image: assetUrl('/images/news/beta7/jill-trent-preview.jpg?v=700'),
+                    lightboxImage: assetUrl('/images/news/beta7/jill-trent-habilidade.jpg?v=700'),
+                    pos: '50% 20%',
                     color: '#22d3ee',
+                  },
+                  {
+                    name: 'ANNIE CHRISTMAS',
+                    subtitle: '14/8 PV • Colar de Pérolas • Ver Habilidade',
+                    image: assetUrl('/images/news/beta7/annie-preview.jpg?v=700'),
+                    lightboxImage: assetUrl('/images/news/beta7/annie-habilidade.jpg?v=700'),
+                    pos: '50% 18%',
+                    color: '#f472b6',
+                  },
+                  {
+                    name: 'FANTOMAS',
+                    subtitle: '18 PV • Primeiro Super-Herói • Ver Habilidade',
+                    image: assetUrl('/images/news/beta7/fantomas-preview.jpg?v=700'),
+                    lightboxImage: assetUrl('/images/news/beta7/fantomas-habilidade.jpg?v=700'),
+                    pos: '50% 18%',
+                    color: '#fbbf24',
                   },
                 ].map((item) => (
                   <button
@@ -232,37 +254,37 @@ export default function NewsSection({ posts = [], onOpenPost }) {
                       flexDirection: 'column',
                     }}
                   >
-                    <div style={{ position: 'relative', aspectRatio: '4 / 3', overflow: 'hidden', width: '100%' }}>
+                    <div style={{ position: 'relative', aspectRatio: '16 / 11', overflow: 'hidden', width: '100%' }}>
                       <img
                         src={item.image}
-                        alt={`Prévia do Beta 6.0: ${item.name}`}
+                        alt={`Prévia do Beta 7.0: ${item.name}`}
                         style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: item.pos || 'center top', display: 'block' }}
                       />
                       <span
                         style={{
                           position: 'absolute',
-                          top: '8px',
-                          right: '8px',
+                          top: '7px',
+                          right: '7px',
                           background: 'rgba(4, 7, 13, 0.88)',
                           color: item.color,
                           border: `1px solid ${item.color}`,
                           borderRadius: '8px',
-                          padding: '0.2rem 0.5rem',
+                          padding: '0.16rem 0.45rem',
                           display: 'inline-flex',
                           alignItems: 'center',
-                          gap: '0.25rem',
-                          fontSize: '0.68rem',
+                          gap: '0.22rem',
+                          fontSize: '0.64rem',
                           fontWeight: 800,
                         }}
                       >
-                        <ZoomIn size={12} /> BETA 6.0
+                        <ZoomIn size={11} /> BETA 7.0
                       </span>
                     </div>
-                    <div style={{ padding: '0.65rem 0.78rem', background: 'rgba(10, 16, 28, 0.96)' }}>
-                      <div className="comic-title" style={{ fontSize: '1.12rem', color: item.color }}>
+                    <div style={{ padding: '0.52rem 0.7rem', background: 'rgba(10, 16, 28, 0.96)' }}>
+                      <div className="comic-title" style={{ fontSize: '1.05rem', color: item.color }}>
                         {item.name}
                       </div>
-                      <div style={{ fontSize: '0.73rem', color: 'var(--text-muted)', marginTop: '0.12rem' }}>
+                      <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', marginTop: '0.1rem' }}>
                         {item.subtitle}
                       </div>
                     </div>
@@ -270,90 +292,112 @@ export default function NewsSection({ posts = [], onOpenPost }) {
                 ))}
               </div>
 
-              {/* Arena Mina do Rei Salomão Preview Banner */}
-              <button
-                type="button"
-                onClick={() =>
-                  setPreviewMap({
-                    name: 'MINA DO REI SALOMÃO (PRÉVIA BETA 6.0)',
-                    subtitle: '9ª Arena Oficial • Passagens Secretas • Arte Oficial do Tabuleiro!',
-                    image: assetUrl('/images/news/beta6/mina-salomao-preview.jpg?v=603'),
+              {/* 2 New Arenas Preview Pair: Point Pleasant & McMinnville */}
+              <div className="news-preview-pair">
+                {[
+                  {
+                    name: 'POINT PLEASANT (10ª ARENA)',
+                    shortName: 'POINT PLEASANT',
+                    subtitle: '42 espaços • 7 zonas • Cidade Noturna',
+                    badge: '10ª ARENA',
+                    image: assetUrl('/images/news/beta7/point-pleasant-preview.jpg?v=700'),
+                    color: '#38bdf8',
+                  },
+                  {
+                    name: 'MCMINNVILLE (11ª ARENA)',
+                    shortName: 'MCMINNVILLE',
+                    subtitle: '42 espaços • 10 zonas • Plantações de Oregon',
+                    badge: '11ª ARENA',
+                    image: assetUrl('/images/news/beta7/mcminnville-preview.jpg?v=700'),
                     color: '#fbbf24',
-                  })
-                }
-                style={{
-                  position: 'relative',
-                  padding: 0,
-                  borderRadius: '14px',
-                  overflow: 'hidden',
-                  border: '1.5px solid rgba(251, 191, 36, 0.65)',
-                  background: '#05080f',
-                  cursor: 'zoom-in',
-                  textAlign: 'left',
-                  boxShadow: '0 16px 32px -12px rgba(0,0,0,0.88)',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  width: '100%',
-                }}
-              >
-                <div style={{ position: 'relative', aspectRatio: '16 / 9', overflow: 'hidden', width: '100%' }}>
-                  <img
-                    src={assetUrl('/images/news/beta6/mina-salomao-preview.jpg?v=603')}
-                    alt="Tabuleiro oficial da Arena Mina do Rei Salomão do Beta 6.0"
-                    style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center center', display: 'block' }}
-                  />
-                  <span
+                  },
+                ].map((arena) => (
+                  <button
+                    key={arena.name}
+                    type="button"
+                    onClick={() =>
+                      setPreviewMap({
+                        name: `${arena.name} — PRÉVIA BETA 7.0`,
+                        subtitle: `${arena.subtitle} • Tabuleiro Oficial Calibrado!`,
+                        image: arena.image,
+                        color: arena.color,
+                      })
+                    }
                     style={{
-                      position: 'absolute',
-                      top: '8px',
-                      right: '8px',
-                      background: 'rgba(4, 7, 13, 0.88)',
-                      color: '#fbbf24',
-                      border: '1px solid #fbbf24',
-                      borderRadius: '8px',
-                      padding: '0.2rem 0.55rem',
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '0.25rem',
-                      fontSize: '0.68rem',
-                      fontWeight: 800,
+                      position: 'relative',
+                      padding: 0,
+                      borderRadius: '14px',
+                      overflow: 'hidden',
+                      border: `1.5px solid ${arena.color}99`,
+                      background: '#05080f',
+                      cursor: 'zoom-in',
+                      textAlign: 'left',
+                      boxShadow: '0 16px 32px -12px rgba(0,0,0,0.88)',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      width: '100%',
                     }}
                   >
-                    <ZoomIn size={12} /> 9ª ARENA • TABULEIRO OFICIAL
-                  </span>
-                </div>
-                <div style={{ padding: '0.62rem 0.85rem', background: 'rgba(10, 16, 28, 0.96)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-                  <div className="comic-title" style={{ fontSize: '1.14rem', color: '#fbbf24' }}>
-                    MINA DO REI SALOMÃO (PRÉVIA 6.0)
-                  </div>
-                  <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>
-                    Passagens Secretas • Clique para ampliar o tabuleiro
-                  </div>
-                </div>
-              </button>
+                    <div style={{ position: 'relative', aspectRatio: '16 / 10', overflow: 'hidden', width: '100%' }}>
+                      <img
+                        src={arena.image}
+                        alt={`Tabuleiro oficial da arena ${arena.shortName} do Beta 7.0`}
+                        style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center center', display: 'block' }}
+                      />
+                      <span
+                        style={{
+                          position: 'absolute',
+                          top: '7px',
+                          right: '7px',
+                          background: 'rgba(4, 7, 13, 0.88)',
+                          color: arena.color,
+                          border: `1px solid ${arena.color}`,
+                          borderRadius: '8px',
+                          padding: '0.16rem 0.45rem',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '0.22rem',
+                          fontSize: '0.64rem',
+                          fontWeight: 800,
+                        }}
+                      >
+                        <ZoomIn size={11} /> {arena.badge}
+                      </span>
+                    </div>
+                    <div style={{ padding: '0.52rem 0.7rem', background: 'rgba(10, 16, 28, 0.96)' }}>
+                      <div className="comic-title" style={{ fontSize: '1.05rem', color: arena.color }}>
+                        {arena.shortName}
+                      </div>
+                      <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', marginTop: '0.1rem' }}>
+                        {arena.subtitle}
+                      </div>
+                    </div>
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
 
-          {/* 8 Official Beta 6.0 Card Sneak Peeks (4 Houdini + 4 O Gênio) */}
+          {/* 8 Official Beta 7.0 Card Sneak Peeks (2 per Hero — 5:7 HD!) */}
           <div style={{ marginTop: '1.5rem', paddingTop: '1.25rem', borderTop: '1px solid rgba(255,255,255,0.1)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.85rem' }}>
-              <span className="mono" style={{ fontSize: '0.76rem', fontWeight: 700, color: '#c084fc', letterSpacing: '0.08em' }}>
-                PRÉVIA DAS CARTAS OFICIAIS DO BETA 6.0 — CLIQUE PARA AMPLIAR
+              <span className="mono" style={{ fontSize: '0.76rem', fontWeight: 700, color: '#24d1ff', letterSpacing: '0.08em' }}>
+                PRÉVIA DAS CARTAS OFICIAIS DO BETA 7.0 — CLIQUE PARA AMPLIAR
               </span>
               <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-                Houdini &amp; Bess • O Gênio (Artes oficiais em PT-BR!)
+                Nikola Tesla • Dra. Jill Trent • Annie Christmas • Fantomas (Artes oficiais em PT-BR!)
               </span>
             </div>
             <div className="news-cards-grid news-cards-grid-beta5">
               {[
-                { name: 'HOUDINI — A GRANDE FUGA', image: assetUrl('/images/news/beta6/card-houdini-1.jpg?v=604'), color: '#c084fc' },
-                { name: 'HOUDINI — A GRANDE REVELAÇÃO', image: assetUrl('/images/news/beta6/card-houdini-2.jpg?v=604'), color: '#c084fc' },
-                { name: 'HOUDINI — ATO DE DESAPARECIMENTO', image: assetUrl('/images/news/beta6/card-houdini-3.jpg?v=604'), color: '#c084fc' },
-                { name: 'BESS — E A BELA BESS!', image: assetUrl('/images/news/beta6/card-houdini-4.jpg?v=604'), color: '#f5c542' },
-                { name: 'O GÊNIO — TRÊS DESEJOS', image: assetUrl('/images/news/beta6/card-genio-1.jpg?v=604'), color: '#22d3ee' },
-                { name: 'O GÊNIO — EU ESTOU LIVRE', image: assetUrl('/images/news/beta6/card-genio-2.jpg?v=604'), color: '#22d3ee' },
-                { name: 'O GÊNIO — EU TE CONCEDO... A MORTE', image: assetUrl('/images/news/beta6/card-genio-3.jpg?v=604'), color: '#22d3ee' },
-                { name: 'O GÊNIO — ISSO NÃO É TRUQUE DE SALÃO', image: assetUrl('/images/news/beta6/card-genio-4.jpg?v=604'), color: '#22d3ee' },
+                { name: 'NIKOLA TESLA — RAIO DA MORTE', image: assetUrl('/images/news/beta7/card-tesla-1.jpg?v=700'), color: '#c084fc' },
+                { name: 'NIKOLA TESLA — TEMPESTADE DE RAIOS', image: assetUrl('/images/news/beta7/card-tesla-2.jpg?v=700'), color: '#c084fc' },
+                { name: 'DRA. JILL TRENT — DIFUSOR DE ESTASE', image: assetUrl('/images/news/beta7/card-jill-1.jpg?v=700'), color: '#22d3ee' },
+                { name: 'DRA. JILL TRENT — MOCHILA A JATO GIROSCÓPICA', image: assetUrl('/images/news/beta7/card-jill-2.jpg?v=700'), color: '#22d3ee' },
+                { name: 'ANNIE CHRISTMAS — UM EXTRA DE BRINDE', image: assetUrl('/images/news/beta7/card-annie-1.jpg?v=700'), color: '#f472b6' },
+                { name: 'ANNIE CHRISTMAS — RAINHA DO MISSISSIPPI', image: assetUrl('/images/news/beta7/card-annie-2.jpg?v=700'), color: '#f472b6' },
+                { name: 'FANTOMAS — RAIOS OCULARES VAPORIZANTES', image: assetUrl('/images/news/beta7/card-fantomas-1.jpg?v=700'), color: '#fbbf24' },
+                { name: 'FANTOMAS — UM SOCO PARA TREMER A TERRA', image: assetUrl('/images/news/beta7/card-fantomas-2.jpg?v=700'), color: '#fbbf24' },
               ].map((card) => (
                 <button
                   key={card.name}

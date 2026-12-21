@@ -1,5 +1,17 @@
 export const STATIC_POSTS = [
   {
+    id: 9,
+    issue_number: 9,
+    title: 'PRÉVIA BETA 7.0: NIKOLA TESLA, DRA. JILL TRENT, ANNIE CHRISTMAS, FANTOMAS + 2 ARENAS NOVAS!',
+    tag: 'BETA 7.0 • EM BREVE',
+    summary:
+      'A próxima grande expansão gratuita do BRMatched está a caminho! 4 novos heróis lendários (total de 22 heróis e 660 cartas PT-BR) e 2 arenas inéditas: Point Pleasant e McMinnville!',
+    content:
+      'O desenvolvimento do BRMatched BETA 7.0 já começou a todo vapor — e já liberamos as primeiras artes oficiais dos 4 novos heróis e das 2 novas arenas diretamente no site!\n\nO elenco vai saltar de 18 para 22 heróis jogáveis (660 cartas oficiais em PT-BR, todas padronizadas em HD 5:7!) e de 9 para 11 arenas ilustradas:\n\n⚡ NIKOLA TESLA (14 PV • Solo • À Distância • Mov. 2 — Sobrecarga Elétrica): Começa com 1 bobina carregada e carrega 1 bobina ao final de cada turno. No início do turno, se ambas estiverem carregadas, causa 1 de dano e empurra inimigos adjacentes — além de poder descarregar 1 ou 2 bobinas para turbinar cartas como Raio da Morte (Valor 7!) e Tempestade de Raios!\n\n🔬 DRA. JILL TRENT & DAISY (13 PV / Daisy 6 PV • Corpo a corpo • Mov. 2 — Tecnologia de Combate): No início de cada turno, escolhe um dispositivo para ativar (Hypnoray Blaster ou Ultrabiotic Tonic) e aplica seu efeito em todos os ataques de Jill Trent — acompanhada de invenções como Difusor de Estase e Mochila a Jato Giroscópica!\n\n⚓ ANNIE CHRISTMAS & CHARLIE (14 PV / Charlie 8 PV À Distância • Mov. 2 — Colar de Pérolas): Adiciona +2 ao valor dos ataques de Annie sempre que ela tiver menos vida que o defensor! Com cartas táticas como Um Extra de Brinde e Rainha do Mississippi, quanto mais arriscado o duelo, mais letal Annie fica!\n\n💀 FANTOMAS (18 PV • Solo • Corpo a corpo • Mov. 3 — O Primeiro Super-Herói): Se ainda não realizou uma ação de Manobra neste turno, adiciona +2 ao valor dos ataques! Puro poder explosivo com Raios Oculares Vaporizantes e Um Soco Para Tremer a Terra!\n\n🗺️ 2 NOVAS ARENAS (10ª e 11ª ARENAS): Point Pleasant (cidade noturna das pontes com 42 espaços e 7 zonas) e McMinnville (plantações de Oregon com 42 espaços e 10 zonas) — já calibradas e ilustradas!\n\n🚀 Enquanto preparamos o lançamento do Beta 7.0, baixe grátis o Beta 6.0 (Live Patch v6.0.8) e acompanhe as novidades no nosso Discord Oficial!',
+    author: 'DevBRMatched',
+    created_at: '2026-12-21 19:30:00',
+  },
+  {
     id: 8,
     issue_number: 8,
     title: 'BETA 6.0 NO AR: HOUDINI × O GÊNIO & MINA DO REI SALOMÃO (18 HERÓIS E 9 ARENAS)!',
