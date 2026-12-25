@@ -704,7 +704,12 @@
         <div class="hand-header">
           <span class="hand-header-label">SUA MÃO</span>
           <span id="hand-count-display">0 cartas</span>
-          <button type="button" id="btn-sort-hand" class="btn-sort-hand" onclick="brmSortPlayerHand()" title="Organizar cartas da mão (tecla O) — alterna entre Tipo, Valor e Reforço" aria-label="Organizar cartas da mão">⇅ Organizar</button>
+          <div class="hand-sort-group" id="hand-sort-group" role="group" aria-label="Organizar cartas da mão">
+            <button type="button" id="btn-sort-hand" class="btn-sort-hand" onclick="brmSortPlayerHand()" title="Organizar cartas da mão (tecla O) — alterna entre Tipo, Valor e Reforço" aria-label="Organizar cartas da mão">⇅ ORGANIZAR</button>
+            <button type="button" class="btn-sort-pill" data-sort-opt="type" onclick="brmSortPlayerHand('type')" title="Organizar por Tipo (Ataque → Versátil → Defesa → Esquema)">Tipo</button>
+            <button type="button" class="btn-sort-pill" data-sort-opt="val" onclick="brmSortPlayerHand('val')" title="Organizar por Valor de combate (maior primeiro)">Valor</button>
+            <button type="button" class="btn-sort-pill" data-sort-opt="boost" onclick="brmSortPlayerHand('boost')" title="Organizar por Valor de Reforço (maior primeiro)">Reforço</button>
+          </div>
         </div>
         <div class="cards-rack" id="cards-hand-rack"></div>
       </div>

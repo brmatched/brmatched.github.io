@@ -1,18 +1,18 @@
 {
   "baseVersion": "7.0.0",
-  "patchVersion": "7.0.6",
-  "publishedAt": "2026-12-25T21:51:50.152Z",
+  "patchVersion": "7.0.7",
+  "publishedAt": "2026-12-25T23:05:33.278Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "Amplia as cartas de acessório da Dra. Jill Trent (até 178×178px) e as 2 Bobinas do Nikola Tesla para leitura nítida direto na arena + zoom instantâneo ao passar o mouse!",
-    "Inclui as artes corrigidas do Sinbad (x3), galeria visual de cartas, seletor rápido 1-clique e Modo MD3 Online!"
+    "Nova barra destacada ⇅ ORGANIZAR MÃO com botões diretos para Tipo, Valor e Reforço (funciona também durante o turno da IA e ao mirar ataque)!",
+    "Inclui acessórios ampliados da Dra. Jill Trent & Nikola Tesla com zoom ao passar o mouse, artes corrigidas do Sinbad (x3), galeria visual de cartas, seletor rápido 1-clique e Modo MD3 Online!"
   ],
   "files": {
     "index.html": {
       "url": "files/index.html",
-      "sha256": "ca06ca13420a49c8e37f5ecf7ac27aa8b7551feeac78b518f1a011848cbbda59",
-      "size": 102087
+      "sha256": "f10ad89b269749622f3b58d0d81117e7b0243c472d68f73045f9f23cac31b328",
+      "size": 102790
     },
     "style.css": {
       "url": "files/style.css",
@@ -81,8 +81,8 @@
     },
     "brm_ui_theme_v4.css": {
       "url": "files/brm_ui_theme_v4.css",
-      "sha256": "68c257a27abe498a53f04f874b458f88fcbd8070f0877588812a3c78a4c21f49",
-      "size": 113997
+      "sha256": "45f393b33485ad4f3aaf07fd7a1529c01839b885135acf6072e653a8ea5c88d8",
+      "size": 115394
     },
     "beta5/ui_hud_beta5.css": {
       "url": "files/beta5/ui_hud_beta5.css",
@@ -161,8 +161,8 @@
     },
     "engine.js": {
       "url": "files/engine.js",
-      "sha256": "fe20e896b52ad594c42e116fb25ea2295cbe4a992e941fae88f8633e31981619",
-      "size": 676808
+      "sha256": "b022c96f43aa2d40e370183bb33b3e5da22c529375d0af5ef0188e4b56cbe678",
+      "size": 677567
     },
     "beta5/audio_beta5_sfx.js": {
       "url": "files/beta5/audio_beta5_sfx.js",

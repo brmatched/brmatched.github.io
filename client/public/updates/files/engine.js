@@ -9826,8 +9826,6 @@ const BRM_CARD_TYPE_PRIORITY = {
 };
 const BRM_SORT_BLOCKED_STATES = new Set([
   'HAND_CARD_PICK',
-  'ATTACK_SELECT_TARGET',
-  'ATTACK_SELECT_ATTACKER',
   'ARTHUR_PRE_BOOST_SELECT',
   'SETUP_SIDEKICKS',
   'SETUP_ALICE_SIZE',
@@ -9849,8 +9847,9 @@ function brmGetSortableHandOwner() {
 function brmCanSortPlayerHand(handOwner) {
   if (!handOwner || !Array.isArray(handOwner.hand) || handOwner.hand.length < 2) return false;
   if (handOwner.hand.some(c => !c || c.hidden)) return false;
-  if (isGameOver || isProcessingTurn || localHandLocked() || v59ChoiceActive) return false;
-  if (pendingHandPick || tempAttackCardIdx >= 0 || pendingArthurBoostCard) return false;
+  if (isGameOver || localHandLocked() || v59ChoiceActive) return false;
+  if (isProcessingTurn && !(currentGameMode === 'solo' && handOwner === fighter1 && activePlayer === 2)) return false;
+  if (pendingHandPick || pendingArthurBoostCard) return false;
   if (BRM_SORT_BLOCKED_STATES.has(interactionState)) return false;
   return true;
 }
@@ -9888,17 +9887,26 @@ function brmCompareHandCards(a, b, mode) {
 
 function brmUpdateSortHandButton(handOwner) {
   const btn = document.getElementById('btn-sort-hand');
+  const group = document.getElementById('hand-sort-group');
   if (!btn) return;
   const isSpectator = (currentGameMode === 'online' && onlineMySeat === 0);
   btn.hidden = isSpectator;
+  if (group) group.hidden = isSpectator;
   if (isSpectator) return;
 
   const canSort = brmCanSortPlayerHand(handOwner);
   btn.disabled = !canSort;
   const meta = BRM_HAND_SORT_META[brmHandSortMode];
-  btn.textContent = meta ? meta.btnLabel : '⇅ Organizar';
+  btn.textContent = meta ? meta.btnLabel : '⇅ ORGANIZAR';
   if (meta) btn.setAttribute?.('data-sort-mode', brmHandSortMode);
   else btn.removeAttribute?.('data-sort-mode');
+
+  if (group) {
+    group.querySelectorAll('.btn-sort-pill').forEach((pill) => {
+      pill.disabled = !canSort;
+      pill.classList.toggle('is-active', pill.dataset.sortOpt === brmHandSortMode);
+    });
+  }
 
   const nextIdx = (BRM_HAND_SORT_ORDER.indexOf(brmHandSortMode) + 1) % BRM_HAND_SORT_ORDER.length;
   const nextMeta = BRM_HAND_SORT_META[BRM_HAND_SORT_ORDER[nextIdx]];
@@ -9919,8 +9927,17 @@ function brmSortPlayerHand(explicitMode = null) {
     ? explicitMode
     : BRM_HAND_SORT_ORDER[(BRM_HAND_SORT_ORDER.indexOf(brmHandSortMode) + 1) % BRM_HAND_SORT_ORDER.length];
 
+  // Preserva a carta de ataque selecionada caso o jogador organize a mão antes de escolher o alvo!
+  const activeFighter = activePlayer === 1 ? fighter1 : fighter2;
+  const trackedAtkCard = (handOwner === activeFighter && tempAttackCardIdx >= 0 && handOwner.hand[tempAttackCardIdx])
+    ? handOwner.hand[tempAttackCardIdx]
+    : null;
+
   brmHandSortMode = nextMode;
   handOwner.hand.sort((a, b) => brmCompareHandCards(a, b, nextMode));
+  if (trackedAtkCard) {
+    tempAttackCardIdx = handOwner.hand.indexOf(trackedAtkCard);
+  }
   hideCardPreview();
   if (typeof playSoundEffect === 'function') {
     playSoundEffect('card_flip.mp3', 520, 'sine', 0.12);

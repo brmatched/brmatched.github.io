@@ -38,13 +38,13 @@ export const STATIC_POSTS = [
 ];
 
 export const LIVE_PATCH_INFO = {
-  version: 'v7.0.6',
+  version: 'v7.0.7',
   baseVersion: 'v7.0.0+',
   publishedAt: '2026-12-25',
   highlights: [
-    'Acessórios da Dra. Jill Trent e do Nikola Tesla ampliados em alta definição na arena (cartas dos dispositivos legíveis direto na tela) + zoom instantâneo ao passar o mouse e ampliação total ao clicar!',
-    'Correção nas artes do Sinbad: rodapé de Por Sorte e Destino (MARUJO | x3) e Finta (QUALQUER | x3) corrigidos de x2 para x3 nas cartas do jogo e do site!',
-    'Galeria visual com a arte real das cartas em Visão Além da Visão (Fantomas), Dedução Perspicaz (Jill Trent), Raio-X (Tesla) e Jogo de Fundo (Annie/Charlie) + Seletor rápido 1-clique e Modo MD3 Online!',
+    'Nova barra em destaque "⇅ ORGANIZAR MÃO" na arena com botão dourado + atalhos diretos em 1 clique para Tipo, Valor e Reforço (tecla O), funcionando inclusive durante o turno da IA e ao mirar um ataque!',
+    'Acessórios da Dra. Jill Trent e do Nikola Tesla ampliados em alta definição na arena + zoom instantâneo ao passar o mouse e ampliação total ao clicar!',
+    'Correção nas artes do Sinbad (Por Sorte e Destino e Finta: x3), galeria visual nas escolhas de baralho, Seletor rápido 1-clique e Modo MD3 Online!',
   ],
 };
 
