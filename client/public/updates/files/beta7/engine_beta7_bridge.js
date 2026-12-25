@@ -1953,34 +1953,87 @@ function brm7GetCardPreviewBadge(card, owner) {
   return '';
 }
 
+function brm7InspectAccessory(imgPath, title, desc) {
+  if (typeof document === 'undefined' || !imgPath) return;
+  const modal = document.getElementById('ability-modal');
+  const img = document.getElementById('ability-modal-img');
+  if (!modal || !img) return;
+  if (typeof playSoundEffect === 'function') playSoundEffect('card_open.mp3', 550, 'sine', 0.1);
+  img.src = imgPath;
+  const reader = document.getElementById('ability-modal-reader');
+  if (reader) {
+    reader.innerHTML = `<div class="reader-head"><span class="reader-title">${title}</span></div><div class="reader-body">${desc}</div>`;
+    reader.hidden = false;
+  }
+  modal.classList.add('active');
+}
+
 function brm7RenderSideAccessories() {
   if (typeof document === 'undefined' || typeof fighter1 === 'undefined' || typeof fighter2 === 'undefined') return;
+  const urlFor = (p) => {
+    const primary = typeof formatCardUrl === 'function' ? formatCardUrl(p) : `url("${encodeURI(p)}")`;
+    const fallback = typeof formatCardUrl === 'function'
+      ? formatCardUrl(p.replace('ACESSÓRIOS', 'ACESSORIOS'))
+      : `url("${encodeURI(p.replace('ACESSÓRIOS', 'ACESSORIOS'))}")`;
+    return `${primary}, ${fallback}`;
+  };
+
+  let layoutChanged = false;
   for (const [sideNum, fighterObj] of [[1, fighter1], [2, fighter2]]) {
     const sideCard = document.getElementById('hero-side-p' + sideNum);
     const boardWrapper = document.querySelector('#arena-screen .board-wrapper');
     const target = sideCard || boardWrapper;
 
-    // 1. Acessório 2 Bobinas do Nikola Tesla
+    // 1. Acessório 2 Bobinas do Nikola Tesla (bobina carregada / descarregada)
     const teslaId = `tesla-coils-marker-p${sideNum}`;
     let tMarker = document.getElementById(teslaId);
     if (fighterObj?.id === 'nikola_tesla') {
       if (!tMarker && target) {
         tMarker = document.createElement('div');
         tMarker.id = teslaId;
-        tMarker.className = 'brm7-side-accessory brm7-tesla-coils';
+        tMarker.className = `brm7-side-accessory brm7-tesla-coils brm7-p${sideNum}`;
         target.appendChild(tMarker);
+        layoutChanged = true;
       }
       if (tMarker) {
         if (target && tMarker.parentElement !== target) target.appendChild(tMarker);
-        const coils = Number(fighterObj.teslaCoils || 0);
-        const imgOn = typeof formatCardUrl === 'function' ? formatCardUrl('LAYOUT/ACESSÓRIOS/bobina carregada acessorio_tesla.png') : '';
-        const imgOff = typeof formatCardUrl === 'function' ? formatCardUrl('LAYOUT/ACESSÓRIOS/bobina descarregada acessorio_tesla.png') : '';
+        const wasHidden = tMarker.style.display === 'none';
+        const coils = Math.max(0, Math.min(2, Number(fighterObj.teslaCoils || 0)));
+        const pathOn = 'LAYOUT/ACESSÓRIOS/bobina carregada acessorio_tesla.png';
+        const pathOff = 'LAYOUT/ACESSÓRIOS/bobina descarregada acessorio_tesla.png';
         tMarker.style.display = 'flex';
-        tMarker.title = `Nikola Tesla — ${coils}/2 bobinas carregadas`;
-        tMarker.innerHTML = [0, 1].map(i => `<span class="brm7-coil-token ${i < coils ? 'charged' : 'empty'}" style="background-image:${i < coils ? imgOn : imgOff}"></span>`).join('');
+        tMarker.dataset.coils = String(coils);
+        tMarker.classList.toggle('is-overcharged', coils >= 2);
+        tMarker.title = `Nikola Tesla — ${coils}/2 bobinas carregadas (clique para ampliar)`;
+
+        tMarker.innerHTML = '';
+        const row = document.createElement('div');
+        row.className = 'brm7-coils-row';
+        for (let i = 0; i < 2; i++) {
+          const isCharged = i < coils;
+          const tok = document.createElement('div');
+          tok.className = `brm7-coil-token ${isCharged ? 'charged' : 'empty'}`;
+          tok.style.backgroundImage = urlFor(isCharged ? pathOn : pathOff);
+          tok.title = isCharged ? `Bobina ${i + 1}: CARREGADA` : `Bobina ${i + 1}: DESCARREGADA`;
+          tok.onclick = (e) => {
+            e.stopPropagation();
+            brm7InspectAccessory(
+              isCharged ? pathOn : pathOff,
+              isCharged ? '⚡ BOBINA DE TESLA — CARREGADA' : '🔌 BOBINA DE TESLA — DESCARREGADA',
+              `Status atual: ${coils}/2 bobinas carregadas. Nikola Tesla carrega 1 bobina ao fim de cada turno; no início do turno, com 2 bobinas carregadas, causa 1 de dano e empurra inimigos adjacentes (Sobrecarga Elétrica).`
+            );
+          };
+          row.appendChild(tok);
+        }
+        const lbl = document.createElement('div');
+        lbl.className = 'brm7-acc-label';
+        lbl.textContent = coils >= 2 ? '⚡ SOBRECARGA 2/2' : `⚡ BOBINAS ${coils}/2`;
+        tMarker.append(row, lbl);
+        if (wasHidden) layoutChanged = true;
       }
-    } else if (tMarker) {
+    } else if (tMarker && tMarker.style.display !== 'none') {
       tMarker.style.display = 'none';
+      layoutChanged = true;
     }
 
     // 2. Acessório Dispositivo Ativo da Dra. Jill Trent
@@ -1990,22 +2043,49 @@ function brm7RenderSideAccessories() {
       if (!jMarker && target) {
         jMarker = document.createElement('div');
         jMarker.id = jillId;
-        jMarker.className = 'brm7-side-accessory brm7-jill-gadget';
+        jMarker.className = `brm7-side-accessory brm7-jill-gadget-box brm7-p${sideNum}`;
         target.appendChild(jMarker);
+        layoutChanged = true;
       }
       if (jMarker) {
         if (target && jMarker.parentElement !== target) target.appendChild(jMarker);
+        const wasHidden = jMarker.style.display === 'none';
         const isTonic = fighterObj.jillGadget === 'tonic';
         const imgPath = isTonic
           ? 'LAYOUT/ACESSÓRIOS/ultrabiotic tonic_acessorio jill trent.png'
           : 'LAYOUT/ACESSÓRIOS/hypnoray blaster_acessorio jill trent.png';
-        jMarker.style.display = 'block';
-        jMarker.style.backgroundImage = typeof formatCardUrl === 'function' ? formatCardUrl(imgPath) : '';
-        jMarker.title = isTonic ? 'Dra. Jill Trent — Ativo: Tônico Ultrabiótico' : 'Dra. Jill Trent — Ativo: Disparador de Raios Hipnóticos';
+        jMarker.style.display = 'flex';
+        jMarker.dataset.gadget = isTonic ? 'tonic' : 'hypnoray';
+        jMarker.title = isTonic
+          ? 'Dra. Jill Trent — Ativo: Tônico Ultrabiótico (clique para ampliar)'
+          : 'Dra. Jill Trent — Ativo: Disparador de Raios Hipnóticos (clique para ampliar)';
+        jMarker.innerHTML = '';
+        const art = document.createElement('div');
+        art.className = 'brm7-jill-gadget-art';
+        art.style.backgroundImage = urlFor(imgPath);
+        const lbl = document.createElement('div');
+        lbl.className = 'brm7-acc-label';
+        lbl.textContent = isTonic ? '🧪 TÔNICO ATIVO' : '🔫 RAIO HIPNÓTICO';
+        jMarker.onclick = (e) => {
+          e.stopPropagation();
+          brm7InspectAccessory(
+            imgPath,
+            isTonic ? '🧪 TÔNICO ULTRABIÓTICO' : '🔫 DISPARADOR DE RAIOS HIPNÓTICOS',
+            isTonic
+              ? 'APÓS O COMBATE: Se o valor impresso da sua carta for maior que o do seu oponente, Dra. Jill Trent recupera 1 de vida.'
+              : 'DURANTE O COMBATE: Se o valor impresso da sua carta for menor que o do seu oponente, revele a carta do topo do baralho do oponente e aumente seu ataque pelo valor de REFORÇO dela.'
+          );
+        };
+        jMarker.append(art, lbl);
+        if (wasHidden) layoutChanged = true;
       }
-    } else if (jMarker) {
+    } else if (jMarker && jMarker.style.display !== 'none') {
       jMarker.style.display = 'none';
+      layoutChanged = true;
     }
+  }
+  if (layoutChanged && typeof window !== 'undefined' && typeof window.BRMatchedGraphics?.refresh === 'function') {
+    requestAnimationFrame(() => window.BRMatchedGraphics?.refresh?.());
   }
 }
 

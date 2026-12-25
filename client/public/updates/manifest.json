@@ -1,12 +1,12 @@
 {
   "baseVersion": "7.0.0",
-  "patchVersion": "7.0.1",
-  "publishedAt": "2026-12-25T17:02:00.944Z",
+  "patchVersion": "7.0.2",
+  "publishedAt": "2026-12-25T17:32:15.071Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "Seletor rápido em 1 clique com os 22 Heróis e 11 Arenas (Solo, 2P Local e Online 24h)!",
-    "Novo Modo Melhor de 3 (MD3) nas Salas Online 24h com selo na lista pública, faixa de Campeão da Série e Nova Série MD3 automática!"
+    "Exibe as imagens oficiais das 2 Bobinas do Nikola Tesla (Carregada / Descarregada) ao lado da ficha lateral, clicáveis para ampliar!",
+    "Ajusta o acessório visual da Dra. Jill Trent (Raio Hipnótico / Tônico Ultrabiótico) ao lado da ficha com zoom em 1 clique e auto-escala do tabuleiro!"
   ],
   "files": {
     "index.html": {
@@ -66,8 +66,8 @@
     },
     "animacoes_beta3.css": {
       "url": "files/animacoes_beta3.css",
-      "sha256": "1c61ceafaf4079b509823c8965465cb06f5a445f5865522c35241920c7b1f082",
-      "size": 52647
+      "sha256": "d69c30ff12cad52fefc90bf8c543ac9dccf58a2e1d059fb78e462820217b5e06",
+      "size": 54525
     },
     "online_multiplayer.css": {
       "url": "files/online_multiplayer.css",
@@ -81,8 +81,8 @@
     },
     "brm_ui_theme_v4.css": {
       "url": "files/brm_ui_theme_v4.css",
-      "sha256": "4dea7a1e9e08cb5131769d5de184feebb32b3375d0598c6f44ec088e74dbbc42",
-      "size": 113877
+      "sha256": "68c257a27abe498a53f04f874b458f88fcbd8070f0877588812a3c78a4c21f49",
+      "size": 113997
     },
     "beta5/ui_hud_beta5.css": {
       "url": "files/beta5/ui_hud_beta5.css",
@@ -191,8 +191,8 @@
     },
     "beta7/engine_beta7_bridge.js": {
       "url": "files/beta7/engine_beta7_bridge.js",
-      "sha256": "d78fad959c23c937740e94c058e14534faa8f3270843ed7ccb1c876a2fa9f5d3",
-      "size": 103330
+      "sha256": "6101e0c81746060ea029870fdf87c043559154d640e4fbdb05c8e9bae9267b67",
+      "size": 107190
     },
     "online_multiplayer.js": {
       "url": "files/online_multiplayer.js",
@@ -211,8 +211,8 @@
     },
     "graficos.js": {
       "url": "files/graficos.js",
-      "sha256": "dfd7f4ffa53601590fbec4e7544133d3b14fc74e3b6f9f3e87c794cf2589520b",
-      "size": 13544
+      "sha256": "d82060f7483f5f74c061ed25de7f23e97b8375f00d4681168f5c7ff311c46936",
+      "size": 13566
     },
     "efeitos.js": {
       "url": "files/efeitos.js",

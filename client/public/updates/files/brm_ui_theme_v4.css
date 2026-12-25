@@ -1941,6 +1941,7 @@ body[data-brm-res="sm"] #arena-screen .hero-side-card .life-dial {
 }
 body[data-brm-res="sm"] #arena-screen .brm4-rage-marker,
 body[data-brm-res="sm"] #arena-screen .brm4-basket-marker,
+body[data-brm-res="sm"] #arena-screen .brm7-side-accessory,
 body[data-brm-res="sm"] #arena-screen .alice-marker,
 body[data-brm-res="sm"] #arena-screen .jekyll-form-marker {
   transform: scale(0.84);
@@ -1989,6 +1990,7 @@ body[data-brm-res="xs"] #arena-screen .hero-side-card .life-dial {
 }
 body[data-brm-res="xs"] #arena-screen .brm4-rage-marker,
 body[data-brm-res="xs"] #arena-screen .brm4-basket-marker,
+body[data-brm-res="xs"] #arena-screen .brm7-side-accessory,
 body[data-brm-res="xs"] #arena-screen .alice-marker,
 body[data-brm-res="xs"] #arena-screen .jekyll-form-marker {
   transform: scale(0.74);

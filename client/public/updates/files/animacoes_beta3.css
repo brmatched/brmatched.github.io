@@ -893,44 +893,96 @@
 .brm7-cell-fantomas { box-shadow: 0 0 0 4px rgba(250,204,21,.95), 0 0 30px rgba(239,68,68,.8) !important; }
 
 /* Acessórios laterais visuais: Bobinas do Tesla & Dispositivo Ativo da Dra. Jill Trent */
-.brm7-side-accessory {
+#arena-screen .hero-side-card .brm7-side-accessory {
   position: absolute;
-  top: 8px;
-  right: 8px;
-  z-index: 16;
-  pointer-events: auto;
-}
-.brm7-tesla-coils {
+  top: 10px;
+  z-index: 48;
   display: flex;
+  flex-direction: column;
+  align-items: center;
   gap: 5px;
-  padding: 4px 6px;
-  border-radius: 999px;
-  background: rgba(8, 12, 24, 0.85);
-  border: 1.5px solid rgba(168, 85, 247, 0.72);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.75);
+  padding: 7px 8px 6px;
+  border-radius: 14px;
+  background: rgba(8, 12, 24, 0.90);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.82);
+  pointer-events: auto;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+#arena-screen .hero-side-card.side-p1 .brm7-side-accessory { left: calc(100% + 10px); right: auto; }
+#arena-screen .hero-side-card.side-p2 .brm7-side-accessory { right: calc(100% + 10px); left: auto; }
+
+#arena-screen .hero-side-card .brm7-tesla-coils {
+  border: 2px solid rgba(168, 85, 247, 0.78);
+}
+#arena-screen .hero-side-card .brm7-tesla-coils.is-overcharged {
+  border-color: #38bdf8;
+  box-shadow: 0 0 22px rgba(168, 85, 247, 0.78), 0 0 12px rgba(56, 189, 248, 0.72), 0 10px 24px rgba(0, 0, 0, 0.85);
+}
+.brm7-coils-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
 }
 .brm7-coil-token {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background-size: cover;
+  width: clamp(46px, 3.6vw, 64px);
+  height: clamp(69px, 5.4vw, 96px);
+  background-size: contain;
+  background-repeat: no-repeat;
   background-position: center;
-  border: 1.5px solid rgba(148, 163, 184, 0.45);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.22s ease, filter 0.22s ease, opacity 0.22s ease;
+}
+.brm7-coil-token:hover {
+  transform: translateY(-2px) scale(1.07);
 }
 .brm7-coil-token.charged {
-  border-color: #c084fc;
-  box-shadow: 0 0 12px rgba(168, 85, 247, 0.9), 0 0 6px rgba(56, 189, 248, 0.8);
-  transform: scale(1.06);
+  filter: drop-shadow(0 0 10px rgba(168, 85, 247, 0.92)) drop-shadow(0 0 5px rgba(56, 189, 248, 0.82));
+  transform: scale(1.03);
 }
-.brm7-jill-gadget {
-  width: 58px;
-  height: 58px;
-  border-radius: 12px;
-  background-size: cover;
+.brm7-coil-token.empty {
+  opacity: 0.86;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.85));
+}
+.brm7-acc-label {
+  font-size: 9.5px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: #e9d5ff;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+}
+.brm7-tesla-coils.is-overcharged .brm7-acc-label {
+  color: #7dd3fc;
+}
+#arena-screen .hero-side-card .brm7-jill-gadget-box {
+  border: 2px solid rgba(34, 211, 238, 0.82);
+}
+#arena-screen .hero-side-card .brm7-jill-gadget-box[data-gadget="tonic"] {
+  border-color: rgba(16, 185, 129, 0.85);
+}
+.brm7-jill-gadget-art {
+  width: clamp(78px, 6vw, 108px);
+  height: clamp(78px, 6vw, 108px);
+  background-size: contain;
+  background-repeat: no-repeat;
   background-position: center;
-  border: 2px solid #22d3ee;
-  box-shadow: 0 0 16px rgba(34, 211, 238, 0.65), 0 4px 12px rgba(0, 0, 0, 0.8);
+  filter: drop-shadow(0 0 10px rgba(34, 211, 238, 0.55));
+  transition: transform 0.2s ease;
+}
+.brm7-jill-gadget-box:hover .brm7-jill-gadget-art {
+  transform: scale(1.05);
+}
+.brm7-jill-gadget-box .brm7-acc-label {
+  color: #67e8f9;
+}
+.brm7-jill-gadget-box[data-gadget="tonic"] .brm7-acc-label {
+  color: #6ee7b7;
+}
+@media (max-width: 1150px) {
+  #arena-screen .hero-side-card.side-p1 .brm7-side-accessory { left: 8px; right: auto; top: 8px; }
+  #arena-screen .hero-side-card.side-p2 .brm7-side-accessory { right: 8px; left: auto; top: 8px; }
 }
 
 /* Partículas & Ondas Exclusivas do Beta 7.0 (Tesla, Jill Trent, Annie Christmas & Fantomas) */
