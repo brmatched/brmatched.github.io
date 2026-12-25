@@ -530,9 +530,9 @@ const RAW_FIGHTERS = [
       'Adiciona +2 ao valor dos ataques de Annie Christmas sempre que ela tiver menos pontos de vida que o defensor! Use cartas de risco como Um Extra de Brinde e proteja sua vida com Rainha do Mississipi (não cai abaixo de 1 PV!).',
     quote: '"Cada pérola neste colar conta a história de alguém que subestimou a Rainha do Mississipi!"',
     cards: [
-      { name: 'UM EXTRA DE BRINDE', image: '/images/decks/anniechristmas/one-for-the-road.jpg' },
+      { name: 'UM EXTRA DE BRINDE', image: '/images/decks/anniechristmas/lagniappe.jpg' },
       { name: 'RAINHA DO MISSISSIPI', image: '/images/decks/anniechristmas/mississippi-queen.jpg' },
-      { name: 'ORDENS DA CAPITÃ', image: '/images/decks/anniechristmas/captain-s-orders.jpg' },
+      { name: 'ORDENS DA CAPITÃ', image: '/images/decks/anniechristmas/captains-orders.jpg' },
     ],
   },
   {
@@ -557,7 +557,7 @@ const RAW_FIGHTERS = [
     quote: '"Diante do poder dourado, nenhuma fortaleza permanece de pé!"',
     cards: [
       { name: 'UM GOLPE PARA ABALAR A TERRA', image: '/images/decks/fantomas/a-punch-to-shake-the-earth.jpg' },
-      { name: 'RAIOS VAPORIZANTES', image: '/images/decks/fantomas/vaporizing-eye-beams.jpg' },
+      { name: 'RAIOS VAPORIZANTES', image: '/images/decks/fantomas/vaporizing-eyebeams.jpg' },
       { name: 'GRITO ATERRORIZANTE', image: '/images/decks/fantomas/terrifying-roar.jpg' },
     ],
   },
