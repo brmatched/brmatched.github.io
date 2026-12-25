@@ -499,6 +499,7 @@
           <button type="button" class="btn-arrow yellow right" onclick="cycleHero('p1', 1)">▶</button>
         </div>
         <button type="button" class="btn-confirm" id="btn-confirm-p1" onclick="toggleConfirm('p1')">✓ JOGADOR 1 PRONTO!</button>
+        <div class="brm-quick-roster" id="p1-quick-roster" role="group" aria-label="Escolher herói do Jogador 1 em 1 clique"></div>
         <div class="stats-legend-bar">
           <div class="legend-item"><span class="leg-ico">❤️</span><div><b>VIDA</b><br>Pontos de vida do personagem</div></div>
           <div class="legend-item"><span class="leg-ico">🥾</span><div><b>MOVIMENTO</b><br>Quantas casas pode se mover</div></div>
@@ -517,6 +518,7 @@
           </div>
           <button type="button" class="btn-arrow yellow map-arrow right" aria-label="Próximo mapa" title="Próximo mapa" onclick="cycleBattleArena(1)">▶</button>
         </div>
+        <div class="brm-quick-arenas" id="arena-quick-strip" role="group" aria-label="Escolher arena em 1 clique"></div>
         <div class="selection-random-actions" role="group" aria-label="Sorteios independentes">
           <button type="button" class="btn-random-select" id="btn-random-heroes" onclick="randomizeHeroes()" title="Sortear heróis diferentes para os dois jogadores, sem trocar o mapa">🎲 SORTEAR HERÓIS</button>
           <button type="button" class="btn-random-select btn-random-map" id="btn-random-map" onclick="randomizeBattleArena()" title="Sortear apenas o mapa, sem alterar os heróis">🎲 SORTEAR MAPA</button>
@@ -537,6 +539,7 @@
           <button type="button" class="btn-arrow cyan right" onclick="cycleHero('p2', 1)">▶</button>
         </div>
         <button type="button" class="btn-confirm" id="btn-confirm-p2" onclick="toggleConfirm('p2')">✓ IA PRONTA!</button>
+        <div class="brm-quick-roster" id="p2-quick-roster" role="group" aria-label="Escolher herói do Jogador 2 ou IA em 1 clique"></div>
         <div class="stats-legend-bar">
           <div class="legend-item"><span class="leg-ico">❤️</span><div><b>VIDA</b><br>Pontos de vida do personagem</div></div>
           <div class="legend-item"><span class="leg-ico">🥾</span><div><b>MOVIMENTO</b><br>Quantas casas pode se mover</div></div>
@@ -769,6 +772,7 @@
         <p id="game-over-description"></p>
       </div>
     </div>
+    <div id="game-over-series-banner" class="game-over-series-banner" hidden aria-live="polite"></div>
     <div id="game-over-rematch-status" class="game-over-rematch-status" hidden aria-live="polite"></div>
     <div class="game-over-visible-actions">
       <button type="button" class="game-over-cta" id="btn-game-over-rematch" onclick="resetBattle()">JOGAR NOVAMENTE</button>
@@ -1158,6 +1162,14 @@
             </div>
             <p id="ol-create-timer-hint" class="ol-vis-hint">Modo Livre: jogue sem relógio (ou escolha 60s/90s contra jogadores AFK).</p>
           </div>
+          <div class="ol-field">
+            <label>🏆 FORMATO DA SÉRIE</label>
+            <div class="ol-vis-switch" id="ol-create-series-switch" role="group" aria-label="Formato da série">
+              <button type="button" class="ol-vis-opt active" data-create-series="free" onclick="BRMatchedOnline.setCreateSeriesFormat('free')">⚔️ Duelo Livre</button>
+              <button type="button" class="ol-vis-opt" data-create-series="bo3" onclick="BRMatchedOnline.setCreateSeriesFormat('bo3')">🏆 Melhor de 3 (MD3)</button>
+            </div>
+            <p id="ol-create-series-hint" class="ol-vis-hint">Duelo Livre: partidas avulsas com placar cumulativo (ou escolha MD3 — quem vencer 2 leva a série!).</p>
+          </div>
           <button type="button" id="ol-create-room-btn" class="ol-pill-btn ol-pill-gold" onclick="BRMatchedOnline.createRoom()">
             <span>🌐</span> CRIAR SALA PÚBLICA
           </button>
@@ -1262,6 +1274,7 @@
                 <button type="button" class="btn-arrow yellow right" id="ol-p1-next" onclick="BRMatchedOnline.cycleHero(1)" aria-label="Próximo herói">▶</button>
               </div>
               <button type="button" class="btn-confirm" id="ol-btn-confirm-p1" onclick="BRMatchedOnline.toggleReadyForSeat(1)">CONFIRMAR HERÓI</button>
+              <div class="brm-quick-roster" id="ol-p1-quick-roster" role="group" aria-label="Escolher herói do Jogador 1 em 1 clique"></div>
               <div class="stats-legend-bar">
                 <div class="legend-item"><span class="leg-ico">❤️</span><div><b>VIDA</b><br>Pontos de vida</div></div>
                 <div class="legend-item"><span class="leg-ico">🥾</span><div><b>MOVIMENTO</b><br>Casas por manobra</div></div>
@@ -1280,6 +1293,7 @@
                 </div>
                 <button type="button" class="btn-arrow yellow map-arrow right" id="ol-map-next" aria-label="Próximo mapa" title="Próximo mapa" onclick="BRMatchedOnline.cycleMap(1)">▶</button>
               </div>
+              <div class="brm-quick-arenas" id="ol-arena-quick-strip" role="group" aria-label="Escolher arena online em 1 clique"></div>
               <div class="selection-random-actions" role="group" aria-label="Opções Aleatórias">
                 <button type="button" class="btn-random-select" id="ol-btn-random-hero" onclick="BRMatchedOnline.toggleRandomHero()" title="Deixar seu herói no modo Aleatório (sorteado ao iniciar)">🎲 HERÓI ALEATÓRIO</button>
                 <button type="button" class="btn-random-select btn-random-map" id="ol-btn-random-map" onclick="BRMatchedOnline.toggleRandomMap()" title="Deixar a arena no modo Aleatório (sorteada ao iniciar)">🎲 MAPA ALEATÓRIO</button>
@@ -1289,6 +1303,11 @@
                 <button type="button" class="ol-timer-opt is-active" data-timer="0" onclick="BRMatchedOnline.selectTurnTimer(0)">Sem limite</button>
                 <button type="button" class="ol-timer-opt" data-timer="60" onclick="BRMatchedOnline.selectTurnTimer(60)">60s</button>
                 <button type="button" class="ol-timer-opt" data-timer="90" onclick="BRMatchedOnline.selectTurnTimer(90)">90s</button>
+              </div>
+              <div class="ol-timer-picker ol-series-picker" id="ol-series-picker" role="group" aria-label="Formato da série">
+                <span class="ol-timer-label">🏆 SÉRIE:</span>
+                <button type="button" class="ol-timer-opt is-active" data-series="free" onclick="BRMatchedOnline.selectSeriesFormat('free')">⚔️ Livre</button>
+                <button type="button" class="ol-timer-opt" data-series="bo3" onclick="BRMatchedOnline.selectSeriesFormat('bo3')">🏆 MD3 (2 vit.)</button>
               </div>
               <div class="selection-random-status" id="ol-random-status" role="status" aria-live="polite"></div>
               <button type="button" class="btn-start" id="ol-btn-start" onclick="BRMatchedOnline.startMatch()" hidden disabled>⚔️ INICIAR BATALHA!</button>
@@ -1305,6 +1324,7 @@
                 <button type="button" class="btn-arrow cyan right" id="ol-p2-next" onclick="BRMatchedOnline.cycleHero(1)" aria-label="Próximo herói">▶</button>
               </div>
               <button type="button" class="btn-confirm" id="ol-btn-confirm-p2" onclick="BRMatchedOnline.toggleReadyForSeat(2)">CONFIRMAR HERÓI</button>
+              <div class="brm-quick-roster" id="ol-p2-quick-roster" role="group" aria-label="Escolher herói do Jogador 2 em 1 clique"></div>
               <div class="stats-legend-bar">
                 <div class="legend-item"><span class="leg-ico">❤️</span><div><b>VIDA</b><br>Pontos de vida</div></div>
                 <div class="legend-item"><span class="leg-ico">🥾</span><div><b>MOVIMENTO</b><br>Casas por manobra</div></div>

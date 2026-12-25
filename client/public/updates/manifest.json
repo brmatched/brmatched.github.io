@@ -1,20 +1,18 @@
 {
   "baseVersion": "7.0.0",
-  "patchVersion": "7.0.0",
-  "publishedAt": "2026-12-25T16:33:45.477Z",
-  "requiresFullInstaller": true,
+  "patchVersion": "7.0.1",
+  "publishedAt": "2026-12-25T17:02:00.944Z",
+  "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "EXPANSÃO BETA 7.0 — HISTÓRIAS AMERICANAS: 4 novos heróis (Nikola Tesla, Dra. Jill Trent & Daisy, Annie Christmas & Charlie, Fantomas) — total de 22 heróis e 660 cartas PT-BR!",
-    "2 NOVAS ARENAS: Point Pleasant (42 espaços / 7 zonas) e McMinnville (42 espaços / 10 zonas) calibradas e ilustradas!",
-    "EFEITOS EXCLUSIVOS BETA 7.0: 10 sons assinatura WebAudio, partículas no tabuleiro (raios, anéis hipnóticos, pérolas, clarão dourado) e nova arte oficial do Menu Inicial!",
-    "CORREÇÕES CRÍTICAS: Zoom de carta sempre visível acima do modal Olhar a Mão do Oponente, correção de travamento da IA nos esquemas de Houdini/Gênio e correção de deadlock Online em Métodos de Estudo!"
+    "Seletor rápido em 1 clique com os 22 Heróis e 11 Arenas (Solo, 2P Local e Online 24h)!",
+    "Novo Modo Melhor de 3 (MD3) nas Salas Online 24h com selo na lista pública, faixa de Campeão da Série e Nova Série MD3 automática!"
   ],
   "files": {
     "index.html": {
       "url": "files/index.html",
-      "sha256": "c18f1293f2990c09d91ab68e79a33b7b2d9fcc33df803a02e4e7d4d98c109f0a",
-      "size": 99898
+      "sha256": "ca06ca13420a49c8e37f5ecf7ac27aa8b7551feeac78b518f1a011848cbbda59",
+      "size": 102087
     },
     "style.css": {
       "url": "files/style.css",
@@ -83,8 +81,8 @@
     },
     "brm_ui_theme_v4.css": {
       "url": "files/brm_ui_theme_v4.css",
-      "sha256": "a305ad18f524bb04c9f930863219e4515fae3bf6f3ca77b133dd2bc9fec15597",
-      "size": 109161
+      "sha256": "4dea7a1e9e08cb5131769d5de184feebb32b3375d0598c6f44ec088e74dbbc42",
+      "size": 113877
     },
     "beta5/ui_hud_beta5.css": {
       "url": "files/beta5/ui_hud_beta5.css",
@@ -163,8 +161,8 @@
     },
     "engine.js": {
       "url": "files/engine.js",
-      "sha256": "4a505e285e8160053bf28c49d1873ef2fdfd2dc55c08129ad2eee700ffcba7e5",
-      "size": 672089
+      "sha256": "adbacfe2293191801c64d5f67926f98963535c2c5e40452cfb952c14a8828b89",
+      "size": 675638
     },
     "beta5/audio_beta5_sfx.js": {
       "url": "files/beta5/audio_beta5_sfx.js",
@@ -198,8 +196,8 @@
     },
     "online_multiplayer.js": {
       "url": "files/online_multiplayer.js",
-      "sha256": "c647d90497230c470ebbdbd28e2a68919d68d3f8cf1f0c1a65d635c1ba5cd386",
-      "size": 76922
+      "sha256": "4e61426feac71d6a0516f7b005608664d75f556f98dbc942720a81e772dc14b5",
+      "size": 86621
     },
     "atualizador_ui.js": {
       "url": "files/atualizador_ui.js",

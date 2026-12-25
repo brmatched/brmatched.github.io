@@ -3320,6 +3320,170 @@ body.brm-has-pre-reveal #v59-choice-modal .v59-choice-panel {
   box-shadow: 0 14px 28px rgba(0, 0, 0, 0.92), 0 0 0 2px rgba(250, 204, 21, 0.9) !important;
 }
 
+/* ==========================================================================
+   v7.0.1 — SELETOR RÁPIDO DE 22 HERÓIS & 11 ARENAS EM 1 CLIQUE (SOLO / 2P / ONLINE)
+   ========================================================================== */
+.brm-quick-roster {
+  display: grid;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  gap: 4px;
+  width: 100%;
+  max-width: 376px;
+  padding: 6px;
+  margin-top: 2px;
+  border-radius: 10px;
+  background: rgba(6, 11, 22, 0.82);
+  border: 1px solid rgba(250, 204, 21, 0.34);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 6px 18px rgba(0, 0, 0, 0.55);
+  box-sizing: border-box;
+}
+.brm-quick-roster.is-readonly {
+  opacity: 0.72;
+}
+.brm-qr-btn {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  border-radius: 7px;
+  border: 1.5px solid rgba(148, 163, 184, 0.35);
+  background: #0f172a;
+  background-size: cover;
+  background-position: center 20%;
+  color: #f8fafc;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.brm-qr-btn:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.16);
+  z-index: 6;
+  border-color: #fde047;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.85), 0 0 10px rgba(250, 204, 21, 0.55);
+}
+.brm-qr-btn:disabled {
+  cursor: default;
+}
+.brm-qr-btn.is-selected-p1 {
+  border-color: #facc15;
+  box-shadow: 0 0 0 2px #facc15, 0 0 14px rgba(250, 204, 21, 0.75);
+  transform: scale(1.08);
+  z-index: 4;
+}
+.brm-qr-btn.is-selected-p2 {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 2px #38bdf8, 0 0 14px rgba(56, 189, 248, 0.75);
+  transform: scale(1.08);
+  z-index: 4;
+}
+.brm-qr-btn.is-other-picked {
+  filter: grayscale(0.65) brightness(0.62);
+  border-color: rgba(248, 113, 113, 0.45);
+}
+.brm-qr-btn.is-random-tile {
+  background: linear-gradient(135deg, #1e1b4b, #312e81);
+  border-color: rgba(192, 132, 252, 0.65);
+  font-size: 14px;
+}
+.brm-qr-btn.is-beta7::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #c084fc;
+  box-shadow: 0 0 5px #c084fc;
+  pointer-events: none;
+}
+
+.brm-quick-arenas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  max-width: 340px;
+  padding: 5px 6px;
+  border-radius: 10px;
+  background: rgba(6, 11, 22, 0.78);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  box-sizing: border-box;
+}
+.brm-qa-pill {
+  padding: 3px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(15, 23, 42, 0.9);
+  color: #cbd5e1;
+  font: 700 10px/1.2 'Segoe UI', system-ui, sans-serif;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease, color 0.12s ease;
+  white-space: nowrap;
+}
+.brm-qa-pill:hover:not(:disabled) {
+  border-color: #fde047;
+  color: #fef08a;
+  transform: translateY(-1px);
+}
+.brm-qa-pill:disabled {
+  cursor: default;
+  opacity: 0.78;
+}
+.brm-qa-pill.is-active {
+  background: linear-gradient(135deg, rgba(250, 204, 21, 0.25), rgba(56, 189, 248, 0.24));
+  border-color: #facc15;
+  color: #fef08a;
+  box-shadow: 0 0 10px rgba(250, 204, 21, 0.35);
+}
+.brm-qa-pill.is-beta7 {
+  border-color: rgba(192, 132, 252, 0.52);
+}
+
+/* Faixa de Campeão / Progresso da Série MD3 no Fim de Partida Online */
+.game-over-series-banner {
+  margin: 0 auto 10px;
+  padding: 10px 22px;
+  border-radius: 14px;
+  max-width: min(720px, 94vw);
+  text-align: center;
+  font: 900 16px/1.3 'Segoe UI', system-ui, sans-serif;
+  letter-spacing: 0.03em;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(30, 41, 59, 0.95));
+  border: 2px solid #38bdf8;
+  color: #e0f2fe;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+}
+.game-over-series-banner[hidden] { display: none !important; }
+.game-over-series-banner[data-state="champion"] {
+  background: linear-gradient(135deg, rgba(113, 63, 18, 0.96), rgba(161, 98, 7, 0.92) 55%, rgba(124, 45, 18, 0.95));
+  border: 2.5px solid #fde047;
+  color: #fef9c3;
+  font-size: 19px;
+  box-shadow: 0 0 34px rgba(250, 204, 21, 0.55), 0 14px 36px rgba(0, 0, 0, 0.78);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+}
+.game-over-series-banner[data-state="decider"] {
+  background: linear-gradient(135deg, rgba(127, 29, 29, 0.95), rgba(154, 52, 18, 0.92));
+  border-color: #fb923c;
+  color: #ffedd5;
+  box-shadow: 0 0 24px rgba(251, 146, 60, 0.42);
+}
+.ol-pub-tag-md3 {
+  background: rgba(250, 204, 21, 0.18) !important;
+  border-color: rgba(250, 204, 21, 0.6) !important;
+  color: #fde047 !important;
+  font-weight: 800;
+}
+
+
 
 
 

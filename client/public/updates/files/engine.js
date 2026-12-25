@@ -2967,7 +2967,71 @@ function cycleHero(player, dir) {
   playSoundEffect('click.mp3', 450, 'triangle', 0.08); const total = HEROES_DATA.length;
   if (player === 'p1') { p1HeroIdx = (p1HeroIdx + dir + total) % total; if (p1HeroIdx === p2HeroIdx) p1HeroIdx = (p1HeroIdx + dir + total) % total; } else { p2HeroIdx = (p2HeroIdx + dir + total) % total; if (p2HeroIdx === p1HeroIdx) p2HeroIdx = (p2HeroIdx + dir + total) % total; }
   if (player === 'p1') p1Confirmed = false; else if (currentGameMode !== 'solo') p2Confirmed = false;
-  renderSelectionCard(player); window.BRMatchedExtraFX?.heroSelect(player); updateConfirmButtons();
+  renderSelectionCard('p1'); renderSelectionCard('p2'); window.BRMatchedExtraFX?.heroSelect(player); updateConfirmButtons();
+}
+function selectHeroByIndex(player, idx) {
+  if (typeof HEROES_DATA === 'undefined' || !Number.isInteger(idx) || idx < 0 || idx >= HEROES_DATA.length) return;
+  playSoundEffect('click.mp3', 500, 'triangle', 0.09);
+  if (player === 'p1') {
+    if (idx === p2HeroIdx) p2HeroIdx = p1HeroIdx;
+    p1HeroIdx = idx;
+    p1Confirmed = false;
+  } else {
+    if (idx === p1HeroIdx) p1HeroIdx = p2HeroIdx;
+    p2HeroIdx = idx;
+    if (currentGameMode !== 'solo') p2Confirmed = false;
+  }
+  renderSelectionCard('p1');
+  renderSelectionCard('p2');
+  window.BRMatchedExtraFX?.heroSelect(player);
+  updateConfirmButtons();
+}
+function renderQuickHeroRoster(player) {
+  const container = document.getElementById(player === 'p1' ? 'p1-quick-roster' : 'p2-quick-roster');
+  if (!container || typeof HEROES_DATA === 'undefined' || !Array.isArray(HEROES_DATA)) return;
+  const myIdx = player === 'p1' ? p1HeroIdx : p2HeroIdx;
+  const otherIdx = player === 'p1' ? p2HeroIdx : p1HeroIdx;
+  const beta7Ids = new Set(['nikola_tesla', 'jill_trent', 'annie_christmas', 'fantomas']);
+  container.innerHTML = '';
+  HEROES_DATA.forEach((h, i) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'brm-qr-btn';
+    if (i === myIdx) btn.classList.add(player === 'p1' ? 'is-selected-p1' : 'is-selected-p2');
+    else if (i === otherIdx) btn.classList.add('is-other-picked');
+    if (beta7Ids.has(h.id)) btn.classList.add('is-beta7');
+    if (h.iconImg) btn.style.backgroundImage = safeBgImg(h.iconImg);
+    else btn.textContent = h.iconFallback || h.name.slice(0, 2);
+    const rangeTxt = (h.range || 1) > 1 ? 'À Distância' : 'Corpo a Corpo';
+    btn.title = `${h.name} (${h.hp} PV · Mov ${h.move} · ${rangeTxt})${i === otherIdx ? ' — troca com o adversário' : ''}`;
+    btn.setAttribute('aria-label', `Selecionar ${h.name}`);
+    btn.setAttribute('aria-pressed', String(i === myIdx));
+    btn.onclick = () => selectHeroByIndex(player, i);
+    container.appendChild(btn);
+  });
+}
+function renderQuickArenaStrip() {
+  const strip = document.getElementById('arena-quick-strip');
+  if (!strip || typeof ARENAS_DATA === 'undefined') return;
+  const beta7Maps = new Set(['point_pleasant', 'mcminnville']);
+  const shortNames = {
+    marmoreal: 'Marmoreal', sarpedon: 'Sarpedon', floresta_sherwood: 'Sherwood', yukon: 'Yukon',
+    soho: 'Soho', mansao_baskerville: 'Baskerville', heorot: 'Heorot',
+    jardins_suspensos: 'Jardins +1', mina_rei_salomao: 'Mina Salomão',
+    point_pleasant: '⚡ Point Pleasant', mcminnville: '⚡ McMinnville'
+  };
+  strip.innerHTML = '';
+  Object.values(ARENAS_DATA).forEach(arena => {
+    if (!arena || arena.ready === false) return;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'brm-qa-pill' + (arena.id === selectedBattleArena ? ' is-active' : '') + (beta7Maps.has(arena.id) ? ' is-beta7' : '');
+    btn.textContent = shortNames[arena.id] || arena.name;
+    btn.title = `${arena.name} (${arena.nodes?.length || 0} casas)`;
+    btn.setAttribute('aria-pressed', String(arena.id === selectedBattleArena));
+    btn.onclick = () => { selectBattleArena(arena.id); playSoundEffect('click.mp3', 500, 'sine', 0.09); };
+    strip.appendChild(btn);
+  });
 }
 function toggleConfirm(player) { playSoundEffect('confirm.mp3', 550, 'sine', 0.15); if (player === 'p1') p1Confirmed = !p1Confirmed; else p2Confirmed = !p2Confirmed; updateConfirmButtons(); window.BRMatchedOptimizeFX?.ready(p1Confirmed,p2Confirmed,currentGameMode); }
 // V87: validação completa de integridade, sem alterar a geometria cadastrada.
@@ -3055,6 +3119,7 @@ function selectBattleArena(id) {
   const arena = ARENAS_DATA[selectedBattleArena];
 
   const badge = document.getElementById('selected-arena-badge'); if (badge) badge.textContent = arena.name.toUpperCase();
+  renderQuickArenaStrip();
   const preview = document.getElementById('arena-preview');
   if (preview) {
     preview.setAttribute('aria-label', `Prévia do mapa ${arena.name}`);
@@ -3114,6 +3179,7 @@ function renderSelectionCard(player) {
   const cardArtEl = document.getElementById(`${player}-card-display`); const topPlateEl = document.getElementById(`${player}-top-plate`);
   if (topPlateEl) { topPlateEl.innerHTML = `<span class="plate-ico">${hero.iconFallback}</span> <span class="plate-name">${hero.name.toUpperCase()}</span>`; }
   if (cardArtEl) { cardArtEl.style.backgroundImage = formatCardUrl(hero.abilityCard); }
+  renderQuickHeroRoster(player);
   window.BRMatchedExtraFX?.heroSelect(player);
 }
 window.addEventListener('keydown', (e) => {
@@ -9270,6 +9336,12 @@ function showGameOverScreen(title, desc, isVictory) {
   const rematchBtn = document.getElementById('btn-game-over-rematch');
   const lobbyBtn = document.getElementById('btn-game-over-lobby');
   const rematchStatus = document.getElementById('game-over-rematch-status');
+  const seriesBanner = document.getElementById('game-over-series-banner');
+  if (seriesBanner) {
+    seriesBanner.hidden = true;
+    seriesBanner.textContent = '';
+    seriesBanner.removeAttribute('data-state');
+  }
   if (rematchBtn) {
     rematchBtn.hidden = false;
     rematchBtn.disabled = false;

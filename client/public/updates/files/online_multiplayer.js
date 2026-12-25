@@ -55,6 +55,7 @@
     unreadChat: 0,
     isPublicMode: true,
     createTurnTimerSec: 0,
+    createSeriesFormat: 'free',
     publicRooms: [],
     publicListTimer: null,
     publicListLoading: false,
@@ -677,6 +678,21 @@
     if (typeof playSoundEffect === 'function') playSoundEffect('click.mp3', 520, 'sine', 0.08);
   }
 
+  function setCreateSeriesFormat(fmt) {
+    const next = fmt === 'bo3' ? 'bo3' : 'free';
+    state.createSeriesFormat = next;
+    document.querySelectorAll('#ol-create-series-switch [data-create-series]').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.createSeries === next);
+    });
+    const hint = $('ol-create-series-hint');
+    if (hint) {
+      hint.textContent = next === 'bo3'
+        ? '🏆 Melhor de 3 (MD3): quem vencer 2 partidas conquista o troféu de Campeão da Série!'
+        : 'Duelo Livre: partidas avulsas com placar cumulativo (ou escolha MD3 — quem vencer 2 leva a série!).';
+    }
+    if (typeof playSoundEffect === 'function') playSoundEffect('click.mp3', 520, 'sine', 0.08);
+  }
+
   function setCreateVisibility(isPublic) {
     state.isPublicMode = !!isPublic;
     const pubBtn = $('ol-vis-public');
@@ -750,6 +766,9 @@
       const timerBadge = Number(r.turnTimerSec) > 0
         ? `<span class="ol-pub-tag ol-pub-tag-timer">⏱️ ${Number(r.turnTimerSec)}s/turno</span>`
         : `<span class="ol-pub-tag">∞ Livre</span>`;
+      const seriesBadge = r.seriesFormat === 'bo3'
+        ? `<span class="ol-pub-tag ol-pub-tag-md3">🏆 MD3</span>`
+        : '';
       const specBadge = Number(r.spectatorsCount) > 0 ? `<span class="ol-pub-tag">👁️ ${Number(r.spectatorsCount)}</span>` : '';
       const statusHtml = r.canJoin
         ? `<span class="ol-pub-status open">🟢 Aguardando Jogador 2</span>`
@@ -767,7 +786,7 @@
             `</div>` +
             `<div class="ol-pub-meta">` +
               `<span class="ol-pub-tag">🗺️ ${mapLabel}</span>` +
-              `${timerBadge}${specBadge}` +
+              `${seriesBadge}${timerBadge}${specBadge}` +
               `<span class="ol-pub-time">${ago}</span>` +
             `</div>` +
           `</div>` +
@@ -828,6 +847,7 @@
     if (nameInput && !nameInput.value) nameInput.value = state.playerName || '';
     setCreateVisibility(state.isPublicMode);
     setCreateTurnTimer(state.createTurnTimerSec);
+    setCreateSeriesFormat(state.createSeriesFormat);
     renderHeroAndMapPickers();
     renderLobbyUI();
     await checkServerHealth(true);
@@ -879,6 +899,7 @@
         protocolVersion: 7,
         isPublic,
         turnTimerSec: Number(state.createTurnTimerSec || 0),
+        seriesFormat: state.createSeriesFormat === 'bo3' ? 'bo3' : 'free',
       });
       stopPublicRoomsPolling();
       state.roomCode = res.roomCode;
@@ -993,6 +1014,18 @@
     if (typeof playSoundEffect === 'function') playSoundEffect('click.mp3', 520, 'sine', 0.08);
     try {
       const res = await api('POST', `/api/rooms/${encodeURIComponent(state.roomCode)}/lobby`, { turnTimerSec: Number(sec) || 0 });
+      if (res?.room) onRoomUpdate(res.room, 'room');
+    } catch (err) {
+      setStatus(err.message, 'err');
+    }
+  }
+
+  async function selectSeriesFormat(fmt) {
+    if (!state.roomCode || !state.token || state.seat !== 1) return;
+    const next = fmt === 'bo3' ? 'bo3' : 'free';
+    if (typeof playSoundEffect === 'function') playSoundEffect('click.mp3', 520, 'sine', 0.08);
+    try {
+      const res = await api('POST', `/api/rooms/${encodeURIComponent(state.roomCode)}/lobby`, { seriesFormat: next });
       if (res?.room) onRoomUpdate(res.room, 'room');
     } catch (err) {
       setStatus(err.message, 'err');
@@ -1219,15 +1252,19 @@
     const rematchBtn = $('btn-game-over-rematch');
     const lobbyBtn = $('btn-game-over-lobby');
     const statusBox = $('game-over-rematch-status');
+    const seriesBanner = $('game-over-series-banner');
     const hudRematchBtn = $('ol-hud-rematch-btn');
     if (!state.inMatch || !state.room) {
       if (lobbyBtn) lobbyBtn.hidden = true;
       if (statusBox) statusBox.hidden = true;
+      if (seriesBanner) seriesBanner.hidden = true;
       return;
     }
     const isSpec = !!state.isSpectator || state.seat === 0;
     const s1 = Number(state.room.score?.[1] || 0);
     const s2 = Number(state.room.score?.[2] || 0);
+    const isBo3 = state.room.seriesFormat === 'bo3';
+    const seriesWinnerSeat = Number(state.room.seriesWinnerSeat || 0);
     const p1 = state.room.players?.[0];
     const p2 = state.room.players?.[1];
     const me = state.seat === 1 ? p1 : p2;
@@ -1236,16 +1273,43 @@
     const oppVoted = !!opp?.rematchVote;
     const oppMode = opp?.rematchMode === 'lobby' ? 'lobby' : 'instant';
 
+    if (seriesBanner) {
+      if (isBo3) {
+        seriesBanner.hidden = false;
+        if (seriesWinnerSeat === 1 || seriesWinnerSeat === 2) {
+          const champName = seriesWinnerSeat === 1 ? (p1?.name || 'Jogador 1') : (p2?.name || 'Jogador 2');
+          seriesBanner.dataset.state = 'champion';
+          seriesBanner.textContent = `👑 CAMPEÃO DA SÉRIE MD3! ${champName.toUpperCase()} VENCEU POR ${s1} × ${s2}!`;
+        } else if (s1 === 1 && s2 === 1) {
+          seriesBanner.dataset.state = 'decider';
+          seriesBanner.textContent = `🔥 SÉRIE MD3 EMPATADA (${s1} × ${s2}) — PRÓXIMO DUELO É O JOGO DECISIVO!`;
+        } else {
+          seriesBanner.dataset.state = 'info';
+          seriesBanner.textContent = `🏆 SÉRIE MD3 · ${p1?.name || 'J1'} ${s1} × ${s2} ${p2?.name || 'J2'} · Quem vencer 2 leva a série!`;
+        }
+      } else {
+        seriesBanner.hidden = true;
+        seriesBanner.textContent = '';
+      }
+    }
+
     if (isSpec) {
       if (rematchBtn) rematchBtn.hidden = true;
       if (lobbyBtn) lobbyBtn.hidden = true;
       if (statusBox) {
         statusBox.hidden = false;
         statusBox.dataset.state = 'info';
-        statusBox.textContent = `🏆 Placar da Sala: ${p1?.name || 'J1'} ${s1} × ${s2} ${p2?.name || 'J2'}`;
+        statusBox.textContent = `${isBo3 ? '🏆 Série MD3' : '🏆 Placar da Sala'}: ${p1?.name || 'J1'} ${s1} × ${s2} ${p2?.name || 'J2'}`;
       }
       return;
     }
+
+    const nextGameNum = s1 + s2 + 1;
+    const defaultRematchLabel = isBo3
+      ? (seriesWinnerSeat > 0
+          ? '🔄 NOVA SÉRIE MD3'
+          : (s1 === 1 && s2 === 1 ? '🔥 JOGO DECISIVO (3/3)' : `⚔️ JOGO ${Math.min(3, nextGameNum)}/3 (MD3)`))
+      : '🔄 JOGAR NOVAMENTE';
 
     if (rematchBtn) {
       rematchBtn.hidden = false;
@@ -1254,16 +1318,16 @@
       if (myVoted && !oppVoted) {
         rematchBtn.textContent = me?.rematchMode === 'lobby'
           ? '⏳ AGUARDANDO TROCAR HERÓIS (1/2)...'
-          : '⏳ AGUARDANDO REVANCHE (1/2)...';
+          : (isBo3 && seriesWinnerSeat > 0 ? '⏳ AGUARDANDO NOVA SÉRIE (1/2)...' : '⏳ AGUARDANDO REVANCHE (1/2)...');
         rematchBtn.disabled = true;
       } else if (!myVoted && oppVoted) {
         rematchBtn.disabled = false;
         rematchBtn.textContent = oppMode === 'lobby'
           ? '✅ ACEITAR REVANCHE (LOBBY)'
-          : '✅ ACEITAR REVANCHE AGORA!';
+          : (isBo3 && seriesWinnerSeat > 0 ? '✅ ACEITAR NOVA SÉRIE MD3!' : '✅ ACEITAR PRÓXIMO DUELO!');
       } else {
         rematchBtn.disabled = false;
-        rematchBtn.textContent = '🔄 JOGAR NOVAMENTE';
+        rematchBtn.textContent = defaultRematchLabel;
       }
     }
     if (lobbyBtn) {
@@ -1272,25 +1336,29 @@
     }
     if (statusBox) {
       statusBox.hidden = false;
-      const scoreTxt = `🏆 Placar: ${p1?.name || 'J1'} ${s1} × ${s2} ${p2?.name || 'J2'}`;
+      const scoreTxt = `${isBo3 ? '🏆 MD3' : '🏆 Placar'}: ${p1?.name || 'J1'} ${s1} × ${s2} ${p2?.name || 'J2'}`;
       if (!myVoted && oppVoted) {
         statusBox.dataset.state = 'ready';
         statusBox.textContent = oppMode === 'lobby'
           ? `🔔 ${opp?.name || 'Adversário'} quer trocar heróis e jogar de novo! (${scoreTxt})`
-          : `🔔 ${opp?.name || 'Adversário'} pediu revanche! Clique em ACEITAR para iniciar na hora! (${scoreTxt})`;
+          : (isBo3 && seriesWinnerSeat > 0
+              ? `🔔 ${opp?.name || 'Adversário'} quer iniciar uma NOVA SÉRIE MD3 (placar 0 × 0)!`
+              : `🔔 ${opp?.name || 'Adversário'} está pronto para o próximo duelo! Clique em ACEITAR! (${scoreTxt})`);
       } else if (myVoted && !oppVoted) {
         statusBox.dataset.state = 'waiting';
-        statusBox.textContent = `⏳ Pedido de revanche enviado (1/2) — aguardando ${opp?.name || 'Adversário'}... (${scoreTxt})`;
+        statusBox.textContent = `⏳ Pedido enviado (1/2) — aguardando ${opp?.name || 'Adversário'}... (${scoreTxt})`;
       } else {
         statusBox.dataset.state = 'info';
-        statusBox.textContent = `${scoreTxt} · 1 clique em "Jogar Novamente" inicia a revanche na mesma sala!`;
+        statusBox.textContent = isBo3 && seriesWinnerSeat > 0
+          ? `${scoreTxt} · Clique em "Nova Série MD3" para zerar o placar e começar outra Melhor de 3!`
+          : `${scoreTxt} · 1 clique inicia o próximo duelo na mesma sala!`;
       }
     }
     if (hudRematchBtn) {
       hudRematchBtn.classList.toggle('is-accept-ready', !myVoted && oppVoted);
       hudRematchBtn.textContent = !myVoted && oppVoted
         ? '✅ Aceitar Revanche!'
-        : (myVoted ? '⏳ Revanche (1/2)' : '🔄 Revanche');
+        : (myVoted ? '⏳ Revanche (1/2)' : (isBo3 && seriesWinnerSeat > 0 ? '🔄 Nova MD3' : '🔄 Revanche'));
     }
   }
 
@@ -1398,7 +1466,106 @@
     return HEROES_DATA.find((h) => h.id === id)?.name || id || '—';
   }
 
-  function renderOnlineHeroColumn(seatNum, p) {
+  function renderOnlineQuickHeroRoster(seatNum, activeHeroId, otherHeroId) {
+    const container = $(seatNum === 1 ? 'ol-p1-quick-roster' : 'ol-p2-quick-roster');
+    if (!container || typeof HEROES_DATA === 'undefined' || !Array.isArray(HEROES_DATA)) return;
+    const isMe = seatNum === state.seat && !state.isSpectator && state.seat > 0;
+    const beta7Ids = new Set(['nikola_tesla', 'jill_trent', 'annie_christmas', 'fantomas']);
+    container.innerHTML = '';
+    container.classList.toggle('is-readonly', !isMe);
+
+    HEROES_DATA.forEach((h) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'brm-qr-btn';
+      if (h.id === activeHeroId) btn.classList.add(seatNum === 1 ? 'is-selected-p1' : 'is-selected-p2');
+      else if (h.id === otherHeroId) btn.classList.add('is-other-picked');
+      if (beta7Ids.has(h.id)) btn.classList.add('is-beta7');
+      if (h.iconImg) {
+        btn.style.backgroundImage = typeof buildSafeBgImage === 'function'
+          ? buildSafeBgImage(h.iconImg)
+          : `url("${encodeURI(h.iconImg)}")`;
+      } else {
+        btn.textContent = h.iconFallback || h.name.slice(0, 2);
+      }
+      const rangeTxt = (h.range || 1) > 1 ? 'À Distância' : 'Corpo a Corpo';
+      btn.title = `${h.name} (${h.hp} PV · Mov ${h.move} · ${rangeTxt})`;
+      btn.setAttribute('aria-label', `Selecionar ${h.name}`);
+      btn.setAttribute('aria-pressed', String(h.id === activeHeroId));
+      btn.disabled = !isMe;
+      if (isMe) {
+        btn.onclick = () => {
+          if (typeof playSoundEffect === 'function') playSoundEffect('click.mp3', 500, 'triangle', 0.08);
+          selectHero(h.id);
+        };
+      }
+      container.appendChild(btn);
+    });
+
+    const randTile = document.createElement('button');
+    randTile.type = 'button';
+    randTile.className = 'brm-qr-btn is-random-tile' + (activeHeroId === 'random' ? (seatNum === 1 ? ' is-selected-p1' : ' is-selected-p2') : '');
+    randTile.textContent = '🎲';
+    randTile.title = 'Herói Aleatório (sorteado ao iniciar)';
+    randTile.setAttribute('aria-label', 'Herói Aleatório');
+    randTile.setAttribute('aria-pressed', String(activeHeroId === 'random'));
+    randTile.disabled = !isMe;
+    if (isMe) {
+      randTile.onclick = () => {
+        if (typeof playSoundEffect === 'function') playSoundEffect('click.mp3', 550, 'triangle', 0.09);
+        selectHero('random');
+      };
+    }
+    container.appendChild(randTile);
+  }
+
+  function renderOnlineQuickArenaStrip(activeMapId) {
+    const strip = $('ol-arena-quick-strip');
+    if (!strip || typeof ARENAS_DATA === 'undefined') return;
+    const isHost = state.seat === 1 && !state.isSpectator;
+    const beta7Maps = new Set(['point_pleasant', 'mcminnville']);
+    const shortNames = {
+      marmoreal: 'Marmoreal', sarpedon: 'Sarpedon', floresta_sherwood: 'Sherwood', yukon: 'Yukon',
+      soho: 'Soho', mansao_baskerville: 'Baskerville', heorot: 'Heorot',
+      jardins_suspensos: 'Jardins +1', mina_rei_salomao: 'Mina Salomão',
+      point_pleasant: '⚡ Point Pleasant', mcminnville: '⚡ McMinnville'
+    };
+    strip.innerHTML = '';
+    strip.classList.toggle('is-readonly', !isHost);
+    Object.values(ARENAS_DATA).forEach((arena) => {
+      if (!arena || arena.ready === false) return;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'brm-qa-pill' + (arena.id === activeMapId ? ' is-active' : '') + (beta7Maps.has(arena.id) ? ' is-beta7' : '');
+      btn.textContent = shortNames[arena.id] || arena.name;
+      btn.title = `${arena.name} (${arena.nodes?.length || 0} casas)`;
+      btn.setAttribute('aria-pressed', String(arena.id === activeMapId));
+      btn.disabled = !isHost;
+      if (isHost) {
+        btn.onclick = () => {
+          if (typeof playSoundEffect === 'function') playSoundEffect('click.mp3', 500, 'sine', 0.09);
+          selectMap(arena.id);
+        };
+      }
+      strip.appendChild(btn);
+    });
+    const randBtn = document.createElement('button');
+    randBtn.type = 'button';
+    randBtn.className = 'brm-qa-pill' + (activeMapId === 'random' ? ' is-active' : '');
+    randBtn.textContent = '🎲 Aleatória';
+    randBtn.title = 'Arena sorteada automaticamente ao iniciar';
+    randBtn.setAttribute('aria-pressed', String(activeMapId === 'random'));
+    randBtn.disabled = !isHost;
+    if (isHost) {
+      randBtn.onclick = () => {
+        if (typeof playSoundEffect === 'function') playSoundEffect('click.mp3', 550, 'sine', 0.09);
+        selectMap('random');
+      };
+    }
+    strip.appendChild(randBtn);
+  }
+
+  function renderOnlineHeroColumn(seatNum, p, otherHeroId = null) {
     const prefix = seatNum === 1 ? 'ol-p1' : 'ol-p2';
     const isMe = seatNum === state.seat;
     const banner = $(`${prefix}-banner`);
@@ -1459,6 +1626,7 @@
         confirmBtn.textContent = p?.ready ? `✓ JOGADOR ${seatNum} PRONTO!` : `⏳ JOGADOR ${seatNum} ESCOLHENDO...`;
       }
     }
+    renderOnlineQuickHeroRoster(seatNum, p?.heroId, otherHeroId);
   }
 
   function renderOnlineArenaPreview(mapId) {
@@ -1560,8 +1728,14 @@
     if (scoreLobby) {
       const s1 = Number(state.room.score?.[1] || 0);
       const s2 = Number(state.room.score?.[2] || 0);
-      scoreLobby.hidden = (s1 + s2) === 0;
-      if (!scoreLobby.hidden) scoreLobby.textContent = `🏆 PLACAR: ${s1} × ${s2}`;
+      const isBo3 = state.room.seriesFormat === 'bo3';
+      const winnerSeat = Number(state.room.seriesWinnerSeat || 0);
+      scoreLobby.hidden = !isBo3 && (s1 + s2) === 0;
+      if (!scoreLobby.hidden) {
+        scoreLobby.textContent = isBo3
+          ? (winnerSeat > 0 ? `👑 MD3 ENCERRADA: ${s1} × ${s2}` : `🏆 MD3: ${s1} × ${s2} (até 2)`)
+          : `🏆 PLACAR: ${s1} × ${s2}`;
+      }
     }
     const specsLobby = $('ol-lobby-specs');
     if (specsLobby) {
@@ -1575,6 +1749,14 @@
       timerPicker.querySelectorAll('.ol-timer-opt').forEach((btn) => {
         const val = Number(btn.dataset.timer || 0);
         btn.classList.toggle('is-active', val === activeTimer);
+        btn.disabled = state.seat !== 1;
+      });
+    }
+    const seriesPicker = $('ol-series-picker');
+    if (seriesPicker) {
+      const activeSeries = state.room.seriesFormat === 'bo3' ? 'bo3' : 'free';
+      seriesPicker.querySelectorAll('.ol-timer-opt').forEach((btn) => {
+        btn.classList.toggle('is-active', btn.dataset.series === activeSeries);
         btn.disabled = state.seat !== 1;
       });
     }
@@ -1621,11 +1803,15 @@
 
     // Ambos os jogadores na sala: renderiza o palco VS estilo seleção contra o Bot!
     const modeBadge = $('ol-mode-badge');
-    if (modeBadge) modeBadge.textContent = `🌐 SALA ${state.room.code} · ONLINE`;
+    if (modeBadge) {
+      const bo3Tag = state.room.seriesFormat === 'bo3' ? ' · 🏆 MD3' : '';
+      modeBadge.textContent = `🌐 SALA ${state.room.code} · ONLINE${bo3Tag}`;
+    }
 
-    renderOnlineHeroColumn(1, p1);
-    renderOnlineHeroColumn(2, p2);
+    renderOnlineHeroColumn(1, p1, p2?.heroId);
+    renderOnlineHeroColumn(2, p2, p1?.heroId);
     renderOnlineArenaPreview(state.room.mapId);
+    renderOnlineQuickArenaStrip(state.room.mapId || 'soho');
 
     const me = state.seat === 1 ? p1 : (state.seat === 2 ? p2 : null);
     const randHeroBtn = $('ol-btn-random-hero');
@@ -1648,7 +1834,7 @@
       const notes = [];
       if (me?.heroId === 'random') notes.push('Seu herói será sorteado ao iniciar');
       if (state.room.mapId === 'random') notes.push('Arena será sorteada ao iniciar');
-      randStatus.textContent = notes.length ? `🎲 ${notes.join(' · ')}.` : 'Use ◀ ▶ (ou A/D) para escolher seu herói.';
+      randStatus.textContent = notes.length ? `🎲 ${notes.join(' · ')}.` : 'Clique em qualquer retrato abaixo ou use ◀ ▶ (A/D) para escolher seu herói.';
     }
 
     const startBtn = $('ol-btn-start');
@@ -1718,8 +1904,21 @@
     if (scoreSpan) {
       const s1 = Number(state.room.score?.[1] || 0);
       const s2 = Number(state.room.score?.[2] || 0);
-      scoreSpan.hidden = (s1 + s2) === 0;
-      if (!scoreSpan.hidden) scoreSpan.textContent = `🏆 ${s1} × ${s2}`;
+      const isBo3 = state.room.seriesFormat === 'bo3';
+      const winnerSeat = Number(state.room.seriesWinnerSeat || 0);
+      scoreSpan.hidden = !isBo3 && (s1 + s2) === 0;
+      if (!scoreSpan.hidden) {
+        if (isBo3) {
+          const ico = winnerSeat > 0 ? '👑' : ((s1 === 1 || s2 === 1) ? '⚡' : '🏆');
+          scoreSpan.textContent = `${ico} MD3 ${s1} × ${s2}`;
+          scoreSpan.title = winnerSeat > 0
+            ? 'Série Melhor de 3 encerrada'
+            : 'Série Melhor de 3 — quem vencer 2 leva!';
+        } else {
+          scoreSpan.textContent = `🏆 ${s1} × ${s2}`;
+          scoreSpan.title = 'Placar da sala';
+        }
+      }
     }
     const specsSpan = $('ol-hud-specs');
     if (specsSpan) {
@@ -1807,6 +2006,7 @@
     checkServerHealth,
     setCreateVisibility,
     setCreateTurnTimer,
+    setCreateSeriesFormat,
     refreshPublicRooms,
     joinPublicRoom,
     toggleRoomVisibility,
@@ -1815,6 +2015,7 @@
     selectHero,
     selectMap,
     selectTurnTimer,
+    selectSeriesFormat,
     cycleHero,
     cycleMap,
     toggleRandomHero,

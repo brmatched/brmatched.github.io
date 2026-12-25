@@ -38,13 +38,13 @@ export const STATIC_POSTS = [
 ];
 
 export const LIVE_PATCH_INFO = {
-  version: 'v7.0.0',
+  version: 'v7.0.1',
   baseVersion: 'v7.0.0+',
   publishedAt: '2026-12-25',
   highlights: [
-    'Instalador completo v7.0.0 já inclui todos os 22 heróis (Nikola Tesla, Dra. Jill Trent & Daisy, Annie Christmas & Charlie, Fantomas), 660 cartas PT-BR em HD e as 11 arenas (Point Pleasant & McMinnville)',
-    '10 efeitos sonoros WebAudio exclusivos + partículas no tabuleiro para os 4 novos heróis, nova tela inicial oficial (Histórias Americanas) e Tutorial expandido (25 passos)',
-    'Correções incluídas de fábrica: zoom de carta sempre visível sobre "Olhar a Mão do Oponente", correção da IA após esquemas do Houdini/Gênio e correção de deadlock Online em Métodos de Estudo',
+    'Seletor rápido em 1 clique na tela de Seleção (Solo, 2P Local e Salas Online 24h): grade compacta clicável com todos os 22 Heróis e barra de acesso direto às 11 Arenas (com 🎲 Aleatório no Online)!',
+    'Novo Modo Melhor de 3 (MD3) nas Salas Online 24h: escolha entre Duelo Livre ou MD3 ao criar a sala ou no lobby, com selo 🏆 MD3 na lista pública, placar em tempo real na arena, faixa de 👑 Campeão da Série ao fechar 2 vitórias e reinício automático para Nova Série MD3!',
+    'Atualização entregue em 1 clique dentro do jogo via Live Patch SHA-256 — sem precisar baixar o instalador .exe novamente!',
   ],
 };
 
