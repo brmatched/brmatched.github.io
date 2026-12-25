@@ -1,4 +1,4 @@
-// Metadados padronizados das cartas e habilidades (sincronizados com dados.js do BRMATCHED Beta 5.0)
+// Metadados padronizados das cartas e habilidades (sincronizados com dados.js do BRMATCHED Beta 7.0 — 22 Heróis)
 // Permite exibir a Caixa de Leitura Padronizada (fonte e tamanho fixos) no visualizador do site.
 
 const CARD_SPECS_BY_HERO = {
@@ -4391,6 +4391,1345 @@ const CARD_SPECS_BY_HERO = {
         "who": "O Gênio",
         "count": 2,
         "desc": "APÓS O COMBATE: Se você venceu o combate, você pode descartar 2 cartas para ganhar 1 ação."
+      }
+    }
+  },
+  "nikolatesla": {
+    "ability": {
+      "title": "Nikola Tesla",
+      "type": "HABILIDADE",
+      "hp": 14,
+      "move": 2,
+      "range": "À Distância",
+      "sidekick": "Lutador Solo (2 Bobinas)",
+      "desc": "SOBRECARGA ELÉTRICA: Comece o jogo com 1 bobina carregada. No final do seu turno, carregue 1 bobina. No início do seu turno, se ambas as bobinas estiverem carregadas, cause 1 de dano a cada lutador oponente adjacente a Tesla e mova-os em até 1 espaço."
+    },
+    "cards": {
+      "nikolatesla-7-heartz": {
+        "title": "7 Hertz",
+        "type": "ATAQUE",
+        "val": 4,
+        "boost": 3,
+        "who": "Nikola Tesla",
+        "count": 3,
+        "desc": "APÓS O COMBATE: Você pode descarregar bobinas: ⚡ Ganhe 1 ação. ⚡⚡ Além disso, compre 1 carta."
+      },
+      "7-hertz": {
+        "title": "7 Hertz",
+        "type": "ATAQUE",
+        "val": 4,
+        "boost": 3,
+        "who": "Nikola Tesla",
+        "count": 3,
+        "desc": "APÓS O COMBATE: Você pode descarregar bobinas: ⚡ Ganhe 1 ação. ⚡⚡ Além disso, compre 1 carta."
+      },
+      "nikolatesla-death-ray": {
+        "title": "Raio da Morte",
+        "type": "ATAQUE",
+        "val": 3,
+        "boost": 4,
+        "who": "Nikola Tesla",
+        "count": 3,
+        "desc": "DURANTE O COMBATE: Você pode descarregar bobinas: ⚡ O valor desta carta é 5. ⚡⚡ Em vez disso, o valor desta carta é 7."
+      },
+      "raio-da-morte": {
+        "title": "Raio da Morte",
+        "type": "ATAQUE",
+        "val": 3,
+        "boost": 4,
+        "who": "Nikola Tesla",
+        "count": 3,
+        "desc": "DURANTE O COMBATE: Você pode descarregar bobinas: ⚡ O valor desta carta é 5. ⚡⚡ Em vez disso, o valor desta carta é 7."
+      },
+      "death-ray": {
+        "title": "Raio da Morte",
+        "type": "ATAQUE",
+        "val": 3,
+        "boost": 4,
+        "who": "Nikola Tesla",
+        "count": 3,
+        "desc": "DURANTE O COMBATE: Você pode descarregar bobinas: ⚡ O valor desta carta é 5. ⚡⚡ Em vez disso, o valor desta carta é 7."
+      },
+      "nikolatesla-fully-charged": {
+        "title": "Carga Completa",
+        "type": "ESQUEMA",
+        "val": 0,
+        "boost": 1,
+        "who": "Nikola Tesla",
+        "count": 2,
+        "desc": "Carregue ambas as bobinas. Ganhe 1 ação."
+      },
+      "carga-completa": {
+        "title": "Carga Completa",
+        "type": "ESQUEMA",
+        "val": 0,
+        "boost": 1,
+        "who": "Nikola Tesla",
+        "count": 2,
+        "desc": "Carregue ambas as bobinas. Ganhe 1 ação."
+      },
+      "fully-charged": {
+        "title": "Carga Completa",
+        "type": "ESQUEMA",
+        "val": 0,
+        "boost": 1,
+        "who": "Nikola Tesla",
+        "count": 2,
+        "desc": "Carregue ambas as bobinas. Ganhe 1 ação."
+      },
+      "nikolatesla-intense-experimentation": {
+        "title": "Experimentação Intensa",
+        "type": "DEFESA",
+        "val": 3,
+        "boost": 2,
+        "who": "Nikola Tesla",
+        "count": 3,
+        "desc": "APÓS O COMBATE: Compre 1 carta. Você pode descarregar bobinas: ⚡ Em vez disso, compre 2 cartas. ⚡⚡ Em vez disso, compre 3 cartas e Tesla recupera 1 ponto de vida."
+      },
+      "experimentacao-intensa": {
+        "title": "Experimentação Intensa",
+        "type": "DEFESA",
+        "val": 3,
+        "boost": 2,
+        "who": "Nikola Tesla",
+        "count": 3,
+        "desc": "APÓS O COMBATE: Compre 1 carta. Você pode descarregar bobinas: ⚡ Em vez disso, compre 2 cartas. ⚡⚡ Em vez disso, compre 3 cartas e Tesla recupera 1 ponto de vida."
+      },
+      "intense-experimentation": {
+        "title": "Experimentação Intensa",
+        "type": "DEFESA",
+        "val": 3,
+        "boost": 2,
+        "who": "Nikola Tesla",
+        "count": 3,
+        "desc": "APÓS O COMBATE: Compre 1 carta. Você pode descarregar bobinas: ⚡ Em vez disso, compre 2 cartas. ⚡⚡ Em vez disso, compre 3 cartas e Tesla recupera 1 ponto de vida."
+      },
+      "nikolatesla-kinetic-induction": {
+        "title": "Indução Cinética",
+        "type": "VERSATIL",
+        "val": 2,
+        "boost": 1,
+        "who": "Nikola Tesla",
+        "count": 3,
+        "desc": "APÓS O COMBATE: Carregue uma bobina. Se você venceu o combate, carregue ambas."
+      },
+      "inducao-cinetica": {
+        "title": "Indução Cinética",
+        "type": "VERSATIL",
+        "val": 2,
+        "boost": 1,
+        "who": "Nikola Tesla",
+        "count": 3,
+        "desc": "APÓS O COMBATE: Carregue uma bobina. Se você venceu o combate, carregue ambas."
+      },
+      "kinetic-induction": {
+        "title": "Indução Cinética",
+        "type": "VERSATIL",
+        "val": 2,
+        "boost": 1,
+        "who": "Nikola Tesla",
+        "count": 3,
+        "desc": "APÓS O COMBATE: Carregue uma bobina. Se você venceu o combate, carregue ambas."
+      },
+      "nikolatesla-lightning-storm": {
+        "title": "Tempestade Elétrica",
+        "type": "VERSATIL",
+        "val": 3,
+        "boost": 1,
+        "who": "Nikola Tesla",
+        "count": 3,
+        "desc": "APÓS O COMBATE: Você pode descarregar bobinas: ⚡ Cause 1 de dano a cada lutador adversário na sua zona. ⚡⚡ Em vez disso, cause 2 de dano."
+      },
+      "tempestade-eletrica": {
+        "title": "Tempestade Elétrica",
+        "type": "VERSATIL",
+        "val": 3,
+        "boost": 1,
+        "who": "Nikola Tesla",
+        "count": 3,
+        "desc": "APÓS O COMBATE: Você pode descarregar bobinas: ⚡ Cause 1 de dano a cada lutador adversário na sua zona. ⚡⚡ Em vez disso, cause 2 de dano."
+      },
+      "lightning-storm": {
+        "title": "Tempestade Elétrica",
+        "type": "VERSATIL",
+        "val": 3,
+        "boost": 1,
+        "who": "Nikola Tesla",
+        "count": 3,
+        "desc": "APÓS O COMBATE: Você pode descarregar bobinas: ⚡ Cause 1 de dano a cada lutador adversário na sua zona. ⚡⚡ Em vez disso, cause 2 de dano."
+      },
+      "nikolatesla-polyphase-coils": {
+        "title": "Bobinas Polifásicas",
+        "type": "VERSATIL",
+        "val": 3,
+        "boost": 1,
+        "who": "Nikola Tesla",
+        "count": 3,
+        "desc": "INSTANTÂNEO: Você pode descarregar bobinas: ⚡ Cancele todos os efeitos na carta do seu oponente. ⚡⚡ Além disso, ignore o valor dessa carta."
+      },
+      "bobinas-polifasicas": {
+        "title": "Bobinas Polifásicas",
+        "type": "VERSATIL",
+        "val": 3,
+        "boost": 1,
+        "who": "Nikola Tesla",
+        "count": 3,
+        "desc": "INSTANTÂNEO: Você pode descarregar bobinas: ⚡ Cancele todos os efeitos na carta do seu oponente. ⚡⚡ Além disso, ignore o valor dessa carta."
+      },
+      "polyphase-coils": {
+        "title": "Bobinas Polifásicas",
+        "type": "VERSATIL",
+        "val": 3,
+        "boost": 1,
+        "who": "Nikola Tesla",
+        "count": 3,
+        "desc": "INSTANTÂNEO: Você pode descarregar bobinas: ⚡ Cancele todos os efeitos na carta do seu oponente. ⚡⚡ Além disso, ignore o valor dessa carta."
+      },
+      "nikolatesla-remote-control": {
+        "title": "Controle Remoto",
+        "type": "ESQUEMA",
+        "val": 0,
+        "boost": 3,
+        "who": "Nikola Tesla",
+        "count": 2,
+        "desc": "Mova todos os lutadores adversários em até 2 espaços. Ganhe 1 ação."
+      },
+      "controle-remoto": {
+        "title": "Controle Remoto",
+        "type": "ESQUEMA",
+        "val": 0,
+        "boost": 3,
+        "who": "Nikola Tesla",
+        "count": 2,
+        "desc": "Mova todos os lutadores adversários em até 2 espaços. Ganhe 1 ação."
+      },
+      "remote-control": {
+        "title": "Controle Remoto",
+        "type": "ESQUEMA",
+        "val": 0,
+        "boost": 3,
+        "who": "Nikola Tesla",
+        "count": 2,
+        "desc": "Mova todos os lutadores adversários em até 2 espaços. Ganhe 1 ação."
+      },
+      "nikolatesla-repulsion-blast": {
+        "title": "Explosão de Repulsão",
+        "type": "VERSATIL",
+        "val": 2,
+        "boost": 2,
+        "who": "Nikola Tesla",
+        "count": 3,
+        "desc": "APÓS O COMBATE: Mova o lutador adversário em até 2 espaços. Você pode descarregar bobinas: ⚡ Além disso, mova Tesla em até 2 espaços. ⚡⚡ Além disso, seu oponente descarta 1 carta aleatória."
+      },
+      "explosao-de-repulsao": {
+        "title": "Explosão de Repulsão",
+        "type": "VERSATIL",
+        "val": 2,
+        "boost": 2,
+        "who": "Nikola Tesla",
+        "count": 3,
+        "desc": "APÓS O COMBATE: Mova o lutador adversário em até 2 espaços. Você pode descarregar bobinas: ⚡ Além disso, mova Tesla em até 2 espaços. ⚡⚡ Além disso, seu oponente descarta 1 carta aleatória."
+      },
+      "repulsion-blast": {
+        "title": "Explosão de Repulsão",
+        "type": "VERSATIL",
+        "val": 2,
+        "boost": 2,
+        "who": "Nikola Tesla",
+        "count": 3,
+        "desc": "APÓS O COMBATE: Mova o lutador adversário em até 2 espaços. Você pode descarregar bobinas: ⚡ Além disso, mova Tesla em até 2 espaços. ⚡⚡ Além disso, seu oponente descarta 1 carta aleatória."
+      },
+      "nikolatesla-the-alternating-current": {
+        "title": "A Corrente Alternada",
+        "type": "ATAQUE",
+        "val": 5,
+        "boost": 3,
+        "who": "Nikola Tesla",
+        "count": 2,
+        "desc": "APÓS O COMBATE: Escolha uma opção: ⚡ Carregue ambas as bobinas. ⚡⚡ Descarregue ambas as bobinas para que Tesla recupere 2 de vida."
+      },
+      "a-corrente-alternada": {
+        "title": "A Corrente Alternada",
+        "type": "ATAQUE",
+        "val": 5,
+        "boost": 3,
+        "who": "Nikola Tesla",
+        "count": 2,
+        "desc": "APÓS O COMBATE: Escolha uma opção: ⚡ Carregue ambas as bobinas. ⚡⚡ Descarregue ambas as bobinas para que Tesla recupere 2 de vida."
+      },
+      "the-alternating-current": {
+        "title": "A Corrente Alternada",
+        "type": "ATAQUE",
+        "val": 5,
+        "boost": 3,
+        "who": "Nikola Tesla",
+        "count": 2,
+        "desc": "APÓS O COMBATE: Escolha uma opção: ⚡ Carregue ambas as bobinas. ⚡⚡ Descarregue ambas as bobinas para que Tesla recupere 2 de vida."
+      },
+      "nikolatesla-x-ray-radiation": {
+        "title": "Radiação de Raio-X",
+        "type": "VERSATIL",
+        "val": 4,
+        "boost": 1,
+        "who": "Nikola Tesla",
+        "count": 3,
+        "desc": "DURANTE O COMBATE: Revele a carta do topo do baralho do seu oponente. Você pode descarregar bobinas: ⚡ Descarte aquela carta. ⚡⚡ Além disso, adicione o valor de BOOST dela ao valor desta carta."
+      },
+      "radiacao-de-raio-x": {
+        "title": "Radiação de Raio-X",
+        "type": "VERSATIL",
+        "val": 4,
+        "boost": 1,
+        "who": "Nikola Tesla",
+        "count": 3,
+        "desc": "DURANTE O COMBATE: Revele a carta do topo do baralho do seu oponente. Você pode descarregar bobinas: ⚡ Descarte aquela carta. ⚡⚡ Além disso, adicione o valor de BOOST dela ao valor desta carta."
+      },
+      "x-ray-radiation": {
+        "title": "Radiação de Raio-X",
+        "type": "VERSATIL",
+        "val": 4,
+        "boost": 1,
+        "who": "Nikola Tesla",
+        "count": 3,
+        "desc": "DURANTE O COMBATE: Revele a carta do topo do baralho do seu oponente. Você pode descarregar bobinas: ⚡ Descarte aquela carta. ⚡⚡ Além disso, adicione o valor de BOOST dela ao valor desta carta."
+      }
+    }
+  },
+  "jilltrent": {
+    "ability": {
+      "title": "Dra. Jill Trent",
+      "type": "HABILIDADE",
+      "hp": 13,
+      "move": 2,
+      "range": "Corpo a Corpo",
+      "sidekick": "Daisy · 6 PV (Corpo a Corpo)",
+      "desc": "TECNOLOGIA DE COMBATE: No início de cada turno seu, escolha um dispositivo para ativar (Disparador de Raios Hipnóticos ou Tônico Ultrabiótico). Nos ataques de Jill Trent, aplique o efeito do dispositivo ativo."
+    },
+    "cards": {
+      "jilltrent-ace-fighter": {
+        "title": "Lutadora de Elite",
+        "type": "VERSATIL",
+        "val": 5,
+        "boost": 3,
+        "who": "Daisy",
+        "count": 2,
+        "desc": "APÓS O COMBATE: Compre 1 carta."
+      },
+      "lutadora-de-elite": {
+        "title": "Lutadora de Elite",
+        "type": "VERSATIL",
+        "val": 5,
+        "boost": 3,
+        "who": "Daisy",
+        "count": 2,
+        "desc": "APÓS O COMBATE: Compre 1 carta."
+      },
+      "ace-fighter": {
+        "title": "Lutadora de Elite",
+        "type": "VERSATIL",
+        "val": 5,
+        "boost": 3,
+        "who": "Daisy",
+        "count": 2,
+        "desc": "APÓS O COMBATE: Compre 1 carta."
+      },
+      "jilltrent-battle-of-wits": {
+        "title": "Batalha de Inteligência",
+        "type": "ATAQUE",
+        "val": 2,
+        "boost": 4,
+        "who": "Dra. Jill Trent",
+        "count": 3,
+        "desc": "APÓS O COMBATE: Revele a carta do topo do seu baralho e do baralho do seu oponente. Se a sua carta tiver um valor de REFORÇO maior, cause 3 de dano ao lutador oponente."
+      },
+      "batalha-de-inteligencia": {
+        "title": "Batalha de Inteligência",
+        "type": "ATAQUE",
+        "val": 2,
+        "boost": 4,
+        "who": "Dra. Jill Trent",
+        "count": 3,
+        "desc": "APÓS O COMBATE: Revele a carta do topo do seu baralho e do baralho do seu oponente. Se a sua carta tiver um valor de REFORÇO maior, cause 3 de dano ao lutador oponente."
+      },
+      "battle-of-wits": {
+        "title": "Batalha de Inteligência",
+        "type": "ATAQUE",
+        "val": 2,
+        "boost": 4,
+        "who": "Dra. Jill Trent",
+        "count": 3,
+        "desc": "APÓS O COMBATE: Revele a carta do topo do seu baralho e do baralho do seu oponente. Se a sua carta tiver um valor de REFORÇO maior, cause 3 de dano ao lutador oponente."
+      },
+      "jilltrent-caught-red-handed": {
+        "title": "Pego em Flagrante",
+        "type": "VERSATIL",
+        "val": 1,
+        "boost": 2,
+        "who": "Qualquer",
+        "count": 2,
+        "desc": "APÓS O COMBATE: Seu oponente descarta 1 carta. Se você venceu o combate, ele descarta 2 cartas em vez disso."
+      },
+      "pego-em-flagrante": {
+        "title": "Pego em Flagrante",
+        "type": "VERSATIL",
+        "val": 1,
+        "boost": 2,
+        "who": "Qualquer",
+        "count": 2,
+        "desc": "APÓS O COMBATE: Seu oponente descarta 1 carta. Se você venceu o combate, ele descarta 2 cartas em vez disso."
+      },
+      "caught-red-handed": {
+        "title": "Pego em Flagrante",
+        "type": "VERSATIL",
+        "val": 1,
+        "boost": 2,
+        "who": "Qualquer",
+        "count": 2,
+        "desc": "APÓS O COMBATE: Seu oponente descarta 1 carta. Se você venceu o combate, ele descarta 2 cartas em vez disso."
+      },
+      "jilltrent-energizing-spray": {
+        "title": "Spray Energizante",
+        "type": "ATAQUE",
+        "val": 5,
+        "boost": 1,
+        "who": "Qualquer",
+        "count": 2,
+        "desc": "APÓS O COMBATE: Ganhe 1 ação."
+      },
+      "spray-energizante": {
+        "title": "Spray Energizante",
+        "type": "ATAQUE",
+        "val": 5,
+        "boost": 1,
+        "who": "Qualquer",
+        "count": 2,
+        "desc": "APÓS O COMBATE: Ganhe 1 ação."
+      },
+      "energizing-spray": {
+        "title": "Spray Energizante",
+        "type": "ATAQUE",
+        "val": 5,
+        "boost": 1,
+        "who": "Qualquer",
+        "count": 2,
+        "desc": "APÓS O COMBATE: Ganhe 1 ação."
+      },
+      "jilltrent-gyroscopic-jetpack": {
+        "title": "Mochila Giroscópica",
+        "type": "VERSATIL",
+        "val": 4,
+        "boost": 2,
+        "who": "Qualquer",
+        "count": 3,
+        "desc": "APÓS O COMBATE: Mova o seu lutador em até 2 espaços. Ele pode se mover através de lutadores oponentes."
+      },
+      "mochila-giroscopica": {
+        "title": "Mochila Giroscópica",
+        "type": "VERSATIL",
+        "val": 4,
+        "boost": 2,
+        "who": "Qualquer",
+        "count": 3,
+        "desc": "APÓS O COMBATE: Mova o seu lutador em até 2 espaços. Ele pode se mover através de lutadores oponentes."
+      },
+      "gyroscopic-jetpack": {
+        "title": "Mochila Giroscópica",
+        "type": "VERSATIL",
+        "val": 4,
+        "boost": 2,
+        "who": "Qualquer",
+        "count": 3,
+        "desc": "APÓS O COMBATE: Mova o seu lutador em até 2 espaços. Ele pode se mover através de lutadores oponentes."
+      },
+      "jilltrent-helpful-assistant": {
+        "title": "Ajudante Prestativa",
+        "type": "ESQUEMA",
+        "val": 0,
+        "boost": 3,
+        "who": "Daisy",
+        "count": 2,
+        "desc": "Embaralhe até 3 cartas da Dra. Jill Trent da sua pilha de descarte no seu baralho. Compre 1 carta."
+      },
+      "ajudante-prestativa": {
+        "title": "Ajudante Prestativa",
+        "type": "ESQUEMA",
+        "val": 0,
+        "boost": 3,
+        "who": "Daisy",
+        "count": 2,
+        "desc": "Embaralhe até 3 cartas da Dra. Jill Trent da sua pilha de descarte no seu baralho. Compre 1 carta."
+      },
+      "helpful-assistant": {
+        "title": "Ajudante Prestativa",
+        "type": "ESQUEMA",
+        "val": 0,
+        "boost": 3,
+        "who": "Daisy",
+        "count": 2,
+        "desc": "Embaralhe até 3 cartas da Dra. Jill Trent da sua pilha de descarte no seu baralho. Compre 1 carta."
+      },
+      "jilltrent-hypnotist": {
+        "title": "Hipnotista",
+        "type": "DEFESA",
+        "val": 3,
+        "boost": 1,
+        "who": "Dra. Jill Trent",
+        "count": 2,
+        "desc": "INSTANTÂNEO: Se o seu gadget ativo for o Disparador de Raios Hipnóticos, cancele todos os efeitos na carta do seu lutador oponente."
+      },
+      "hipnotista": {
+        "title": "Hipnotista",
+        "type": "DEFESA",
+        "val": 3,
+        "boost": 1,
+        "who": "Dra. Jill Trent",
+        "count": 2,
+        "desc": "INSTANTÂNEO: Se o seu gadget ativo for o Disparador de Raios Hipnóticos, cancele todos os efeitos na carta do seu lutador oponente."
+      },
+      "hypnotist": {
+        "title": "Hipnotista",
+        "type": "DEFESA",
+        "val": 3,
+        "boost": 1,
+        "who": "Dra. Jill Trent",
+        "count": 2,
+        "desc": "INSTANTÂNEO: Se o seu gadget ativo for o Disparador de Raios Hipnóticos, cancele todos os efeitos na carta do seu lutador oponente."
+      },
+      "jilltrent-indestructible-cloth": {
+        "title": "Tecido Indestrutível",
+        "type": "DEFESA",
+        "val": 5,
+        "boost": 2,
+        "who": "Qualquer",
+        "count": 2,
+        "desc": "INSTANTÂNEO: Neste combate, o seu lutador não sofre dano de efeitos diferentes de dano de combate."
+      },
+      "tecido-indestrutivel": {
+        "title": "Tecido Indestrutível",
+        "type": "DEFESA",
+        "val": 5,
+        "boost": 2,
+        "who": "Qualquer",
+        "count": 2,
+        "desc": "INSTANTÂNEO: Neste combate, o seu lutador não sofre dano de efeitos diferentes de dano de combate."
+      },
+      "indestructible-cloth": {
+        "title": "Tecido Indestrutível",
+        "type": "DEFESA",
+        "val": 5,
+        "boost": 2,
+        "who": "Qualquer",
+        "count": 2,
+        "desc": "INSTANTÂNEO: Neste combate, o seu lutador não sofre dano de efeitos diferentes de dano de combate."
+      },
+      "jilltrent-insightful-deduction": {
+        "title": "Dedução Perspicaz",
+        "type": "VERSATIL",
+        "val": 3,
+        "boost": 2,
+        "who": "Qualquer",
+        "count": 2,
+        "desc": "APÓS O COMBATE: Revele as 3 cartas do topo do baralho do seu oponente. Coloque uma delas no fundo do baralho e o restante no topo, em qualquer ordem."
+      },
+      "deducao-perspicaz": {
+        "title": "Dedução Perspicaz",
+        "type": "VERSATIL",
+        "val": 3,
+        "boost": 2,
+        "who": "Qualquer",
+        "count": 2,
+        "desc": "APÓS O COMBATE: Revele as 3 cartas do topo do baralho do seu oponente. Coloque uma delas no fundo do baralho e o restante no topo, em qualquer ordem."
+      },
+      "insightful-deduction": {
+        "title": "Dedução Perspicaz",
+        "type": "VERSATIL",
+        "val": 3,
+        "boost": 2,
+        "who": "Qualquer",
+        "count": 2,
+        "desc": "APÓS O COMBATE: Revele as 3 cartas do topo do baralho do seu oponente. Coloque uma delas no fundo do baralho e o restante no topo, em qualquer ordem."
+      },
+      "jilltrent-laser-pen": {
+        "title": "Caneta a Laser",
+        "type": "VERSATIL",
+        "val": 2,
+        "boost": 2,
+        "who": "Qualquer",
+        "count": 3,
+        "desc": "APÓS O COMBATE: Cause 1 de dano ao lutador oponente."
+      },
+      "caneta-a-laser": {
+        "title": "Caneta a Laser",
+        "type": "VERSATIL",
+        "val": 2,
+        "boost": 2,
+        "who": "Qualquer",
+        "count": 3,
+        "desc": "APÓS O COMBATE: Cause 1 de dano ao lutador oponente."
+      },
+      "laser-pen": {
+        "title": "Caneta a Laser",
+        "type": "VERSATIL",
+        "val": 2,
+        "boost": 2,
+        "who": "Qualquer",
+        "count": 3,
+        "desc": "APÓS O COMBATE: Cause 1 de dano ao lutador oponente."
+      },
+      "jilltrent-sisters-in-arms": {
+        "title": "Irmãs de Armas",
+        "type": "VERSATIL",
+        "val": 3,
+        "boost": 1,
+        "who": "Daisy",
+        "count": 2,
+        "desc": "Os efeitos desta carta não podem ser cancelados. Se Daisy e Jill Trent estiverem adjacentes e Daisy estiver atacando, Daisy ganha o efeito do dispositivo ativo da Jill Trent."
+      },
+      "irmas-de-armas": {
+        "title": "Irmãs de Armas",
+        "type": "VERSATIL",
+        "val": 3,
+        "boost": 1,
+        "who": "Daisy",
+        "count": 2,
+        "desc": "Os efeitos desta carta não podem ser cancelados. Se Daisy e Jill Trent estiverem adjacentes e Daisy estiver atacando, Daisy ganha o efeito do dispositivo ativo da Jill Trent."
+      },
+      "sisters-in-arms": {
+        "title": "Irmãs de Armas",
+        "type": "VERSATIL",
+        "val": 3,
+        "boost": 1,
+        "who": "Daisy",
+        "count": 2,
+        "desc": "Os efeitos desta carta não podem ser cancelados. Se Daisy e Jill Trent estiverem adjacentes e Daisy estiver atacando, Daisy ganha o efeito do dispositivo ativo da Jill Trent."
+      },
+      "jilltrent-stasis-diffuser": {
+        "title": "Difusor de Estase",
+        "type": "VERSATIL",
+        "val": 3,
+        "boost": 1,
+        "who": "Qualquer",
+        "count": 2,
+        "desc": "INSTANTÂNEO: O valor da carta do seu oponente é igual ao seu valor impresso e não pode ser alterado."
+      },
+      "difusor-de-estase": {
+        "title": "Difusor de Estase",
+        "type": "VERSATIL",
+        "val": 3,
+        "boost": 1,
+        "who": "Qualquer",
+        "count": 2,
+        "desc": "INSTANTÂNEO: O valor da carta do seu oponente é igual ao seu valor impresso e não pode ser alterado."
+      },
+      "stasis-diffuser": {
+        "title": "Difusor de Estase",
+        "type": "VERSATIL",
+        "val": 3,
+        "boost": 1,
+        "who": "Qualquer",
+        "count": 2,
+        "desc": "INSTANTÂNEO: O valor da carta do seu oponente é igual ao seu valor impresso e não pode ser alterado."
+      },
+      "jilltrent-utility-belt": {
+        "title": "Cinto de Utilidades",
+        "type": "VERSATIL",
+        "val": 3,
+        "boost": 3,
+        "who": "Dra. Jill Trent",
+        "count": 3,
+        "desc": "APÓS O COMBATE: Escolha um: ► Jill Trent recupera 1 de vida. ► Mova Jill Trent 1 espaço. ► Compre 1 carta."
+      },
+      "cinto-de-utilidades": {
+        "title": "Cinto de Utilidades",
+        "type": "VERSATIL",
+        "val": 3,
+        "boost": 3,
+        "who": "Dra. Jill Trent",
+        "count": 3,
+        "desc": "APÓS O COMBATE: Escolha um: ► Jill Trent recupera 1 de vida. ► Mova Jill Trent 1 espaço. ► Compre 1 carta."
+      },
+      "utility-belt": {
+        "title": "Cinto de Utilidades",
+        "type": "VERSATIL",
+        "val": 3,
+        "boost": 3,
+        "who": "Dra. Jill Trent",
+        "count": 3,
+        "desc": "APÓS O COMBATE: Escolha um: ► Jill Trent recupera 1 de vida. ► Mova Jill Trent 1 espaço. ► Compre 1 carta."
+      }
+    }
+  },
+  "anniechristmas": {
+    "ability": {
+      "title": "Annie Christmas",
+      "type": "HABILIDADE",
+      "hp": 14,
+      "move": 2,
+      "range": "Corpo a Corpo",
+      "sidekick": "Charlie · 8 PV (À Distância)",
+      "desc": "COLAR DE PÉROLAS: Adicione +2 ao valor dos ataques de Annie se ela tiver menos vida que o defensor."
+    },
+    "cards": {
+      "anniechristmas-a-few-more-pearls": {
+        "title": "Mais Algumas Pérolas",
+        "type": "ESQUEMA",
+        "val": 0,
+        "boost": 2,
+        "who": "Annie Christmas",
+        "count": 3,
+        "desc": "Cause 2 de dano a cada lutador adjacente a Annie Christmas."
+      },
+      "mais-algumas-perolas": {
+        "title": "Mais Algumas Pérolas",
+        "type": "ESQUEMA",
+        "val": 0,
+        "boost": 2,
+        "who": "Annie Christmas",
+        "count": 3,
+        "desc": "Cause 2 de dano a cada lutador adjacente a Annie Christmas."
+      },
+      "a-few-more-pearls": {
+        "title": "Mais Algumas Pérolas",
+        "type": "ESQUEMA",
+        "val": 0,
+        "boost": 2,
+        "who": "Annie Christmas",
+        "count": 3,
+        "desc": "Cause 2 de dano a cada lutador adjacente a Annie Christmas."
+      },
+      "anniechristmas-better-together": {
+        "title": "Melhor Juntos",
+        "type": "VERSATIL",
+        "val": 4,
+        "boost": 1,
+        "who": "Qualquer",
+        "count": 4,
+        "desc": "APÓS O COMBATE: Se o seu lutador estiver adjacente a um lutador aliado, seu lutador e cada lutador aliado adjacente a ele recuperam 1 de Vida."
+      },
+      "melhor-juntos": {
+        "title": "Melhor Juntos",
+        "type": "VERSATIL",
+        "val": 4,
+        "boost": 1,
+        "who": "Qualquer",
+        "count": 4,
+        "desc": "APÓS O COMBATE: Se o seu lutador estiver adjacente a um lutador aliado, seu lutador e cada lutador aliado adjacente a ele recuperam 1 de Vida."
+      },
+      "better-together": {
+        "title": "Melhor Juntos",
+        "type": "VERSATIL",
+        "val": 4,
+        "boost": 1,
+        "who": "Qualquer",
+        "count": 4,
+        "desc": "APÓS O COMBATE: Se o seu lutador estiver adjacente a um lutador aliado, seu lutador e cada lutador aliado adjacente a ele recuperam 1 de Vida."
+      },
+      "anniechristmas-botton-dealing": {
+        "title": "Jogo de Fundo",
+        "type": "ATAQUE",
+        "val": 3,
+        "boost": 2,
+        "who": "Charlie",
+        "count": 2,
+        "desc": "DURANTE O COMBATE: Revele a carta do fundo do seu baralho. Aumente o valor desta carta pelo valor de reforço (Boost) da carta revelada, então coloque a carta revelada no topo ou no fundo do seu baralho."
+      },
+      "jogo-de-fundo": {
+        "title": "Jogo de Fundo",
+        "type": "ATAQUE",
+        "val": 3,
+        "boost": 2,
+        "who": "Charlie",
+        "count": 2,
+        "desc": "DURANTE O COMBATE: Revele a carta do fundo do seu baralho. Aumente o valor desta carta pelo valor de reforço (Boost) da carta revelada, então coloque a carta revelada no topo ou no fundo do seu baralho."
+      },
+      "bottom-dealing": {
+        "title": "Jogo de Fundo",
+        "type": "ATAQUE",
+        "val": 3,
+        "boost": 2,
+        "who": "Charlie",
+        "count": 2,
+        "desc": "DURANTE O COMBATE: Revele a carta do fundo do seu baralho. Aumente o valor desta carta pelo valor de reforço (Boost) da carta revelada, então coloque a carta revelada no topo ou no fundo do seu baralho."
+      },
+      "anniechristmas-captains-orders": {
+        "title": "Ordens da Capitã",
+        "type": "ESQUEMA",
+        "val": 0,
+        "boost": 2,
+        "who": "Annie Christmas",
+        "count": 2,
+        "desc": "Coloque Annie em qualquer espaço vazio em sua zona. Depois, coloque outro lutador aliado em um espaço vazio na zona de Annie. Ganhe 1 ação."
+      },
+      "ordens-da-capita": {
+        "title": "Ordens da Capitã",
+        "type": "ESQUEMA",
+        "val": 0,
+        "boost": 2,
+        "who": "Annie Christmas",
+        "count": 2,
+        "desc": "Coloque Annie em qualquer espaço vazio em sua zona. Depois, coloque outro lutador aliado em um espaço vazio na zona de Annie. Ganhe 1 ação."
+      },
+      "captain-s-orders": {
+        "title": "Ordens da Capitã",
+        "type": "ESQUEMA",
+        "val": 0,
+        "boost": 2,
+        "who": "Annie Christmas",
+        "count": 2,
+        "desc": "Coloque Annie em qualquer espaço vazio em sua zona. Depois, coloque outro lutador aliado em um espaço vazio na zona de Annie. Ganhe 1 ação."
+      },
+      "anniechristmas-keep-your-hands-to-yourself": {
+        "title": "Tire as Mãos de Mim",
+        "type": "VERSATIL",
+        "val": 3,
+        "boost": 2,
+        "who": "Annie Christmas",
+        "count": 3,
+        "desc": "APÓS O COMBATE: Mova cada lutador do combate em até 2 espaços."
+      },
+      "tire-as-maos-de-mim": {
+        "title": "Tire as Mãos de Mim",
+        "type": "VERSATIL",
+        "val": 3,
+        "boost": 2,
+        "who": "Annie Christmas",
+        "count": 3,
+        "desc": "APÓS O COMBATE: Mova cada lutador do combate em até 2 espaços."
+      },
+      "keep-your-hands-to-yourself": {
+        "title": "Tire as Mãos de Mim",
+        "type": "VERSATIL",
+        "val": 3,
+        "boost": 2,
+        "who": "Annie Christmas",
+        "count": 3,
+        "desc": "APÓS O COMBATE: Mova cada lutador do combate em até 2 espaços."
+      },
+      "anniechristmas-lagniappe": {
+        "title": "Um Extra de Brinde",
+        "type": "ATAQUE",
+        "val": 5,
+        "boost": 2,
+        "who": "Annie Christmas",
+        "count": 3,
+        "desc": "INSTANTÂNEO: Cause até 2 de dano a Annie para comprar essa mesma quantidade de cartas. (Isso pode fazer com que sua habilidade especial se aplique.)"
+      },
+      "um-extra-de-brinde": {
+        "title": "Um Extra de Brinde",
+        "type": "ATAQUE",
+        "val": 5,
+        "boost": 2,
+        "who": "Annie Christmas",
+        "count": 3,
+        "desc": "INSTANTÂNEO: Cause até 2 de dano a Annie para comprar essa mesma quantidade de cartas. (Isso pode fazer com que sua habilidade especial se aplique.)"
+      },
+      "lagniappe": {
+        "title": "Um Extra de Brinde",
+        "type": "ATAQUE",
+        "val": 5,
+        "boost": 2,
+        "who": "Annie Christmas",
+        "count": 3,
+        "desc": "INSTANTÂNEO: Cause até 2 de dano a Annie para comprar essa mesma quantidade de cartas. (Isso pode fazer com que sua habilidade especial se aplique.)"
+      },
+      "anniechristmas-long-shot": {
+        "title": "Tiro à Distância",
+        "type": "VERSATIL",
+        "val": 3,
+        "boost": 1,
+        "who": "Qualquer",
+        "count": 2,
+        "desc": "DURANTE O COMBATE: Se o lutador oponente não estiver adjacente ao seu lutador, o valor desta carta é 5 em vez disso."
+      },
+      "tiro-a-distancia": {
+        "title": "Tiro à Distância",
+        "type": "VERSATIL",
+        "val": 3,
+        "boost": 1,
+        "who": "Qualquer",
+        "count": 2,
+        "desc": "DURANTE O COMBATE: Se o lutador oponente não estiver adjacente ao seu lutador, o valor desta carta é 5 em vez disso."
+      },
+      "long-shot": {
+        "title": "Tiro à Distância",
+        "type": "VERSATIL",
+        "val": 3,
+        "boost": 1,
+        "who": "Qualquer",
+        "count": 2,
+        "desc": "DURANTE O COMBATE: Se o lutador oponente não estiver adjacente ao seu lutador, o valor desta carta é 5 em vez disso."
+      },
+      "anniechristmas-mississippi-queen": {
+        "title": "Rainha do Mississipi",
+        "type": "DEFESA",
+        "val": 2,
+        "boost": 3,
+        "who": "Annie Christmas",
+        "count": 3,
+        "desc": "INSTANTÂNEO: O dano não pode reduzir a vida de Annie abaixo de 1 neste turno."
+      },
+      "rainha-do-mississipi": {
+        "title": "Rainha do Mississipi",
+        "type": "DEFESA",
+        "val": 2,
+        "boost": 3,
+        "who": "Annie Christmas",
+        "count": 3,
+        "desc": "INSTANTÂNEO: O dano não pode reduzir a vida de Annie abaixo de 1 neste turno."
+      },
+      "mississippi-queen": {
+        "title": "Rainha do Mississipi",
+        "type": "DEFESA",
+        "val": 2,
+        "boost": 3,
+        "who": "Annie Christmas",
+        "count": 3,
+        "desc": "INSTANTÂNEO: O dano não pode reduzir a vida de Annie abaixo de 1 neste turno."
+      },
+      "anniechristmas-quite-a-pair": {
+        "title": "Um Par de Brinde",
+        "type": "VERSATIL",
+        "val": 3,
+        "boost": 2,
+        "who": "Annie Christmas",
+        "count": 2,
+        "desc": "INSTANTÂNEO: Você pode revelar 2 cartas da sua mão que tenham o mesmo nome. Se fizer isso, cancele todos os efeitos da carta do seu oponente."
+      },
+      "um-par-de-brinde": {
+        "title": "Um Par de Brinde",
+        "type": "VERSATIL",
+        "val": 3,
+        "boost": 2,
+        "who": "Annie Christmas",
+        "count": 2,
+        "desc": "INSTANTÂNEO: Você pode revelar 2 cartas da sua mão que tenham o mesmo nome. Se fizer isso, cancele todos os efeitos da carta do seu oponente."
+      },
+      "quite-a-pair": {
+        "title": "Um Par de Brinde",
+        "type": "VERSATIL",
+        "val": 3,
+        "boost": 2,
+        "who": "Annie Christmas",
+        "count": 2,
+        "desc": "INSTANTÂNEO: Você pode revelar 2 cartas da sua mão que tenham o mesmo nome. Se fizer isso, cancele todos os efeitos da carta do seu oponente."
+      },
+      "anniechristmas-slick-talker": {
+        "title": "Lábia Afiada",
+        "type": "DEFESA",
+        "val": 3,
+        "boost": 3,
+        "who": "Qualquer",
+        "count": 2,
+        "desc": "INSTANTÂNEO: Annie e Charlie podem trocar de espaços. Se fizerem isso, o seu outro lutador agora é o defensor."
+      },
+      "labia-afiada": {
+        "title": "Lábia Afiada",
+        "type": "DEFESA",
+        "val": 3,
+        "boost": 3,
+        "who": "Qualquer",
+        "count": 2,
+        "desc": "INSTANTÂNEO: Annie e Charlie podem trocar de espaços. Se fizerem isso, o seu outro lutador agora é o defensor."
+      },
+      "slick-talker": {
+        "title": "Lábia Afiada",
+        "type": "DEFESA",
+        "val": 3,
+        "boost": 3,
+        "who": "Qualquer",
+        "count": 2,
+        "desc": "INSTANTÂNEO: Annie e Charlie podem trocar de espaços. Se fizerem isso, o seu outro lutador agora é o defensor."
+      },
+      "anniechristmas-striking-beauty": {
+        "title": "Beleza Impactante",
+        "type": "VERSATIL",
+        "val": 1,
+        "boost": 3,
+        "who": "Annie Christmas",
+        "count": 2,
+        "desc": "APÓS O COMBATE: Cause 1 de dano ao lutador oponente. Se você venceu o combate, cause 2 de dano em vez disso."
+      },
+      "beleza-impactante": {
+        "title": "Beleza Impactante",
+        "type": "VERSATIL",
+        "val": 1,
+        "boost": 3,
+        "who": "Annie Christmas",
+        "count": 2,
+        "desc": "APÓS O COMBATE: Cause 1 de dano ao lutador oponente. Se você venceu o combate, cause 2 de dano em vez disso."
+      },
+      "striking-beauty": {
+        "title": "Beleza Impactante",
+        "type": "VERSATIL",
+        "val": 1,
+        "boost": 3,
+        "who": "Annie Christmas",
+        "count": 2,
+        "desc": "APÓS O COMBATE: Cause 1 de dano ao lutador oponente. Se você venceu o combate, cause 2 de dano em vez disso."
+      },
+      "anniechristmas-the-turn-and-the-river": {
+        "title": "A Virada e o Rio",
+        "type": "VERSATIL",
+        "val": 2,
+        "boost": 3,
+        "who": "Charlie",
+        "count": 2,
+        "desc": "APÓS O COMBATE: Compre 2 cartas."
+      },
+      "a-virada-e-o-rio": {
+        "title": "A Virada e o Rio",
+        "type": "VERSATIL",
+        "val": 2,
+        "boost": 3,
+        "who": "Charlie",
+        "count": 2,
+        "desc": "APÓS O COMBATE: Compre 2 cartas."
+      },
+      "the-turn-and-the-river": {
+        "title": "A Virada e o Rio",
+        "type": "VERSATIL",
+        "val": 2,
+        "boost": 3,
+        "who": "Charlie",
+        "count": 2,
+        "desc": "APÓS O COMBATE: Compre 2 cartas."
+      }
+    }
+  },
+  "fantomas": {
+    "ability": {
+      "title": "Fantomas",
+      "type": "HABILIDADE",
+      "hp": 18,
+      "move": 3,
+      "range": "Corpo a Corpo",
+      "sidekick": "Lutador Solo (Mov. 3)",
+      "desc": "O PRIMEIRO SUPER-HERÓI: Se você ainda não realizou uma ação de manobra neste turno, adicione +2 ao valor dos ataques de Fantomas."
+    },
+    "cards": {
+      "fantomas-a-punch-to-shake-the-earth": {
+        "title": "Um Golpe Para Abalar a Terra",
+        "type": "ATAQUE",
+        "val": 1,
+        "boost": 1,
+        "who": "Fantomas",
+        "count": 3,
+        "desc": "APÓS O COMBATE: Cause 1 de dano a cada lutador oponente em sua zona. Se você venceu o combate, cause 2 de dano em vez disso."
+      },
+      "um-golpe-para-abalar-a-terra": {
+        "title": "Um Golpe Para Abalar a Terra",
+        "type": "ATAQUE",
+        "val": 1,
+        "boost": 1,
+        "who": "Fantomas",
+        "count": 3,
+        "desc": "APÓS O COMBATE: Cause 1 de dano a cada lutador oponente em sua zona. Se você venceu o combate, cause 2 de dano em vez disso."
+      },
+      "a-punch-to-shake-the-earth": {
+        "title": "Um Golpe Para Abalar a Terra",
+        "type": "ATAQUE",
+        "val": 1,
+        "boost": 1,
+        "who": "Fantomas",
+        "count": 3,
+        "desc": "APÓS O COMBATE: Cause 1 de dano a cada lutador oponente em sua zona. Se você venceu o combate, cause 2 de dano em vez disso."
+      },
+      "fantomas-alpine-fortress": {
+        "title": "Fortaleza Alpina",
+        "type": "ESQUEMA",
+        "val": 0,
+        "boost": 3,
+        "who": "Fantomas",
+        "count": 3,
+        "desc": "Escolha uma carta da sua pilha de descarte e embaralhe-a no seu baralho. Compre 2 cartas. Mova Fantomas em até 4 espaços."
+      },
+      "fortaleza-alpina": {
+        "title": "Fortaleza Alpina",
+        "type": "ESQUEMA",
+        "val": 0,
+        "boost": 3,
+        "who": "Fantomas",
+        "count": 3,
+        "desc": "Escolha uma carta da sua pilha de descarte e embaralhe-a no seu baralho. Compre 2 cartas. Mova Fantomas em até 4 espaços."
+      },
+      "alpine-fortress": {
+        "title": "Fortaleza Alpina",
+        "type": "ESQUEMA",
+        "val": 0,
+        "boost": 3,
+        "who": "Fantomas",
+        "count": 3,
+        "desc": "Escolha uma carta da sua pilha de descarte e embaralhe-a no seu baralho. Compre 2 cartas. Mova Fantomas em até 4 espaços."
+      },
+      "fantomas-arrive-just-in-time": {
+        "title": "Chegada no Exato Momento",
+        "type": "ESQUEMA",
+        "val": 0,
+        "boost": 2,
+        "who": "Fantomas",
+        "count": 2,
+        "desc": "Coloque Fantomas em qualquer espaço vazio."
+      },
+      "chegada-no-exato-momento": {
+        "title": "Chegada no Exato Momento",
+        "type": "ESQUEMA",
+        "val": 0,
+        "boost": 2,
+        "who": "Fantomas",
+        "count": 2,
+        "desc": "Coloque Fantomas em qualquer espaço vazio."
+      },
+      "arrive-just-in-time": {
+        "title": "Chegada no Exato Momento",
+        "type": "ESQUEMA",
+        "val": 0,
+        "boost": 2,
+        "who": "Fantomas",
+        "count": 2,
+        "desc": "Coloque Fantomas em qualquer espaço vazio."
+      },
+      "fantomas-he-laughs-at-your-feebleness": {
+        "title": "Ele Ri da Sua Fraqueza",
+        "type": "DEFESA",
+        "val": 5,
+        "boost": 3,
+        "who": "Fantomas",
+        "count": 2,
+        "desc": "Defesa sólida de valor 5 sem efeito adicional."
+      },
+      "ele-ri-da-sua-fraqueza": {
+        "title": "Ele Ri da Sua Fraqueza",
+        "type": "DEFESA",
+        "val": 5,
+        "boost": 3,
+        "who": "Fantomas",
+        "count": 2,
+        "desc": "Defesa sólida de valor 5 sem efeito adicional."
+      },
+      "he-laughs-at-your-feebleness": {
+        "title": "Ele Ri da Sua Fraqueza",
+        "type": "DEFESA",
+        "val": 5,
+        "boost": 3,
+        "who": "Fantomas",
+        "count": 2,
+        "desc": "Defesa sólida de valor 5 sem efeito adicional."
+      },
+      "fantomas-imposing-presence": {
+        "title": "Presença Imponente",
+        "type": "DEFESA",
+        "val": 3,
+        "boost": 2,
+        "who": "Fantomas",
+        "count": 2,
+        "desc": "INSTANTÂNEO: Cancele todos os efeitos na carta do seu oponente."
+      },
+      "presenca-imponente": {
+        "title": "Presença Imponente",
+        "type": "DEFESA",
+        "val": 3,
+        "boost": 2,
+        "who": "Fantomas",
+        "count": 2,
+        "desc": "INSTANTÂNEO: Cancele todos os efeitos na carta do seu oponente."
+      },
+      "imposing-presence": {
+        "title": "Presença Imponente",
+        "type": "DEFESA",
+        "val": 3,
+        "boost": 2,
+        "who": "Fantomas",
+        "count": 2,
+        "desc": "INSTANTÂNEO: Cancele todos os efeitos na carta do seu oponente."
+      },
+      "fantomas-insight-of-the-ancients": {
+        "title": "Sabedoria dos Antigos",
+        "type": "VERSATIL",
+        "val": 3,
+        "boost": 2,
+        "who": "Fantomas",
+        "count": 2,
+        "desc": "APÓS O COMBATE: Se você venceu o combate, devolva uma carta aleatória da sua pilha de descarte para a sua mão."
+      },
+      "sabedoria-dos-antigos": {
+        "title": "Sabedoria dos Antigos",
+        "type": "VERSATIL",
+        "val": 3,
+        "boost": 2,
+        "who": "Fantomas",
+        "count": 2,
+        "desc": "APÓS O COMBATE: Se você venceu o combate, devolva uma carta aleatória da sua pilha de descarte para a sua mão."
+      },
+      "insight-of-the-ancients": {
+        "title": "Sabedoria dos Antigos",
+        "type": "VERSATIL",
+        "val": 3,
+        "boost": 2,
+        "who": "Fantomas",
+        "count": 2,
+        "desc": "APÓS O COMBATE: Se você venceu o combate, devolva uma carta aleatória da sua pilha de descarte para a sua mão."
+      },
+      "fantomas-like-a-flash-of-golden-light": {
+        "title": "Como um Flash de Luz Dourada",
+        "type": "VERSATIL",
+        "val": 2,
+        "boost": 2,
+        "who": "Fantomas",
+        "count": 3,
+        "desc": "DURANTE O COMBATE: Se o Fantomas não compartilhar zonas com o espaço onde iniciou este turno, o valor desta carta é 4. APÓS O COMBATE: Mova o Fantomas em até 5 espaços."
+      },
+      "como-um-flash-de-luz-dourada": {
+        "title": "Como um Flash de Luz Dourada",
+        "type": "VERSATIL",
+        "val": 2,
+        "boost": 2,
+        "who": "Fantomas",
+        "count": 3,
+        "desc": "DURANTE O COMBATE: Se o Fantomas não compartilhar zonas com o espaço onde iniciou este turno, o valor desta carta é 4. APÓS O COMBATE: Mova o Fantomas em até 5 espaços."
+      },
+      "like-a-flash-of-golden-light": {
+        "title": "Como um Flash de Luz Dourada",
+        "type": "VERSATIL",
+        "val": 2,
+        "boost": 2,
+        "who": "Fantomas",
+        "count": 3,
+        "desc": "DURANTE O COMBATE: Se o Fantomas não compartilhar zonas com o espaço onde iniciou este turno, o valor desta carta é 4. APÓS O COMBATE: Mova o Fantomas em até 5 espaços."
+      },
+      "fantomas-sight-beyond-sight": {
+        "title": "Visão Além da Visão",
+        "type": "VERSATIL",
+        "val": 2,
+        "boost": 1,
+        "who": "Fantomas",
+        "count": 3,
+        "desc": "APÓS O COMBATE: Olhe as 3 cartas do topo do baralho do seu oponente. Coloque-as de volta em qualquer ordem."
+      },
+      "visao-alem-da-visao": {
+        "title": "Visão Além da Visão",
+        "type": "VERSATIL",
+        "val": 2,
+        "boost": 1,
+        "who": "Fantomas",
+        "count": 3,
+        "desc": "APÓS O COMBATE: Olhe as 3 cartas do topo do baralho do seu oponente. Coloque-as de volta em qualquer ordem."
+      },
+      "sight-beyond-sight": {
+        "title": "Visão Além da Visão",
+        "type": "VERSATIL",
+        "val": 2,
+        "boost": 1,
+        "who": "Fantomas",
+        "count": 3,
+        "desc": "APÓS O COMBATE: Olhe as 3 cartas do topo do baralho do seu oponente. Coloque-as de volta em qualquer ordem."
+      },
+      "fantomas-skirmish": {
+        "title": "Escaramuça",
+        "type": "VERSATIL",
+        "val": 4,
+        "boost": 1,
+        "who": "Fantomas",
+        "count": 2,
+        "desc": "APÓS O COMBATE: Se você venceu o combate, mova um dos lutadores envolvidos no combate em até 2 espaços."
+      },
+      "escaramuca": {
+        "title": "Escaramuça",
+        "type": "VERSATIL",
+        "val": 4,
+        "boost": 1,
+        "who": "Fantomas",
+        "count": 2,
+        "desc": "APÓS O COMBATE: Se você venceu o combate, mova um dos lutadores envolvidos no combate em até 2 espaços."
+      },
+      "skirmish": {
+        "title": "Escaramuça",
+        "type": "VERSATIL",
+        "val": 4,
+        "boost": 1,
+        "who": "Fantomas",
+        "count": 2,
+        "desc": "APÓS O COMBATE: Se você venceu o combate, mova um dos lutadores envolvidos no combate em até 2 espaços."
+      },
+      "fantomas-super-strength": {
+        "title": "Superforça",
+        "type": "ATAQUE",
+        "val": 5,
+        "boost": 1,
+        "who": "Fantomas",
+        "count": 2,
+        "desc": "Ataque poderoso de valor 5 sem efeito adicional."
+      },
+      "superforca": {
+        "title": "Superforça",
+        "type": "ATAQUE",
+        "val": 5,
+        "boost": 1,
+        "who": "Fantomas",
+        "count": 2,
+        "desc": "Ataque poderoso de valor 5 sem efeito adicional."
+      },
+      "super-strength": {
+        "title": "Superforça",
+        "type": "ATAQUE",
+        "val": 5,
+        "boost": 1,
+        "who": "Fantomas",
+        "count": 2,
+        "desc": "Ataque poderoso de valor 5 sem efeito adicional."
+      },
+      "fantomas-terrifying-roar": {
+        "title": "Grito Aterrorizante",
+        "type": "VERSATIL",
+        "val": 3,
+        "boost": 1,
+        "who": "Fantomas",
+        "count": 3,
+        "desc": "INSTANTÂNEO: Os lutadores não podem sair de seus espaços pelo restante do turno."
+      },
+      "grito-aterrorizante": {
+        "title": "Grito Aterrorizante",
+        "type": "VERSATIL",
+        "val": 3,
+        "boost": 1,
+        "who": "Fantomas",
+        "count": 3,
+        "desc": "INSTANTÂNEO: Os lutadores não podem sair de seus espaços pelo restante do turno."
+      },
+      "terrifying-roar": {
+        "title": "Grito Aterrorizante",
+        "type": "VERSATIL",
+        "val": 3,
+        "boost": 1,
+        "who": "Fantomas",
+        "count": 3,
+        "desc": "INSTANTÂNEO: Os lutadores não podem sair de seus espaços pelo restante do turno."
+      },
+      "fantomas-vaporizing-eyebeams": {
+        "title": "Raios Vaporizantes",
+        "type": "ATAQUE",
+        "val": 2,
+        "boost": 2,
+        "who": "Fantomas",
+        "count": 3,
+        "desc": "APÓS O COMBATE: Seu oponente descarta 1 carta aleatória."
+      },
+      "raios-vaporizantes": {
+        "title": "Raios Vaporizantes",
+        "type": "ATAQUE",
+        "val": 2,
+        "boost": 2,
+        "who": "Fantomas",
+        "count": 3,
+        "desc": "APÓS O COMBATE: Seu oponente descarta 1 carta aleatória."
+      },
+      "vaporizing-eyebeams": {
+        "title": "Raios Vaporizantes",
+        "type": "ATAQUE",
+        "val": 2,
+        "boost": 2,
+        "who": "Fantomas",
+        "count": 3,
+        "desc": "APÓS O COMBATE: Seu oponente descarta 1 carta aleatória."
       }
     }
   }

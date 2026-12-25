@@ -1,4 +1,4 @@
-/* BRMATCHED Beta 5.0 (v5.0.10) — tutorial integrado de regras: somente leitura; sem mutar o motor. */
+/* BRMATCHED Beta 7.0 (v7.0.0) — tutorial integrado de regras: somente leitura; sem mutar o motor. */
 (() => {
   'use strict';
   const steps = [
@@ -8,8 +8,8 @@
     "example": "🎯 A derrota do herói encerra a partida imediatamente, mesmo que ainda existam ajudantes vivos no tabuleiro."
   },
   {
-    "title": "ESCOLHA SEU PERSONAGEM (16 HERÓIS)",
-    "body": "O BRMATCHED reúne 16 heróis: Rei Arthur, Medusa, Alice, Sinbad, Robin Hood, Pé Grande, Sherlock Holmes, Drácula, Homem Invisível, Jekyll & Hyde, Beowulf, Chapeuzinho Vermelho, Aquiles, Bloody Mary, Sun Wukong e Yennenga. Cada carta indica se pode ser usada pelo HERÓI, por AJUDANTES ou por QUALQUER combatente.",
+    "title": "ESCOLHA SEU PERSONAGEM (22 HERÓIS)",
+    "body": "O BRMATCHED reúne 22 heróis: Rei Arthur, Medusa, Alice, Sinbad, Robin Hood, Pé Grande, Sherlock Holmes, Drácula, Homem Invisível, Jekyll & Hyde, Beowulf, Chapeuzinho Vermelho, Aquiles, Bloody Mary, Sun Wukong, Yennenga, Houdini, O Gênio, Nikola Tesla, Dra. Jill Trent, Annie Christmas e Fantomas. Cada carta indica se pode ser usada pelo HERÓI, por AJUDANTES ou por QUALQUER combatente.",
     "example": "🃏 Use o botão de lupa/habilidade para conferir as 30 cartas e a habilidade especial do herói antes da batalha."
   },
   {
@@ -79,7 +79,7 @@
   },
   {
     "title": "MECÂNICAS ESPECIAIS DAS ARENAS",
-    "body": "Alguns mapas trazem regras táticas próprias: em HEOROT, portas fechadas bloqueiam movimento e ataques até serem abertas. Na MANSÃO BASKERVILLE e na MINA DO REI SALOMÃO (Beta 6.0), Passagens Secretas conectam salas distantes para movimento (1 passo entre qualquer fechadura). Nos JARDINS SUSPENSOS (Beta 5.0), atacar um alvo adjacente seguindo uma seta amarela de Terreno Elevado soma +1 ao ataque — e esse bônus do mapa não pode ser cancelado por Finta!",
+    "body": "Alguns mapas trazem regras táticas próprias: em HEOROT, portas fechadas bloqueiam movimento e ataques até serem abertas. Na MANSÃO BASKERVILLE e na MINA DO REI SALOMÃO (Beta 6.0), Passagens Secretas conectam salas distantes para movimento (1 passo entre qualquer fechadura). Nos JARDINS SUSPENSOS (Beta 5.0), atacar um alvo adjacente seguindo uma seta amarela de Terreno Elevado soma +1 ao ataque — e esse bônus do mapa não pode ser cancelado por Finta! Já POINT PLEASANT e MCMINNVILLE (Beta 7.0) são grandes arenas de 42 casas (7 e 10 zonas) ideais para controle de território e combates à distância.",
     "example": "🔑 Passagens Secretas (Baskerville e Mina do Rei Salomão): valem para movimento (1 passo), nunca para ataques corpo a corpo."
   },
   {
@@ -106,6 +106,11 @@
     "title": "HOUDINI & O GÊNIO (BETA 6.0)",
     "body": "Houdini & Bess (14/5 PV): ao realizar uma Manobra e usar REFORÇO, você pode colocar Houdini em QUALQUER espaço vazio do mapa em vez de movê-lo — e várias cartas do baralho ativam efeitos bônus extras sempre que são usadas como REFORÇO (curar 2, comprar carta, +1 ação, 2 de dano ou descartar carta inimiga)! O Gênio (16 PV, mov. 3, à distância): no início do turno, pode descartar 1 carta para ganhar +1 ação, e usa TRÊS DESEJOS para comprar 5 cartas, travar o valor das suas cartas em 4 pelo turno ou forçar o rival a descartar 2 cartas.",
     "example": "🎩 Houdini: guarde cartas com faixa de REFORÇO para combos explosivos. 🧞 Gênio: combine Poder Infinito com Três Desejos!"
+  },
+  {
+    "title": "TESLA, JILL TRENT, ANNIE & FANTOMAS (BETA 7.0)",
+    "body": "Nikola Tesla (14 PV, à distância) carrega 1 Bobina no fim de cada turno (máx. 2): ao começar o turno com 2 Bobinas carregadas, causa 1 de dano aos inimigos adjacentes e os empurra, podendo ainda descarregar 1 ou 2 Bobinas nas cartas para efeitos devastadores. Dra. Jill Trent & Daisy (13/6 PV) alterna no início do turno entre duas Engenhocas (Pistola de Raios Hipnóticos e Tônico Ultrabiótico) que ativam ao atacar. Annie Christmas & Charlie (14/8 PV) soma +2 aos ataques quando tem menos vida que o defensor. Fantomas (15 PV, mov. 3) soma +2 aos ataques se ainda não realizou Manobra no turno!",
+    "example": "⚡ Tesla: gerencie suas 2 Bobinas. 🔬 Jill: escolha a Engenhoca certa. ⚓ Annie: brilha na virada. 🦇 Fantomas: ataque antes de manobrar!"
   },
   {
     "title": "EXEMPLOS DE EFEITOS DE CARTAS",
@@ -135,7 +140,8 @@
     {at:15, q:'Em Heorot, um combatente pode atravessar ou atacar através de uma porta fechada?', choices:['Não, portas fechadas bloqueiam passagem e ataques','Sim, portas são apenas visuais'], correct:0, why:'Portas fechadas bloqueiam movimento e ataques até serem abertas.'},
     {at:18, q:'Quantas cartas na mão a Bloody Mary precisa ter no INÍCIO do turno para ganhar 1 ação extra?', choices:['Exatamente 3 cartas','3 ou mais cartas','Menos de 3 cartas'], correct:0, why:'A habilidade da Bloody Mary exige exatamente 3 cartas na mão ao iniciar seu turno.'},
     {at:19, q:'Quando Yennenga pode dividir dano com uma Arqueira?', choices:['Sempre, de qualquer lugar do mapa','Quando Yennenga e a Arqueira estiverem na mesma zona'], correct:1, why:'A divisão de dano de Yennenga funciona entre combatentes aliados na mesma zona.'},
-    {at:21, q:'Você terminou o turno com 9 cartas. O que deve fazer?', choices:['Descartar até ficar com 7','Manter todas','Comprar mais uma'], correct:0, why:'Ao fim do turno, o limite máximo da mão é 7 cartas.'}
+    {at:21, q:'Como Fantomas ativa o bônus +2 de ataque de sua habilidade especial?', choices:['Atacando antes de fazer uma Manobra neste turno','Depois de manobrar duas vezes'], correct:0, why:'Fantomas recebe +2 no valor de seus ataques enquanto ainda não tiver realizado uma Manobra no turno atual.'},
+    {at:23, q:'Você terminou o turno com 9 cartas. O que deve fazer?', choices:['Descartar até ficar com 7','Manter todas','Comprar mais uma'], correct:0, why:'Ao fim do turno, o limite máximo da mão é 7 cartas.'}
   ];
   function renderPractice(){
     const container=$('brm-practice'), answers=$('brm-practice-choices');
@@ -174,7 +180,7 @@
   }
   function open(topic='start') {
     lastFocus = document.activeElement;
-    const named = {start:0, rules:0, combat:7, immediate:9, during:10, after:11, abilities:14, maps:15, bonus:16, beta5:18};
+    const named = {start:0, rules:0, combat:7, immediate:9, during:10, after:11, abilities:14, maps:15, bonus:16, beta5:18, beta6:20, beta7:21};
     index = typeof topic === 'number' ? Math.max(0, Math.min(steps.length-1, topic)) : (named[topic] ?? 0);
     render();
     $('brm-tutorial').hidden = false;

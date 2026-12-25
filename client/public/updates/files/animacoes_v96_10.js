@@ -10,7 +10,9 @@
   beowulf:['🔥','Beowulf'],littlered:['🧺','Chapeuzinho Vermelho'],
   aquiles:['⚡','Aquiles'],maria_sangrenta:['🪞','Bloody Mary'],
   sun_wukong:['🐒','Sun Wukong'],yennenga:['🏹','Yennenga'],
-  houdini:['🎩','Houdini'],genio:['🧞','O Gênio']
+  houdini:['🎩','Houdini'],genio:['🧞','O Gênio'],
+  nikola_tesla:['⚡','Nikola Tesla'],jill_trent:['🔬','Dra. Jill Trent'],
+  annie_christmas:['⚓','Annie Christmas'],fantomas:['💀','Fantomas']
  });
  let lastActionKey='',lastFinishKey='';
  function at(node){const target=document.querySelector(`#board-nodes-container .board-cell[data-id="${node}"]`)||document.querySelector(`#board .online-board-cell[data-node="${node}"]`);const r=target?.getBoundingClientRect?.();return r&&r.width>0&&r.height>0?{x:r.left+r.width/2,y:r.top+r.height/2}:null}

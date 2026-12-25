@@ -3296,6 +3296,31 @@ body.brm-has-pre-reveal #v59-choice-modal .v59-choice-panel {
   }
 }
 
+/* ==========================================================================
+   FIX — ZOOM DE CARTA (#card-inspect-modal / #ability-modal) SEMPRE NO TOPO
+   Garante que ampliar cartas dentro de "Olhar a Mão do Oponente", Descarte,
+   Snicker-Snack ou escolhas nunca fique oculto atrás do modal pai.
+   ========================================================================== */
+#card-inspect-modal,
+#ability-modal {
+  z-index: 45000 !important;
+}
+#inspect-hand-modal .discard-grid,
+#opponent-hand-modal .discard-grid,
+#discard-modal .discard-grid {
+  padding: 26px 22px 24px !important;
+}
+.discard-grid .discard-card-item {
+  cursor: zoom-in;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.discard-grid .discard-card-item:hover {
+  transform: translateY(-6px) scale(1.06) !important;
+  z-index: 120 !important;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.92), 0 0 0 2px rgba(250, 204, 21, 0.9) !important;
+}
+
+
 
 
 

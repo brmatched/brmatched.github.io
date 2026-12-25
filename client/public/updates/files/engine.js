@@ -208,7 +208,7 @@ function onlineControllingSeat() {
   if (v59ChoiceActive && (v59ActiveControllerPlayer === 1 || v59ActiveControllerPlayer === 2)) return v59ActiveControllerPlayer;
   if (interactionState === 'ONLINE_RESOLVE_COMBAT' || interactionState === 'ONLINE_B5_RESUME_COMBAT_AFTER_SPLIT') return activePlayer;
   if (interactionState === 'ONLINE_TURN_START') return activePlayer;
-  if ((interactionState === 'ONLINE_ROBIN_STEAL' || interactionState === 'ONLINE_LARGE_HANDS' || interactionState === 'ONLINE_CODED_NOTES' || interactionState === 'ONLINE_DEFENDER_COMBAT_CHOICE' || interactionState === 'ONLINE_ROBIN_REVIVE' || interactionState === 'ONLINE_STUDY_METHODS' || interactionState === 'ONLINE_LURKING' || interactionState === 'ONLINE_CHOOSE_DISCARD' || interactionState === 'ONLINE_SLIP_AWAY' || interactionState === 'ONLINE_MOVE_FOG' || interactionState === 'ONLINE_CONFOUND_CHOICE' || interactionState === 'ONLINE_CONFOUND_MOVE_FOGS' || interactionState === 'ONLINE_BIGFOOT_TURN_END' || interactionState === 'ONLINE_CONFIRM_SUSPICION' || interactionState === 'B5_YENNENGA_SPLIT_DAMAGE' || interactionState === 'B5_MARY_STOLEN_MEMORIES_RESPOND' || interactionState === 'ONLINE_B5_AFTER_COMBAT') && pendingOnlineEffect?.controllerPlayer) {
+  if (pendingOnlineEffect?.controllerPlayer && (String(interactionState).startsWith('ONLINE_') || interactionState === 'B5_YENNENGA_SPLIT_DAMAGE' || interactionState === 'B5_MARY_STOLEN_MEMORIES_RESPOND')) {
     return pendingOnlineEffect.controllerPlayer;
   }
   if (interactionState === 'POST_COMBAT_MOVE' && postCombatQueue.length > 0) return postCombatQueue[0].controllerPlayer || postCombatQueue[0].unit?.player || activePlayer;
@@ -856,10 +856,15 @@ function v59ApplyDamage(target, damage, label, dealerPlayer = 0) {
   // a origem da animação nem transformar um alvo nulo em outro combatente.
   const impactNode = target.pos;
   const hpBefore = target.hp;
+  if (typeof brm7IsIndestructibleNonCombat === 'function' && brm7IsIndestructibleNonCombat(target)) {
+    if (typeof addBattleLog === 'function') addBattleLog(`🛡️ [Tecido Indestrutível]: ${target.name} ignorou ${damage} de dano de efeito (${label})!`, 'sys');
+    return;
+  }
   const actualDamage = Math.max(0, Math.min(target.hp, Number(damage) || 0));
   if (actualDamage <= 0) return;
   if (typeof brm5InterceptYennengaDamage === 'function' && brm5InterceptYennengaDamage(target, actualDamage, label, dealerPlayer)) return;
-  target.hp = Math.max(0, target.hp - actualDamage);
+  const rawNextHp = Math.max(0, target.hp - actualDamage);
+  target.hp = typeof brm7ClampAnnieHpAfterDamage === 'function' ? brm7ClampAnnieHpAfterDamage(target, rawNextHp) : rawNextHp;
   if (target.hp === 0 && !target.isHero) killSidekick(target);
   if (Number.isInteger(impactNode) && impactNode >= 0) {
     spawnFloatingText(impactNode, `-${actualDamage}`, '#a55eea');
@@ -1095,8 +1100,12 @@ function showCardPreview(card, ownerId) {
   const b5ZoomHtml = (typeof brm5BuildCardZoomBonusesHtml === 'function')
     ? brm5BuildCardZoomBonusesHtml(card, resolvedOwnerId)
     : '';
+  const activeHeroObj = (activePlayer === 1) ? fighter1 : fighter2;
+  const b7OwnerObj = (activeHeroObj?.id === resolvedOwnerId) ? activeHeroObj : ((fighter1?.id === resolvedOwnerId) ? fighter1 : ((fighter2?.id === resolvedOwnerId) ? fighter2 : null));
+  const b7BadgeText = (typeof brm7GetCardPreviewBadge === 'function' && b7OwnerObj) ? brm7GetCardPreviewBadge(card, b7OwnerObj) : '';
+  const b7ZoomHtml = b7BadgeText ? `<div class="brm5-zoom-bonus-badge">${b7BadgeText}</div>` : '';
   const readerHtml = brmBuildCardReaderHTML(card, resolvedOwnerId, 'zoom');
-  preview.innerHTML = renderCardHTML(card, resolvedOwnerId) + b5ZoomHtml + readerHtml;
+  preview.innerHTML = renderCardHTML(card, resolvedOwnerId) + b5ZoomHtml + b7ZoomHtml + readerHtml;
   preview.classList.add('visible');
 }
 
@@ -1308,6 +1317,7 @@ function getLegalMovementRoutes(fighterObj, maxDist, movingPlayerNum, ignoreEnem
 }
 
 function getValidMoves(fighterObj, maxDist, movingPlayerNum, ignoreEnemies = false) {
+  if (typeof brm7IsUnitMovementLocked === 'function' && brm7IsUnitMovementLocked(fighterObj)) return [];
   return [...getLegalMovementRoutes(fighterObj, maxDist, movingPlayerNum, ignoreEnemies).keys()];
 }
 
@@ -1438,7 +1448,9 @@ function openInspectHandModal(targetOwner, customTitle = '👁️ OLHAR A MÃO D
     (cardsList || []).forEach((card) => {
       const cardEl = document.createElement('div'); cardEl.className = `deck-card ${card.type} discard-card-item`;
       if (card.img) cardEl.style.backgroundImage = formatCardUrl(card.img);
-      cardEl.innerHTML = renderCardHTML(card, targetOwner.id); cardEl.onclick = () => inspectCard(card, targetOwner.id);
+      cardEl.innerHTML = renderCardHTML(card, targetOwner.id);
+      cardEl.title = 'Clique para ampliar e ler a carta';
+      cardEl.onclick = () => inspectCard(card, targetOwner.id);
       grid.appendChild(cardEl);
     });
     modal.classList.add('active');
@@ -2264,7 +2276,7 @@ function brmRenderOnlineLeaderboardData(data) {
           </td>
         </tr>`).join('')}</tbody>
       </table>`
-    : '<div class="brm-mh-empty">As estatísticas globais dos 18 heróis aparecerão automaticamente conforme as partidas Online 24h forem finalizadas.</div>';
+    : '<div class="brm-mh-empty">As estatísticas globais dos 22 heróis aparecerão automaticamente conforme as partidas Online 24h forem finalizadas.</div>';
 
   wrap.innerHTML = `<div class="brm-mh-lb-grid">
     <div class="brm-mh-lb-card"><h3>🏆 Top Duelistas Online 24h</h3>${playersHtml}</div>
@@ -2602,7 +2614,13 @@ const LIFE_MARKER_FILES = Object.freeze({
   yennenga: 'yennenga_marcador',
   houdini: 'houdini_marcador',
   bess: 'bess_marcador',
-  genio: 'genio_marcador'
+  genio: 'genio_marcador',
+  nikola_tesla: 'tesla_marcador',
+  jill_trent: 'dra jill trent_marcador',
+  daisy: 'daisy_marcador',
+  annie_christmas: 'annie christmas_marcador',
+  charlie: 'charlie_marcador',
+  fantomas: 'fantomas_marcador'
 });
 function lifeMarkerAsset(base) {
   const extensions = ['png', 'webp', 'jpg', 'jpeg', 'svg'];
@@ -2859,6 +2877,11 @@ function renderHeroSideCard(fighter, num) {
     if (typeof brm6GetHeroHudBadges === 'function') {
       (brm6GetHeroHudBadges(fighter) || []).forEach(txt => {
         badges.push({ text: txt, variant: txt.includes('ATIVO') || txt.includes('= 4') ? 'gold' : 'default' });
+      });
+    }
+    if (typeof brm7GetHeroHudBadges === 'function') {
+      (brm7GetHeroHudBadges(fighter) || []).forEach(txt => {
+        badges.push({ text: txt, variant: txt.includes('ATIVO') || txt.includes('SOBRECARGA') ? 'gold' : 'default' });
       });
     }
     if (badges.length) {
@@ -3181,6 +3204,14 @@ const BATTLE_ART_THEMES = Object.freeze({
   mina_rei_salomao: {
     arena: ['LAYOUT/MAPAS/fundo_mina do rei salomão', 'LAYOUT/MAPAS/fundo_mina_rei_salomao', 'LAYOUT/MAPAS/fundo_marmoreal'],
     hand: ['LAYOUT/MAPAS/handarena/minadoreisalomao_handarena', 'LAYOUT/MAPAS/handarena/mina_rei_salomao_handarena', 'LAYOUT/MAPAS/handarena/marmoreal_handarena']
+  },
+  point_pleasant: {
+    arena: ['LAYOUT/MAPAS/point pleasant_fundo', 'LAYOUT/MAPAS/fundo_point pleasant', 'LAYOUT/MAPAS/fundo_soho'],
+    hand: ['LAYOUT/MAPAS/handarena/point pleasant_handarena', 'LAYOUT/MAPAS/handarena/point_pleasant_handarena', 'LAYOUT/MAPAS/handarena/soho_handarena']
+  },
+  mcminnville: {
+    arena: ['LAYOUT/MAPAS/mcminnville_fundo', 'LAYOUT/MAPAS/fundo_mcminnville', 'LAYOUT/MAPAS/fundo_floresta_sherwood'],
+    hand: ['LAYOUT/MAPAS/handarena/mcminnville_handarena', 'LAYOUT/MAPAS/handarena/floresta_sherwood_handarena']
   }
 });
 let battleThemeRevision = 0;
@@ -3405,6 +3436,7 @@ function launchBattle(forcedStartingPlayer = null) {
     fighter2 = { id: h2.id, name: h2.name, iconImg: h2.iconImg, iconFallback: h2.iconFallback, move: h2.move, range: h2.range, passive: h2.passive, sidekick: h2.sidekick, sidekicks: [], cardBack: h2.cardBack, abilityCard: h2.abilityCard, maxHp: h2.hp, hp: h2.hp, pos: startNode2, startTurnPos: startNode2, setupAnchorPos: startNode2, isHero: true, deck: createDeck(h2), hand: [], discard: [], mulliganUsed: false, size: (h2.id === 'alice' ? 'BIG' : null), form: (h2.id==='jekyll'?'JEKYLL':null), rage: (h2.id === 'beowulf' ? 1 : 0), fogNodes: [] }; fighter2.owner = fighter2;
     if (typeof brm5InitFighter === 'function') { brm5InitFighter(fighter1); brm5InitFighter(fighter2); }
     if (typeof brm6InitFighter === 'function') { brm6InitFighter(fighter1); brm6InitFighter(fighter2); }
+    if (typeof brm7InitFighter === 'function') { brm7InitFighter(fighter1); brm7InitFighter(fighter2); }
     if (typeof brm5PendingBonusAttack !== 'undefined') brm5PendingBonusAttack = null;
     
     for (let i = 0; i < 5; i++) { drawCard(fighter1, true); drawCard(fighter2, true); }
@@ -4130,7 +4162,7 @@ function onCellClicked(cellId) {
   }
 
   if (interactionState === 'DIVINE_INTERVENTION_TELEPORT') {
-    let arthurNode = fighter1.id === 'arthur' ? fighter1 : fighter2;
+    let arthurNode = (activePlayer === 1 && fighter1.id === 'arthur') ? fighter1 : ((activePlayer === 2 && fighter2.id === 'arthur') ? fighter2 : (fighter1.id === 'arthur' ? fighter1 : fighter2));
     let validNodes = BOARD_NODES.map(n => n.id).filter(id => !isNodeOccupied(id) && shareZone(arthurNode.pos, id));
     if (validNodes.includes(cellId)) {
       window.BRMatchedFX?.moveUnit(arthurNode, arthurNode.pos, cellId, 'teleport'); arthurNode.pos = cellId; playSoundEffect('teleport.mp3', 750, 'sine', 0.2); addBattleLog(`✨ Rei Arthur teleportou-se para a casa #${cellId + 1}.`, 'sys'); interactionState = 'IDLE'; updateArenaUI(); processNextPostCombatMove();
@@ -4303,7 +4335,7 @@ function actionManeuver() {
   if (localHandLocked() || isOnlineWaitingOpponent()) return;
   if (isGameOver || (typeof brmOnlineCombatAnimating !== 'undefined' && brmOnlineCombatAnimating) || actionsLeft < 1 || interactionState !== 'IDLE' || isProcessingTurn) return;
   maneuverOptionsCollapsed = false;
-  const currentFighter = (activePlayer === 1) ? fighter1 : fighter2; actionsLeft--; if (typeof brm5RecordActionTaken === 'function') brm5RecordActionTaken(currentFighter); currentManeuverBoostBonus = 0; isSelectingBoostCard = false;
+  const currentFighter = (activePlayer === 1) ? fighter1 : fighter2; actionsLeft--; if (typeof brm5RecordActionTaken === 'function') brm5RecordActionTaken(currentFighter); if (typeof brm7OnManeuverAction === 'function') brm7OnManeuverAction(currentFighter); currentManeuverBoostBonus = 0; isSelectingBoostCard = false;
   addBattleLog(`[AÇÃO] ${currentFighter.name} iniciou uma Manobra e comprou 1 carta.`, activePlayer === 1 ? 'p1' : 'p2');
   if (!drawCard(currentFighter) || checkGameWinner()) return;
   if (currentFighter.id === 'jekyll' && currentFighter.form === 'HYDE') {
@@ -5479,7 +5511,7 @@ function playCardAction(idx) {
       actionsLeft--; owner.hand.splice(idx, 1); owner.discard.push(card); playSoundEffect('scheme.mp3', 700, 'square', 0.15);
       addBattleLog(`[AÇÃO] ${owner.name} jogou Tática: [${card.name}].`, activePlayer === 1 ? 'p1' : 'p2');
       let merlin = (owner.sidekicks || []).find(s => s.name === 'Merlin' && s.hp > 0 && s.pos >= 0);
-      if (!merlin) { updateArenaUI(); if (actionsLeft <= 0) checkHandLimitBeforeEndTurn(); return; }
+      if (!merlin) { brmRobinResumeScheme(); return; }
       if (activePlayer === 1 || currentGameMode === 'multi' || currentGameMode === 'online') {
         interactionState = 'RESTLESS_SPIRITS_SELECT';
         setBannerLog(`🧙‍♂️ Restless Spirits: Escolha um espaço na zona (cor) de Merlin.`, 'sys', true);
@@ -5495,7 +5527,7 @@ function playCardAction(idx) {
           });
         });
         if (bestAdjacent !== null) executeRestlessSpiritsOnNode(owner, bestNode, bestAdjacent);
-        else { interactionState='IDLE'; updateArenaUI(); }
+        else { interactionState='IDLE'; brmRobinResumeScheme(); }
       }
       return; 
     }
@@ -5514,7 +5546,7 @@ function playCardAction(idx) {
     if (card.isProphecyNew || card.name === 'Prophecy') {
       actionsLeft--; owner.hand.splice(idx, 1); owner.discard.push(card); playSoundEffect('scheme.mp3', 700, 'square', 0.15);
       addBattleLog(`[AÇÃO] ${owner.name} jogou Tática: [${card.name}].`, activePlayer === 1 ? 'p1' : 'p2');
-      if (owner.deck.length === 0) { setBannerLog('⚠️ O baralho está vazio para realizar a Profecia!', 'sys', true); updateArenaUI(); if (actionsLeft <= 0) checkHandLimitBeforeEndTurn(); return; }
+      if (owner.deck.length === 0) { setBannerLog('⚠️ O baralho está vazio para realizar a Profecia!', 'sys', true); brmRobinResumeScheme(); return; }
       let topCards = []; 
       for (let i = 0; i < 4; i++) { if (owner.deck.length > 0) topCards.push(owner.deck.pop()); }
       if (activePlayer === 1 || currentGameMode === 'multi' || currentGameMode === 'online') { 
@@ -5554,6 +5586,7 @@ function playCardAction(idx) {
     if (typeof brm4ResolveScheme === 'function' && brm4ResolveScheme(owner, card, activePlayer)) return;
     if (typeof brm5ResolveScheme === 'function' && brm5ResolveScheme(owner, card, activePlayer)) return;
     if (typeof brm6ResolveScheme === 'function' && brm6ResolveScheme(owner, card, activePlayer)) return;
+    if (typeof brm7ResolveScheme === 'function' && brm7ResolveScheme(owner, card, activePlayer)) return;
 
     if(owner.id==='invisible' && card.name==='Reign of Terror') {
       const targets=getAllMyFighters(activePlayer===1?2:1);
@@ -6137,6 +6170,16 @@ function brmHandleArenaShortcut(event) {
 
   // ESC — fecha modais simples de consulta (Zoom/Descarte/Habilidade/Regras/Config) ou cancela seleção de ataque.
   if (key === 'Escape') {
+    const inspectEl = document.getElementById('card-inspect-modal');
+    if (inspectEl && inspectEl.classList.contains('active')) {
+      closeInspectModal();
+      event.preventDefault(); event.stopPropagation(); return true;
+    }
+    const abilityEl = document.getElementById('ability-modal');
+    if (abilityEl && abilityEl.classList.contains('active')) {
+      closeAbilityModal();
+      event.preventDefault(); event.stopPropagation(); return true;
+    }
     if (tutorialOpen) return false; // tutorial.js já trata Escape
     if (blockingChoiceOpen || combatRevealOpen) return false;
     const zoomEl = document.getElementById('card-zoom-overlay');
@@ -6145,7 +6188,7 @@ function brmHandleArenaShortcut(event) {
       else { zoomEl.classList.remove('active'); zoomEl.style.display = 'none'; }
       event.preventDefault(); event.stopPropagation(); return true;
     }
-    const closableIds = ['brm-match-history-modal', 'discard-modal', 'ability-modal', 'rules-modal', 'settings-modal'];
+    const closableIds = ['brm-match-history-modal', 'discard-modal', 'rules-modal', 'settings-modal'];
     for (const mid of closableIds) {
       const m = document.getElementById(mid);
       if (m && m.classList.contains('active')) {
@@ -6226,6 +6269,7 @@ if (typeof document !== 'undefined' && typeof document.addEventListener === 'fun
 }
 
 function processCombatLogic() {
+  if (typeof brm7ClearCombatFlags === 'function') brm7ClearCombatFlags();
   interactionState = 'IDLE'; let owner = activePlayer === 1 ? fighter1 : fighter2; let enemyOwner = activePlayer === 1 ? fighter2 : fighter1;
   if (!owner || tempAttackCardIdx < 0 || tempAttackCardIdx >= owner.hand.length || !owner.hand[tempAttackCardIdx]) {
     console.error('[BRMATCHED] processCombatLogic abortado: tempAttackCardIdx inválido', tempAttackCardIdx, owner?.hand?.length);
@@ -6269,6 +6313,9 @@ function chooseSmartAiDefense(enemyOwner, attackerUnit, targetUnit) {
   if (attack.canBoostAtk) incoming += 1;
   if (typeof brm5GetLiveHighGroundBonus === 'function' && attackerUnit?.obj && targetUnit?.obj) incoming += brm5GetLiveHighGroundBonus(attackerUnit.obj.pos, targetUnit.obj.pos);
   if (attackingOwner?.id === 'aquiles' && attackingOwner.patroclusFallen && attackerUnit?.isHero) incoming += 2;
+  if (attackingOwner?.id === 'annie_christmas' && attackerUnit?.isHero && attackingOwner.hp < hp) incoming += 2;
+  if (attackingOwner?.id === 'fantomas' && attackerUnit?.isHero && !attackingOwner.b7ManeuveredThisTurn) incoming += 2;
+  if (attackingOwner?.id === 'genio' && attackingOwner.genioWishesVal4) incoming = 4;
 
   // Contra Assalto na Estrada (ignora defesa e cancela efeitos), somente Finta funciona.
   // Não queimar cartas de defesa comuns que terão valor 0 e efeitos cancelados.
@@ -6282,12 +6329,22 @@ function chooseSmartAiDefense(enemyOwner, attackerUnit, targetUnit) {
     return idx >= 0 ? enemyOwner.hand.splice(idx, 1)[0] : null;
   }
 
-  // Mesmo uma carta 0 pode ter efeitos importantes: preservar a possibilidade de Feint.
+  // Mesmo uma carta 0/1 pode ter efeitos importantes: preservar a possibilidade de Feint/Hipnotista/Bobinas Polifásicas.
+  const b567ThreatNames = new Set([
+    'Sleight of Hand', 'The Big Reveal', 'Flourish', 'For My Next Trick', 'An Illusion of My Own Design',
+    'I Am Freed', 'This Is No Parlor Trick', "I've Made Sultans Out of Less", 'Imprisoned Wrath', 'Your Wish Is My Command',
+    'Death Ray', 'X-Ray Radiation', '7 Hertz', 'Lightning Storm', 'Repulsion Blast',
+    'Battle of Wits', 'Caught Red-Handed', 'Energizing Spray', 'Insightful Deduction', 'Laser Pen',
+    'Striking Beauty', 'Lagniappe', 'Bottom Dealing', 'Long Shot',
+    'A Punch to Shake the Earth', 'Like a Flash of Golden Light', 'Vaporizing Eyebeams', 'Terrifying Roar',
+    'Surprise Volley', 'Taunting Laughter', 'Ox Form'
+  ]);
   const threateningEffect = Boolean(
     attack.bonusDmg || attack.directDmg || attack.isVoyage || attack.isRegroupNew ||
     attack.isRobinAmbush || attack.isRobinDisarming || attack.isBigfootSavagery ||
     attack.adjDmgAfter || attack.damageOpposingFighter || attack.discardOpponent ||
-    attack.isSnickerSnack || attack.canBoostAtk
+    attack.randomDiscardOpponent || attack.isSnickerSnack || attack.canBoostAtk ||
+    (attack.name && b567ThreatNames.has(attack.name))
   );
   const lethal = incoming >= hp;
   if (!lethal && !threateningEffect && incoming <= 1 && hp > 3) return null;
@@ -6298,8 +6355,17 @@ function chooseSmartAiDefense(enemyOwner, attackerUnit, targetUnit) {
 
   let best = null, bestScore = -Infinity;
   for (const card of legal) {
-    const defense = (Number(card.val) || 0) + aliceSizeCombatBonus(enemyOwner, targetUnit, 'defense');
-    const stopsEffects = !!card.isFeint;
+    let defense = (Number(card.val) || 0) + aliceSizeCombatBonus(enemyOwner, targetUnit, 'defense');
+    if (card.name === 'Long Shot' && !isAdjacentCombat) defense = Math.max(defense, 5);
+    if (card.name === 'Like a Flash of Golden Light' && enemyOwner.id === 'fantomas' && Number.isInteger(enemyOwner.startTurnPos) && typeof brm7ShareZone === 'function' && !brm7ShareZone(enemyOwner.pos, enemyOwner.startTurnPos)) {
+      defense = Math.max(defense, 4);
+    }
+    const stopsEffects = Boolean(
+      card.isFeint ||
+      (card.name === 'Hypnotist' && enemyOwner.id === 'jill_trent' && enemyOwner.jillGadget === 'hypnoray') ||
+      (card.name === 'Polyphase Coils' && enemyOwner.id === 'nikola_tesla' && Number(enemyOwner.teslaCoils || 0) >= 1) ||
+      (card.name === 'Quite a Pair' && enemyOwner.id === 'annie_christmas' && typeof brm7FindNamePairs === 'function' && brm7FindNamePairs(enemyOwner.hand.filter(c => c !== card)).length > 0)
+    );
     const preventsAll = Boolean(card.isBewilderment || card.isBewildermentNew);
     const stopped = preventsAll ? incoming : Math.min(incoming, defense);
     const residual = preventsAll ? 0 : Math.max(0, incoming - defense);
@@ -6606,6 +6672,9 @@ function checkAttackBoostPhase(card, defCardUsed, duringBoostRevealed = false, b
           : owner.hand.find(c => c && c.name === pick.cardName && (c.type === 'ATAQUE' || c.type === 'VERSATIL'));
         if (replacement) {
           delete card.brm3DeduceChoice; delete card.brm3DiscardBonus;
+          if (typeof brm4CleanCardFlags === 'function') brm4CleanCardFlags(card);
+          if (typeof brm6CleanCardFlags === 'function') brm6CleanCardFlags(card);
+          if (typeof brm7CleanCardFlags === 'function') brm7CleanCardFlags(card);
           owner.hand.push(card);
           const oldIndex = typeof brmFindCardIndexInPile === 'function'
             ? brmFindCardIndexInPile(owner.discard, card)
@@ -6657,6 +6726,9 @@ function checkAttackBoostPhase(card, defCardUsed, duringBoostRevealed = false, b
       let selected=card;
       if(picked && !picked.existing && owner.hand.includes(picked.choice)) {
         delete card.brm3DeduceChoice; delete card.brm3DiscardBonus;
+        if (typeof brm4CleanCardFlags === 'function') brm4CleanCardFlags(card);
+        if (typeof brm6CleanCardFlags === 'function') brm6CleanCardFlags(card);
+        if (typeof brm7CleanCardFlags === 'function') brm7CleanCardFlags(card);
         owner.hand.push(card);
         const oldIndex = typeof brmFindCardIndexInPile === 'function'
           ? brmFindCardIndexInPile(owner.discard, card)
@@ -6678,8 +6750,16 @@ function checkAttackBoostPhase(card, defCardUsed, duringBoostRevealed = false, b
     return;
   }
   const elementaryCanceledAtk = !!(defCardUsed?.name==='Elementary' && defender.id==='sherlock' && defCardUsed.brm3ElementaryResolved && Number(defCardUsed.brm3ElementaryPrediction)===Number(card?.val));
-  const atkCanceledPre = !card?.uncancellable && !(owner.id==='sherlock' && card?.who!=='ANY') && (elementaryCanceledAtk || !!defCardUsed?.isFeint);
-  const defCanceledPre = !defCardUsed?.uncancellable && !(defender.id==='sherlock' && defCardUsed?.who!=='ANY') && (!!card?.isFeint || (card?.name==='Surprise Attack' && owner.id==='invisible'));
+
+  // Beta 7.0 — Fase INSTANTÂNEO (Defensor antes do Atacante: Bobinas Polifásicas, Um Par de Brinde, Lábia Afiada, Um Extra de Brinde, Tecido Indestrutível, Rainha do Mississipi, Grito Aterrorizante)
+  if (typeof brm7CheckImmediateChoices === 'function' && brm7CheckImmediateChoices(card, defCardUsed, owner, defender, elementaryCanceledAtk, () => checkAttackBoostPhase(pendingAttackCard || card, pendingDefenseCard || defCardUsed, duringBoostRevealed, biddingResolved, powerDiscardResolved))) {
+    return;
+  }
+
+  const b7HypnoCanceledAtk = !!(defCardUsed?.name === 'Hypnotist' && defender.id === 'jill_trent' && defender.jillGadget === 'hypnoray');
+  const defCanceledPre = !defCardUsed?.uncancellable && !(defender.id==='sherlock' && defCardUsed?.who!=='ANY') && (!!card?.isFeint || (card?.name==='Surprise Attack' && owner.id==='invisible') || !!card?._b7CancelOpp);
+  const atkCanceledPre = !card?.uncancellable && !(owner.id==='sherlock' && card?.who!=='ANY') && (elementaryCanceledAtk || (!defCanceledPre && (!!defCardUsed?.isFeint || b7HypnoCanceledAtk || !!defCardUsed?._b7CancelOpp)));
+  atkFeinted = atkCanceledPre;
 
   // Beta 4.0 — Beowulf: O Igual de Grendel (INSTANTÂNEO — defensor resolve antes do atacante)
   if (defCardUsed?.name === 'The Equal of Grendel' && defCardUsed._onlineEqualGrendelApplyDmg) {
@@ -6689,6 +6769,7 @@ function checkAttackBoostPhase(card, defCardUsed, duringBoostRevealed = false, b
     if (dmgVal > 0 && tempAttacker?.obj?.hp > 0) v59ApplyDamage(tempAttacker.obj, dmgVal, 'O Igual de Grendel', defPlayer);
     if (checkGameWinner()) return;
     if (tempAttacker?.obj?.hp <= 0) {
+      if (typeof brm7ClearCombatFlags === 'function') brm7ClearCombatFlags();
       pendingAttackCard = null; pendingDefenseCard = null; pendingArthurBoostCard = null;
       interactionState = 'IDLE'; updateArenaUI();
       if (actionsLeft <= 0) checkHandLimitBeforeEndTurn();
@@ -6723,6 +6804,7 @@ function checkAttackBoostPhase(card, defCardUsed, duringBoostRevealed = false, b
       }
       if (checkGameWinner()) return;
       if (tempAttacker?.obj?.hp <= 0) {
+        if (typeof brm7ClearCombatFlags === 'function') brm7ClearCombatFlags();
         pendingAttackCard = null; pendingDefenseCard = null; pendingArthurBoostCard = null;
         interactionState = 'IDLE'; updateArenaUI();
         if (actionsLeft <= 0) checkHandLimitBeforeEndTurn();
@@ -6746,6 +6828,7 @@ function checkAttackBoostPhase(card, defCardUsed, duringBoostRevealed = false, b
       }
       if (checkGameWinner()) return;
       if (tempTarget?.obj?.hp <= 0) {
+        if (typeof brm7ClearCombatFlags === 'function') brm7ClearCombatFlags();
         pendingAttackCard = null; pendingDefenseCard = null; pendingArthurBoostCard = null;
         interactionState = 'IDLE'; updateArenaUI();
         if (actionsLeft <= 0) checkHandLimitBeforeEndTurn();
@@ -6848,7 +6931,7 @@ function checkAttackBoostPhase(card, defCardUsed, duringBoostRevealed = false, b
     return;
   }
 
-  if(!powerDiscardResolved && !elementaryCanceledAtk && !(defCardUsed?.isFeint && !(owner.id==='sherlock'&&card?.who!=='ANY')) && (card?.name==='Beastform' || card?.name==='Forever Hyde')) {
+  if(!powerDiscardResolved && !atkCanceledPre && (card?.name==='Beastform' || card?.name==='Forever Hyde')) {
     const valid=card.name==='Forever Hyde'
       ? c=>c.brm3role==='JEKYLL'
       : c=>true;
@@ -6901,6 +6984,10 @@ function checkAttackBoostPhase(card, defCardUsed, duringBoostRevealed = false, b
   }
   // Beta 6.0 — Escolhas Instantâneas e Durante o Combate (Houdini & Bess, O Gênio)
   if (typeof brm6CheckPreCombatChoices === 'function' && brm6CheckPreCombatChoices(card, defCardUsed, owner, defender, atkCanceledPre, defCanceledPre, () => checkAttackBoostPhase(card, defCardUsed, duringBoostRevealed, biddingResolved, powerDiscardResolved))) {
+    return;
+  }
+  // Beta 7.0 — Escolhas Durante o Combate (Radiação de Raio-X, Raio da Morte, Jogo de Fundo)
+  if (typeof brm7CheckDuringCombatChoices === 'function' && brm7CheckDuringCombatChoices(card, defCardUsed, owner, defender, elementaryCanceledAtk, () => checkAttackBoostPhase(pendingAttackCard || card, pendingDefenseCard || defCardUsed, duringBoostRevealed, biddingResolved, powerDiscardResolved))) {
     return;
   }
 
@@ -6985,6 +7072,14 @@ function onHumanDefenseSelected(handIdx) {
     if (defCardUsed?.isManxomeFoe && Array.isArray(enemyOwner.deck) && enemyOwner.deck.length > 0 && !enemyOwner.deck.some(c => c && c.hidden)) {
       defCardUsed._onlineTopDeckCard = Object.assign({}, enemyOwner.deck[enemyOwner.deck.length - 1]);
     }
+    if (defCardUsed && ['nikola_tesla', 'jill_trent', 'fantomas'].includes(attackerOwner?.id) && Array.isArray(enemyOwner.deck) && enemyOwner.deck.length > 0 && !enemyOwner.deck.some(c => c && c.hidden)) {
+      const topList = [];
+      for (let k = 0; k < Math.min(3, enemyOwner.deck.length); k++) {
+        const tc = enemyOwner.deck[enemyOwner.deck.length - 1 - k];
+        if (tc) topList.push({ name: tc.name, titlePt: tc.titlePt || tc.name, type: tc.type, val: Number(tc.val || 0), boost: Number(tc.boost || 0) });
+      }
+      defCardUsed._b7OnlineDefTopCards = topList;
+    }
     sendOnlineDefense();
     return;
   }
@@ -7018,6 +7113,19 @@ function brmCombatWinner(netDamage) {
 }
 
 function executeCombatCalculation(card, defCardUsed, boostCardUsed = null) {
+  if (isGameOver || checkGameWinner()) {
+    if (typeof brm7ClearCombatFlags === 'function') brm7ClearCombatFlags();
+    pendingAttackCard = null; pendingDefenseCard = null; pendingArthurBoostCard = null;
+    interactionState = 'IDLE'; updateArenaUI();
+    return;
+  }
+  if (!tempAttacker?.obj || tempAttacker.obj.hp <= 0 || !tempTarget?.obj || tempTarget.obj.hp <= 0) {
+    if (typeof brm7ClearCombatFlags === 'function') brm7ClearCombatFlags();
+    pendingAttackCard = null; pendingDefenseCard = null; pendingArthurBoostCard = null;
+    interactionState = 'IDLE';
+    brmRobinResumeScheme();
+    return;
+  }
   let owner = activePlayer === 1 ? fighter1 : fighter2; let enemyOwner = activePlayer === 1 ? fighter2 : fighter1;
   // Proteção final: nenhuma carta ilegal entra no cálculo de defesa.
   // Exceção oficial Beta 5.0/4.0: Sob o Elmo de Aquiles (HERO) troca o defensor para Pátroclo;
@@ -7035,6 +7143,12 @@ function executeCombatCalculation(card, defCardUsed, boostCardUsed = null) {
     defMissReason = `previsão ${defCardUsed.brm3ElementaryPrediction} ≠ valor impresso ${card.val}`;
   }
   if (defCardUsed?.brm3BiddingActivated) defEffectNotes.push('escolheu a carta de ataque do oponente');
+  if (typeof brm7ApplyPreCancel === 'function') {
+    const b7Pre = { owner, enemyOwner, card, defCardUsed, atkFeinted, defFeinted, visualLogs, atkEffectNotes, defEffectNotes };
+    brm7ApplyPreCancel(b7Pre);
+    atkFeinted = b7Pre.atkFeinted;
+    defFeinted = b7Pre.defFeinted;
+  }
   // Passiva de Sherlock Holmes: cartas de HOLMES e DR. WATSON não podem ter efeitos cancelados.
   // Deve rodar ANTES de Deduce Strategy e demais efeitos DURANTE O COMBATE.
   if (elementaryHit && !(owner.id === 'sherlock' && card.who !== 'ANY')) atkFeinted=true;
@@ -7046,7 +7160,7 @@ function executeCombatCalculation(card, defCardUsed, boostCardUsed = null) {
     if (defFeinted) atkMissReason = 'carta exclusiva de Sherlock/Watson é imune a cancelamento';
     defFeinted=false;
   }
-  // Beta 4.0 — Cartas imunes a cancelamento (ex.: A Antiga Herança de Beowulf)
+  // Beta 4.0/6.0 — Cartas imunes a cancelamento (ex.: A Antiga Herança de Beowulf, Parte do Espetáculo de Houdini)
   if (card?.uncancellable) {
     if (atkFeinted) defMissReason = 'efeitos de A Antiga Herança não podem ser cancelados';
     atkFeinted = false;
@@ -7328,6 +7442,12 @@ function executeCombatCalculation(card, defCardUsed, boostCardUsed = null) {
     atkPower = b6Ctx.atkPower;
     defPower = b6Ctx.defPower;
   }
+  if (typeof brm7ApplyCombatCalculation === 'function') {
+    const b7Ctx = { owner, enemyOwner, card, defCardUsed, atkFeinted, defFeinted, atkPower, defPower, visualLogs, atkEffectNotes, defEffectNotes, tempAttacker, tempTarget };
+    brm7ApplyCombatCalculation(b7Ctx);
+    atkPower = b7Ctx.atkPower;
+    defPower = b7Ctx.defPower;
+  }
   if (typeof brm5CleanCardFlags === 'function') {
     brm5CleanCardFlags(card);
     brm5CleanCardFlags(defCardUsed);
@@ -7335,6 +7455,10 @@ function executeCombatCalculation(card, defCardUsed, boostCardUsed = null) {
   if (typeof brm6CleanCardFlags === 'function') {
     brm6CleanCardFlags(card);
     brm6CleanCardFlags(defCardUsed);
+  }
+  if (typeof brm7CleanCardFlags === 'function') {
+    brm7CleanCardFlags(card);
+    brm7CleanCardFlags(defCardUsed);
   }
   let netDamage = Math.max(0, atkPower - defPower);
   if (defCardUsed && (defCardUsed.isBewildermentNew || defCardUsed.isBewilderment) && !defFeinted) { netDamage = 0; defEffectNotes.push('dano de combate anulado'); visualLogs.push("Defesa: Ilusão! (Dano anulado)"); }
@@ -7422,6 +7546,7 @@ function playCombatReveal(state) {
 // Desengajar: selecionar no próprio mapa, sem lista de casas.
 function brmBigfootValidZoneNodes(unit) {
   if (!unit || unit.hp <= 0 || !BOARD_NODES[unit.pos]) return [];
+  if (typeof brm7IsUnitMovementLocked === 'function' && brm7IsUnitMovementLocked(unit)) return [];
   return BOARD_NODES.filter(node => node && Number.isInteger(node.id) &&
     !isNodeOccupied(node.id) && shareZone(unit.pos, node.id)).map(node => node.id);
 }
@@ -7688,7 +7813,7 @@ function finalizeCombatPhaseTwo(state) {
     triggerCellAnimation(state.tempTarget.obj.pos, 'damage-anim');
   } else if (state._b5YennengaDamageHandled) {
     combatLog = `⚔️ ATAQUE VENCEU! Dano distribuído pela Passiva de Yennenga (${state._b5YennengaActualDmg || 0} em Yennenga)!`;
-  } else if (state.defenderWonCombat) { combatLog = `🛡️ DEFESA VENCEU! [${state.defCardUsed ? state.defCardUsed.name : 'Sem defesa'}: ${state.defPower}] bloqueou [${state.card.name}: ${state.atkPower}]!`; spawnFloatingText(state.tempTarget.obj.pos, 'DEFENDIDO!', '#00e5ff'); } else { state.tempTarget.obj.hp = Math.max(0, state.tempTarget.obj.hp - state.netDamage); if (state.tempTarget.obj.hp === 0 && !state.tempTarget.isHero && state.defCardUsed?.name !== 'All Part of the Show') killSidekick(state.tempTarget.obj); combatLog = `⚔️ ATAQUE VENCEU! ${state.netDamage} de dano em ${state.tempTarget.obj.name}!`; spawnFloatingText(state.tempTarget.obj.pos, `-${state.netDamage}`, '#ef4444'); triggerCellAnimation(state.tempTarget.obj.pos, 'damage-anim'); if (typeof brm4OnUnitDamaged === 'function') brm4OnUnitDamaged(state.tempTarget.obj, state.netDamage); }
+  } else if (state.defenderWonCombat) { combatLog = `🛡️ DEFESA VENCEU! [${state.defCardUsed ? state.defCardUsed.name : 'Sem defesa'}: ${state.defPower}] bloqueou [${state.card.name}: ${state.atkPower}]!`; spawnFloatingText(state.tempTarget.obj.pos, 'DEFENDIDO!', '#00e5ff'); } else { const rawAfterHp = Math.max(0, state.tempTarget.obj.hp - state.netDamage); state.tempTarget.obj.hp = typeof brm7ClampAnnieHpAfterDamage === 'function' ? brm7ClampAnnieHpAfterDamage(state.tempTarget.obj, rawAfterHp) : rawAfterHp; if (state.tempTarget.obj.hp === 0 && !state.tempTarget.isHero && state.defCardUsed?.name !== 'All Part of the Show') killSidekick(state.tempTarget.obj); combatLog = `⚔️ ATAQUE VENCEU! ${state.netDamage} de dano em ${state.tempTarget.obj.name}!`; spawnFloatingText(state.tempTarget.obj.pos, `-${state.netDamage}`, '#ef4444'); triggerCellAnimation(state.tempTarget.obj.pos, 'damage-anim'); if (typeof brm4OnUnitDamaged === 'function') brm4OnUnitDamaged(state.tempTarget.obj, state.netDamage); }
   state.actualDamage = state._b5YennengaDamageHandled ? (state._b5YennengaActualDmg || 0) : Math.max(0, brmHpBeforeCombat - state.tempTarget.obj.hp);
   brmCombatDamageLog(state, Math.max(0, brmHpBeforeCombat - state.tempTarget.obj.hp), brmHpBeforeCombat);
   if (state.boostApplied > 0) combatLog += ` (Reforço +${state.boostApplied})`;
@@ -7729,6 +7854,7 @@ function finalizeCombatPhaseTwo(state) {
     if (typeof brm4AfterCombatCard === 'function') brm4AfterCombatCard(dCard,state,state.enemyOwner,state.tempTarget.player,false,v59AfterCombatChoices);
     if (typeof brm5AfterCombatCard === 'function') brm5AfterCombatCard(dCard,state,state.enemyOwner,state.tempTarget.player,false,v59AfterCombatChoices);
     if (typeof brm6AfterCombatCard === 'function') brm6AfterCombatCard(dCard,state,state.enemyOwner,state.tempTarget.player,false,v59AfterCombatChoices);
+    if (typeof brm7AfterCombatCard === 'function') brm7AfterCombatCard(dCard,state,state.enemyOwner,state.tempTarget.player,false,v59AfterCombatChoices);
     if (dCard.isRobinDefenders && state.enemyOwner.id === 'robinhood') {
       brmMarkCardEffect(state, 'def', 'retorno de Fora da Lei');
       v59AfterCombatChoices.push(done => brmRobinReviveOutlaw(state.enemyOwner, state.tempTarget.player, done));
@@ -7761,6 +7887,11 @@ function finalizeCombatPhaseTwo(state) {
     if (dCard.isLookingGlass && state.tempTarget.obj.hp > 0) brmMarkCardEffect(state, 'def', 'efeito do Espelho ativado');
   }
 
+  // Passiva pós-combate da Dra. Jill Trent (Tônico Ultrabiótico — não é cancelada por Finta!)
+  if (typeof brm7ResolveJillTonicAfterCombat === 'function') {
+    brm7ResolveJillTonicAfterCombat(state);
+  }
+
   if (state.card && !state.atkFeinted) {
     let aCard = state.card;
     if (state.owner.id==='jekyll' && ['Madness Relents','Succumb to Compulsion'].includes(aCard.name)) { brm3SwitchForm(state.owner,aCard.name==='Succumb to Compulsion'?'HYDE':'JEKYLL'); brmMarkCardEffect(state, 'atk', aCard.name==='Succumb to Compulsion'?'transformou-se em Sr. Hyde':'transformou-se em Dr. Jekyll'); }
@@ -7775,8 +7906,29 @@ function finalizeCombatPhaseTwo(state) {
     if (typeof brm4AfterCombatCard === 'function') brm4AfterCombatCard(aCard,state,state.owner,state.tempAttacker.player,true,v59AfterCombatChoices);
     if (typeof brm5AfterCombatCard === 'function') brm5AfterCombatCard(aCard,state,state.owner,state.tempAttacker.player,true,v59AfterCombatChoices);
     if (typeof brm6AfterCombatCard === 'function') brm6AfterCombatCard(aCard,state,state.owner,state.tempAttacker.player,true,v59AfterCombatChoices);
+    if (typeof brm7AfterCombatCard === 'function') brm7AfterCombatCard(aCard,state,state.owner,state.tempAttacker.player,true,v59AfterCombatChoices);
     if (aCard.isAidChosen && state.attackerWonCombat) { for (let i = 0; i < 2; i++) { if (!drawCard(state.owner)) break; } brmMarkCardEffect(state, 'atk', 'venceu e comprou 2 cartas'); combatLog += ` 🃏 Aid the Chosen One comprou 2 cartas!`; }
-    if (aCard.bonusDmg && state.attackerWonCombat && state.tempTarget.obj.hp > 0) { const beforeEffectHp = state.tempTarget.obj.hp; window.BRMatchedFX?.heroAbility('medusa', state.tempTarget.obj.pos, 'gaze'); state.tempTarget.obj.hp = Math.max(0, state.tempTarget.obj.hp - aCard.bonusDmg); const bonusDealt = Math.max(0, beforeEffectHp - state.tempTarget.obj.hp); brmMarkCardEffect(state, 'atk', `venceu e causou +${bonusDealt} de dano`); if (bonusDealt > 0 && typeof brmRecordDamageDealt === 'function') brmRecordDamageDealt(state.tempAttacker.player, bonusDealt); const cardLbl = typeof brmCardDisplayName === 'function' ? brmCardDisplayName(aCard) : aCard.name; addBattleLog(`💥 DANO CAUSADO [Efeito · ${cardLbl}]: +${bonusDealt} de dano adicional em ${state.tempTarget.obj.name} (${beforeEffectHp} → ${state.tempTarget.obj.hp} PV).`, state.tempAttacker.player === 1 ? 'p1' : 'p2'); if (state.tempTarget.obj.hp === 0 && !state.tempTarget.isHero) killSidekick(state.tempTarget.obj); combatLog += ` 🐍 Olhar de Pedra causou +${aCard.bonusDmg} de dano!`; spawnFloatingText(state.tempTarget.obj.pos, `-${aCard.bonusDmg}`, '#ef4444'); triggerCellAnimation(state.tempTarget.obj.pos, 'damage-anim'); if (typeof brm4OnUnitDamaged === 'function') brm4OnUnitDamaged(state.tempTarget.obj, bonusDealt); }
+    if (aCard.bonusDmg && state.attackerWonCombat && state.tempTarget.obj.hp > 0) {
+      if (typeof brm7IsIndestructibleNonCombat === 'function' && brm7IsIndestructibleNonCombat(state.tempTarget.obj)) {
+        brmMarkCardEffect(state, 'def', 'Tecido Indestrutível anulou dano extra');
+        addBattleLog(`🛡️ [Tecido Indestrutível]: ${state.tempTarget.obj.name} ignorou ${aCard.bonusDmg} de dano extra de ${aCard.titlePt || aCard.name}!`, state.tempTarget.player === 1 ? 'p1' : 'p2');
+      } else {
+        const beforeEffectHp = state.tempTarget.obj.hp;
+        window.BRMatchedFX?.heroAbility('medusa', state.tempTarget.obj.pos, 'gaze');
+        const rawBonusHp = Math.max(0, state.tempTarget.obj.hp - aCard.bonusDmg);
+        state.tempTarget.obj.hp = typeof brm7ClampAnnieHpAfterDamage === 'function' ? brm7ClampAnnieHpAfterDamage(state.tempTarget.obj, rawBonusHp) : rawBonusHp;
+        const bonusDealt = Math.max(0, beforeEffectHp - state.tempTarget.obj.hp);
+        brmMarkCardEffect(state, 'atk', `venceu e causou +${bonusDealt} de dano`);
+        if (bonusDealt > 0 && typeof brmRecordDamageDealt === 'function') brmRecordDamageDealt(state.tempAttacker.player, bonusDealt);
+        const cardLbl = typeof brmCardDisplayName === 'function' ? brmCardDisplayName(aCard) : aCard.name;
+        addBattleLog(`💥 DANO CAUSADO [Efeito · ${cardLbl}]: +${bonusDealt} de dano adicional em ${state.tempTarget.obj.name} (${beforeEffectHp} → ${state.tempTarget.obj.hp} PV).`, state.tempAttacker.player === 1 ? 'p1' : 'p2');
+        if (state.tempTarget.obj.hp === 0 && !state.tempTarget.isHero) killSidekick(state.tempTarget.obj);
+        combatLog += ` 🐍 Olhar de Pedra causou +${bonusDealt} de dano!`;
+        spawnFloatingText(state.tempTarget.obj.pos, `-${bonusDealt}`, '#ef4444');
+        triggerCellAnimation(state.tempTarget.obj.pos, 'damage-anim');
+        if (typeof brm4OnUnitDamaged === 'function') brm4OnUnitDamaged(state.tempTarget.obj, bonusDealt);
+      }
+    }
     if (aCard.adjDmgAfter && state.tempAttacker.obj.hp > 0 && state.tempAttacker.obj.pos >= 0) {
       const enemies = [...getAllMyFighters(1), ...getAllMyFighters(2)].filter(e => e.obj.hp > 0 && e.obj.pos >= 0 && calcDistance(state.tempAttacker.obj.pos, e.obj.pos) === 1);
       const options = enemies.map(e => ({label: `${e.obj.name} (${e.obj.hp} PV)`, target: e.obj, score: e.obj.hp <= aCard.adjDmgAfter ? 100 : 10}));
@@ -7909,6 +8061,11 @@ function finalizeCombatPhaseTwo(state) {
     }
   }
 
+  // Passiva pós-combate da Dra. Jill Trent (Tônico Ultrabiótico — não é cancelada por Finta!)
+  if (typeof brm7ResolveJillTonicAfterCombat === 'function') {
+    brm7ResolveJillTonicAfterCombat(state);
+  }
+
   if (state.card && !state.atkFeinted) {
     if (state.card.inspectHand) {
       tempAttacker = null; tempTarget = null; tempAttackCardIdx = -1; pendingArthurBoostCard = null;
@@ -7918,7 +8075,7 @@ function finalizeCombatPhaseTwo(state) {
         finishRemainingCombatEffects(v59AfterCombatChoices, pendingChoiceAfterModals);
       };
       const doInspect = () => {
-        if (state.owner.id === fighter1.id || currentGameMode === 'multi' || currentGameMode === 'online') {
+        if (state.owner === fighter1 || currentGameMode === 'multi' || currentGameMode === 'online') {
           brmRobinScheduleAttackMove(state); pendingOnlineAfterMover = pendingChoiceAfterModals || null; openInspectHandModal(state.enemyOwner);
         } else {
           addBattleLog(`👁️ A IA observou a sua mão.`, 'p2');
@@ -7940,7 +8097,7 @@ function finalizeCombatPhaseTwo(state) {
         finishRemainingCombatEffects(v59AfterCombatChoices, pendingChoiceAfterModals);
       };
       const doSnicker = () => {
-        if (state.owner.id === fighter1.id || currentGameMode === 'multi' || currentGameMode === 'online') {
+        if (state.owner === fighter1 || currentGameMode === 'multi' || currentGameMode === 'online') {
           brmRobinScheduleAttackMove(state); pendingOnlineAfterMover = pendingChoiceAfterModals || null; openSnickerSnackModal(state.enemyOwner);
         } else {
           state.enemyOwner.hand.sort((a,b) => (b.val || 0) - (a.val || 0));
@@ -7981,6 +8138,7 @@ function brmOnlineResumeAfterEffect() {
 
 function finishRemainingCombatEffects(queuedChoices, moverChoice) {
   v59RunQueuedChoices(queuedChoices, () => {
+    if (typeof brm7ClearCombatFlags === 'function') brm7ClearCombatFlags();
     const mc = moverChoice || pendingOnlineAfterMover;
     pendingOnlineAfterMover = null;
     if (mc) {
@@ -8094,6 +8252,7 @@ function brmHasPendingTurnStartAbility(nextFighter, finishedFighter) {
   }
   if (typeof brm5HasTurnStartAbility === 'function' && brm5HasTurnStartAbility(nextFighter)) return true;
   if (typeof brm6HasTurnStartAbility === 'function' && brm6HasTurnStartAbility(nextFighter)) return true;
+  if (typeof brm7HasTurnStartAbility === 'function' && brm7HasTurnStartAbility(nextFighter)) return true;
   return false;
 }
 function brmRunTurnStartAbility(onDone = null) {
@@ -8178,6 +8337,9 @@ function brmRunTurnStartAbility(onDone = null) {
     if (typeof brm6RunTurnStartAbility === 'function' && brm6RunTurnStartAbility(nextFighter, finishedFighter, activePlayer, finish)) {
       return true;
     }
+    if (typeof brm7RunTurnStartAbility === 'function' && brm7RunTurnStartAbility(nextFighter, finishedFighter, activePlayer, finish)) {
+      return true;
+    }
   }
   finish();
   return false;
@@ -8197,11 +8359,13 @@ function switchTurn() {
   brmAiLearnSettle();
   if (isGameOver) return; clearTimeout(aiTimer); clearTimeout(turnTransitionTimer); hideCardPreview();
   const finishedFighter = (activePlayer === 1) ? fighter1 : fighter2; const nextFighter = (activePlayer === 1) ? fighter2 : fighter1;
+  if (typeof brm7OnTurnEndAuto === 'function') brm7OnTurnEndAuto(finishedFighter, activePlayer);
   const secondPlayer = (startingPlayer === 2) ? 1 : 2;
   if (activePlayer === secondPlayer) brmBattleRound++;
   activePlayer = (activePlayer === 1) ? 2 : 1; actionsLeft = 2; interactionState = 'IDLE'; currentManeuverActor = null; maneuverFightersQueue = []; currentManeuverBoostBonus = 0; isSelectingBoostCard = false;
   if (typeof brm5OnTurnStartAuto === 'function') brm5OnTurnStartAuto(nextFighter);
   if (typeof brm6OnTurnStartAuto === 'function') brm6OnTurnStartAuto(nextFighter);
+  if (typeof brm7OnTurnStartAuto === 'function') brm7OnTurnStartAuto(nextFighter);
   // V97.8.2: Momentous Shift usa o INÍCIO DO TURNO ATUAL,
   // inclusive para quem defende no turno do adversário.
   // Antes, apenas o jogador ativo recebia a nova referência, e uma defesa
@@ -8653,6 +8817,9 @@ function runAiTurn() {
     if (typeof brm6AiScoreScheme === 'function') {
       sScore = Math.max(sScore, brm6AiScoreScheme(ai, player, c, myFighters, enemyFighters));
     }
+    if (typeof brm7AiScoreScheme === 'function') {
+      sScore = Math.max(sScore, brm7AiScoreScheme(ai, player, c, myFighters, enemyFighters));
+    }
     if (sScore > 0) {
       sScore += brmAiLearnBonus(ai.id, 'scheme', c.name, aiDifficulty);
       if (sScore > bestSchemaScore) { bestSchemaScore = sScore; schemaIdx = i; }
@@ -8697,6 +8864,7 @@ function runAiTurn() {
             }
             if (typeof brm5AiAttackBonus === 'function') effVal += brm5AiAttackBonus(ai, atk, tgt, c);
             if (typeof brm6AiAttackBonus === 'function') effVal += brm6AiAttackBonus(ai, atk, tgt, c);
+            if (typeof brm7AiAttackBonus === 'function') effVal += brm7AiAttackBonus(ai, atk, tgt, c);
             // Cartas que não causam dano imediato não devem ser tratadas
             // como golpes certeiros na heurística de finalização.
             effVal = Math.max(0, Number(effVal) || 0);
@@ -8764,7 +8932,7 @@ function runAiTurn() {
   }
 
   brmAiLearnStart(ai.id, 'maneuver', ai.hp <= Math.ceil(ai.maxHp/3) ? 'retreat' : 'approach');
-  actionsLeft--; if (typeof brm5RecordActionTaken === 'function') brm5RecordActionTaken(ai); addBattleLog(`[AÇÃO] A IA iniciou uma Manobra e comprou 1 carta.`, 'p2');
+  actionsLeft--; if (typeof brm5RecordActionTaken === 'function') brm5RecordActionTaken(ai); if (typeof brm7OnManeuverAction === 'function') brm7OnManeuverAction(ai); addBattleLog(`[AÇÃO] A IA iniciou uma Manobra e comprou 1 carta.`, 'p2');
   const survived = drawCard(ai, true); if (!survived || checkGameWinner()) { isProcessingTurn = false; return; }
   performAiManeuvers(0, myFighters, enemyFighters);
 }
@@ -9745,6 +9913,7 @@ function updateArenaUI(forceInitNodes = false) {
   const p2Title = document.getElementById('right-piles-title'); if (p2Title) p2Title.textContent = `${currentGameMode === 'solo' ? 'IA' : 'JOGADOR 2'} · ${fighter2.name}`;
 
   renderHeroSideCard(fighter1, 1); renderHeroSideCard(fighter2, 2);
+  if (typeof brm7RenderSideAccessories === 'function') brm7RenderSideAccessories();
   updateCombatVisualState(displayedPlayerNum, isSetupState);
   initBattleHoverInfo();
   const aliceMarker = document.getElementById('alice-size-marker');
@@ -9952,7 +10121,7 @@ function updateArenaUI(forceInitNodes = false) {
   else if (interactionState === 'SETUP_FOG' && currentSetupTask) { validMoves = getValidFogSetupNodes(currentSetupTask.fighter); } 
   else if (interactionState === 'MANEUVER_QUEUE' && currentManeuverActor) { validMoves = (typeof brm6GetHoudiniManeuverTeleportNodes === 'function' && brm6GetHoudiniManeuverTeleportNodes(currentManeuverActor)) || getValidMoves(currentManeuverActor.obj, getManeuverMaxDist(currentManeuverActor), activePlayer); } 
   else if (interactionState === 'POST_COMBAT_MOVE' && postCombatQueue.length > 0) { validMoves = getValidMoves(postCombatQueue[0].unit.obj, postCombatQueue[0].dist, postCombatQueue[0].unit.player, postCombatQueue[0].ignoreEnemies); } 
-  else if (interactionState === 'DIVINE_INTERVENTION_TELEPORT') { let arthurNode = fighter1.id === 'arthur' ? fighter1 : fighter2; validMoves = BOARD_NODES.map(n => n.id).filter(id => !isNodeOccupied(id) && shareZone(arthurNode.pos, id)); } 
+  else if (interactionState === 'DIVINE_INTERVENTION_TELEPORT') { let arthurNode = (activePlayer === 1 && fighter1.id === 'arthur') ? fighter1 : ((activePlayer === 2 && fighter2.id === 'arthur') ? fighter2 : (fighter1.id === 'arthur' ? fighter1 : fighter2)); validMoves = BOARD_NODES.map(n => n.id).filter(id => !isNodeOccupied(id) && shareZone(arthurNode.pos, id)); } 
   else if (interactionState === 'LOOKING_GLASS_TELEPORT') { validMoves = BOARD_NODES.map(n => n.id).filter(id => !isNodeOccupied(id)); }
   else if (interactionState === 'BIGFOOT_ZONE_SELECT' && pendingBigfootZoneSelection) { validMoves = brmBigfootValidZoneNodes(pendingBigfootZoneSelection.unit); }
   _brmLastValidMoves = validMoves;
@@ -10296,7 +10465,7 @@ if (typeof window !== 'undefined' && typeof window.addEventListener === 'functio
   window.addEventListener('focus', () => {
     window.BRMatchedDesktop?.flashFrame?.(false);
     if (typeof document !== 'undefined' && /^(🔔|🛡️|🎉)/.test(document.title || '')) {
-      document.title = 'BRMATCHED — Beta 6.0 (Salas Online 24h)';
+      document.title = 'BRMATCHED — Beta 7.0 (Salas Online 24h)';
     }
   });
 }
@@ -10547,6 +10716,7 @@ function onlineApplyServerState(remote, mySeat, forceInitNodes = false) {
   if (!remote || !remote.fighter1 || !remote.fighter2) return true;
   if (brmOnlineCombatAnimating && !forceInitNodes) return false;
   if (v59ChoiceActive && !remote.isGameOver && !forceInitNodes) return false;
+  if (!remote.isGameOver && !forceInitNodes && document.getElementById('inspect-hand-modal')?.classList?.contains('active') && pendingOnlineEffect?.controllerPlayer === onlineMySeat) return false;
   if (isGameOver && !remote.isGameOver && !forceInitNodes) return true;
   onlineMySeat = (mySeat === 0) ? 0 : (mySeat || onlineMySeat || 1);
   currentGameMode = 'online';
@@ -10842,6 +11012,9 @@ function onlineApplyServerState(remote, mySeat, forceInitNodes = false) {
     if (typeof brm6HandleOnlineDefenderChoice === 'function' && brm6HandleOnlineDefenderChoice(fx, myFighter, onlineMySeat, sendBackToResolve)) {
       return;
     }
+    if (typeof brm7HandleOnlineDefenderChoice === 'function' && brm7HandleOnlineDefenderChoice(fx, myFighter, onlineMySeat, sendBackToResolve)) {
+      return;
+    }
     if (fx.type === 'DO_MY_BIDDING' && pendingDefenseCard && Array.isArray(fx.options) && fx.options.length) {
       v59Choose(fx.options.map(item => ({
         label: `Escolher ataque: ${item.card?.titlePt || item.card?.name} (valor ${item.card?.val || 0})`,
@@ -10929,15 +11102,28 @@ function onlineApplyServerState(remote, mySeat, forceInitNodes = false) {
   }
   if (interactionState === 'ONLINE_STUDY_METHODS' && pendingOnlineEffect?.controllerPlayer === onlineMySeat) {
     const fx = pendingOnlineEffect;
-    pendingOnlineEffect = null;
-    interactionState = 'IDLE';
+    const modalEl = document.getElementById('inspect-hand-modal');
+    if (modalEl && modalEl.classList.contains('active')) return;
     const fakeOwner = { name: fx.targetName || 'Oponente', id: fx.targetId || 'sherlock', hand: Array.isArray(fx.revealedHand) ? fx.revealedHand : [] };
-    openInspectHandModal(fakeOwner, `👁️ Métodos de Estudo: mão de ${fakeOwner.name}`, () => {
+    const finishStudyMethods = () => {
+      pendingOnlineEffect = null;
+      if (interactionState === 'ONLINE_STUDY_METHODS') interactionState = 'IDLE';
       brmOnlineResumeAfterEffect();
       if (typeof window !== 'undefined' && window.BRMatchedOnline?.isActive?.()) {
-        window.BRMatchedOnline.scheduleSync('study-methods-closed');
+        if (typeof window.BRMatchedOnline.pushStateNow === 'function') window.BRMatchedOnline.pushStateNow('study-methods-closed');
+        else window.BRMatchedOnline.scheduleSync('study-methods-closed');
       }
-    }, onlineMySeat);
+    };
+    if (!fakeOwner.hand.length) {
+      setTimeout(() => {
+        if (isGameOver || interactionState !== 'ONLINE_STUDY_METHODS') return;
+        addBattleLog(`👁️ A mão de ${fakeOwner.name} está vazia!`, 'sys');
+        setBannerLog(`👁️ Métodos de Estudo: a mão de ${fakeOwner.name} está vazia!`, 'sys', true);
+        finishStudyMethods();
+      }, 0);
+      return;
+    }
+    openInspectHandModal(fakeOwner, `👁️ Métodos de Estudo: mão de ${fakeOwner.name}`, finishStudyMethods, onlineMySeat);
     return;
   }
   if (interactionState === 'ONLINE_LURKING' && pendingOnlineEffect?.controllerPlayer === onlineMySeat) {
@@ -10973,18 +11159,38 @@ function onlineApplyServerState(remote, mySeat, forceInitNodes = false) {
     });
     return;
   }
+  if (interactionState === 'ONLINE_B7_AFTER_COMBAT' && pendingOnlineEffect?.controllerPlayer === onlineMySeat) {
+    const fx = pendingOnlineEffect;
+    pendingOnlineEffect = null;
+    interactionState = 'IDLE';
+    const myFighter = onlineMySeat === 1 ? fighter1 : fighter2;
+    if (typeof brm7HandleOnlineAfterCombat === 'function' && brm7HandleOnlineAfterCombat(fx, myFighter, onlineMySeat)) {
+      return;
+    }
+    updateArenaUI();
+    brmOnlineResumeAfterEffect();
+    return;
+  }
   if (interactionState === 'ONLINE_CHOOSE_DISCARD' && pendingOnlineEffect?.controllerPlayer === onlineMySeat) {
     const fx = pendingOnlineEffect;
     pendingOnlineEffect = null;
     interactionState = 'IDLE';
     const myFighter = onlineMySeat === 1 ? fighter1 : fighter2;
-    v59ChooseDiscard(myFighter, onlineMySeat, fx.source || 'Descarte', () => {
-      updateArenaUI();
-      brmOnlineResumeAfterEffect();
-      if (typeof window !== 'undefined' && window.BRMatchedOnline?.isActive?.()) {
-        window.BRMatchedOnline.scheduleSync('choose-discard-resolved');
+    const totalDisc = Math.max(1, Number(fx.count) || 1);
+    const runDiscStep = (step) => {
+      if (step >= totalDisc || !myFighter.hand.length || isGameOver) {
+        if (typeof brm7ClearCombatFlags === 'function') brm7ClearCombatFlags();
+        updateArenaUI();
+        brmOnlineResumeAfterEffect();
+        if (typeof window !== 'undefined' && window.BRMatchedOnline?.isActive?.()) {
+          window.BRMatchedOnline.scheduleSync('choose-discard-resolved');
+        }
+        return;
       }
-    });
+      const lbl = totalDisc > 1 ? `${fx.source || 'Descarte'} (${step + 1}/${totalDisc})` : (fx.source || 'Descarte');
+      v59ChooseDiscard(myFighter, onlineMySeat, lbl, () => runDiscStep(step + 1));
+    };
+    runDiscStep(0);
     return;
   }
   if (interactionState === 'ONLINE_SLIP_AWAY' && pendingOnlineEffect?.controllerPlayer === onlineMySeat) {

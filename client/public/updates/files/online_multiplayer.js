@@ -785,7 +785,7 @@
     const btn = $('ol-public-refresh-btn');
     if (btn && !silent) { btn.disabled = true; btn.textContent = '⏳...'; }
     try {
-      const res = await api('GET', '/api/rooms/public?protocol=6');
+      const res = await api('GET', '/api/rooms/public?protocol=7');
       state.publicRooms = Array.isArray(res?.rooms) ? res.rooms : [];
       renderPublicRoomsList(res?.serverNow || Date.now());
     } catch (err) {
@@ -876,7 +876,7 @@
     try {
       const res = await api('POST', '/api/rooms', {
         playerName: state.playerName,
-        protocolVersion: 6,
+        protocolVersion: 7,
         isPublic,
         turnTimerSec: Number(state.createTurnTimerSec || 0),
       });
@@ -927,7 +927,7 @@
         roomCode: code,
         playerName: state.playerName,
         spectate: !!asSpectator,
-        protocolVersion: 6,
+        protocolVersion: 7,
       });
       stopPublicRoomsPolling();
       state.roomCode = res.roomCode;

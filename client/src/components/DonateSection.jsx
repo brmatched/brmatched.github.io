@@ -51,7 +51,7 @@ const SUPPORT_TIERS = [
     value: 25,
     amount: 'R$ 25',
     label: 'Apoio Lendário',
-    note: 'Impulsiona o Beta 6.0 e a chegada dos próximos heróis lendários e expansões gratuitas!',
+    note: 'Impulsiona o Beta 7.0 e a chegada dos próximos heróis lendários e expansões gratuitas!',
   },
   {
     value: 50,

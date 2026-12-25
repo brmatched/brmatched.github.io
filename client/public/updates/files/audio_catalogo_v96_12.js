@@ -14,6 +14,8 @@ window.BRMatchedAudioCatalog = Object.freeze({
     heorot: 'heorot_theme.mp3',
     jardins_suspensos: 'jardim suspensso_theme.mp3',
     mina_rei_salomao: 'mina do rei salomão_theme.mp3',
+    point_pleasant: 'point pleasant_theme.mp3',
+    mcminnville: 'mcminnville_theme.mp3',
     victory: 'victory_theme.mp3',
     defeat: 'defeat_theme.mp3',
     danger: 'damage_theme.mp3'
@@ -85,6 +87,10 @@ window.BRMatchedAudioCatalog = Object.freeze({
     sun_wukong:'sun wukong_atack.mp3', clone:'sun wukong_atack.mp3', clones:'sun wukong_atack.mp3',
     yennenga:'yennenga_atack.mp3', arqueira:'yennenga_atack.mp3', arqueiras:'yennenga_atack.mp3',
     houdini:'houdini_atack.mp3', bess:'houdini_atack.mp3',
-    genio:'genio_atack.mp3', 'gênio':'genio_atack.mp3', 'o gênio':'genio_atack.mp3'
+    genio:'genio_atack.mp3', 'gênio':'genio_atack.mp3', 'o gênio':'genio_atack.mp3',
+    nikola_tesla:'tesla_atack.mp3', tesla:'tesla_atack.mp3',
+    jill_trent:'jill_trent_atack.mp3', daisy:'jill_trent_atack.mp3',
+    annie_christmas:'annie_christmas_atack.mp3', charlie:'annie_christmas_atack.mp3',
+    fantomas:'fantomas_atack.mp3'
   })
 });

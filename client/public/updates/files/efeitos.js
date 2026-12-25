@@ -252,7 +252,11 @@ function showValueTag(nodeId, before, after) {
     sun_wukong:      { label:'🐒', defLabel:'☁️', css:'sun_wukong',      proj:'staff',   slash:false, name:'Bastão Ruyi de Sun Wukong' },
     yennenga:        { label:'🏹', defLabel:'🛡️', css:'yennenga',        proj:'spear',   slash:false, name:'Lança Real de Yennenga' },
     houdini:         { label:'🎩', defLabel:'🃏', css:'houdini',         proj:'cards',   slash:false, name:'Ilusão de Houdini' },
-    genio:           { label:'🧞', defLabel:'✨', css:'genio',           proj:'genie',   slash:false, name:'Poder Cósmico d\'O Gênio' }
+    genio:           { label:'🧞', defLabel:'✨', css:'genio',           proj:'genie',   slash:false, name:'Poder Cósmico d\'O Gênio' },
+    nikola_tesla:    { label:'⚡', defLabel:'⚡', css:'nikola_tesla',    proj:'tesla',   slash:false, name:'Descarga Elétrica de Nikola Tesla' },
+    jill_trent:      { label:'🔬', defLabel:'🛡️', css:'jill_trent',      proj:'laser',   slash:false, name:'Tecnologia de Combate da Dra. Jill Trent' },
+    annie_christmas: { label:'⚓', defLabel:'💎', css:'annie_christmas', proj:'pearl',   slash:true,  name:'Golpe Poderoso de Annie Christmas' },
+    fantomas:        { label:'💀', defLabel:'🦇', css:'fantomas',        proj:'goldray', slash:true,  name:'Poder Dourado de Fantomas' }
   });
   function resolveHeroTheme(owner, piece) {
     const id = owner?.id || '';
@@ -269,6 +273,8 @@ function showValueTag(nodeId, before, after) {
     if (unitName.includes('clone')) return 'staff';
     if (unitName.includes('wiglaf')) return 'gold';
     if (unitName.includes('bess')) return 'cards';
+    if (unitName.includes('daisy')) return 'laser';
+    if (unitName.includes('charlie')) return 'bullet';
     return HERO_STRIKES[atkTheme]?.proj || 'gold';
   }
   function spawnClawSlash(pt, theme) {
@@ -433,7 +439,11 @@ function showValueTag(nodeId, before, after) {
     sun_wukong:      { cls: 'brm-hero-sun_wukong',      icon: '☁️', description: 'Clones do Rei Macaco' },
     yennenga:        { cls: 'brm-hero-yennenga',        icon: '🏹', description: 'Guarda Real de Yennenga' },
     houdini:         { cls: 'brm-hero-houdini',         icon: '🎩', description: 'Ilusionismo de Houdini' },
-    genio:           { cls: 'brm-hero-genio',           icon: '🧞', description: 'Poder Cósmico d\'O Gênio' }
+    genio:           { cls: 'brm-hero-genio',           icon: '🧞', description: 'Poder Cósmico d\'O Gênio' },
+    nikola_tesla:    { cls: 'brm-hero-nikola_tesla',    icon: '⚡', description: 'Sobrecarga Elétrica de Tesla' },
+    jill_trent:      { cls: 'brm-hero-jill_trent',      icon: '🔬', description: 'Tecnologia da Dra. Jill Trent' },
+    annie_christmas: { cls: 'brm-hero-annie_christmas', icon: '⚓', description: 'Colar de Pérolas de Annie' },
+    fantomas:        { cls: 'brm-hero-fantomas',        icon: '💀', description: 'O Primeiro Super-Herói' }
   });
   function heroAbility(hero, nodeId, abilityKind = '') {
     if (!allowed() || !Number.isInteger(nodeId)) return false;
@@ -1192,5 +1202,216 @@ function showValueTag(nodeId, before, after) {
     return true;
   }
 
-  window.BRMatchedFX = { draw, syncDiscard, combatStart, combatResult, power, moveUnit, heroAbility, openHelp, closeHelp, turnChange, choicePrompt, cancel, heal, forcedDiscard, exhaust, combatValue, reinforce, simultaneousKO, bloodDrain, fogDrift, vanishFX, transformFX, deduceFX, secretPassage, areaBurst, rageFX, basketFX, doorFX, highGroundFX, bonusAttackFX, goldenReflectFX, helmSwapFX, achillesFuryFX, mirrorShatterFX, wukongCloneFX, yennengaVolleyFX, yennengaShieldFX, houdiniEscapeFX, houdiniReviveFX, houdiniBoostFX, genioWishFX, genioFreedFX };
+  // Beta 7.0 — Efeitos exclusivos de Nikola Tesla, Dra. Jill Trent, Annie Christmas e Fantomas
+  function teslaCoilFX(nodeId, message = '', variant = 'charge') {
+    if (typeof window.playBeta7Sfx === 'function') {
+      const sfxKey = (variant === 'overload' || variant === 'storm')
+        ? 'tesla_overload'
+        : (variant === 'discharge' ? 'tesla_discharge' : 'tesla_charge');
+      window.playBeta7Sfx(sfxKey);
+    }
+    if (!allowed() || document.hidden) return false;
+    heroAbility('nikola_tesla', nodeId, variant || 'coil');
+    const c = Number.isInteger(nodeId) && nodeId >= 0 ? cellCenter(nodeId) : null;
+    if (c) {
+      if (c.cell) effectPulseElement(c.cell, 'brm7-cell-tesla', 1020);
+      // Raios/faíscas elétricas orbitais saindo da bobina
+      const boltCount = (variant === 'overload' || variant === 'storm') ? 8 : 5;
+      for (let i = 0; i < boltCount; i++) {
+        const spark = document.createElement('div');
+        spark.className = 'brm7-fx-tesla-spark';
+        spark.setAttribute('aria-hidden', 'true');
+        spark.textContent = i % 2 === 0 ? '⚡' : '✦';
+        spark.style.left = `${c.x}px`;
+        spark.style.top = `${c.y}px`;
+        document.body.appendChild(spark);
+        const angle = (Math.PI * 2 * i) / boltCount + (i % 2) * 0.2;
+        const dist = (variant === 'overload' || variant === 'storm') ? (68 + (i % 3) * 14) : (48 + (i % 2) * 16);
+        const dx = Math.cos(angle) * dist;
+        const dy = Math.sin(angle) * dist;
+        const done = () => spark.remove();
+        if (spark.animate) {
+          const anim = spark.animate([
+            { transform: 'translate(-50%,-50%) scale(.35) rotate(0deg)', opacity: 1 },
+            { transform: `translate(calc(-50% + ${dx * 0.55}px), calc(-50% + ${dy * 0.55}px)) scale(1.22) rotate(${(i % 2 ? 1 : -1) * 45}deg)`, opacity: 1, offset: 0.45 },
+            { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(.5) rotate(${(i % 2 ? 1 : -1) * 90}deg)`, opacity: 0 }
+          ], { duration: 640 + i * 32, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+          anim.addEventListener('finish', done, { once: true });
+          anim.addEventListener('cancel', done, { once: true });
+        }
+        window.setTimeout(done, 980);
+      }
+      // Onda de choque elétrica em Sobrecarga / Tempestade / Descarga
+      if (variant === 'overload' || variant === 'storm' || variant === 'discharge') {
+        const ring = document.createElement('div');
+        ring.className = 'brm7-fx-tesla-ring';
+        ring.setAttribute('aria-hidden', 'true');
+        ring.style.left = `${c.x}px`;
+        ring.style.top = `${c.y}px`;
+        document.body.appendChild(ring);
+        const doneR = () => ring.remove();
+        ring.addEventListener('animationend', doneR, { once: true });
+        window.setTimeout(doneR, 980);
+        if (variant === 'overload' || variant === 'storm') {
+          areaBurst(nodeId, 'blue');
+          window.BRMatchedCineFX?.impact?.();
+        }
+      }
+    }
+    if (message) toast(message, 'brm-toast-choice', 1550);
+    return true;
+  }
+
+  function jillGadgetFX(nodeId, message = '', variant = 'hypnoray') {
+    if (typeof window.playBeta7Sfx === 'function') {
+      window.playBeta7Sfx(variant === 'tonic' ? 'jill_tonic' : 'jill_hypnoray');
+    }
+    if (!allowed() || document.hidden) return false;
+    heroAbility('jill_trent', nodeId, variant || 'gadget');
+    const c = Number.isInteger(nodeId) && nodeId >= 0 ? cellCenter(nodeId) : null;
+    if (c) {
+      if (c.cell) effectPulseElement(c.cell, 'brm7-cell-jill', 980);
+      if (variant === 'tonic') {
+        for (let i = 0; i < 6; i++) {
+          const b = document.createElement('div');
+          b.className = 'brm7-fx-jill-bubble';
+          b.setAttribute('aria-hidden', 'true');
+          b.style.left = `${c.x + (i - 2.5) * 14}px`;
+          b.style.top = `${c.y + 12}px`;
+          document.body.appendChild(b);
+          const done = () => b.remove();
+          if (b.animate) {
+            const anim = b.animate([
+              { transform: 'translate(-50%,-50%) scale(.4)', opacity: 0.25 },
+              { transform: `translate(calc(-50% + ${(i % 2 ? 1 : -1) * 10}px), calc(-50% - 34px)) scale(1.15)`, opacity: 0.95, offset: 0.5 },
+              { transform: `translate(calc(-50% + ${(i % 2 ? -1 : 1) * 8}px), calc(-50% - 68px)) scale(.55)`, opacity: 0 }
+            ], { duration: 760 + i * 50, easing: 'ease-out' });
+            anim.addEventListener('finish', done, { once: true });
+            anim.addEventListener('cancel', done, { once: true });
+          }
+          window.setTimeout(done, 1120);
+        }
+      } else {
+        for (let i = 0; i < 2; i++) {
+          const ring = document.createElement('div');
+          ring.className = 'brm7-fx-jill-ring';
+          ring.setAttribute('aria-hidden', 'true');
+          ring.style.left = `${c.x}px`;
+          ring.style.top = `${c.y}px`;
+          ring.style.animationDelay = `${i * 140}ms`;
+          document.body.appendChild(ring);
+          const done = () => ring.remove();
+          ring.addEventListener('animationend', done, { once: true });
+          window.setTimeout(done, 1150);
+        }
+      }
+    }
+    if (message) toast(message, 'brm-toast-turn', 1550);
+    return true;
+  }
+
+  function anniePearlsFX(nodeId, message = '', variant = 'pearls') {
+    if (typeof window.playBeta7Sfx === 'function') {
+      window.playBeta7Sfx(variant === 'queen' ? 'annie_queen' : 'annie_pearls');
+    }
+    if (!allowed() || document.hidden) return false;
+    heroAbility('annie_christmas', nodeId, variant || 'pearls');
+    const c = Number.isInteger(nodeId) && nodeId >= 0 ? cellCenter(nodeId) : null;
+    if (c) {
+      if (c.cell) effectPulseElement(c.cell, 'brm7-cell-annie', 1020);
+      const count = variant === 'queen' ? 8 : 6;
+      for (let i = 0; i < count; i++) {
+        const pearl = document.createElement('div');
+        pearl.className = 'brm7-fx-annie-pearl';
+        pearl.setAttribute('aria-hidden', 'true');
+        pearl.style.left = `${c.x}px`;
+        pearl.style.top = `${c.y}px`;
+        document.body.appendChild(pearl);
+        const angle = (Math.PI * 2 * i) / count - Math.PI / 2;
+        const dist = variant === 'queen' ? 66 : 52;
+        const dx = Math.cos(angle) * dist;
+        const dy = Math.sin(angle) * dist;
+        const done = () => pearl.remove();
+        if (pearl.animate) {
+          const anim = pearl.animate([
+            { transform: 'translate(-50%,-50%) scale(.35)', opacity: 0.95 },
+            { transform: `translate(calc(-50% + ${dx * 0.7}px), calc(-50% + ${dy * 0.7}px)) scale(1.2)`, opacity: 1, offset: 0.5 },
+            { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(.5)`, opacity: 0 }
+          ], { duration: 680 + i * 35, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+          anim.addEventListener('finish', done, { once: true });
+          anim.addEventListener('cancel', done, { once: true });
+        }
+        window.setTimeout(done, 1020);
+      }
+      if (variant === 'queen') {
+        const shield = document.createElement('div');
+        shield.className = 'brm7-fx-annie-queen';
+        shield.setAttribute('aria-hidden', 'true');
+        shield.style.left = `${c.x}px`;
+        shield.style.top = `${c.y}px`;
+        shield.innerHTML = '<span>👑</span>';
+        document.body.appendChild(shield);
+        const doneS = () => shield.remove();
+        shield.addEventListener('animationend', doneS, { once: true });
+        window.setTimeout(doneS, 1180);
+        areaBurst(nodeId, 'gold');
+      }
+    }
+    if (message) toast(message, variant === 'queen' ? 'brm-toast-heal' : 'brm-toast-choice', 1600);
+    return true;
+  }
+
+  function fantomasGoldFX(nodeId, message = '', variant = 'gold') {
+    if (typeof window.playBeta7Sfx === 'function') {
+      const sfxKey = variant === 'quake' ? 'fantomas_quake' : (variant === 'scream' ? 'fantomas_scream' : 'fantomas_gold');
+      window.playBeta7Sfx(sfxKey);
+    }
+    if (!allowed() || document.hidden) return false;
+    heroAbility('fantomas', nodeId, variant || 'gold');
+    const c = Number.isInteger(nodeId) && nodeId >= 0 ? cellCenter(nodeId) : null;
+    if (c) {
+      if (c.cell) effectPulseElement(c.cell, 'brm7-cell-fantomas', 1050);
+      if (variant === 'quake') {
+        const wave = document.createElement('div');
+        wave.className = 'brm7-fx-fantomas-quake';
+        wave.setAttribute('aria-hidden', 'true');
+        wave.style.left = `${c.x}px`;
+        wave.style.top = `${c.y}px`;
+        document.body.appendChild(wave);
+        const doneW = () => wave.remove();
+        wave.addEventListener('animationend', doneW, { once: true });
+        window.setTimeout(doneW, 1050);
+        areaBurst(nodeId, 'gold');
+        window.BRMatchedCineFX?.impact?.();
+      } else if (variant === 'scream') {
+        for (let i = 0; i < 2; i++) {
+          const w = document.createElement('div');
+          w.className = 'brm7-fx-fantomas-scream';
+          w.setAttribute('aria-hidden', 'true');
+          w.style.left = `${c.x}px`;
+          w.style.top = `${c.y}px`;
+          w.style.animationDelay = `${i * 150}ms`;
+          document.body.appendChild(w);
+          const doneW = () => w.remove();
+          w.addEventListener('animationend', doneW, { once: true });
+          window.setTimeout(doneW, 1150);
+        }
+      } else {
+        const flare = document.createElement('div');
+        flare.className = 'brm7-fx-fantomas-flare';
+        flare.setAttribute('aria-hidden', 'true');
+        flare.style.left = `${c.x}px`;
+        flare.style.top = `${c.y}px`;
+        flare.innerHTML = '<span>✦</span>';
+        document.body.appendChild(flare);
+        const doneF = () => flare.remove();
+        flare.addEventListener('animationend', doneF, { once: true });
+        window.setTimeout(doneF, 1050);
+      }
+    }
+    if (message) toast(message, 'brm-toast-turn', 1600);
+    return true;
+  }
+
+  window.BRMatchedFX = { draw, syncDiscard, combatStart, combatResult, power, moveUnit, heroAbility, openHelp, closeHelp, turnChange, choicePrompt, cancel, heal, forcedDiscard, exhaust, combatValue, reinforce, simultaneousKO, bloodDrain, fogDrift, vanishFX, transformFX, deduceFX, secretPassage, areaBurst, rageFX, basketFX, doorFX, highGroundFX, bonusAttackFX, goldenReflectFX, helmSwapFX, achillesFuryFX, mirrorShatterFX, wukongCloneFX, yennengaVolleyFX, yennengaShieldFX, houdiniEscapeFX, houdiniReviveFX, houdiniBoostFX, genioWishFX, genioFreedFX, teslaCoilFX, jillGadgetFX, anniePearlsFX, fantomasGoldFX };
 })();

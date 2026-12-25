@@ -4,6 +4,30 @@ import { assetUrl } from '../utils/assets';
 
 const ARENAS = [
   {
+    id: 'point_pleasant',
+    name: 'POINT PLEASANT',
+    collection: 'Beta 7.0 • Histórias Americanas',
+    image: assetUrl('/images/arenas/point-pleasant.jpg'),
+    color: '#38BDF8',
+    zones: '7 Zonas • 42 Espaços',
+    players: '2 Jogadores',
+    style: 'Cidade Noturna, Pontes & Longas Rotas Táticas',
+    description:
+      'A 10ª arena oficial mergulha na atmosfera misteriosa de Point Pleasant! São 42 espaços calibrados em 7 zonas amplas, com pontes e cruzamentos estratégicos ideais para controle de território e duelos à distância.',
+  },
+  {
+    id: 'mcminnville',
+    name: 'MCMINNVILLE',
+    collection: 'Beta 7.0 • Histórias Americanas',
+    image: assetUrl('/images/arenas/mcminnville.jpg'),
+    color: '#FACC15',
+    zones: '10 Zonas • 42 Espaços',
+    players: '2 Jogadores',
+    style: 'Plantações de Oregon & 10 Zonas Coloridas',
+    description:
+      'A 11ª arena oficial traz as plantações iluminadas de McMinnville em 42 espaços divididos em 10 zonas distintas! Um campo amplo e versátil que recompensa posicionamento preciso, flanqueamento e gestão de alcance.',
+  },
+  {
     id: 'mina_rei_salomao',
     name: 'MINA DO REI SALOMÃO',
     collection: 'Beta 6.0 • Houdini × O Gênio',
@@ -123,7 +147,7 @@ export default function ArenasSection() {
         <div className="section-header" data-reveal="">
           <div>
             <span className="eyebrow" style={{ color: '#24d1ff' }}>
-              <Compass size={13} /> Tabuleiros Oficiais • Beta 6.0 (9 Arenas)
+              <Compass size={13} /> Tabuleiros Oficiais • Beta 7.0 (11 Arenas)
             </span>
             <h2 className="comic-title section-heading">ARENAS DE BATALHA ILUSTRADAS</h2>
           </div>
@@ -299,7 +323,7 @@ export default function ArenasSection() {
                 }}
               >
                 <Shield size={15} color="#10d876" style={{ flexShrink: 0 }} />
-                Todas as 9 arenas (incluindo Mina do Rei Salomão com 6 Passagens Secretas, Jardins Suspensos com Terreno Elevado +1, Heorot com Portas Táticas e Mansão Baskerville) já vêm desbloqueadas gratuitamente no Beta 6.0!
+                Todas as 11 arenas (incluindo Point Pleasant e McMinnville do Beta 7.0, Mina do Rei Salomão com 6 Passagens Secretas, Jardins Suspensos com Terreno Elevado +1, Heorot com Portas Táticas e Mansão Baskerville) já vêm desbloqueadas gratuitamente no Beta 7.0!
               </div>
             </div>
           </div>

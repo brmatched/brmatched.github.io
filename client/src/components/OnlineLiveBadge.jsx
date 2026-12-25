@@ -241,7 +241,7 @@ export default function OnlineLiveBadge() {
                         </tr>
                       </thead>
                       <tbody>
-                        {lbData.topHeroes.slice(0, 18).map((h) => (
+                        {lbData.topHeroes.slice(0, 22).map((h) => (
                           <tr key={h.heroId}>
                             <td style={{ fontWeight: 700 }}>{h.name}</td>
                             <td><span style={{ color: '#4ade80' }}>{h.wins}</span>/<span style={{ color: '#f87171' }}>{h.losses}</span></td>
@@ -252,7 +252,7 @@ export default function OnlineLiveBadge() {
                     </table>
                   </div>
                 ) : (
-                  <p style={{ color: '#94a3b8', fontSize: '0.84rem', margin: 0 }}>As taxas de vitória globais dos 18 heróis aparecerão após os primeiros duelos Online 24h.</p>
+                  <p style={{ color: '#94a3b8', fontSize: '0.84rem', margin: 0 }}>As taxas de vitória globais dos 22 heróis aparecerão após os primeiros duelos Online 24h.</p>
                 )}
               </div>
             </div>

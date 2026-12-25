@@ -457,6 +457,110 @@ const RAW_FIGHTERS = [
       { name: 'ISSO NÃO É TRUQUE DE SALÃO', image: '/images/decks/genio/isso-nao-e-truque-de-salao.jpg' },
     ],
   },
+  {
+    id: 'nikolatesla',
+    name: 'NIKOLA TESLA',
+    subtitle: 'O Gênio da Corrente Alternada',
+    collection: 'Beta 7.0 • Histórias Americanas',
+    image: '/images/fighter-nikolatesla.jpg?v=700',
+    cardPosition: '50% 20%',
+    dossierPosition: '50% 18%',
+    color: '#A855F7',
+    accentSoft: 'rgba(168, 85, 247, 0.24)',
+    accentGlow: 'rgba(168, 85, 247, 0.55)',
+    textColor: '#ffffff',
+    hp: 14,
+    move: 2,
+    range: 'À Distância',
+    sidekick: 'Lutador Solo (2 Bobinas Elétricas)',
+    abilityTitle: 'SOBRECARGA ELÉTRICA (2 BOBINAS)',
+    abilityText:
+      'Começa com 1 bobina carregada e carrega 1 bobina ao final de cada turno. No início do turno, se ambas estiverem carregadas, causa 1 de dano e empurra inimigos adjacentes — além de descarregar 1 ou 2 bobinas para turbinar cartas como Raio da Morte (Valor 7!) e Tempestade Elétrica!',
+    quote: '"O presente é deles; o futuro, pelo qual tanto trabalhei, é meu!"',
+    cards: [
+      { name: 'RAIO DA MORTE', image: '/images/decks/nikolatesla/death-ray.jpg' },
+      { name: 'TEMPESTADE ELÉTRICA', image: '/images/decks/nikolatesla/lightning-storm.jpg' },
+      { name: 'CARGA COMPLETA', image: '/images/decks/nikolatesla/fully-charged.jpg' },
+    ],
+  },
+  {
+    id: 'jilltrent',
+    name: 'DRA. JILL TRENT',
+    subtitle: 'A Detetive da Ciência & Daisy',
+    collection: 'Beta 7.0 • Histórias Americanas',
+    image: '/images/fighter-jilltrent.jpg?v=700',
+    cardPosition: '50% 20%',
+    dossierPosition: '50% 18%',
+    color: '#22D3EE',
+    accentSoft: 'rgba(34, 211, 238, 0.22)',
+    accentGlow: 'rgba(34, 211, 238, 0.52)',
+    textColor: '#04141d',
+    hp: 13,
+    move: 2,
+    range: 'Corpo a Corpo',
+    sidekick: 'Daisy (6 de Vida • Corpo a Corpo)',
+    abilityTitle: 'TECNOLOGIA DE COMBATE (2 DISPOSITIVOS)',
+    abilityText:
+      'No início de cada turno, escolha seu dispositivo ativo: Disparador de Raios Hipnóticos (+REFORÇO do topo rival e cancela efeitos em Hipnotista) ou Tônico Ultrabiótico (recupera +1 PV após ataques com valor impresso maior)!',
+    quote: '"A ciência sempre está dois passos à frente de qualquer vilão!"',
+    cards: [
+      { name: 'DIFUSOR DE ESTASE', image: '/images/decks/jilltrent/stasis-diffuser.jpg' },
+      { name: 'BATALHA DE INTELIGÊNCIA', image: '/images/decks/jilltrent/battle-of-wits.jpg' },
+      { name: 'TECIDO INDESTRUTÍVEL', image: '/images/decks/jilltrent/indestructible-cloth.jpg' },
+    ],
+  },
+  {
+    id: 'anniechristmas',
+    name: 'ANNIE CHRISTMAS',
+    subtitle: 'A Rainha do Mississipi & Charlie',
+    collection: 'Beta 7.0 • Histórias Americanas',
+    image: '/images/fighter-anniechristmas.jpg?v=700',
+    cardPosition: '50% 18%',
+    dossierPosition: '50% 18%',
+    color: '#EC4899',
+    accentSoft: 'rgba(236, 72, 153, 0.22)',
+    accentGlow: 'rgba(236, 72, 153, 0.52)',
+    textColor: '#ffffff',
+    hp: 14,
+    move: 2,
+    range: 'Corpo a Corpo',
+    sidekick: 'Charlie (8 de Vida • À Distância)',
+    abilityTitle: 'COLAR DE PÉROLAS (+2 ATK NA VIRADA)',
+    abilityText:
+      'Adiciona +2 ao valor dos ataques de Annie Christmas sempre que ela tiver menos pontos de vida que o defensor! Use cartas de risco como Um Extra de Brinde e proteja sua vida com Rainha do Mississipi (não cai abaixo de 1 PV!).',
+    quote: '"Cada pérola neste colar conta a história de alguém que subestimou a Rainha do Mississipi!"',
+    cards: [
+      { name: 'UM EXTRA DE BRINDE', image: '/images/decks/anniechristmas/one-for-the-road.jpg' },
+      { name: 'RAINHA DO MISSISSIPI', image: '/images/decks/anniechristmas/mississippi-queen.jpg' },
+      { name: 'ORDENS DA CAPITÃ', image: '/images/decks/anniechristmas/captain-s-orders.jpg' },
+    ],
+  },
+  {
+    id: 'fantomas',
+    name: 'FANTOMAS',
+    subtitle: 'O Primeiro Super-Herói',
+    collection: 'Beta 7.0 • Histórias Americanas',
+    image: '/images/fighter-fantomas.jpg?v=700',
+    cardPosition: '50% 18%',
+    dossierPosition: '50% 18%',
+    color: '#FACC15',
+    accentSoft: 'rgba(250, 204, 21, 0.24)',
+    accentGlow: 'rgba(250, 204, 21, 0.56)',
+    textColor: '#120d02',
+    hp: 18,
+    move: 3,
+    range: 'Corpo a Corpo',
+    sidekick: 'Lutador Solo (Mov. 3 • Poder Dourado)',
+    abilityTitle: 'O PRIMEIRO SUPER-HERÓI (+2 ATK)',
+    abilityText:
+      'Se você ainda não realizou uma ação de Manobra neste turno, adicione +2 ao valor de TODOS os ataques de Fantomas! Combine teleporte com Chegada no Exato Momento e destrua a arena com Um Golpe Para Abalar a Terra!',
+    quote: '"Diante do poder dourado, nenhuma fortaleza permanece de pé!"',
+    cards: [
+      { name: 'UM GOLPE PARA ABALAR A TERRA', image: '/images/decks/fantomas/a-punch-to-shake-the-earth.jpg' },
+      { name: 'RAIOS VAPORIZANTES', image: '/images/decks/fantomas/vaporizing-eye-beams.jpg' },
+      { name: 'GRITO ATERRORIZANTE', image: '/images/decks/fantomas/terrifying-roar.jpg' },
+    ],
+  },
 ];
 
 export const FIGHTERS = RAW_FIGHTERS.map((f) => {
@@ -466,8 +570,13 @@ export const FIGHTERS = RAW_FIGHTERS.map((f) => {
   let isNewBeta4 = false;
   let isNewBeta5 = false;
   let isNewBeta6 = false;
+  let isNewBeta7 = false;
 
-  if (f.collection.includes('Beta 6.0')) {
+  if (f.collection.includes('Beta 7.0')) {
+    editionKey = 'beta-7-0';
+    editionShort = 'Beta 7.0';
+    isNewBeta7 = true;
+  } else if (f.collection.includes('Beta 6.0')) {
     editionKey = 'beta-6-0';
     editionShort = 'Beta 6.0';
     isNewBeta6 = true;
@@ -496,6 +605,7 @@ export const FIGHTERS = RAW_FIGHTERS.map((f) => {
     isNewBeta4,
     isNewBeta5,
     isNewBeta6,
+    isNewBeta7,
     image: assetUrl(f.image),
     cards: f.cards.map((c) => ({ ...c, image: assetUrl(c.image) })),
   };
@@ -504,10 +614,15 @@ export const FIGHTERS = RAW_FIGHTERS.map((f) => {
 export const FIGHTER_EDITIONS = [
   { id: 'all', label: 'Todos os Heróis', count: FIGHTERS.length },
   {
+    id: 'beta-7-0',
+    label: 'Histórias Americanas • Beta 7.0',
+    count: FIGHTERS.filter((f) => f.editionKey === 'beta-7-0').length,
+    highlight: true,
+  },
+  {
     id: 'beta-6-0',
     label: 'Houdini × O Gênio • Beta 6.0',
     count: FIGHTERS.filter((f) => f.editionKey === 'beta-6-0').length,
-    highlight: true,
   },
   {
     id: 'beta-5-0',

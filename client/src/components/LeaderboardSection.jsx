@@ -41,8 +41,14 @@ export default function LeaderboardSection() {
     }
     // Aliases do servidor Online 24h
     map.reiarthur = map.arthur;
-    map.pe_grande = map.bigfoot;
+    map.pe_grande = map.pegrande;
+    map.bigfoot = map.pegrande;
     map.robin_hood = map.robinhood;
+    map.maria_sangrenta = map.bloodymary;
+    map.sun_wukong = map.sunwukong;
+    map.nikola_tesla = map.nikolatesla;
+    map.jill_trent = map.jilltrent;
+    map.annie_christmas = map.anniechristmas;
     return map;
   }, []);
 
@@ -188,7 +194,7 @@ export default function LeaderboardSection() {
             <div className="lb-live-empty">
               <div className="lb-live-empty-badge">
                 <Crown size={20} color="#f5c542" />
-                <span>TEMPORADA BETA 6.0 ABERTA</span>
+                <span>TEMPORADA BETA 7.0 ABERTA</span>
               </div>
               <h3 className="comic-title lb-live-empty-title">
                 SEJA O PRIMEIRO LÍDER DO RANKING ONLINE 24H!

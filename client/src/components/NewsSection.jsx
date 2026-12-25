@@ -17,29 +17,29 @@ import { assetUrl } from '../utils/assets';
 
 const ROADMAP_UPDATES = [
   {
-    version: 'BETA 7.0 • EM BREVE',
-    status: 'EM BREVE',
-    statusColor: '#24d1ff',
-    statusText: '#04141d',
-    title: 'Aventuras Incríveis (22 Heróis & 11 Arenas!)',
-    icon: Flame,
-    items: [
-      '⚡ NIKOLA TESLA (14 PV • Bobinas) & 🔬 DRA. JILL TRENT + DAISY (13/6 PV • Dispositivos) chegando com mecânicas exclusivas!',
-      '⚓ ANNIE CHRISTMAS + CHARLIE (14/8 PV • Colar de Pérolas) & 💀 FANTOMAS (18 PV • Primeiro Super-Herói +2 ATK)!',
-      '🗺️ 2 NOVAS ARENAS ILUSTRADAS: Point Pleasant (42 espaços / 7 zonas) e McMinnville (42 espaços / 10 zonas)!',
-    ],
-  },
-  {
-    version: 'BETA 6.0 • NO AR',
+    version: 'BETA 7.0 • NO AR',
     status: 'DISPONÍVEL',
     statusColor: '#10d876',
     statusText: '#05150e',
-    title: 'Houdini × O Gênio (18 Heróis & 9 Arenas!)',
+    title: 'Histórias Americanas (22 Heróis & 11 Arenas!)',
+    icon: Flame,
+    items: [
+      '⚡ JÁ JOGÁVEL — NIKOLA TESLA (14 PV • 2 Bobinas) e 🔬 DRA. JILL TRENT + DAISY (13/6 PV • Dispositivos) com efeitos exclusivos!',
+      '⚓ ANNIE CHRISTMAS + CHARLIE (14/8 PV • Colar de Pérolas +2) e 💀 FANTOMAS (18 PV • Primeiro Super-Herói +2 ATK)!',
+      '🗺️ 2 NOVAS ARENAS NO AR: Point Pleasant (42 espaços / 7 zonas) e McMinnville (42 espaços / 10 zonas) + 10 sons exclusivos Beta 7.0!',
+    ],
+  },
+  {
+    version: 'BETA 6.0 • INCLUSO',
+    status: 'COMPLETO',
+    statusColor: '#24d1ff',
+    statusText: '#04141d',
+    title: 'Houdini × O Gênio (18 Heróis & 9 Arenas)',
     icon: Sparkles,
     items: [
-      '🎩 JÁ JOGÁVEL — HOUDINI & BESS (14/5 PV • Artista da Fuga) e 🧞‍♂️ O GÊNIO (16 PV • Poder Infinito + Três Desejos)!',
-      '💎 9ª ARENA NO AR: Mina do Rei Salomão (6 Passagens Secretas) + Live Patch v6.0.8 (Organizar Mão e FX 18/18)!',
-      '🌐 ONLINE 24H TURBINADO: Salas Públicas, Ranking Comunitário ao vivo, Revanche 1 clique, Emotes e Relógio de Turno!',
+      '🎩 HOUDINI & BESS (14/5 PV • Artista da Fuga) e 🧞‍♂️ O GÊNIO (16 PV • Poder Infinito + Três Desejos) já inclusos grátis!',
+      '💎 9ª ARENA: Mina do Rei Salomão (6 Passagens Secretas) + Botão "⇅ Organizar Mão" (tecla O) e FX completos 22/22!',
+      '🌐 ONLINE 24H v7: Salas Públicas, Ranking Comunitário ao vivo, Revanche 1 clique, Emotes Táticos e Relógio de Turno!',
     ],
   },
   {
@@ -50,9 +50,9 @@ const ROADMAP_UPDATES = [
     title: 'Vol. 2, Heorot, Londres & Clássicos (16 Heróis)',
     icon: Swords,
     items: [
-      '16 heróis anteriores já liberados grátis: Aquiles, Bloody Mary, Sun Wukong, Yennenga, Beowulf, Chapeuzinho, Sherlock, Drácula, Homem Invisível, Jekyll & Hyde, Robin Hood, Pé-Grande, Medusa, Rei Arthur, Alice e Sinbad.',
+      '16 heróis clássicos liberados grátis: Aquiles, Bloody Mary, Sun Wukong, Yennenga, Beowulf, Chapeuzinho, Sherlock, Drácula, Homem Invisível, Jekyll & Hyde, Robin Hood, Pé-Grande, Medusa, Rei Arthur, Alice e Sinbad.',
       '8 arenas clássicas com Terreno Elevado (Jardins Suspensos), Portas Táticas (Heorot), Passagens Secretas (Baskerville) e Névoa (Soho).',
-      '540 cartas atuais em PT-BR (subindo para 660 cartas no Beta 7.0!), todas padronizadas em HD 5:7.',
+      'Total de 660 cartas oficiais em PT-BR no Beta 7.0, todas padronizadas em HD 5:7 com Caixa de Leitura!',
     ],
   },
 ];
@@ -118,8 +118,8 @@ export default function NewsSection({ posts = [], onOpenPost }) {
           >
             <div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.85rem' }}>
-                <span className="comic-tag" style={{ background: 'linear-gradient(135deg, #24d1ff, #a855f7)', color: '#050914' }}>
-                  <Flame size={13} /> PRÉVIA OFICIAL • BETA 7.0 EM BREVE!
+                <span className="comic-tag" style={{ background: 'linear-gradient(135deg, #10d876, #24d1ff)', color: '#050914' }}>
+                  <Flame size={13} /> LANÇAMENTO OFICIAL • BETA 7.0 NO AR!
                 </span>
                 <span className="stat-pill" style={{ color: '#f5c542', borderColor: 'rgba(245, 197, 66, 0.45)' }}>
                   22 HERÓIS • 11 ARENAS • 660 CARTAS PT-BR
@@ -127,7 +127,7 @@ export default function NewsSection({ posts = [], onOpenPost }) {
               </div>
 
               <h3 className="comic-title" style={{ fontSize: 'clamp(1.95rem, 3.4vw, 2.85rem)', margin: '0 0 0.7rem' }}>
-                EM BREVE — BETA 7.0:{' '}
+                JÁ DISPONÍVEL — BETA 7.0 HISTÓRIAS AMERICANAS:{' '}
                 <span style={{ color: '#c084fc' }}>NIKOLA TESLA</span>,{' '}
                 <span style={{ color: '#22d3ee' }}>DRA. JILL TRENT</span>,{' '}
                 <span style={{ color: '#f472b6' }}>ANNIE CHRISTMAS</span>{' '}
@@ -136,10 +136,10 @@ export default function NewsSection({ posts = [], onOpenPost }) {
               </h3>
 
               <p style={{ margin: '0 0 1rem', color: 'var(--text-soft)', lineHeight: 1.65, fontSize: '0.96rem' }}>
-                A maior expansão gratuita da história do <strong style={{ color: '#f5c542' }}>BRMatched</strong> está
-                chegando! O <strong style={{ color: '#24d1ff' }}>Beta 7.0</strong> vai elevar o elenco de 18 para{' '}
-                <strong>22 heróis jogáveis</strong> (<strong>660 cartas</strong> em PT-BR padronizadas em HD 5:7!) e
-                inaugurar <strong>2 arenas inéditas</strong>:{' '}
+                A maior expansão gratuita da história do <strong style={{ color: '#f5c542' }}>BRMatched</strong> já
+                está no ar! O <strong style={{ color: '#10d876' }}>Beta 7.0 — Histórias Americanas</strong> elevou o
+                elenco para <strong>22 heróis jogáveis</strong> (<strong>660 cartas</strong> em PT-BR padronizadas em
+                HD 5:7!) e inaugurou <strong>2 novas arenas</strong>:{' '}
                 <strong style={{ color: '#38bdf8' }}>Point Pleasant</strong> e{' '}
                 <strong style={{ color: '#fbbf24' }}>McMinnville</strong>!
               </p>
@@ -183,7 +183,7 @@ export default function NewsSection({ posts = [], onOpenPost }) {
 
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.55rem', alignItems: 'center' }}>
                 <Link to="/downloads" className="comic-btn comic-btn-sm comic-btn-emerald">
-                  <Rocket size={14} /> Jogar Beta 6.0 Enquanto Chega!
+                  <Rocket size={14} /> Baixar Beta 7.0 Grátis Agora!
                 </Link>
                 {['2 Bobinas (Tesla)', 'Dispositivos (Jill Trent)', 'Colar de Pérolas (+2)', 'Point Pleasant & McMinnville'].map(
                   (tag) => (
@@ -317,7 +317,7 @@ export default function NewsSection({ posts = [], onOpenPost }) {
                     type="button"
                     onClick={() =>
                       setPreviewMap({
-                        name: `${arena.name} — PRÉVIA BETA 7.0`,
+                        name: `${arena.name} — BETA 7.0 NO AR`,
                         subtitle: `${arena.subtitle} • Tabuleiro Oficial Calibrado!`,
                         image: arena.image,
                         color: arena.color,
@@ -382,7 +382,7 @@ export default function NewsSection({ posts = [], onOpenPost }) {
           <div style={{ marginTop: '1.5rem', paddingTop: '1.25rem', borderTop: '1px solid rgba(255,255,255,0.1)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.85rem' }}>
               <span className="mono" style={{ fontSize: '0.76rem', fontWeight: 700, color: '#24d1ff', letterSpacing: '0.08em' }}>
-                PRÉVIA DAS CARTAS OFICIAIS DO BETA 7.0 — CLIQUE PARA AMPLIAR
+                CARTAS OFICIAIS DO BETA 7.0 — CLIQUE PARA AMPLIAR
               </span>
               <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
                 Nikola Tesla • Dra. Jill Trent • Annie Christmas • Fantomas (Artes oficiais em PT-BR!)
@@ -522,8 +522,9 @@ export default function NewsSection({ posts = [], onOpenPost }) {
         >
           {filteredPosts.map((post) => {
             const tagUp = String(post.tag || '').toUpperCase();
+            const isBeta7 = tagUp.includes('7.0');
             const isBeta6 = tagUp.includes('6.0') || tagUp.includes('EM BREVE') || tagUp.includes('PRÉVIA');
-            const isUpcoming = isBeta6 || tagUp.includes('UPDATE') || tagUp.includes('4.0');
+            const isUpcoming = isBeta7 || isBeta6 || tagUp.includes('UPDATE') || tagUp.includes('4.0');
             return (
               <article
                 key={post.id}
@@ -533,15 +534,15 @@ export default function NewsSection({ posts = [], onOpenPost }) {
                   display: 'flex',
                   flexDirection: 'column',
                   gap: '0.85rem',
-                  borderColor: isBeta6 ? 'rgba(168, 85, 247, 0.55)' : (isUpcoming ? 'rgba(245, 197, 66, 0.3)' : undefined),
+                  borderColor: isBeta7 ? 'rgba(16, 216, 118, 0.6)' : (isBeta6 ? 'rgba(168, 85, 247, 0.55)' : (isUpcoming ? 'rgba(245, 197, 66, 0.3)' : undefined)),
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
                   <span
                     className="comic-tag"
                     style={{
-                      background: isBeta6 ? 'linear-gradient(135deg, #a855f7, #06b6d4)' : (isUpcoming ? '#f5c542' : '#24d1ff'),
-                      color: isBeta6 ? '#ffffff' : '#060a11',
+                      background: isBeta7 ? 'linear-gradient(135deg, #10d876, #24d1ff)' : (isBeta6 ? 'linear-gradient(135deg, #a855f7, #06b6d4)' : (isUpcoming ? '#f5c542' : '#24d1ff')),
+                      color: isBeta7 ? '#05150e' : (isBeta6 ? '#ffffff' : '#060a11'),
                     }}
                   >
                     {post.tag}

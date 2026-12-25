@@ -308,7 +308,7 @@ export default function Navbar() {
                   onClick={() => setMenuOpen(false)}
                 >
                   <Download size={15} />
-                  Baixar Grátis • Beta 6.0 (Online)
+                  Baixar Grátis • Beta 7.0 (Online)
                 </Link>
               )}
             </div>

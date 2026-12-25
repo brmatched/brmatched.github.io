@@ -2,14 +2,14 @@ export const STATIC_POSTS = [
   {
     id: 9,
     issue_number: 9,
-    title: 'PRÉVIA BETA 7.0: NIKOLA TESLA, DRA. JILL TRENT, ANNIE CHRISTMAS, FANTOMAS + 2 ARENAS NOVAS!',
-    tag: 'BETA 7.0 • EM BREVE',
+    title: 'BETA 7.0 NO AR — HISTÓRIAS AMERICANAS: TESLA, DRA. JILL TRENT, ANNIE CHRISTMAS, FANTOMAS & 2 NOVAS ARENAS!',
+    tag: 'BETA 7.0 • NO AR',
     summary:
-      'A próxima grande expansão gratuita do BRMatched está a caminho! 4 novos heróis lendários (total de 22 heróis e 660 cartas PT-BR) e 2 arenas inéditas: Point Pleasant e McMinnville!',
+      'A maior expansão gratuita da história do BRMatched já está disponível para download no PC Windows e nas Salas Online 24h! 22 heróis jogáveis, 11 arenas ilustradas e 660 cartas PT-BR em HD!',
     content:
-      'O desenvolvimento do BRMatched BETA 7.0 já começou a todo vapor — e já liberamos as primeiras artes oficiais dos 4 novos heróis e das 2 novas arenas diretamente no site!\n\nO elenco vai saltar de 18 para 22 heróis jogáveis (660 cartas oficiais em PT-BR, todas padronizadas em HD 5:7!) e de 9 para 11 arenas ilustradas:\n\n⚡ NIKOLA TESLA (14 PV • Solo • À Distância • Mov. 2 — Sobrecarga Elétrica): Começa com 1 bobina carregada e carrega 1 bobina ao final de cada turno. No início do turno, se ambas estiverem carregadas, causa 1 de dano e empurra inimigos adjacentes — além de poder descarregar 1 ou 2 bobinas para turbinar cartas como Raio da Morte (Valor 7!) e Tempestade de Raios!\n\n🔬 DRA. JILL TRENT & DAISY (13 PV / Daisy 6 PV • Corpo a corpo • Mov. 2 — Tecnologia de Combate): No início de cada turno, escolhe um dispositivo para ativar (Hypnoray Blaster ou Ultrabiotic Tonic) e aplica seu efeito em todos os ataques de Jill Trent — acompanhada de invenções como Difusor de Estase e Mochila a Jato Giroscópica!\n\n⚓ ANNIE CHRISTMAS & CHARLIE (14 PV / Charlie 8 PV À Distância • Mov. 2 — Colar de Pérolas): Adiciona +2 ao valor dos ataques de Annie sempre que ela tiver menos vida que o defensor! Com cartas táticas como Um Extra de Brinde e Rainha do Mississippi, quanto mais arriscado o duelo, mais letal Annie fica!\n\n💀 FANTOMAS (18 PV • Solo • Corpo a corpo • Mov. 3 — O Primeiro Super-Herói): Se ainda não realizou uma ação de Manobra neste turno, adiciona +2 ao valor dos ataques! Puro poder explosivo com Raios Oculares Vaporizantes e Um Soco Para Tremer a Terra!\n\n🗺️ 2 NOVAS ARENAS (10ª e 11ª ARENAS): Point Pleasant (cidade noturna das pontes com 42 espaços e 7 zonas) e McMinnville (plantações de Oregon com 42 espaços e 10 zonas) — já calibradas e ilustradas!\n\n🚀 Enquanto preparamos o lançamento do Beta 7.0, baixe grátis o Beta 6.0 (Live Patch v6.0.8) e acompanhe as novidades no nosso Discord Oficial!',
+      'O BRMatched BETA 7.0 — HISTÓRIAS AMERICANAS já está oficialmente NO AR para download gratuito no PC Windows e no servidor Online 24h v7!\n\nO elenco saltou de 18 para 22 heróis jogáveis (660 cartas oficiais em PT-BR, todas padronizadas em HD 5:7!) e de 9 para 11 arenas ilustradas — acompanhado da nova arte épica do Menu Inicial e efeitos visuais & sonoros exclusivos para os 22/22 heróis:\n\n⚡ NIKOLA TESLA (14 PV • Solo • À Distância • Mov. 2 — Sobrecarga Elétrica): Começa com 1 bobina carregada e carrega 1 bobina ao final de cada turno. No início do turno, se ambas estiverem carregadas, causa 1 de dano e empurra inimigos adjacentes — além de poder descarregar 1 ou 2 bobinas para turbinar cartas como Raio da Morte (Valor 7!) e Tempestade Elétrica!\n\n🔬 DRA. JILL TRENT & DAISY (13 PV / Daisy 6 PV • Corpo a corpo • Mov. 2 — Tecnologia de Combate): No início de cada turno, escolhe seu dispositivo ativo (Disparador de Raios Hipnóticos ou Tônico Ultrabiótico) e aplica seu efeito em todos os ataques de Jill Trent — acompanhada de invenções como Difusor de Estase e Tecido Indestrutível!\n\n⚓ ANNIE CHRISTMAS & CHARLIE (14 PV / Charlie 8 PV À Distância • Mov. 2 — Colar de Pérolas): Adiciona +2 ao valor dos ataques de Annie sempre que ela tiver menos vida que o defensor! Com cartas táticas como Um Extra de Brinde e Rainha do Mississipi (não cai abaixo de 1 PV!), quanto mais arriscado o duelo, mais letal Annie fica!\n\n💀 FANTOMAS (18 PV • Solo • Corpo a corpo • Mov. 3 — O Primeiro Super-Herói): Se ainda não realizou uma ação de Manobra neste turno, adiciona +2 ao valor de TODOS os seus ataques! Puro poder explosivo com Raios Vaporizantes, Grito Aterrorizante e Um Golpe Para Abalar a Terra!\n\n🗺️ 2 NOVAS ARENAS (10ª e 11ª ARENAS): Point Pleasant (cidade noturna das pontes com 42 espaços e 7 zonas) e McMinnville (plantações de Oregon com 42 espaços e 10 zonas) — 100% calibradas e jogáveis no Solo vs IA, 1v1 Local e Online 24h!\n\n🚀 Baixe agora gratuitamente o instalador oficial v7.0.0 para Windows 10/11 e venha duelar no Online 24h e no nosso Discord Oficial!',
     author: 'DevBRMatched',
-    created_at: '2026-12-21 19:30:00',
+    created_at: '2026-12-25 13:30:00',
   },
   {
     id: 8,
@@ -38,36 +38,36 @@ export const STATIC_POSTS = [
 ];
 
 export const LIVE_PATCH_INFO = {
-  version: 'v6.0.8',
-  baseVersion: 'v6.0.0+',
-  publishedAt: '2026-12-20',
+  version: 'v7.0.0',
+  baseVersion: 'v7.0.0+',
+  publishedAt: '2026-12-25',
   highlights: [
-    'Botão "⇅ Organizar" na mão do jogador na arena (alterna entre Tipo, Valor ↓ e Reforço ↓, também na tecla O)',
-    'Correção da carta Salto Distante (Sinbad): agora permite escolher qual lutador mover em até 4 espaços também ao vencer atacando',
-    'Efeitos visuais (FX) completos para os 18/18 heróis — banners de vitória e auras de Houdini & O Gênio, cartas icônicas Beta 5/6 e som nas Passagens Secretas',
+    'Instalador completo v7.0.0 já inclui todos os 22 heróis (Nikola Tesla, Dra. Jill Trent & Daisy, Annie Christmas & Charlie, Fantomas), 660 cartas PT-BR em HD e as 11 arenas (Point Pleasant & McMinnville)',
+    '10 efeitos sonoros WebAudio exclusivos + partículas no tabuleiro para os 4 novos heróis, nova tela inicial oficial (Histórias Americanas) e Tutorial expandido (25 passos)',
+    'Correções incluídas de fábrica: zoom de carta sempre visível sobre "Olhar a Mão do Oponente", correção da IA após esquemas do Houdini/Gênio e correção de deadlock Online em Métodos de Estudo',
   ],
 };
 
 export const FALLBACK_RELEASES = [
   {
-    id: 'beta-6.0.6',
-    version: 'v6.0.6-beta',
-    title: 'Beta 6.0.6 — Houdini × O Gênio, Nova Tela Inicial, Alerta Windows Online 24h & Live Patch v6.0.8',
+    id: 'beta-7.0.0',
+    version: 'v7.0.0-beta',
+    title: 'Beta 7.0.0 — Histórias Americanas (Tesla, Jill Trent, Annie Christmas & Fantomas + 11 Arenas)',
     channel: 'beta',
     platform: 'Windows 10/11 (x64)',
-    file_name: 'BRMATCHED-Beta-6.0.6-Setup-Windows-x64.exe',
-    file_size: 1442028500,
-    sha256: 'ebcaf9aa37ea40bd8c299f259e03bf3eaf98416eeecfb7ae5c238508444d8919',
+    file_name: 'BRMATCHED-Beta-7.0.0-Setup-Windows-x64.exe',
+    file_size: 1634002235,
+    sha256: 'f1dffa4caa08bcd5eca76de01734340326248bbc4f4d4cd73dd02c5e6dc6690e',
     changelog: [
-      'LIVE PATCH AUTOMÁTICO (v6.0.7–v6.0.8 — 1 clique dentro do jogo): Novo botão "⇅ Organizar Mão" (Tipo / Valor ↓ / Reforço ↓ e atalho tecla O), correção da carta Salto Distante (Sinbad) ao vencer atacando, efeitos visuais completos para os 18/18 heróis (banners/auras de Houdini & O Gênio + cartas icônicas) e efeito sonoro nas Passagens Secretas!',
-      'NOVO (v6.0.6) — ONLINE 24H & NOVA TELA INICIAL: Nova arte oficial do Menu Inicial (Houdini × O Gênio), alerta sonoro + piscar na barra de tarefas do Windows quando adversário entra na sala ou inicia seu turno no Online 24h, e resumo da Mina do Rei Salomão nas regras!',
-      'NOVO (v6.0.4–6.0.5) — CORREÇÕES & POLIMENTO BETA 6.0: Correção do loop de Prestidigitação, duplicação de cartas Online, combate duplo em Cumpra Minhas Ordens, defesa da Chapeuzinho contra Houdini, interações completas de Segredos do Mágico e E a Bela Bess!, nova calibragem da Mina do Rei Salomão (44 ligações) e galeria visual de cartas reveladas!',
-      'NOVO (v6.0.2–6.0.3) — FX, IA & RANKING: Efeitos visuais exclusivos para Houdini & O Gênio, IA usando Artista da Fuga na manobra, selo ✨ TRÊS DESEJOS: VALOR 4 INALTERÁVEL no preview, Estatísticas por Herói e Ranking Comunitário Online 24h ao vivo!',
-      'COMPLETO (BETA 6.0): 18 heróis jogáveis, 540 cartas PT-BR padronizadas 5:7, 9 arenas ilustradas com 6 Passagens Secretas, Solo vs IA (Fácil / Médio / Difícil Mestre), 1v1 Local, Online 24h e Live Patch SHA-256.',
+      'EXPANSÃO BETA 7.0 — HISTÓRIAS AMERICANAS (22 HERÓIS & 660 CARTAS PT-BR): 4 novos heróis completos com mecânicas exclusivas — ⚡ Nikola Tesla (2 Bobinas & Sobrecarga Elétrica), 🔬 Dra. Jill Trent & Daisy (Raio Hipnótico & Tônico Ultrabiótico), ⚓ Annie Christmas & Charlie (Colar de Pérolas +2 ATK) e 💀 Fantomas (O Primeiro Super-Herói +2 ATK)!',
+      '2 NOVAS ARENAS ILUSTRADAS E CALIBRADAS (11 ARENAS NO TOTAL): Point Pleasant (42 espaços / 7 zonas) e McMinnville (42 espaços / 10 zonas), jogáveis no Solo vs IA, 1v1 Local e Online 24h!',
+      'EFEITOS EXCLUSIVOS & NOVA TELA INICIAL: Nova arte oficial do Menu Inicial (Beta 7.0 — Histórias Americanas), 10 sons WebAudio exclusivos, partículas no tabuleiro (raios, anéis hipnóticos, pérolas, clarão dourado) e Tutorial atualizado com 25 passos!',
+      'SALAS ONLINE 24H v7 & CORREÇÕES CRÍTICAS: Protocolo Online v7 (22 heróis e 11 arenas), botão "⇅ Organizar Mão" (tecla O), correção do zoom de carta acima do modal "Olhar a Mão do Oponente", correção da IA nos esquemas do Houdini/Gênio, correção de KO pré-combate e deadlock Online em Métodos de Estudo!',
+      '100% GRATUITO & COMPLETO: Todos os 22 heróis, 660 cartas PT-BR padronizadas 5:7, 11 arenas, Solo vs IA (Fácil / Médio / Difícil Mestre), 1v1 Local, Salas Online 24h com Ranking Comunitário e Live Patch SHA-256.',
     ].join('\n'),
     download_count: 0,
     is_latest: 1,
-    external_url: 'https://github.com/brmatched/brmatched.github.io/releases/download/v6.0.6-beta/BRMATCHED-Beta-6.0.6-Setup-Windows-x64.exe',
-    created_at: '2026-12-20 00:30:00',
+    external_url: 'https://github.com/brmatched/brmatched.github.io/releases/download/v7.0.0-beta/BRMATCHED-Beta-7.0.0-Setup-Windows-x64.exe',
+    created_at: '2026-12-25 13:30:00',
   },
 ];

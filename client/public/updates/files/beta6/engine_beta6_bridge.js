@@ -262,6 +262,7 @@ function brm6TriggerBoostEffect(owner, boostCard, ownerPlayer, contextLabel, don
     drawCard(owner);
     addBattleLog(`🎩 Efeito de Reforço [${boostCard.titlePt || boostCard.name}]: ${owner.name} comprou 1 carta.`, pTag);
     updateArenaUI();
+    if (isGameOver || (typeof checkGameWinner === 'function' && checkGameWinner())) return true;
     finish();
     return true;
   }
@@ -288,6 +289,7 @@ function brm6TriggerBoostEffect(owner, boostCard, ownerPlayer, contextLabel, don
         window.BRMatchedFX?.houdiniBoostFX?.(pick.target.pos);
         v59ApplyDamage(pick.target, 2, `Reforço: ${boostCard.titlePt || boostCard.name}`, ownerPlayer);
       }
+      if (isGameOver || (typeof checkGameWinner === 'function' && checkGameWinner())) return;
       finish();
     });
     return true;
@@ -327,6 +329,7 @@ function brm6OnManeuverBoost(owner, boostCard, ownerPlayer) {
 function brm6GetHoudiniManeuverTeleportNodes(actorEntry) {
   if (!actorEntry || !actorEntry.isHero || actorEntry.obj?.id !== 'houdini') return null;
   if (!actorEntry.obj.houdiniBoostedManeuver) return null;
+  if (typeof brm7IsUnitMovementLocked === 'function' && brm7IsUnitMovementLocked(actorEntry.obj)) return null;
   return BOARD_NODES.filter(n => !isNodeOccupied(n.id)).map(n => n.id);
 }
 
@@ -387,8 +390,18 @@ function brm6ResolveScheme(owner, card, activeP) {
   if (!owner || !card) return false;
   const pTag = activeP === 1 ? 'p1' : 'p2';
   const finishScheme = () => {
+    if (typeof brmRobinResumeScheme === 'function') {
+      brmRobinResumeScheme();
+      return;
+    }
     updateArenaUI();
-    if (!isGameOver && actionsLeft <= 0) checkHandLimitBeforeEndTurn();
+    if (!isGameOver) {
+      if (actionsLeft <= 0) checkHandLimitBeforeEndTurn();
+      else if (currentGameMode === 'solo' && activePlayer === 2) {
+        clearTimeout(aiTimer);
+        aiTimer = setTimeout(runAiTurn, aiPresentationDelay('action'));
+      }
+    }
   };
 
   // 1) HOUDINI — Um Mágico Nunca Revela Seus Segredos
@@ -981,6 +994,11 @@ function brm6AfterCombatCard(card, state, cardOwner, player, isAttacking, choice
   const pickEmptySpaceTeleport = (unitObj, label, afterPlace = null) => {
     choices.push(done => {
       if (!unitObj || unitObj.hp <= 0) { done(); return; }
+      if (!state._b6PartOfShowRevived && typeof brm7IsUnitMovementLocked === 'function' && brm7IsUnitMovementLocked(unitObj)) {
+        if (typeof afterPlace === 'function') afterPlace(unitObj);
+        done();
+        return;
+      }
       const empty = BOARD_NODES.filter(n => !isNodeOccupied(n.id) || n.id === unitObj.pos);
       if (!empty.length) { done(); return; }
       const enemies = brm6GetAliveEnemiesOf(cardOwner);

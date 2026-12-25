@@ -1,24 +1,25 @@
 {
-  "baseVersion": "6.0.0",
-  "patchVersion": "6.0.8",
-  "publishedAt": "2026-12-20T23:17:22.855Z",
-  "requiresFullInstaller": false,
+  "baseVersion": "7.0.0",
+  "patchVersion": "7.0.0",
+  "publishedAt": "2026-12-25T16:33:45.477Z",
+  "requiresFullInstaller": true,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "Efeitos visuais completos para todos os 18/18 heróis: banners de vitória e auras de Houdini & O Gênio + cores de cartas especiais",
-    "Novos FX em cartas icônicas: Prestidigitação, A Grande Revelação, Segredos do Mágico, Truque de Salão, Eu Te Concedo... a Morte, Ira Aprisionada, Bloody Mary, Sun Wukong, Yennenga e Pé Grande",
-    "Efeito sonoro nas Passagens Secretas (Mina do Rei Salomão e Mansão Baskerville) + todas as melhorias v6.0.7 (Organizar Mão e Salto Distante)"
+    "EXPANSÃO BETA 7.0 — HISTÓRIAS AMERICANAS: 4 novos heróis (Nikola Tesla, Dra. Jill Trent & Daisy, Annie Christmas & Charlie, Fantomas) — total de 22 heróis e 660 cartas PT-BR!",
+    "2 NOVAS ARENAS: Point Pleasant (42 espaços / 7 zonas) e McMinnville (42 espaços / 10 zonas) calibradas e ilustradas!",
+    "EFEITOS EXCLUSIVOS BETA 7.0: 10 sons assinatura WebAudio, partículas no tabuleiro (raios, anéis hipnóticos, pérolas, clarão dourado) e nova arte oficial do Menu Inicial!",
+    "CORREÇÕES CRÍTICAS: Zoom de carta sempre visível acima do modal Olhar a Mão do Oponente, correção de travamento da IA nos esquemas de Houdini/Gênio e correção de deadlock Online em Métodos de Estudo!"
   ],
   "files": {
     "index.html": {
       "url": "files/index.html",
-      "sha256": "68775f6a947eccb06bd129efb24e768c3293034c4dd1e9d382d4b45ff5075bc5",
-      "size": 98887
+      "sha256": "c18f1293f2990c09d91ab68e79a33b7b2d9fcc33df803a02e4e7d4d98c109f0a",
+      "size": 99898
     },
     "style.css": {
       "url": "files/style.css",
-      "sha256": "1d80210b179c74f4c97c73688109b47c5c7ae2860145ab4e3b7917685709a784",
-      "size": 216739
+      "sha256": "b7304da3115b8a907424ca6b8ab1baa03a8aba0e049085953e7c001d75027389",
+      "size": 211521
     },
     "interface_v62.css": {
       "url": "files/interface_v62.css",
@@ -57,8 +58,8 @@
     },
     "animacoes_v96_10.css": {
       "url": "files/animacoes_v96_10.css",
-      "sha256": "8fc88f8b15b0abbf312b5909da76b9bb315879dd34ff6dfc614a3fe1b5c4ce69",
-      "size": 5838
+      "sha256": "cffa418e026a94bd85a513ef2c6ec5e39a5ea6688a8d37b6ed912c0d9adc4fd8",
+      "size": 6083
     },
     "animacoes_v96_11.css": {
       "url": "files/animacoes_v96_11.css",
@@ -67,13 +68,13 @@
     },
     "animacoes_beta3.css": {
       "url": "files/animacoes_beta3.css",
-      "sha256": "6107ad6ca65fcee30de39ee42db42a5ebd1f4bc57870b26d6e5cf355d8599452",
-      "size": 43361
+      "sha256": "1c61ceafaf4079b509823c8965465cb06f5a445f5865522c35241920c7b1f082",
+      "size": 52647
     },
     "online_multiplayer.css": {
       "url": "files/online_multiplayer.css",
-      "sha256": "7694632bde9a2bb777d0b37b9c9f91ffdceff9c6ba134721bfd2b2f08d56f122",
-      "size": 45504
+      "sha256": "262b19fe9365643004ec1c7ca56eeccb6f82f05a569d38a469a706ae5ac79736",
+      "size": 43827
     },
     "audio_v96_12.css": {
       "url": "files/audio_v96_12.css",
@@ -82,8 +83,8 @@
     },
     "brm_ui_theme_v4.css": {
       "url": "files/brm_ui_theme_v4.css",
-      "sha256": "305f9694375a7738626b41d4e9cd973b2c88452584ff08f1ec7dec4796f71f73",
-      "size": 108231
+      "sha256": "a305ad18f524bb04c9f930863219e4515fae3bf6f3ca77b133dd2bc9fec15597",
+      "size": 109161
     },
     "beta5/ui_hud_beta5.css": {
       "url": "files/beta5/ui_hud_beta5.css",
@@ -92,8 +93,8 @@
     },
     "dados.js": {
       "url": "files/dados.js",
-      "sha256": "f0f552d4497694c1115470b7121cfda624935615e45796f71d88f69c3dd63965",
-      "size": 141935
+      "sha256": "77e7dbda1f0fc47f10e42f88aeeee130543c2864806d95d9b374c5bc29507344",
+      "size": 175234
     },
     "beta5/regras_beta5.js": {
       "url": "files/beta5/regras_beta5.js",
@@ -142,13 +143,13 @@
     },
     "audio_catalogo_v96_12.js": {
       "url": "files/audio_catalogo_v96_12.js",
-      "sha256": "7f6b1eac3dffd2521ba3cf1616c6eb4a8182d7dfa288c65991ed49f191b46a17",
-      "size": 4393
+      "sha256": "78e9f986e9b4c78c2d19d09b519beb5493d3c0e952b9ed6282bf929856b6ec87",
+      "size": 4644
     },
     "audio_v96_12.js": {
       "url": "files/audio_v96_12.js",
-      "sha256": "8433470e19beb5e9cd5a94b812e44cc8d68a838e7567fff4f8936274b8e6f3c7",
-      "size": 14697
+      "sha256": "81fa9e534de9e28369b7608ed24d1a1a5af1940fd658fd84290ade5843ef6be5",
+      "size": 14826
     },
     "resources_v98_4_5.js": {
       "url": "files/resources_v98_4_5.js",
@@ -162,8 +163,8 @@
     },
     "engine.js": {
       "url": "files/engine.js",
-      "sha256": "25558b17f6b785aac6a672cca17df72561df8a32df0accbcd1a55640093b7eab",
-      "size": 659286
+      "sha256": "4a505e285e8160053bf28c49d1873ef2fdfd2dc55c08129ad2eee700ffcba7e5",
+      "size": 672089
     },
     "beta5/audio_beta5_sfx.js": {
       "url": "files/beta5/audio_beta5_sfx.js",
@@ -182,12 +183,22 @@
     },
     "beta6/engine_beta6_bridge.js": {
       "url": "files/beta6/engine_beta6_bridge.js",
-      "sha256": "fdf5d6f06a064a2231013debcbceef4565cedd9a883d99caab6eefb518086b51",
-      "size": 67311
+      "sha256": "24513793ffc0316c7400eaa6d113fd44bf42a0a86b118dff45a98fc4907d0924",
+      "size": 68146
+    },
+    "beta7/audio_beta7_sfx.js": {
+      "url": "files/beta7/audio_beta7_sfx.js",
+      "sha256": "f7e572fb631b6ab9ff4699b974ded377448cffb9d2454fa137b352aef745c73a",
+      "size": 7075
+    },
+    "beta7/engine_beta7_bridge.js": {
+      "url": "files/beta7/engine_beta7_bridge.js",
+      "sha256": "d78fad959c23c937740e94c058e14534faa8f3270843ed7ccb1c876a2fa9f5d3",
+      "size": 103330
     },
     "online_multiplayer.js": {
       "url": "files/online_multiplayer.js",
-      "sha256": "89db77611fb04723e89d01afe46943305a46ae5b4ab53c9f4ef27b3000dfeff0",
+      "sha256": "c647d90497230c470ebbdbd28e2a68919d68d3f8cf1f0c1a65d635c1ba5cd386",
       "size": 76922
     },
     "atualizador_ui.js": {
@@ -207,8 +218,8 @@
     },
     "efeitos.js": {
       "url": "files/efeitos.js",
-      "sha256": "e2ac5699298e496e0c43d872e940e28ca5d0f76485f3c0398da66a6762b5d441",
-      "size": 60565
+      "sha256": "846c1ae22c4e0951a5ab3d33eac0ef5d59b714b62c666402209c03af42e9d731",
+      "size": 70564
     },
     "partidas.js": {
       "url": "files/partidas.js",
@@ -227,8 +238,8 @@
     },
     "tutorial.js": {
       "url": "files/tutorial.js",
-      "sha256": "c152a07404e546b8b830f80b7f0658409abae445ea28dbc68cd88d1e449d0173",
-      "size": 19798
+      "sha256": "6674b63d05b53bcbcda1eb6be556e006a3ba0d1a95ccb04121fddca620d86622",
+      "size": 21207
     },
     "interface_v94.js": {
       "url": "files/interface_v94.js",
@@ -242,8 +253,8 @@
     },
     "animacoes_v96_8.js": {
       "url": "files/animacoes_v96_8.js",
-      "sha256": "0908d458ce74981e3116690aab983834f7f1e962847bffea61c6323ae6c2a898",
-      "size": 12111
+      "sha256": "dabb197180fa3d7ea47fc52211c0ba29f6a93059ced5b8ea3ae67ea280739b6d",
+      "size": 12931
     },
     "animacoes_v96_9.js": {
       "url": "files/animacoes_v96_9.js",
@@ -252,18 +263,13 @@
     },
     "animacoes_v96_10.js": {
       "url": "files/animacoes_v96_10.js",
-      "sha256": "ad077a71e67c9ce439cb1cd9c98f0c0ec1d688b0bfb151582fbcbba88e7384e1",
-      "size": 5998
+      "sha256": "a4a1f41dce74cf5569fbc4b7b7f214920294196b5de3353a2f5ab8e81f4177b2",
+      "size": 6149
     },
     "animacoes_v96_11.js": {
       "url": "files/animacoes_v96_11.js",
       "sha256": "5fdcb618e9e60706782cbb4e74e5322bca76e1d19692467cd3c32dba067d68f0",
       "size": 3023
-    },
-    "LAYOUT/fundo_menu.png": {
-      "url": "files/LAYOUT/fundo_menu.png",
-      "sha256": "befedfdc7b71eddf47d5be1d17dd6b23ca86304fd482d836ef4e5d6f69f748d5",
-      "size": 2304581
     }
   }
 }

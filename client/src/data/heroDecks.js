@@ -1,6 +1,6 @@
 ﻿import { assetUrl } from '../utils/assets';
 
-// Baralhos oficiais do BRMatched (Beta 5.0 — 16 Heróis) com rótulos em PT-BR
+// Baralhos oficiais do BRMatched (Beta 7.0 — 22 Heróis) com rótulos em PT-BR
 const RAW_HERO_DECKS = {
   arthur: [
     { label: 'Auxílio ao Escolhido', id: 'arthur-aid-the-chosen-one', image: '/images/decks/arthur/aid-the-chosen-one.jpg' },
@@ -269,6 +269,62 @@ const RAW_HERO_DECKS = {
     { label: 'Tormento do Prisioneiro', id: 'genio-tormento-do-prisioneiro', image: '/images/decks/genio/tormento-do-prisioneiro.jpg' },
     { label: 'Finta', id: 'genio-finta', image: '/images/decks/genio/finta.jpg' },
   ],
+  nikolatesla: [
+    { label: "7 Hertz", id: "nikolatesla-7-heartz", image: "/images/decks/nikolatesla/7-heartz.jpg" },
+    { label: "Raio da Morte", id: "nikolatesla-death-ray", image: "/images/decks/nikolatesla/death-ray.jpg" },
+    { label: "Carga Completa", id: "nikolatesla-fully-charged", image: "/images/decks/nikolatesla/fully-charged.jpg" },
+    { label: "Experimentação Intensa", id: "nikolatesla-intense-experimentation", image: "/images/decks/nikolatesla/intense-experimentation.jpg" },
+    { label: "Indução Cinética", id: "nikolatesla-kinetic-induction", image: "/images/decks/nikolatesla/kinetic-induction.jpg" },
+    { label: "Tempestade Elétrica", id: "nikolatesla-lightning-storm", image: "/images/decks/nikolatesla/lightning-storm.jpg" },
+    { label: "Bobinas Polifásicas", id: "nikolatesla-polyphase-coils", image: "/images/decks/nikolatesla/polyphase-coils.jpg" },
+    { label: "Controle Remoto", id: "nikolatesla-remote-control", image: "/images/decks/nikolatesla/remote-control.jpg" },
+    { label: "Explosão de Repulsão", id: "nikolatesla-repulsion-blast", image: "/images/decks/nikolatesla/repulsion-blast.jpg" },
+    { label: "A Corrente Alternada", id: "nikolatesla-the-alternating-current", image: "/images/decks/nikolatesla/the-alternating-current.jpg" },
+    { label: "Radiação de Raio-X", id: "nikolatesla-x-ray-radiation", image: "/images/decks/nikolatesla/x-ray-radiation.jpg" },
+  ],
+  jilltrent: [
+    { label: "Lutadora de Elite", id: "jilltrent-ace-fighter", image: "/images/decks/jilltrent/ace-fighter.jpg" },
+    { label: "Batalha de Inteligência", id: "jilltrent-battle-of-wits", image: "/images/decks/jilltrent/battle-of-wits.jpg" },
+    { label: "Pego em Flagrante", id: "jilltrent-caught-red-handed", image: "/images/decks/jilltrent/caught-red-handed.jpg" },
+    { label: "Spray Energizante", id: "jilltrent-energizing-spray", image: "/images/decks/jilltrent/energizing-spray.jpg" },
+    { label: "Mochila Giroscópica", id: "jilltrent-gyroscopic-jetpack", image: "/images/decks/jilltrent/gyroscopic-jetpack.jpg" },
+    { label: "Ajudante Prestativa", id: "jilltrent-helpful-assistant", image: "/images/decks/jilltrent/helpful-assistant.jpg" },
+    { label: "Hipnotista", id: "jilltrent-hypnotist", image: "/images/decks/jilltrent/hypnotist.jpg" },
+    { label: "Tecido Indestrutível", id: "jilltrent-indestructible-cloth", image: "/images/decks/jilltrent/indestructible-cloth.jpg" },
+    { label: "Dedução Perspicaz", id: "jilltrent-insightful-deduction", image: "/images/decks/jilltrent/insightful-deduction.jpg" },
+    { label: "Caneta a Laser", id: "jilltrent-laser-pen", image: "/images/decks/jilltrent/laser-pen.jpg" },
+    { label: "Irmãs de Armas", id: "jilltrent-sisters-in-arms", image: "/images/decks/jilltrent/sisters-in-arms.jpg" },
+    { label: "Difusor de Estase", id: "jilltrent-stasis-diffuser", image: "/images/decks/jilltrent/stasis-diffuser.jpg" },
+    { label: "Cinto de Utilidades", id: "jilltrent-utility-belt", image: "/images/decks/jilltrent/utility-belt.jpg" },
+  ],
+  anniechristmas: [
+    { label: "Mais Algumas Pérolas", id: "anniechristmas-a-few-more-pearls", image: "/images/decks/anniechristmas/a-few-more-pearls.jpg" },
+    { label: "Melhor Juntos", id: "anniechristmas-better-together", image: "/images/decks/anniechristmas/better-together.jpg" },
+    { label: "Jogo de Fundo", id: "anniechristmas-botton-dealing", image: "/images/decks/anniechristmas/botton-dealing.jpg" },
+    { label: "Ordens da Capitã", id: "anniechristmas-captains-orders", image: "/images/decks/anniechristmas/captains-orders.jpg" },
+    { label: "Tire as Mãos de Mim", id: "anniechristmas-keep-your-hands-to-yourself", image: "/images/decks/anniechristmas/keep-your-hands-to-yourself.jpg" },
+    { label: "Um Extra de Brinde", id: "anniechristmas-lagniappe", image: "/images/decks/anniechristmas/lagniappe.jpg" },
+    { label: "Tiro à Distância", id: "anniechristmas-long-shot", image: "/images/decks/anniechristmas/long-shot.jpg" },
+    { label: "Rainha do Mississipi", id: "anniechristmas-mississippi-queen", image: "/images/decks/anniechristmas/mississippi-queen.jpg" },
+    { label: "Um Par de Brinde", id: "anniechristmas-quite-a-pair", image: "/images/decks/anniechristmas/quite-a-pair.jpg" },
+    { label: "Lábia Afiada", id: "anniechristmas-slick-talker", image: "/images/decks/anniechristmas/slick-talker.jpg" },
+    { label: "Beleza Impactante", id: "anniechristmas-striking-beauty", image: "/images/decks/anniechristmas/striking-beauty.jpg" },
+    { label: "A Virada e o Rio", id: "anniechristmas-the-turn-and-the-river", image: "/images/decks/anniechristmas/the-turn-and-the-river.jpg" },
+  ],
+  fantomas: [
+    { label: "Um Golpe Para Abalar a Terra", id: "fantomas-a-punch-to-shake-the-earth", image: "/images/decks/fantomas/a-punch-to-shake-the-earth.jpg" },
+    { label: "Fortaleza Alpina", id: "fantomas-alpine-fortress", image: "/images/decks/fantomas/alpine-fortress.jpg" },
+    { label: "Chegada no Exato Momento", id: "fantomas-arrive-just-in-time", image: "/images/decks/fantomas/arrive-just-in-time.jpg" },
+    { label: "Ele Ri da Sua Fraqueza", id: "fantomas-he-laughs-at-your-feebleness", image: "/images/decks/fantomas/he-laughs-at-your-feebleness.jpg" },
+    { label: "Presença Imponente", id: "fantomas-imposing-presence", image: "/images/decks/fantomas/imposing-presence.jpg" },
+    { label: "Sabedoria dos Antigos", id: "fantomas-insight-of-the-ancients", image: "/images/decks/fantomas/insight-of-the-ancients.jpg" },
+    { label: "Como um Flash de Luz Dourada", id: "fantomas-like-a-flash-of-golden-light", image: "/images/decks/fantomas/like-a-flash-of-golden-light.jpg" },
+    { label: "Visão Além da Visão", id: "fantomas-sight-beyond-sight", image: "/images/decks/fantomas/sight-beyond-sight.jpg" },
+    { label: "Escaramuça", id: "fantomas-skirmish", image: "/images/decks/fantomas/skirmish.jpg" },
+    { label: "Superforça", id: "fantomas-super-strength", image: "/images/decks/fantomas/super-strength.jpg" },
+    { label: "Grito Aterrorizante", id: "fantomas-terrifying-roar", image: "/images/decks/fantomas/terrifying-roar.jpg" },
+    { label: "Raios Vaporizantes", id: "fantomas-vaporizing-eyebeams", image: "/images/decks/fantomas/vaporizing-eyebeams.jpg" },
+  ],
 };
 
 const HERO_ABILITY_LABELS = {
@@ -290,6 +346,10 @@ const HERO_ABILITY_LABELS = {
   yennenga: 'Carta de Habilidade — Yennenga (Escudo das Arqueiras)',
   houdini: 'Carta de Habilidade — Houdini & Bess (Artista da Fuga)',
   genio: 'Carta de Habilidade — O Gênio (Poder Infinito)',
+  nikolatesla: "Carta de Habilidade — Nikola Tesla (Sobrecarga Elétrica)",
+  jilltrent: "Carta de Habilidade — Dra. Jill Trent (Tecnologia de Combate)",
+  anniechristmas: "Carta de Habilidade — Annie Christmas (Colar de Pérolas)",
+  fantomas: "Carta de Habilidade — Fantomas (O Primeiro Super-Herói)",
 };
 
 export const HERO_DECKS = Object.fromEntries(

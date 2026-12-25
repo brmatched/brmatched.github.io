@@ -16,7 +16,11 @@
     '72 transformations','72 transformações','infinite strikes','golpes infinitos','golden chain mail','cota de malha dourada','ox form','forma de boi',
     'rain of arrows','chuva de flechas','stallion charge','investida do garanhão','one with the land','uma com a terra','surprise volley','voleio surpresa',
     'all part of the show','parte do espetáculo','the big reveal','a grande revelação','grand escape','a grande fuga','a magician never reveals his secrets','um mágico nunca revela seus segredos',
-    'three wishes','três desejos','i am freed','eu estou livre','this is no parlor trick','isso não é truque de salão','back in the lamp','de volta à lâmpada'
+    'three wishes','três desejos','i am freed','eu estou livre','this is no parlor trick','isso não é truque de salão','back in the lamp','de volta à lâmpada',
+    'death ray','raio da morte','lightning storm','tempestade elétrica','fully charged','carga completa','polyphase coils','bobinas polifásicas',
+    'battle of wits','batalha de inteligência','indestructible fabric','tecido indestrutível','hypnotist','hipnotista','stasis diffuser','difusor de estase',
+    'queen of the mississippi','rainha do mississipi','captain\'s orders','ordens da capitã','a few more pearls','mais algumas pérolas','a pair to spare','um par de brinde',
+    'a punch to shake the earth','um golpe para abalar a terra','terrifying roar','grito aterrorizante','flash of golden light','flash de luz dourada','alpine fortress','fortaleza alpina','arrive just in time','chegada no exato momento'
   ];
   const enabled=()=>!document.hidden && !document.body.classList.contains('graphics-no-motion') && !document.body.classList.contains('graphics-low') && !(window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches??false);
   const boardLocal=()=>$('#board-nodes-container');
@@ -52,6 +56,8 @@
       heorot: 'brm-ambient-heorot',
       jardins_suspensos: 'brm-ambient-jardins',
       mina_rei_salomao: 'brm-ambient-mina',
+      point_pleasant: 'brm-ambient-point-pleasant',
+      mcminnville: 'brm-ambient-mcminnville',
       yukon: 'brm-ambient-yukon',
       floresta_sherwood: 'brm-ambient-sherwood',
       marmoreal: 'brm-ambient-marmoreal',

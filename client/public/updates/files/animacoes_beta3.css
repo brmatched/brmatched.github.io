@@ -566,6 +566,26 @@
 .brm-ambient-mina .brm3-fog-band {
   background: radial-gradient(ellipse at center, rgba(245,197,66,.12), rgba(56,189,248,.06) 55%, transparent 78%);
 }
+/* Point Pleasant (Beta 7.0): vaga-lumes dourados + névoa noturna azulada */
+.brm-v968-ambient.brm-ambient-point-pleasant .p {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fef08a, #38bdf8 60%, rgba(14,165,233,.15));
+  box-shadow: 0 0 10px rgba(250,204,21,.8);
+  opacity: .42;
+}
+.brm-ambient-point-pleasant .brm3-fog-band {
+  background: radial-gradient(ellipse at center, rgba(56,189,248,.11), rgba(30,58,138,.08) 55%, transparent 78%);
+}
+/* McMinnville (Beta 7.0): poeira dourada de plantação + brilhos celestes */
+.brm-v968-ambient.brm-ambient-mcminnville .p {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fef9c3, #f59e0b 55%, rgba(16,185,129,.22));
+  box-shadow: 0 0 9px rgba(251,191,36,.72);
+  opacity: .36;
+}
+.brm-ambient-mcminnville .brm3-fog-band {
+  background: radial-gradient(ellipse at center, rgba(251,191,36,.10), rgba(16,185,129,.06) 55%, transparent 78%);
+}
 
 /* === CLIMA ATMOSFÉRICO DAS 4 ARENAS CLÁSSICAS (8/8 ARENAS COMPLETAS!) === */
 /* Yukon: flocos de neve suaves + bruma ártica */
@@ -848,6 +868,212 @@
 .brm6-cell-houdini { box-shadow: 0 0 0 4px rgba(245,197,66,.85), 0 0 26px rgba(56,189,248,.75) !important; }
 .brm6-cell-genio   { box-shadow: 0 0 0 4px rgba(192,132,252,.88), 0 0 28px rgba(250,204,21,.75) !important; }
 
+/* === BETA 7.0 — NIKOLA TESLA, DRA. JILL TRENT, ANNIE CHRISTMAS & FANTOMAS === */
+.brm-strike-nikola_tesla    { --strike-color: #a855f7; }
+.brm-strike-jill_trent      { --strike-color: #22d3ee; }
+.brm-strike-annie_christmas { --strike-color: #ec4899; }
+.brm-strike-fantomas        { --strike-color: #facc15; }
+.brm-hero-nikola_tesla      { --hero-fx-color: #a855f7; color: #e9d5ff; }
+.brm-hero-jill_trent        { --hero-fx-color: #22d3ee; color: #a5f3fc; }
+.brm-hero-annie_christmas   { --hero-fx-color: #ec4899; color: #fbcfe8; }
+.brm-hero-fantomas          { --hero-fx-color: #facc15; color: #fef08a; }
+.brm9610-victory.nikola_tesla    { border-color: #a855f7; color: #e9d5ff; }
+.brm9610-victory.jill_trent      { border-color: #22d3ee; color: #a5f3fc; }
+.brm9610-victory.annie_christmas { border-color: #ec4899; color: #fbcfe8; }
+.brm9610-victory.fantomas        { border-color: #facc15; color: #fef08a; }
+.brm3-claw-annie_christmas span { background: linear-gradient(180deg, transparent, #ec4899 30%, #fbcfe8 54%, #be185d 85%, transparent); }
+.brm3-claw-fantomas span        { background: linear-gradient(180deg, transparent, #f59e0b 28%, #fef08a 52%, #dc2626 85%, transparent); }
+.brm3-proj-tesla   { width: 64px; height: 14px; border-radius: 999px; background: linear-gradient(90deg, transparent, #7c3aed 30%, #38bdf8 70%, #ffffff 100%); box-shadow: 0 0 22px #a855f7, 0 0 14px #38bdf8; }
+.brm3-proj-laser   { width: 62px; height: 8px; border-radius: 999px; background: linear-gradient(90deg, transparent, #06b6d4 35%, #67e8f9 75%, #ffffff 100%); box-shadow: 0 0 18px #22d3ee; }
+.brm3-proj-pearl   { width: 28px; height: 28px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ffffff, #fbcfe8 55%, #ec4899 100%); box-shadow: 0 0 16px #ec4899; }
+.brm3-proj-goldray { width: 68px; height: 14px; border-radius: 999px; background: linear-gradient(90deg, transparent, #dc2626 25%, #facc15 65%, #ffffff 100%); box-shadow: 0 0 24px #facc15, 0 0 14px #ef4444; }
+.brm7-cell-tesla    { box-shadow: 0 0 0 4px rgba(168,85,247,.9), 0 0 28px rgba(56,189,248,.85) !important; }
+.brm7-cell-jill     { box-shadow: 0 0 0 4px rgba(34,211,238,.9), 0 0 26px rgba(16,185,129,.75) !important; }
+.brm7-cell-annie    { box-shadow: 0 0 0 4px rgba(236,72,153,.9), 0 0 26px rgba(250,204,21,.75) !important; }
+.brm7-cell-fantomas { box-shadow: 0 0 0 4px rgba(250,204,21,.95), 0 0 30px rgba(239,68,68,.8) !important; }
+
+/* Acessórios laterais visuais: Bobinas do Tesla & Dispositivo Ativo da Dra. Jill Trent */
+.brm7-side-accessory {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 16;
+  pointer-events: auto;
+}
+.brm7-tesla-coils {
+  display: flex;
+  gap: 5px;
+  padding: 4px 6px;
+  border-radius: 999px;
+  background: rgba(8, 12, 24, 0.85);
+  border: 1.5px solid rgba(168, 85, 247, 0.72);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.75);
+}
+.brm7-coil-token {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-size: cover;
+  background-position: center;
+  border: 1.5px solid rgba(148, 163, 184, 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.brm7-coil-token.charged {
+  border-color: #c084fc;
+  box-shadow: 0 0 12px rgba(168, 85, 247, 0.9), 0 0 6px rgba(56, 189, 248, 0.8);
+  transform: scale(1.06);
+}
+.brm7-jill-gadget {
+  width: 58px;
+  height: 58px;
+  border-radius: 12px;
+  background-size: cover;
+  background-position: center;
+  border: 2px solid #22d3ee;
+  box-shadow: 0 0 16px rgba(34, 211, 238, 0.65), 0 4px 12px rgba(0, 0, 0, 0.8);
+}
+
+/* Partículas & Ondas Exclusivas do Beta 7.0 (Tesla, Jill Trent, Annie Christmas & Fantomas) */
+.brm7-fx-tesla-spark {
+  position: fixed;
+  z-index: 3376;
+  pointer-events: none;
+  font-size: 20px;
+  line-height: 1;
+  color: #e9d5ff;
+  text-shadow: 0 0 12px #a855f7, 0 0 22px #38bdf8;
+}
+.brm7-fx-tesla-ring {
+  position: fixed;
+  z-index: 3364;
+  pointer-events: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 3px solid #38bdf8;
+  box-shadow: 0 0 24px #a855f7, inset 0 0 16px rgba(56, 189, 248, 0.65);
+  transform: translate(-50%, -50%);
+  animation: brm7TeslaWave 0.78s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes brm7TeslaWave {
+  0%   { transform: translate(-50%, -50%) scale(0.45); opacity: 0.96; }
+  65%  { transform: translate(-50%, -50%) scale(3.4); opacity: 0.72; }
+  100% { transform: translate(-50%, -50%) scale(4.6); opacity: 0; }
+}
+.brm7-fx-jill-ring {
+  position: fixed;
+  z-index: 3366;
+  pointer-events: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2.5px dashed #22d3ee;
+  box-shadow: 0 0 18px rgba(34, 211, 238, 0.85), inset 0 0 12px rgba(16, 185, 129, 0.45);
+  transform: translate(-50%, -50%);
+  animation: brm7HypnoRing 0.86s ease-out forwards;
+}
+@keyframes brm7HypnoRing {
+  0%   { transform: translate(-50%, -50%) scale(0.4) rotate(0deg); opacity: 0.95; }
+  100% { transform: translate(-50%, -50%) scale(3.8) rotate(140deg); opacity: 0; }
+}
+.brm7-fx-jill-bubble {
+  position: fixed;
+  z-index: 3372;
+  pointer-events: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffffff, #5eead4 55%, #10b981 100%);
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.9);
+}
+.brm7-fx-annie-pearl {
+  position: fixed;
+  z-index: 3374;
+  pointer-events: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #ffffff 0%, #fce7f3 48%, #ec4899 100%);
+  box-shadow: 0 0 14px rgba(236, 72, 153, 0.9), 0 0 6px rgba(250, 204, 21, 0.75);
+}
+.brm7-fx-annie-queen {
+  position: fixed;
+  z-index: 3384;
+  pointer-events: none;
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 34px;
+  background: radial-gradient(circle, rgba(250, 204, 21, 0.38), rgba(236, 72, 153, 0.22) 60%, transparent 74%);
+  border: 2.5px solid #fde047;
+  box-shadow: 0 0 28px rgba(250, 204, 21, 0.85), 0 0 18px rgba(236, 72, 153, 0.7);
+  transform: translate(-50%, -50%);
+  animation: brm7QueenShield 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes brm7QueenShield {
+  0%   { transform: translate(-50%, -50%) scale(0.45); opacity: 0; }
+  30%  { transform: translate(-50%, -50%) scale(1.18); opacity: 1; }
+  72%  { transform: translate(-50%, -50%) scale(1.04); opacity: 0.95; }
+  100% { transform: translate(-50%, -50%) scale(1.55); opacity: 0; }
+}
+.brm7-fx-fantomas-flare {
+  position: fixed;
+  z-index: 3380;
+  pointer-events: none;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 36px;
+  color: #fef08a;
+  text-shadow: 0 0 18px #facc15, 0 0 28px #ef4444;
+  background: radial-gradient(circle, rgba(254, 240, 138, 0.52), rgba(245, 158, 11, 0.25) 55%, transparent 74%);
+  box-shadow: 0 0 32px rgba(250, 204, 21, 0.85);
+  transform: translate(-50%, -50%);
+  animation: brm7FantomasFlare 0.92s ease-out forwards;
+}
+@keyframes brm7FantomasFlare {
+  0%   { transform: translate(-50%, -50%) scale(0.35) rotate(-35deg); opacity: 0.95; }
+  45%  { transform: translate(-50%, -50%) scale(1.28) rotate(25deg); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(1.9) rotate(75deg); opacity: 0; }
+}
+.brm7-fx-fantomas-quake {
+  position: fixed;
+  z-index: 3368;
+  pointer-events: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 4px solid #facc15;
+  box-shadow: 0 0 28px rgba(239, 68, 68, 0.9), inset 0 0 20px rgba(250, 204, 21, 0.65);
+  transform: translate(-50%, -50%);
+  animation: brm7QuakeWave 0.92s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes brm7QuakeWave {
+  0%   { transform: translate(-50%, -50%) scale(0.4); opacity: 1; }
+  65%  { transform: translate(-50%, -50%) scale(4.1); opacity: 0.72; }
+  100% { transform: translate(-50%, -50%) scale(5.4); opacity: 0; }
+}
+.brm7-fx-fantomas-scream {
+  position: fixed;
+  z-index: 3370;
+  pointer-events: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 3px solid #f59e0b;
+  box-shadow: 0 0 22px rgba(185, 28, 28, 0.88);
+  transform: translate(-50%, -50%);
+  animation: brm7ScreamRing 0.9s ease-out forwards;
+}
+@keyframes brm7ScreamRing {
+  0%   { transform: translate(-50%, -50%) scale(0.45); opacity: 0.95; }
+  100% { transform: translate(-50%, -50%) scale(4.2); opacity: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .brm3-fx-blood-orb,.brm3-fx-fog-drift,.brm3-fx-vanish,.brm3-fx-transform,
   .brm3-fx-deduce,.brm3-fx-area,.brm3-fx-portal,.brm3-fx-portal-beam,.brm3-fog-band,
@@ -857,7 +1083,9 @@
   .brm5-fx-door-burst,.brm5-fx-highground,.brm5-fx-bonus-attack,
   .brm5-fx-reflect-beam,.brm5-fx-helm-beam,.brm5-fx-helm-ring,
   .brm6-fx-houdini-smoke,.brm6-fx-houdini-revive,.brm6-fx-houdini-card,.brm6-fx-houdini-arc,
-  .brm6-fx-genio-vortex,.brm6-fx-genio-spark,.brm6-fx-genio-wave,.brm6-fx-genio-beam {
+  .brm6-fx-genio-vortex,.brm6-fx-genio-spark,.brm6-fx-genio-wave,.brm6-fx-genio-beam,
+  .brm7-fx-tesla-spark,.brm7-fx-tesla-ring,.brm7-fx-jill-ring,.brm7-fx-jill-bubble,
+  .brm7-fx-annie-pearl,.brm7-fx-annie-queen,.brm7-fx-fantomas-flare,.brm7-fx-fantomas-quake,.brm7-fx-fantomas-scream {
     display: none !important; animation: none !important;
   }
 }
@@ -900,6 +1128,24 @@ body.graphics-low .brm6-fx-houdini-arc,
 body.graphics-low .brm6-fx-genio-vortex,
 body.graphics-low .brm6-fx-genio-spark,
 body.graphics-low .brm6-fx-genio-wave,
-body.graphics-low .brm6-fx-genio-beam {
+body.graphics-low .brm6-fx-genio-beam,
+body.graphics-no-motion .brm7-fx-tesla-spark,
+body.graphics-no-motion .brm7-fx-tesla-ring,
+body.graphics-no-motion .brm7-fx-jill-ring,
+body.graphics-no-motion .brm7-fx-jill-bubble,
+body.graphics-no-motion .brm7-fx-annie-pearl,
+body.graphics-no-motion .brm7-fx-annie-queen,
+body.graphics-no-motion .brm7-fx-fantomas-flare,
+body.graphics-no-motion .brm7-fx-fantomas-quake,
+body.graphics-no-motion .brm7-fx-fantomas-scream,
+body.graphics-low .brm7-fx-tesla-spark,
+body.graphics-low .brm7-fx-tesla-ring,
+body.graphics-low .brm7-fx-jill-ring,
+body.graphics-low .brm7-fx-jill-bubble,
+body.graphics-low .brm7-fx-annie-pearl,
+body.graphics-low .brm7-fx-annie-queen,
+body.graphics-low .brm7-fx-fantomas-flare,
+body.graphics-low .brm7-fx-fantomas-quake,
+body.graphics-low .brm7-fx-fantomas-scream {
   display: none !important; animation: none !important;
 }
