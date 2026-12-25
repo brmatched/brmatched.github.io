@@ -38,12 +38,12 @@ export const STATIC_POSTS = [
 ];
 
 export const LIVE_PATCH_INFO = {
-  version: 'v7.0.4',
+  version: 'v7.0.5',
   baseVersion: 'v7.0.0+',
   publishedAt: '2026-12-25',
   highlights: [
-    'Acessórios visuais completos da Dra. Jill Trent: exibe AMBAS as cartas de dispositivo (🔫 Disparador de Raios Hipnóticos + 🧪 Tônico Ultrabiótico) ao lado da ficha com selo ✓ ATIVO, clique para ampliar e escolha visual com a arte oficial no início de cada turno!',
-    'Acessórios oficiais do Nikola Tesla (2 Bobinas: Carregada / Descarregada) ao lado da ficha + auto-escala do tabuleiro para nunca sobrepor nenhum acessório lateral!',
+    'Correção nas artes do Sinbad: rodapé de Por Sorte e Destino (MARUJO | x3) e Finta (QUALQUER | x3) corrigidos de x2 para x3 nas cartas do jogo e do site!',
+    'Acessórios visuais completos da Dra. Jill Trent (🔫 Disparador de Raios Hipnóticos + 🧪 Tônico Ultrabiótico com selo ✓ ATIVO e escolha visual no início do turno) e do Nikola Tesla (2 Bobinas Carregada / Descarregada)!',
     'Galeria visual com a arte real das cartas em Visão Além da Visão (Fantomas), Dedução Perspicaz (Jill Trent), Raio-X (Tesla) e Jogo de Fundo (Annie/Charlie) + Seletor rápido 1-clique e Modo MD3 Online!',
   ],
 };

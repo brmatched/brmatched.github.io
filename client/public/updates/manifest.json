@@ -1,12 +1,12 @@
 {
   "baseVersion": "7.0.0",
-  "patchVersion": "7.0.4",
-  "publishedAt": "2026-12-25T18:50:28.149Z",
+  "patchVersion": "7.0.5",
+  "publishedAt": "2026-12-25T19:18:17.119Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "Exibe AMBAS as cartas de acessório da Dra. Jill Trent (Disparador de Raios Hipnóticos + Tônico Ultrabiótico) ao lado da ficha com selo ✓ ATIVO e escolha visual no início do turno!",
-    "Corrige a auto-escala lateral do tabuleiro para todos os acessórios (Tesla, Jill Trent, Beowulf, Chapeuzinho, Alice e Jekyll) + galeria visual em Visão Além da Visão e Dedução Perspicaz!"
+    "Correção nas artes do Sinbad: rodapé de Por Sorte e Destino (MARUJO | x3) e Finta (QUALQUER | x3) atualizados de x2 para x3!",
+    "Inclui ambas as cartas de acessório da Dra. Jill Trent, as 2 Bobinas do Nikola Tesla, galeria visual nas escolhas de baralho, seletor rápido 1-clique e Modo MD3 Online!"
   ],
   "files": {
     "index.html": {
@@ -268,6 +268,16 @@
       "url": "files/animacoes_v96_11.js",
       "sha256": "5fdcb618e9e60706782cbb4e74e5322bca76e1d19692467cd3c32dba067d68f0",
       "size": 3023
+    },
+    "BARALHOS/sinbad/by fortune and fate.png": {
+      "url": "files/BARALHOS/sinbad/by%20fortune%20and%20fate.png",
+      "sha256": "78173d703c289fb8d3002dd42238f5984fa07399904fc39bda18171eb282f632",
+      "size": 3212213
+    },
+    "BARALHOS/sinbad/feint.png": {
+      "url": "files/BARALHOS/sinbad/feint.png",
+      "sha256": "de26d144100d75168364d5f3cb5f506447381144564b9cb0b6f4f1d3677c0182",
+      "size": 3372872
     }
   }
 }
