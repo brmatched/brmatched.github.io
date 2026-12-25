@@ -7,9 +7,9 @@ export const STATIC_POSTS = [
     summary:
       'A maior expansão gratuita da história do BRMatched já está disponível para download no PC Windows e nas Salas Online 24h! 22 heróis jogáveis, 11 arenas ilustradas e 660 cartas PT-BR em HD!',
     content:
-      'O BRMatched BETA 7.0 — HISTÓRIAS AMERICANAS já está oficialmente NO AR para download gratuito no PC Windows e no servidor Online 24h v7!\n\nO elenco saltou de 18 para 22 heróis jogáveis (660 cartas oficiais em PT-BR, todas padronizadas em HD 5:7!) e de 9 para 11 arenas ilustradas — acompanhado da nova arte épica do Menu Inicial e efeitos visuais & sonoros exclusivos para os 22/22 heróis:\n\n⚡ NIKOLA TESLA (14 PV • Solo • À Distância • Mov. 2 — Sobrecarga Elétrica): Começa com 1 bobina carregada e carrega 1 bobina ao final de cada turno. No início do turno, se ambas estiverem carregadas, causa 1 de dano e empurra inimigos adjacentes — além de poder descarregar 1 ou 2 bobinas para turbinar cartas como Raio da Morte (Valor 7!) e Tempestade Elétrica!\n\n🔬 DRA. JILL TRENT & DAISY (13 PV / Daisy 6 PV • Corpo a corpo • Mov. 2 — Tecnologia de Combate): No início de cada turno, escolhe seu dispositivo ativo (Disparador de Raios Hipnóticos ou Tônico Ultrabiótico) e aplica seu efeito em todos os ataques de Jill Trent — acompanhada de invenções como Difusor de Estase e Tecido Indestrutível!\n\n⚓ ANNIE CHRISTMAS & CHARLIE (14 PV / Charlie 8 PV À Distância • Mov. 2 — Colar de Pérolas): Adiciona +2 ao valor dos ataques de Annie sempre que ela tiver menos vida que o defensor! Com cartas táticas como Um Extra de Brinde e Rainha do Mississipi (não cai abaixo de 1 PV!), quanto mais arriscado o duelo, mais letal Annie fica!\n\n💀 FANTOMAS (18 PV • Solo • Corpo a corpo • Mov. 3 — O Primeiro Super-Herói): Se ainda não realizou uma ação de Manobra neste turno, adiciona +2 ao valor de TODOS os seus ataques! Puro poder explosivo com Raios Vaporizantes, Grito Aterrorizante e Um Golpe Para Abalar a Terra!\n\n🗺️ 2 NOVAS ARENAS (10ª e 11ª ARENAS): Point Pleasant (cidade noturna das pontes com 42 espaços e 7 zonas) e McMinnville (plantações de Oregon com 42 espaços e 10 zonas) — 100% calibradas e jogáveis no Solo vs IA, 1v1 Local e Online 24h!\n\n🚀 Baixe agora gratuitamente o instalador oficial v7.0.0 para Windows 10/11 e venha duelar no Online 24h e no nosso Discord Oficial!',
+      'O BRMatched BETA 7.0 — HISTÓRIAS AMERICANAS já está oficialmente NO AR para download gratuito no PC Windows (instalador atualizado v7.0.1!) e no servidor Online 24h v7!\n\nO elenco saltou de 18 para 22 heróis jogáveis (660 cartas oficiais em PT-BR, todas padronizadas em HD 5:7!) e de 9 para 11 arenas ilustradas — acompanhado da nova arte épica do Menu Inicial, efeitos visuais & sonoros exclusivos para os 22/22 heróis, Seletor Rápido em 1 clique (22 Heróis & 11 Arenas) e Modo Melhor de 3 (MD3) nas Salas Online 24h:\n\n⚡ NIKOLA TESLA (14 PV • Solo • À Distância • Mov. 2 — Sobrecarga Elétrica): Começa com 1 bobina carregada e carrega 1 bobina ao final de cada turno. No início do turno, se ambas estiverem carregadas, causa 1 de dano e empurra inimigos adjacentes — além de poder descarregar 1 ou 2 bobinas para turbinar cartas como Raio da Morte (Valor 7!) e Tempestade Elétrica!\n\n🔬 DRA. JILL TRENT & DAISY (13 PV / Daisy 6 PV • Corpo a corpo • Mov. 2 — Tecnologia de Combate): No início de cada turno, escolhe seu dispositivo ativo (Disparador de Raios Hipnóticos ou Tônico Ultrabiótico) e aplica seu efeito em todos os ataques de Jill Trent — acompanhada de invenções como Difusor de Estase e Tecido Indestrutível!\n\n⚓ ANNIE CHRISTMAS & CHARLIE (14 PV / Charlie 8 PV À Distância • Mov. 2 — Colar de Pérolas): Adiciona +2 ao valor dos ataques de Annie sempre que ela tiver menos vida que o defensor! Com cartas táticas como Um Extra de Brinde e Rainha do Mississipi (não cai abaixo de 1 PV!), quanto mais arriscado o duelo, mais letal Annie fica!\n\n💀 FANTOMAS (18 PV • Solo • Corpo a corpo • Mov. 3 — O Primeiro Super-Herói): Se ainda não realizou uma ação de Manobra neste turno, adiciona +2 ao valor de TODOS os seus ataques! Puro poder explosivo com Raios Vaporizantes, Grito Aterrorizante e Um Golpe Para Abalar a Terra!\n\n🗺️ 2 NOVAS ARENAS (10ª e 11ª ARENAS): Point Pleasant (cidade noturna das pontes com 42 espaços e 7 zonas) e McMinnville (plantações de Oregon com 42 espaços e 10 zonas) — 100% calibradas e jogáveis no Solo vs IA, 1v1 Local e Online 24h!\n\n🚀 Baixe agora gratuitamente o instalador oficial v7.0.1 para Windows 10/11 e venha duelar no Online 24h e no nosso Discord Oficial!',
     author: 'DevBRMatched',
-    created_at: '2026-12-25 13:30:00',
+    created_at: '2026-12-25 14:15:00',
   },
   {
     id: 8,
@@ -44,30 +44,30 @@ export const LIVE_PATCH_INFO = {
   highlights: [
     'Seletor rápido em 1 clique na tela de Seleção (Solo, 2P Local e Salas Online 24h): grade compacta clicável com todos os 22 Heróis e barra de acesso direto às 11 Arenas (com 🎲 Aleatório no Online)!',
     'Novo Modo Melhor de 3 (MD3) nas Salas Online 24h: escolha entre Duelo Livre ou MD3 ao criar a sala ou no lobby, com selo 🏆 MD3 na lista pública, placar em tempo real na arena, faixa de 👑 Campeão da Série ao fechar 2 vitórias e reinício automático para Nova Série MD3!',
-    'Atualização entregue em 1 clique dentro do jogo via Live Patch SHA-256 — sem precisar baixar o instalador .exe novamente!',
+    'Já incluído de fábrica no instalador v7.0.1 abaixo — e quem já tem o v7.0.0 instalado recebe tudo em 1 clique dentro do jogo via Live Patch SHA-256!',
   ],
 };
 
 export const FALLBACK_RELEASES = [
   {
-    id: 'beta-7.0.0',
-    version: 'v7.0.0-beta',
-    title: 'Beta 7.0.0 — Histórias Americanas (Tesla, Jill Trent, Annie Christmas & Fantomas + 11 Arenas)',
+    id: 'beta-7.0.1',
+    version: 'v7.0.1-beta',
+    title: 'Beta 7.0.1 — Histórias Americanas (Seletor 1-Clique, Modo MD3 Online, 22 Heróis & 11 Arenas)',
     channel: 'beta',
     platform: 'Windows 10/11 (x64)',
-    file_name: 'BRMATCHED-Beta-7.0.0-Setup-Windows-x64.exe',
-    file_size: 1634002235,
-    sha256: 'f1dffa4caa08bcd5eca76de01734340326248bbc4f4d4cd73dd02c5e6dc6690e',
+    file_name: 'BRMATCHED-Beta-7.0.1-Setup-Windows-x64.exe',
+    file_size: 1634005293,
+    sha256: 'd6070e79bf4a986417cc059f2098b061683c2616e9e477548ec068c92d238182',
     changelog: [
-      'EXPANSÃO BETA 7.0 — HISTÓRIAS AMERICANAS (22 HERÓIS & 660 CARTAS PT-BR): 4 novos heróis completos com mecânicas exclusivas — ⚡ Nikola Tesla (2 Bobinas & Sobrecarga Elétrica), 🔬 Dra. Jill Trent & Daisy (Raio Hipnótico & Tônico Ultrabiótico), ⚓ Annie Christmas & Charlie (Colar de Pérolas +2 ATK) e 💀 Fantomas (O Primeiro Super-Herói +2 ATK)!',
+      'NOVO NA v7.0.1 — SELETOR RÁPIDO EM 1 CLIQUE: Grade compacta clicável com os 22 Heróis e barra rápida das 11 Arenas na tela de Seleção (Solo vs IA, 2P Local e Salas Online 24h, com 🎲 Aleatório no Online)!',
+      'NOVO NA v7.0.1 — MODO MELHOR DE 3 (MD3) ONLINE 24H: Crie salas em formato Duelo Livre ou Melhor de 3 (MD3), com selo 🏆 MD3 na lista de Salas Públicas, placar ao vivo na arena, faixa de 👑 Campeão da Série ao fechar 2 vitórias e reinício automático para Nova Série MD3!',
+      'EXPANSÃO BETA 7.0 — HISTÓRIAS AMERICANAS (22 HERÓIS & 660 CARTAS PT-BR): ⚡ Nikola Tesla (2 Bobinas & Sobrecarga Elétrica), 🔬 Dra. Jill Trent & Daisy (Raio Hipnótico & Tônico Ultrabiótico), ⚓ Annie Christmas & Charlie (Colar de Pérolas +2 ATK) e 💀 Fantomas (O Primeiro Super-Herói +2 ATK)!',
       '2 NOVAS ARENAS ILUSTRADAS E CALIBRADAS (11 ARENAS NO TOTAL): Point Pleasant (42 espaços / 7 zonas) e McMinnville (42 espaços / 10 zonas), jogáveis no Solo vs IA, 1v1 Local e Online 24h!',
-      'EFEITOS EXCLUSIVOS & NOVA TELA INICIAL: Nova arte oficial do Menu Inicial (Beta 7.0 — Histórias Americanas), 10 sons WebAudio exclusivos, partículas no tabuleiro (raios, anéis hipnóticos, pérolas, clarão dourado) e Tutorial atualizado com 25 passos!',
-      'SALAS ONLINE 24H v7 & CORREÇÕES CRÍTICAS: Protocolo Online v7 (22 heróis e 11 arenas), botão "⇅ Organizar Mão" (tecla O), correção do zoom de carta acima do modal "Olhar a Mão do Oponente", correção da IA nos esquemas do Houdini/Gênio, correção de KO pré-combate e deadlock Online em Métodos de Estudo!',
-      '100% GRATUITO & COMPLETO: Todos os 22 heróis, 660 cartas PT-BR padronizadas 5:7, 11 arenas, Solo vs IA (Fácil / Médio / Difícil Mestre), 1v1 Local, Salas Online 24h com Ranking Comunitário e Live Patch SHA-256.',
+      'EFEITOS EXCLUSIVOS, NOVA TELA INICIAL & CORREÇÕES: Nova arte do Menu Inicial, 10 sons WebAudio exclusivos, partículas no tabuleiro, Tutorial de 25 passos, botão "⇅ Organizar Mão" (tecla O), correções de zoom de carta, IA e Online 24h — 100% gratuito com Live Patch SHA-256.',
     ].join('\n'),
     download_count: 0,
     is_latest: 1,
-    external_url: 'https://github.com/brmatched/brmatched.github.io/releases/download/v7.0.0-beta/BRMATCHED-Beta-7.0.0-Setup-Windows-x64.exe',
-    created_at: '2026-12-25 13:30:00',
+    external_url: 'https://github.com/brmatched/brmatched.github.io/releases/download/v7.0.1-beta/BRMATCHED-Beta-7.0.1-Setup-Windows-x64.exe',
+    created_at: '2026-12-25 14:15:00',
   },
 ];
