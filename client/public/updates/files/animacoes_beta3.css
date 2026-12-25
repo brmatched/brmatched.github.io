@@ -958,21 +958,69 @@
 }
 #arena-screen .hero-side-card .brm7-jill-gadget-box {
   border: 2px solid rgba(34, 211, 238, 0.82);
+  padding: 7px 7px 6px;
 }
 #arena-screen .hero-side-card .brm7-jill-gadget-box[data-gadget="tonic"] {
   border-color: rgba(16, 185, 129, 0.85);
 }
+.brm7-jill-gadgets-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.brm7-jill-gadget-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease, filter 0.2s ease;
+}
+.brm7-jill-gadget-item.is-active {
+  opacity: 1;
+  transform: scale(1.03);
+}
+.brm7-jill-gadget-item.is-inactive {
+  opacity: 0.46;
+  filter: grayscale(0.4);
+  transform: scale(0.92);
+}
+.brm7-jill-gadget-item:hover {
+  opacity: 1;
+  filter: none;
+  transform: scale(1.06);
+}
+.brm7-gadget-badge {
+  position: absolute;
+  top: -6px;
+  right: -4px;
+  z-index: 3;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #22d3ee, #0284c7);
+  color: #031525;
+  font-size: 8.5px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
+  pointer-events: none;
+}
+#arena-screen .hero-side-card .brm7-jill-gadget-box[data-gadget="tonic"] .brm7-gadget-badge {
+  background: linear-gradient(180deg, #34d399, #059669);
+  color: #022c22;
+}
 .brm7-jill-gadget-art {
-  width: clamp(78px, 6vw, 108px);
-  height: clamp(78px, 6vw, 108px);
+  width: clamp(74px, 5.4vw, 98px);
+  height: clamp(74px, 5.4vw, 98px);
   background-size: contain;
   background-repeat: no-repeat;
   background-position: center;
   filter: drop-shadow(0 0 10px rgba(34, 211, 238, 0.55));
-  transition: transform 0.2s ease;
 }
-.brm7-jill-gadget-box:hover .brm7-jill-gadget-art {
-  transform: scale(1.05);
+.brm7-jill-gadget-item[data-gadget-key="tonic"].is-active .brm7-jill-gadget-art {
+  filter: drop-shadow(0 0 10px rgba(16, 185, 129, 0.72));
 }
 .brm7-jill-gadget-box .brm7-acc-label {
   color: #67e8f9;

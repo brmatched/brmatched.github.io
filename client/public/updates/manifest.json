@@ -1,12 +1,12 @@
 {
   "baseVersion": "7.0.0",
-  "patchVersion": "7.0.3",
-  "publishedAt": "2026-12-25T17:51:35.022Z",
+  "patchVersion": "7.0.4",
+  "publishedAt": "2026-12-25T18:50:28.149Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "Exibe as imagens reais das cartas (com zoom ao passar o mouse) em Visão Além da Visão (Fantomas), Dedução Perspicaz (Dra. Jill Trent), Radiação de Raio-X (Tesla) e Jogo de Fundo (Annie/Charlie)!",
-    "Acessórios oficiais das 2 Bobinas do Nikola Tesla e Dispositivo da Dra. Jill Trent ao lado da ficha + Seletor rápido 1-clique e Modo MD3 Online!"
+    "Exibe AMBAS as cartas de acessório da Dra. Jill Trent (Disparador de Raios Hipnóticos + Tônico Ultrabiótico) ao lado da ficha com selo ✓ ATIVO e escolha visual no início do turno!",
+    "Corrige a auto-escala lateral do tabuleiro para todos os acessórios (Tesla, Jill Trent, Beowulf, Chapeuzinho, Alice e Jekyll) + galeria visual em Visão Além da Visão e Dedução Perspicaz!"
   ],
   "files": {
     "index.html": {
@@ -16,8 +16,8 @@
     },
     "style.css": {
       "url": "files/style.css",
-      "sha256": "6b4f3b6837f641688ddc5d35ba6b62db3324a653ce4262c1ef33d72bd557b3b9",
-      "size": 212336
+      "sha256": "a783c3872de9a308e31e9e7b8619f1cd687e4ae5ca5cb2064f9109adc1a8d101",
+      "size": 212736
     },
     "interface_v62.css": {
       "url": "files/interface_v62.css",
@@ -66,8 +66,8 @@
     },
     "animacoes_beta3.css": {
       "url": "files/animacoes_beta3.css",
-      "sha256": "d69c30ff12cad52fefc90bf8c543ac9dccf58a2e1d059fb78e462820217b5e06",
-      "size": 54525
+      "sha256": "1bffaaea2eab6fb1773834e656a9ce6842f4d7816eeae179c3b965c61aa42e5b",
+      "size": 55699
     },
     "online_multiplayer.css": {
       "url": "files/online_multiplayer.css",
@@ -161,8 +161,8 @@
     },
     "engine.js": {
       "url": "files/engine.js",
-      "sha256": "e57d2f58e0d483e8ddda6e7574adc6b343996fc5cc87611353d3a3de4d06792f",
-      "size": 676768
+      "sha256": "fe20e896b52ad594c42e116fb25ea2295cbe4a992e941fae88f8633e31981619",
+      "size": 676808
     },
     "beta5/audio_beta5_sfx.js": {
       "url": "files/beta5/audio_beta5_sfx.js",
@@ -191,8 +191,8 @@
     },
     "beta7/engine_beta7_bridge.js": {
       "url": "files/beta7/engine_beta7_bridge.js",
-      "sha256": "2d09756b7c8417064bcfb87acdd4c0f49bfd69eb79a3a381862dfbe4f038be8a",
-      "size": 110647
+      "sha256": "38d7a83a944a21e6c3e985e70c6290d609ea2f7fd70cb44b9128fb813748acd2",
+      "size": 113141
     },
     "online_multiplayer.js": {
       "url": "files/online_multiplayer.js",
@@ -211,8 +211,8 @@
     },
     "graficos.js": {
       "url": "files/graficos.js",
-      "sha256": "d82060f7483f5f74c061ed25de7f23e97b8375f00d4681168f5c7ff311c46936",
-      "size": 13566
+      "sha256": "1cc330dbaeac8b1fbabfa76d1982cc98d6003b32510b572cab84388c4f1a737a",
+      "size": 13590
     },
     "efeitos.js": {
       "url": "files/efeitos.js",

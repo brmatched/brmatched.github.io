@@ -552,7 +552,7 @@ function v59BuildSimpleChoiceModal(modal, options, title, finalize) {
     btn.type = 'button';
     const cardObj = isCardGallery ? getOptionCard(opt) : null;
     if (cardObj) {
-      btn.className = 'v59-choice-btn v59-reveal-card-btn';
+      btn.className = `v59-choice-btn v59-reveal-card-btn${opt.squareArt ? ' is-square-art' : ''}`;
       btn.style.backgroundImage = typeof formatCardUrl === 'function' ? formatCardUrl(cardObj.img) : `url("${cardObj.img}")`;
       btn.title = opt.label || cardObj.titlePt || cardObj.name || '';
       btn.setAttribute('aria-label', opt.label || cardObj.titlePt || cardObj.name || 'Selecionar carta');

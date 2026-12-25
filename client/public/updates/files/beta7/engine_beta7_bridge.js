@@ -293,11 +293,35 @@ function brm7RunTurnStartAbility(nextFighter, finishedFighter, playerNum, finish
       {
         label: '🔫 Disparador de Raios Hipnóticos — (Ataque com valor impresso menor: +REFORÇO do topo rival; ativa Hipnotista)',
         gadget: 'hypnoray',
+        card: {
+          name: 'Hypnoray Blaster',
+          titlePt: 'Disparador de Raios Hipnóticos',
+          type: 'ESQUEMA',
+          val: 0,
+          img: 'LAYOUT/ACESSÓRIOS/hypnoray blaster_acessorio jill trent.png',
+          desc: 'DURANTE O COMBATE: Se o valor impresso da sua carta for menor que o do seu oponente, revele a carta do topo do baralho do oponente e aumente seu ataque pelo valor de REFORÇO dela.'
+        },
+        cardOwnerId: 'jill_trent',
+        squareArt: true,
+        tag: nextFighter.jillGadget !== 'tonic' ? '✓ ATUAL · 🔫 RAIO' : '🔫 RAIO HIPNÓTICO',
+        revealBadge: '🔬 TECNOLOGIA DE COMBATE — ESCOLHA SEU DISPOSITIVO ATIVO',
         score: scoreHypno
       },
       {
         label: '🧪 Tônico Ultrabiótico — (Ataque com valor impresso maior: Jill Trent recupera +1 PV após o combate)',
         gadget: 'tonic',
+        card: {
+          name: 'Ultrabiotic Tonic',
+          titlePt: 'Tônico Ultrabiótico',
+          type: 'ESQUEMA',
+          val: 0,
+          img: 'LAYOUT/ACESSÓRIOS/ultrabiotic tonic_acessorio jill trent.png',
+          desc: 'APÓS O COMBATE: Se o valor impresso da sua carta for maior que o do seu oponente, Dra. Jill Trent recupera 1 de vida.'
+        },
+        cardOwnerId: 'jill_trent',
+        squareArt: true,
+        tag: nextFighter.jillGadget === 'tonic' ? '✓ ATUAL · 🧪 TÔNICO' : '🧪 TÔNICO ULTRABIÓTICO',
+        revealBadge: '🔬 TECNOLOGIA DE COMBATE — ESCOLHA SEU DISPOSITIVO ATIVO',
         score: scoreTonic
       }
     ];
@@ -2093,7 +2117,7 @@ function brm7RenderSideAccessories() {
       layoutChanged = true;
     }
 
-    // 2. Acessório Dispositivo Ativo da Dra. Jill Trent
+    // 2. Acessório Dispositivos da Dra. Jill Trent (exibe AMBAS as cartas: ativa em destaque + inativa abaixo)
     const jillId = `jill-gadget-marker-p${sideNum}`;
     let jMarker = document.getElementById(jillId);
     if (fighterObj?.id === 'jill_trent') {
@@ -2108,32 +2132,59 @@ function brm7RenderSideAccessories() {
         if (target && jMarker.parentElement !== target) target.appendChild(jMarker);
         const wasHidden = jMarker.style.display === 'none';
         const isTonic = fighterObj.jillGadget === 'tonic';
-        const imgPath = isTonic
-          ? 'LAYOUT/ACESSÓRIOS/ultrabiotic tonic_acessorio jill trent.png'
-          : 'LAYOUT/ACESSÓRIOS/hypnoray blaster_acessorio jill trent.png';
+        const gadgets = [
+          {
+            key: 'hypnoray',
+            active: !isTonic,
+            imgPath: 'LAYOUT/ACESSÓRIOS/hypnoray blaster_acessorio jill trent.png',
+            shortLabel: '🔫 RAIO HIPNÓTICO',
+            title: '🔫 DISPARADOR DE RAIOS HIPNÓTICOS',
+            desc: 'DURANTE O COMBATE: Se o valor impresso da sua carta for menor que o do seu oponente, revele a carta do topo do baralho do oponente e aumente seu ataque pelo valor de REFORÇO dela.'
+          },
+          {
+            key: 'tonic',
+            active: isTonic,
+            imgPath: 'LAYOUT/ACESSÓRIOS/ultrabiotic tonic_acessorio jill trent.png',
+            shortLabel: '🧪 TÔNICO',
+            title: '🧪 TÔNICO ULTRABIÓTICO',
+            desc: 'APÓS O COMBATE: Se o valor impresso da sua carta for maior que o do seu oponente, Dra. Jill Trent recupera 1 de vida.'
+          }
+        ];
         jMarker.style.display = 'flex';
         jMarker.dataset.gadget = isTonic ? 'tonic' : 'hypnoray';
         jMarker.title = isTonic
-          ? 'Dra. Jill Trent — Ativo: Tônico Ultrabiótico (clique para ampliar)'
-          : 'Dra. Jill Trent — Ativo: Disparador de Raios Hipnóticos (clique para ampliar)';
+          ? 'Dra. Jill Trent — Ativo: Tônico Ultrabiótico (clique em qualquer dispositivo para ampliar)'
+          : 'Dra. Jill Trent — Ativo: Disparador de Raios Hipnóticos (clique em qualquer dispositivo para ampliar)';
+        jMarker.onclick = null;
         jMarker.innerHTML = '';
-        const art = document.createElement('div');
-        art.className = 'brm7-jill-gadget-art';
-        art.style.backgroundImage = urlFor(imgPath);
+
+        const col = document.createElement('div');
+        col.className = 'brm7-jill-gadgets-col';
+        for (const g of gadgets) {
+          const item = document.createElement('div');
+          item.className = `brm7-jill-gadget-item ${g.active ? 'is-active' : 'is-inactive'}`;
+          item.dataset.gadgetKey = g.key;
+          item.title = `${g.title} ${g.active ? '(ATIVO NESTE TURNO)' : '(inativo)'} — clique para ampliar`;
+          const art = document.createElement('div');
+          art.className = 'brm7-jill-gadget-art';
+          art.style.backgroundImage = urlFor(g.imgPath);
+          if (g.active) {
+            const pill = document.createElement('span');
+            pill.className = 'brm7-gadget-badge';
+            pill.textContent = '✓ ATIVO';
+            item.appendChild(pill);
+          }
+          item.appendChild(art);
+          item.onclick = (e) => {
+            e.stopPropagation();
+            brm7InspectAccessory(g.imgPath, `${g.title}${g.active ? ' (ATIVO)' : ''}`, g.desc);
+          };
+          col.appendChild(item);
+        }
         const lbl = document.createElement('div');
         lbl.className = 'brm7-acc-label';
-        lbl.textContent = isTonic ? '🧪 TÔNICO ATIVO' : '🔫 RAIO HIPNÓTICO';
-        jMarker.onclick = (e) => {
-          e.stopPropagation();
-          brm7InspectAccessory(
-            imgPath,
-            isTonic ? '🧪 TÔNICO ULTRABIÓTICO' : '🔫 DISPARADOR DE RAIOS HIPNÓTICOS',
-            isTonic
-              ? 'APÓS O COMBATE: Se o valor impresso da sua carta for maior que o do seu oponente, Dra. Jill Trent recupera 1 de vida.'
-              : 'DURANTE O COMBATE: Se o valor impresso da sua carta for menor que o do seu oponente, revele a carta do topo do baralho do oponente e aumente seu ataque pelo valor de REFORÇO dela.'
-          );
-        };
-        jMarker.append(art, lbl);
+        lbl.textContent = isTonic ? '🧪 TÔNICO ATIVO' : '🔫 RAIO ATIVO';
+        jMarker.append(col, lbl);
         if (wasHidden) layoutChanged = true;
       }
     } else if (jMarker && jMarker.style.display !== 'none') {

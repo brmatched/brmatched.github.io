@@ -4873,6 +4873,15 @@ body.graphics-no-motion #combat-reveal-overlay #rev-atk-box,body.graphics-no-mot
  overflow: visible !important;
  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.16s ease, box-shadow 0.18s ease !important;
 }
+#v59-choice-modal.v59-simple-mode.v59-card-gallery .v59-choice-btn.v59-reveal-card-btn.is-square-art {
+ width: clamp(190px, 16vw, 250px) !important;
+ aspect-ratio: 1 / 1 !important;
+ background-size: contain !important;
+ background-repeat: no-repeat !important;
+ background-position: center !important;
+ background-color: transparent !important;
+ border-color: rgba(34, 211, 238, 0.55) !important;
+}
 #v59-choice-modal.v59-simple-mode.v59-card-gallery .v59-choice-btn.v59-reveal-card-btn:hover,
 #v59-choice-modal.v59-simple-mode.v59-card-gallery .v59-choice-btn.v59-reveal-card-btn:focus-visible {
  transform: translateY(-10px) scale(1.09) !important;

@@ -104,13 +104,14 @@
       const r = el.getBoundingClientRect();
       if (!r.width || !r.height) return safeSide;
       let gutter = isLeft ? Math.max(0, r.right - wRect.left) : Math.max(0, wRect.right - r.left);
-      const acc = el.querySelector(accSel);
-      if (acc && getComputedStyle(acc).display !== 'none') {
-        const ar = acc.getBoundingClientRect();
-        if (ar.width > 0) {
-          gutter = Math.max(gutter, isLeft ? Math.max(0, ar.right - wRect.left) : Math.max(0, wRect.right - ar.left));
+      el.querySelectorAll(accSel).forEach((acc) => {
+        if (getComputedStyle(acc).display !== 'none') {
+          const ar = acc.getBoundingClientRect();
+          if (ar.width > 0) {
+            gutter = Math.max(gutter, isLeft ? Math.max(0, ar.right - wRect.left) : Math.max(0, wRect.right - ar.left));
+          }
         }
-      }
+      });
       return gutter + padExtra;
     };
     const leftGutter = checkSide(leftSide, true);
