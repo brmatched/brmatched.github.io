@@ -1,12 +1,12 @@
 {
   "baseVersion": "7.0.0",
-  "patchVersion": "7.0.5",
-  "publishedAt": "2026-12-25T19:18:17.119Z",
+  "patchVersion": "7.0.6",
+  "publishedAt": "2026-12-25T21:51:50.152Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "Correção nas artes do Sinbad: rodapé de Por Sorte e Destino (MARUJO | x3) e Finta (QUALQUER | x3) atualizados de x2 para x3!",
-    "Inclui ambas as cartas de acessório da Dra. Jill Trent, as 2 Bobinas do Nikola Tesla, galeria visual nas escolhas de baralho, seletor rápido 1-clique e Modo MD3 Online!"
+    "Amplia as cartas de acessório da Dra. Jill Trent (até 178×178px) e as 2 Bobinas do Nikola Tesla para leitura nítida direto na arena + zoom instantâneo ao passar o mouse!",
+    "Inclui as artes corrigidas do Sinbad (x3), galeria visual de cartas, seletor rápido 1-clique e Modo MD3 Online!"
   ],
   "files": {
     "index.html": {
@@ -66,8 +66,8 @@
     },
     "animacoes_beta3.css": {
       "url": "files/animacoes_beta3.css",
-      "sha256": "1bffaaea2eab6fb1773834e656a9ce6842f4d7816eeae179c3b965c61aa42e5b",
-      "size": 55699
+      "sha256": "7c489a483caeaa3bfed73ba337e674af047a263cb24f473cfab50ea646780acb",
+      "size": 57043
     },
     "online_multiplayer.css": {
       "url": "files/online_multiplayer.css",
@@ -191,8 +191,8 @@
     },
     "beta7/engine_beta7_bridge.js": {
       "url": "files/beta7/engine_beta7_bridge.js",
-      "sha256": "38d7a83a944a21e6c3e985e70c6290d609ea2f7fd70cb44b9128fb813748acd2",
-      "size": 113141
+      "sha256": "783ba1d27a3bc67d112dd135367bcb6f36f5c62daeb5eb30ad68bb459f65b456",
+      "size": 114716
     },
     "online_multiplayer.js": {
       "url": "files/online_multiplayer.js",

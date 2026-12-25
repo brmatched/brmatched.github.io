@@ -926,8 +926,8 @@
   gap: 6px;
 }
 .brm7-coil-token {
-  width: clamp(46px, 3.6vw, 64px);
-  height: clamp(69px, 5.4vw, 96px);
+  width: clamp(54px, 4.2vw, 80px);
+  height: clamp(81px, 6.3vw, 120px);
   background-size: contain;
   background-repeat: no-repeat;
   background-position: center;
@@ -945,7 +945,7 @@
   filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.85));
 }
 .brm7-acc-label {
-  font-size: 9.5px;
+  font-size: 10.5px;
   font-weight: 900;
   letter-spacing: 0.06em;
   color: #e9d5ff;
@@ -958,7 +958,8 @@
 }
 #arena-screen .hero-side-card .brm7-jill-gadget-box {
   border: 2px solid rgba(34, 211, 238, 0.82);
-  padding: 7px 7px 6px;
+  padding: 8px 8px 7px;
+  gap: 7px;
 }
 #arena-screen .hero-side-card .brm7-jill-gadget-box[data-gadget="tonic"] {
   border-color: rgba(16, 185, 129, 0.85);
@@ -967,41 +968,41 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
 .brm7-jill-gadget-item {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 10px;
-  cursor: pointer;
+  border-radius: 12px;
+  cursor: zoom-in;
   transition: transform 0.2s ease, opacity 0.2s ease, filter 0.2s ease;
 }
 .brm7-jill-gadget-item.is-active {
   opacity: 1;
-  transform: scale(1.03);
+  transform: scale(1.02);
 }
 .brm7-jill-gadget-item.is-inactive {
-  opacity: 0.46;
-  filter: grayscale(0.4);
-  transform: scale(0.92);
+  opacity: 0.62;
+  filter: grayscale(0.25);
+  transform: scale(0.95);
 }
 .brm7-jill-gadget-item:hover {
   opacity: 1;
   filter: none;
-  transform: scale(1.06);
+  transform: scale(1.05);
 }
 .brm7-gadget-badge {
   position: absolute;
   top: -6px;
   right: -4px;
   z-index: 3;
-  padding: 1px 6px;
+  padding: 2px 7px;
   border-radius: 999px;
   background: linear-gradient(180deg, #22d3ee, #0284c7);
   color: #031525;
-  font-size: 8.5px;
+  font-size: 9.5px;
   font-weight: 900;
   letter-spacing: 0.04em;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
@@ -1012,15 +1013,15 @@
   color: #022c22;
 }
 .brm7-jill-gadget-art {
-  width: clamp(74px, 5.4vw, 98px);
-  height: clamp(74px, 5.4vw, 98px);
+  width: clamp(118px, 8.6vw, 178px);
+  height: clamp(118px, 8.6vw, 178px);
   background-size: contain;
   background-repeat: no-repeat;
   background-position: center;
-  filter: drop-shadow(0 0 10px rgba(34, 211, 238, 0.55));
+  filter: drop-shadow(0 0 12px rgba(34, 211, 238, 0.58));
 }
 .brm7-jill-gadget-item[data-gadget-key="tonic"].is-active .brm7-jill-gadget-art {
-  filter: drop-shadow(0 0 10px rgba(16, 185, 129, 0.72));
+  filter: drop-shadow(0 0 12px rgba(16, 185, 129, 0.72));
 }
 .brm7-jill-gadget-box .brm7-acc-label {
   color: #67e8f9;
@@ -1028,9 +1029,53 @@
 .brm7-jill-gadget-box[data-gadget="tonic"] .brm7-acc-label {
   color: #6ee7b7;
 }
+/* Zoom instantâneo ao passar o mouse sobre os acessórios Beta 7 */
+#brm7-acc-hover-zoom {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%) scale(0.94);
+  z-index: 9600;
+  pointer-events: none;
+  opacity: 0;
+  padding: 10px;
+  border-radius: 18px;
+  background: rgba(6, 10, 22, 0.94);
+  border: 2px solid rgba(56, 189, 248, 0.85);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.92), 0 0 28px rgba(34, 211, 238, 0.45);
+  transition: opacity 0.14s ease, transform 0.14s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+#brm7-acc-hover-zoom.visible {
+  opacity: 1;
+  transform: translateY(-50%) scale(1);
+}
+#brm7-acc-hover-zoom.side-left { left: min(390px, 28vw); right: auto; }
+#brm7-acc-hover-zoom.side-right { right: min(390px, 28vw); left: auto; }
+#brm7-acc-hover-zoom .brm7-hz-img {
+  width: clamp(270px, 23vw, 370px);
+  height: clamp(270px, 23vw, 370px);
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+#brm7-acc-hover-zoom.is-portrait .brm7-hz-img {
+  width: clamp(190px, 16vw, 250px);
+  height: clamp(285px, 24vw, 375px);
+}
+#brm7-acc-hover-zoom .brm7-hz-cap {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: #e2e8f0;
+  text-transform: uppercase;
+}
 @media (max-width: 1150px) {
   #arena-screen .hero-side-card.side-p1 .brm7-side-accessory { left: 8px; right: auto; top: 8px; }
   #arena-screen .hero-side-card.side-p2 .brm7-side-accessory { right: 8px; left: auto; top: 8px; }
+  .brm7-jill-gadget-art { width: 96px; height: 96px; }
 }
 
 /* Partículas & Ondas Exclusivas do Beta 7.0 (Tesla, Jill Trent, Annie Christmas & Fantomas) */

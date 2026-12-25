@@ -2034,7 +2034,33 @@ function brm7GetCardPreviewBadge(card, owner) {
   return '';
 }
 
+function brm7ShowAccessoryHover(imgUrlCss, caption, sideNum, isPortrait = false) {
+  if (typeof document === 'undefined' || !imgUrlCss) return;
+  let box = document.getElementById('brm7-acc-hover-zoom');
+  if (!box) {
+    box = document.createElement('div');
+    box.id = 'brm7-acc-hover-zoom';
+    box.innerHTML = '<div class="brm7-hz-img"></div><div class="brm7-hz-cap"></div>';
+    document.body.appendChild(box);
+  }
+  box.classList.toggle('side-left', sideNum === 1);
+  box.classList.toggle('side-right', sideNum !== 1);
+  box.classList.toggle('is-portrait', !!isPortrait);
+  const imgDiv = box.querySelector('.brm7-hz-img');
+  const capDiv = box.querySelector('.brm7-hz-cap');
+  if (imgDiv) imgDiv.style.backgroundImage = imgUrlCss;
+  if (capDiv) capDiv.textContent = caption || '';
+  box.classList.add('visible');
+}
+
+function brm7HideAccessoryHover() {
+  if (typeof document === 'undefined') return;
+  const box = document.getElementById('brm7-acc-hover-zoom');
+  if (box) box.classList.remove('visible');
+}
+
 function brm7InspectAccessory(imgPath, title, desc) {
+  brm7HideAccessoryHover();
   if (typeof document === 'undefined' || !imgPath) return;
   const modal = document.getElementById('ability-modal');
   const img = document.getElementById('ability-modal-img');
@@ -2093,9 +2119,12 @@ function brm7RenderSideAccessories() {
         for (let i = 0; i < 2; i++) {
           const isCharged = i < coils;
           const tok = document.createElement('div');
+          const tokUrl = urlFor(isCharged ? pathOn : pathOff);
           tok.className = `brm7-coil-token ${isCharged ? 'charged' : 'empty'}`;
-          tok.style.backgroundImage = urlFor(isCharged ? pathOn : pathOff);
+          tok.style.backgroundImage = tokUrl;
           tok.title = isCharged ? `Bobina ${i + 1}: CARREGADA` : `Bobina ${i + 1}: DESCARREGADA`;
+          tok.onmouseenter = () => brm7ShowAccessoryHover(tokUrl, isCharged ? `⚡ BOBINA ${i + 1} — CARREGADA (${coils}/2)` : `🔌 BOBINA ${i + 1} — DESCARREGADA (${coils}/2)`, sideNum, true);
+          tok.onmouseleave = () => brm7HideAccessoryHover();
           tok.onclick = (e) => {
             e.stopPropagation();
             brm7InspectAccessory(
@@ -2166,8 +2195,9 @@ function brm7RenderSideAccessories() {
           item.dataset.gadgetKey = g.key;
           item.title = `${g.title} ${g.active ? '(ATIVO NESTE TURNO)' : '(inativo)'} — clique para ampliar`;
           const art = document.createElement('div');
+          const artUrl = urlFor(g.imgPath);
           art.className = 'brm7-jill-gadget-art';
-          art.style.backgroundImage = urlFor(g.imgPath);
+          art.style.backgroundImage = artUrl;
           if (g.active) {
             const pill = document.createElement('span');
             pill.className = 'brm7-gadget-badge';
@@ -2175,6 +2205,8 @@ function brm7RenderSideAccessories() {
             item.appendChild(pill);
           }
           item.appendChild(art);
+          item.onmouseenter = () => brm7ShowAccessoryHover(artUrl, `${g.title}${g.active ? ' · ✓ ATIVO' : ' · INATIVO'}`, sideNum, false);
+          item.onmouseleave = () => brm7HideAccessoryHover();
           item.onclick = (e) => {
             e.stopPropagation();
             brm7InspectAccessory(g.imgPath, `${g.title}${g.active ? ' (ATIVO)' : ''}`, g.desc);
