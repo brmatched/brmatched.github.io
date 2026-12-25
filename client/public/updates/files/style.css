@@ -4904,8 +4904,32 @@ body.graphics-no-motion #combat-reveal-overlay #rev-atk-box,body.graphics-no-mot
 #v59-choice-modal.v59-simple-mode.v59-card-gallery .v59-choice-extras {
  margin: 14px auto 0 !important;
 }
-body:has(#v59-choice-modal.v59-card-gallery.active) #card-zoom-preview.visible {
+body:has(#v59-choice-modal.v59-card-gallery.active) #card-zoom-preview.visible,
+body:has(#v59-choice-modal.v59-simple-mode.active) #card-zoom-preview.visible {
  z-index: 11500 !important;
+}
+#v59-choice-modal .v59-spotlight-wrap {
+ display: flex;
+ justify-content: center;
+ align-items: center;
+ margin: 8px auto 12px;
+}
+#v59-choice-modal .v59-spotlight-card {
+ width: clamp(130px, 11vw, 170px);
+ aspect-ratio: 5 / 7;
+ border-radius: 11px;
+ border: 2px solid rgba(250, 204, 21, 0.72);
+ background-color: #0f172a;
+ background-size: cover;
+ background-position: center;
+ background-repeat: no-repeat;
+ box-shadow: 0 12px 28px rgba(0, 0, 0, 0.8), 0 0 18px rgba(250, 204, 21, 0.35);
+ cursor: zoom-in;
+ transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+#v59-choice-modal .v59-spotlight-card:hover {
+ transform: translateY(-4px) scale(1.06);
+ box-shadow: 0 18px 34px rgba(0, 0, 0, 0.88), 0 0 24px rgba(250, 204, 21, 0.6);
 }
 @media (max-width: 640px) {
  #v59-choice-modal.v59-simple-mode.v59-card-gallery .v59-choice-btn.v59-reveal-card-btn {

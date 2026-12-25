@@ -516,9 +516,31 @@ function v59BuildSimpleChoiceModal(modal, options, title, finalize) {
   confirmBtn.hidden = true;
   confirmBtn.disabled = true;
   noteEl.hidden = true;
-  const customBadge = isCardGallery ? (options.find(o => o && o.revealBadge)?.revealBadge || '👁️ CARTAS REVELADAS') : '';
-  cardnameEl.hidden = !(isValuePicker || isCardGallery);
-  cardnameEl.textContent = isCardGallery ? customBadge : (isValuePicker ? '🔎 DEDUÇÃO • ESCOLHA DE VALOR' : '');
+  noteEl.replaceChildren();
+  const spotlightOpt = !isCardGallery ? options.find(o => o && o.spotlightCard && typeof o.spotlightCard.img === 'string' && o.spotlightCard.img) : null;
+  if (spotlightOpt) {
+    const spotCard = spotlightOpt.spotlightCard;
+    const wrap = document.createElement('div');
+    wrap.className = 'v59-spotlight-wrap';
+    const cardDiv = document.createElement('div');
+    cardDiv.className = 'v59-spotlight-card';
+    cardDiv.style.backgroundImage = typeof formatCardUrl === 'function' ? formatCardUrl(spotCard.img) : `url("${spotCard.img}")`;
+    cardDiv.title = spotCard.titlePt || spotCard.name || 'Carta revelada';
+    if (typeof showCardPreview === 'function') {
+      cardDiv.onmouseenter = () => showCardPreview(spotCard, spotlightOpt.spotlightOwnerId);
+    }
+    if (typeof hideCardPreview === 'function') {
+      cardDiv.onmouseleave = () => hideCardPreview();
+    }
+    wrap.appendChild(cardDiv);
+    noteEl.appendChild(wrap);
+    noteEl.hidden = false;
+  }
+  const customBadge = isCardGallery
+    ? (options.find(o => o && o.revealBadge)?.revealBadge || '👁️ CARTAS REVELADAS')
+    : (spotlightOpt?.spotlightBadge || '');
+  cardnameEl.hidden = !(isValuePicker || isCardGallery || spotlightOpt);
+  cardnameEl.textContent = (isCardGallery || spotlightOpt) ? customBadge : (isValuePicker ? '🔎 DEDUÇÃO • ESCOLHA DE VALOR' : '');
   const isGhostOption = (opt) => {
     if (!opt) return false;
     if (opt.stop || opt.skip || opt.cancel) return true;
@@ -7142,7 +7164,7 @@ function onHumanDefenseSelected(handIdx) {
       const topList = [];
       for (let k = 0; k < Math.min(3, enemyOwner.deck.length); k++) {
         const tc = enemyOwner.deck[enemyOwner.deck.length - 1 - k];
-        if (tc) topList.push({ name: tc.name, titlePt: tc.titlePt || tc.name, type: tc.type, val: Number(tc.val || 0), boost: Number(tc.boost || 0) });
+        if (tc) topList.push({ name: tc.name, titlePt: tc.titlePt || tc.name, type: tc.type, val: Number(tc.val || 0), boost: Number(tc.boost || 0), img: tc.img || '', who: tc.who || '', desc: tc.desc || '' });
       }
       defCardUsed._b7OnlineDefTopCards = topList;
     }

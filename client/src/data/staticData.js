@@ -38,13 +38,13 @@ export const STATIC_POSTS = [
 ];
 
 export const LIVE_PATCH_INFO = {
-  version: 'v7.0.2',
+  version: 'v7.0.3',
   baseVersion: 'v7.0.0+',
   publishedAt: '2026-12-25',
   highlights: [
-    'Acessórios visuais oficiais do Nikola Tesla (2 Bobinas: Carregada / Descarregada) e da Dra. Jill Trent (Raio Hipnótico / Tônico Ultrabiótico) exibidos em alta definição ao lado da ficha lateral — clicáveis para ampliar!',
-    'Seletor rápido em 1 clique na tela de Seleção (Solo, 2P Local e Salas Online 24h) com os 22 Heróis e 11 Arenas + Novo Modo Melhor de 3 (MD3) nas Salas Online 24h!',
-    'Entregue em 1 clique dentro do jogo via Live Patch SHA-256 para quem está na v7.0.0 ou v7.0.1!',
+    'Galeria visual com a arte real das cartas nas escolhas de topo/fundo do baralho e revelação: Visão Além da Visão (Fantomas), Dedução Perspicaz (Dra. Jill Trent), Radiação de Raio-X (Nikola Tesla) e Jogo de Fundo (Annie/Charlie), no Offline e no Online — com zoom ao passar o mouse!',
+    'Acessórios visuais oficiais do Nikola Tesla (2 Bobinas: Carregada / Descarregada) e da Dra. Jill Trent (Raio Hipnótico / Tônico Ultrabiótico) ao lado da ficha lateral, clicáveis para ampliar!',
+    'Seletor rápido em 1 clique (22 Heróis & 11 Arenas) + Modo Melhor de 3 (MD3) nas Salas Online 24h — entregue em 1 clique dentro do jogo via Live Patch SHA-256!',
   ],
 };
 

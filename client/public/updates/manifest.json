@@ -1,12 +1,12 @@
 {
   "baseVersion": "7.0.0",
-  "patchVersion": "7.0.2",
-  "publishedAt": "2026-12-25T17:32:15.071Z",
+  "patchVersion": "7.0.3",
+  "publishedAt": "2026-12-25T17:51:35.022Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "Exibe as imagens oficiais das 2 Bobinas do Nikola Tesla (Carregada / Descarregada) ao lado da ficha lateral, clicáveis para ampliar!",
-    "Ajusta o acessório visual da Dra. Jill Trent (Raio Hipnótico / Tônico Ultrabiótico) ao lado da ficha com zoom em 1 clique e auto-escala do tabuleiro!"
+    "Exibe as imagens reais das cartas (com zoom ao passar o mouse) em Visão Além da Visão (Fantomas), Dedução Perspicaz (Dra. Jill Trent), Radiação de Raio-X (Tesla) e Jogo de Fundo (Annie/Charlie)!",
+    "Acessórios oficiais das 2 Bobinas do Nikola Tesla e Dispositivo da Dra. Jill Trent ao lado da ficha + Seletor rápido 1-clique e Modo MD3 Online!"
   ],
   "files": {
     "index.html": {
@@ -16,8 +16,8 @@
     },
     "style.css": {
       "url": "files/style.css",
-      "sha256": "b7304da3115b8a907424ca6b8ab1baa03a8aba0e049085953e7c001d75027389",
-      "size": 211521
+      "sha256": "6b4f3b6837f641688ddc5d35ba6b62db3324a653ce4262c1ef33d72bd557b3b9",
+      "size": 212336
     },
     "interface_v62.css": {
       "url": "files/interface_v62.css",
@@ -161,8 +161,8 @@
     },
     "engine.js": {
       "url": "files/engine.js",
-      "sha256": "adbacfe2293191801c64d5f67926f98963535c2c5e40452cfb952c14a8828b89",
-      "size": 675638
+      "sha256": "e57d2f58e0d483e8ddda6e7574adc6b343996fc5cc87611353d3a3de4d06792f",
+      "size": 676768
     },
     "beta5/audio_beta5_sfx.js": {
       "url": "files/beta5/audio_beta5_sfx.js",
@@ -191,8 +191,8 @@
     },
     "beta7/engine_beta7_bridge.js": {
       "url": "files/beta7/engine_beta7_bridge.js",
-      "sha256": "6101e0c81746060ea029870fdf87c043559154d640e4fbdb05c8e9bae9267b67",
-      "size": 107190
+      "sha256": "2d09756b7c8417064bcfb87acdd4c0f49bfd69eb79a3a381862dfbe4f038be8a",
+      "size": 110647
     },
     "online_multiplayer.js": {
       "url": "files/online_multiplayer.js",

@@ -392,8 +392,15 @@ function brm7ResolveScheme(owner, card, player) {
       const pool = (owner.discard || []).filter(c => isJillHeroCard(c) && !chosen.includes(c));
       if (step >= 3 || !pool.length) { finishHelper(chosen); return; }
       const opts = [
-        ...pool.map(c => ({ label: `↩️ Embaralhar [${c.titlePt || c.name}] (${c.type} ${c.val || 0})`, card: c, score: (Number(c.val) || 0) * 10 })),
-        { label: `✓ Concluir (${chosen.length} selecionada(s))`, done: true, score: -1 }
+        ...pool.map(c => ({
+          label: `↩️ Embaralhar [${c.titlePt || c.name}] (${c.type} ${c.val || 0})`,
+          card: brm7HydrateCardArt(c, owner.id),
+          cardOwnerId: owner.id,
+          tag: '↩️ EMBARALHAR',
+          revealBadge: `🔧 DESCARTE DE ${String(owner.name || 'DRA. JILL TRENT').toUpperCase()}`,
+          score: (Number(c.val) || 0) * 10
+        })),
+        { label: `✓ Concluir (${chosen.length} selecionada(s))`, done: true, stop: true, score: -1 }
       ];
       v59Choose(opts, player, `🔧 Ajudante Prestativa: embaralhar carta ${step + 1}/3 do descarte no baralho`, pick => {
         if (!pick || pick.done || !pick.card) { finishHelper(chosen); return; }
@@ -502,7 +509,10 @@ function brm7ResolveScheme(owner, card, player) {
     }
     const opts = eligible.map(c => ({
       label: `↩️ Embaralhar [${c.titlePt || c.name}] (${c.type} ${c.val || 0})`,
-      card: c,
+      card: brm7HydrateCardArt(c, owner.id),
+      cardOwnerId: owner.id,
+      tag: '↩️ EMBARALHAR',
+      revealBadge: `💀 DESCARTE DE ${String(owner.name || 'FANTOMAS').toUpperCase()}`,
       score: (Number(c.val) || 0) * 12 + (c.name === 'Super Strength' || c.name === 'He Laughs at Your Feebleness' ? 20 : 0)
     }));
     v59Choose(opts, player, '💀 Fortaleza Alpina: escolha 1 carta do descarte para embaralhar no baralho', pick => {
@@ -555,6 +565,20 @@ function brm7CardIsUncancellable(cardObj, cardOwner) {
   if (cardObj.uncancellable) return true;
   if (cardOwner?.id === 'sherlock' && cardObj.who !== 'ANY') return true;
   return false;
+}
+
+function brm7HydrateCardArt(cardObj, ownerId) {
+  if (!cardObj || typeof cardObj !== 'object') return cardObj;
+  if (typeof cardObj.img === 'string' && cardObj.img) return cardObj;
+  if (typeof HEROES_DATA !== 'undefined' && Array.isArray(HEROES_DATA)) {
+    const hero = HEROES_DATA.find(h => h && h.id === ownerId);
+    const tpl = hero?.cards?.find(c => c && (c.name === cardObj.name || (cardObj.titlePt && c.titlePt === cardObj.titlePt)))
+      || HEROES_DATA.flatMap(h => h?.cards || []).find(c => c && c.name === cardObj.name);
+    if (tpl && tpl.img) {
+      return Object.assign({}, tpl, cardObj, { img: tpl.img });
+    }
+  }
+  return cardObj;
 }
 
 function brm7PeekOpponentTopCards(oppOwner, refDefCard, count = 1) {
@@ -876,17 +900,19 @@ function brm7CheckPreCombatChoices(card, defCardUsed, owner, defender, onDone = 
         return true;
       }
       if (coils > 0) {
+        const spotTop = brm7HydrateCardArt(topCard, owner.id);
         if (isOnline && defP !== onlineMySeat) {
           return delegateToDefenderOnline(
-            { type: 'B7_XRAY_DEF', coils, topTitle, topBoost },
+            { type: 'B7_XRAY_DEF', coils, topTitle, topBoost, topCard: spotTop ? { name: spotTop.name, titlePt: spotTop.titlePt || spotTop.name, type: spotTop.type, val: Number(spotTop.val || 0), boost: Number(spotTop.boost || 0), img: spotTop.img || '', who: spotTop.who || '', desc: spotTop.desc || '' } : null, topOwnerId: owner.id },
             `⚡ Radiação de Raio-X: aguardando ${defender.name} decidir quantas bobinas descarregar (Online)...`
           );
         }
         defCardUsed._b7XrayResolved = true;
+        const spotMeta = spotTop?.img ? { spotlightCard: spotTop, spotlightOwnerId: owner.id, spotlightBadge: `⚡ TOPO REVELADO DE ${String(owner.name || 'OPONENTE').toUpperCase()}` } : {};
         const opts = [];
-        if (coils >= 2) opts.push({ label: `⚡⚡ Descarregar 2 bobinas → Descartar [${topTitle}] e somar +${topBoost} à defesa!`, spend: 2, score: topBoost >= 2 ? 100 : 40 });
-        opts.push({ label: `⚡ Descarregar 1 bobina → Descartar [${topTitle}]`, spend: 1, score: 50 });
-        opts.push({ label: 'Não descarregar bobinas', spend: 0, score: 35 });
+        if (coils >= 2) opts.push({ ...spotMeta, label: `⚡⚡ Descarregar 2 bobinas → Descartar [${topTitle}] e somar +${topBoost} à defesa!`, spend: 2, score: topBoost >= 2 ? 100 : 40 });
+        opts.push({ ...spotMeta, label: `⚡ Descarregar 1 bobina → Descartar [${topTitle}]`, spend: 1, score: 50 });
+        opts.push({ ...spotMeta, label: 'Não descarregar bobinas', spend: 0, score: 35 });
         revealFirst('Radiação de Raio-X (DURANTE O COMBATE)', () => {
           v59Choose(opts, defP, `⚡ Raio-X revelou [${topTitle}] (Boost +${topBoost}):`, pick => {
             applyXrayDef(Number(pick?.spend || 0));
@@ -934,10 +960,12 @@ function brm7CheckPreCombatChoices(card, defCardUsed, owner, defender, onDone = 
       const coils = Number(owner.teslaCoils || 0);
       addBattleLog(`⚡ [Radiação de Raio-X]: topo do baralho de ${defender.name} revelado → [${topTitle}] (BOOST +${topBoost})!`, atkP === 1 ? 'p1' : 'p2');
       if (coils > 0) {
+        const spotTop = topCard && !topCard.hidden ? brm7HydrateCardArt(topCard, defender.id) : null;
+        const spotMeta = spotTop?.img ? { spotlightCard: spotTop, spotlightOwnerId: defender.id, spotlightBadge: `⚡ TOPO REVELADO DE ${String(defender.name || 'OPONENTE').toUpperCase()}` } : {};
         const opts = [];
-        if (coils >= 2) opts.push({ label: `⚡⚡ Descarregar 2 bobinas → Descartar [${topTitle}] e somar +${topBoost} ao ataque!`, spend: 2, score: topBoost >= 2 ? 105 : 40 });
-        opts.push({ label: `⚡ Descarregar 1 bobina → Descartar [${topTitle}]`, spend: 1, score: 50 });
-        opts.push({ label: 'Não descarregar bobinas', spend: 0, score: 30 });
+        if (coils >= 2) opts.push({ ...spotMeta, label: `⚡⚡ Descarregar 2 bobinas → Descartar [${topTitle}] e somar +${topBoost} ao ataque!`, spend: 2, score: topBoost >= 2 ? 105 : 40 });
+        opts.push({ ...spotMeta, label: `⚡ Descarregar 1 bobina → Descartar [${topTitle}]`, spend: 1, score: 50 });
+        opts.push({ ...spotMeta, label: 'Não descarregar bobinas', spend: 0, score: 30 });
         revealFirst('Radiação de Raio-X (DURANTE O COMBATE)', () => {
           v59Choose(opts, atkP, `⚡ Raio-X revelou [${topTitle}] (Boost +${topBoost}):`, pick => {
             const sp = Number(pick?.spend || 0);
@@ -975,9 +1003,11 @@ function brm7CheckPreCombatChoices(card, defCardUsed, owner, defender, onDone = 
       const bottomCard = owner.deck[0];
       const boostVal = Number(bottomCard.boost || 0);
       card._b7BottomBoost = boostVal;
+      const spotBottom = brm7HydrateCardArt(bottomCard, owner.id);
+      const spotMeta = spotBottom?.img ? { spotlightCard: spotBottom, spotlightOwnerId: owner.id, spotlightBadge: '🎩 CARTA REVELADA DO FUNDO DO BARALHO' } : {};
       const opts = [
-        { label: `⬆️ Colocar [${bottomCard.titlePt || bottomCard.name}] no TOPO do baralho`, toTop: true, score: (Number(bottomCard.val) || 0) >= 4 ? 85 : 35 },
-        { label: `⬇️ Manter [${bottomCard.titlePt || bottomCard.name}] no FUNDO do baralho`, toTop: false, score: 55 }
+        { ...spotMeta, label: `⬆️ Colocar [${bottomCard.titlePt || bottomCard.name}] no TOPO do baralho`, toTop: true, score: (Number(bottomCard.val) || 0) >= 4 ? 85 : 35 },
+        { ...spotMeta, label: `⬇️ Manter [${bottomCard.titlePt || bottomCard.name}] no FUNDO do baralho`, toTop: false, score: 55 }
       ];
       revealFirst('Jogo de Fundo (DURANTE O COMBATE)', () => {
         v59Choose(opts, atkP, `🎩 Jogo de Fundo revelou [${bottomCard.titlePt || bottomCard.name}] (+${boostVal} ATK):`, pick => {
@@ -1075,11 +1105,13 @@ function brm7HandleOnlineDefenderChoice(fx, myFighter, onlineSeat, sendBackToRes
     const coils = Number(myFighter?.teslaCoils ?? fx.coils ?? 0);
     const topTitle = fx.topTitle || 'Carta do topo';
     const topBoost = Number(fx.topBoost || 0);
+    const spotTop = fx.topCard ? brm7HydrateCardArt(fx.topCard, fx.topOwnerId) : null;
+    const spotMeta = spotTop?.img ? { spotlightCard: spotTop, spotlightOwnerId: fx.topOwnerId, spotlightBadge: '⚡ CARTA REVELADA NO TOPO DO BARALHO' } : {};
     return runAfterOnlineReveal('Radiação de Raio-X (DURANTE O COMBATE)', () => {
       const opts = [];
-      if (coils >= 2) opts.push({ label: `⚡⚡ Descarregar 2 bobinas → Descartar [${topTitle}] e somar +${topBoost} à defesa!`, spend: 2, score: topBoost >= 2 ? 100 : 40 });
-      if (coils >= 1) opts.push({ label: `⚡ Descarregar 1 bobina → Descartar [${topTitle}]`, spend: 1, score: 50 });
-      opts.push({ label: 'Não descarregar bobinas', spend: 0, score: 35 });
+      if (coils >= 2) opts.push({ ...spotMeta, label: `⚡⚡ Descarregar 2 bobinas → Descartar [${topTitle}] e somar +${topBoost} à defesa!`, spend: 2, score: topBoost >= 2 ? 100 : 40 });
+      if (coils >= 1) opts.push({ ...spotMeta, label: `⚡ Descarregar 1 bobina → Descartar [${topTitle}]`, spend: 1, score: 50 });
+      opts.push({ ...spotMeta, label: 'Não descarregar bobinas', spend: 0, score: 35 });
       v59Choose(opts, onlineSeat, `⚡ Raio-X revelou [${topTitle}] (Boost +${topBoost}):`, pick => {
         pendingDefenseCard._b7OnlineXraySpend = Number(pick?.spend || 0);
         finishSend('b7-xray-def-chosen');
@@ -1652,12 +1684,13 @@ function brm7ResolveTop3DeckManip(oppOwner, actorPlayer, label, putOneOnBottom, 
   const n = Math.min(3, oppOwner?.deck?.length || 0);
   if (n <= 0) { done(); return; }
   const pTag = actorPlayer === 1 ? 'p1' : 'p2';
+  const revealBadge = `👁️ TOPO DO BARALHO DE ${String(oppOwner?.name || 'OPONENTE').toUpperCase()}`;
   // No Online, se o ator da escolha (defensor) está no outro PC, delega com a prévia das 3 cartas reais do topo!
   if (typeof currentGameMode !== 'undefined' && currentGameMode === 'online' && typeof onlineMySeat !== 'undefined' && actorPlayer !== onlineMySeat) {
     const topCards = [];
     for (let i = 0; i < n; i++) {
       const c = oppOwner.deck[oppOwner.deck.length - 1 - i];
-      if (c && !c.hidden) topCards.push({ name: c.name, titlePt: c.titlePt || c.name, type: c.type, val: Number(c.val || 0), boost: Number(c.boost || 0) });
+      if (c && !c.hidden) topCards.push({ name: c.name, titlePt: c.titlePt || c.name, type: c.type, val: Number(c.val || 0), boost: Number(c.boost || 0), img: c.img || '', who: c.who || '', desc: c.desc || '' });
     }
     if (!topCards.length) { done(); return; }
     pendingOnlineEffect = { type: 'B7_AFTER_TOP3', controllerPlayer: actorPlayer, label, putOneOnBottom: !!putOneOnBottom, topCards };
@@ -1674,7 +1707,7 @@ function brm7ResolveTop3DeckManip(oppOwner, actorPlayer, label, putOneOnBottom, 
       done();
       return;
     }
-    const items = preview.map((c, origIdx) => ({ card: c, origIdx }));
+    const items = preview.map((c, origIdx) => ({ card: brm7HydrateCardArt(c, oppOwner.id), origIdx }));
     const finishOnlineOrder = (bottomOrigIdx, topOrigOrder) => {
       if (typeof brmOnlineQueueOpponentOp === 'function') {
         brmOnlineQueueOpponentOp({ type: 'reorderTopDeck', count: n, bottomOrigIdx, topOrigOrder });
@@ -1689,6 +1722,10 @@ function brm7ResolveTop3DeckManip(oppOwner, actorPlayer, label, putOneOnBottom, 
       }
       const opts = rem.map((it, idx) => ({
         label: `⬆️ Comprar primeiro (TOPO): [${it.card.titlePt || it.card.name}] (${it.card.type} ${it.card.val || 0}, Boost ${it.card.boost || 0})`,
+        card: it.card,
+        cardOwnerId: oppOwner.id,
+        tag: '⬆️ 1ª (TOPO)',
+        revealBadge,
         idx,
         score: 10 - (Number(it.card.val) || 0)
       }));
@@ -1704,6 +1741,10 @@ function brm7ResolveTop3DeckManip(oppOwner, actorPlayer, label, putOneOnBottom, 
         }
         const opts2 = rem.map((it, i2) => ({
           label: `2ª carta a ser comprada: [${it.card.titlePt || it.card.name}] (${it.card.type} ${it.card.val || 0})`,
+          card: it.card,
+          cardOwnerId: oppOwner.id,
+          tag: '2ª DO TOPO',
+          revealBadge,
           idx: i2,
           score: 10 - (Number(it.card.val) || 0)
         }));
@@ -1721,6 +1762,10 @@ function brm7ResolveTop3DeckManip(oppOwner, actorPlayer, label, putOneOnBottom, 
     if (putOneOnBottom) {
       const optsB = items.map((it, idx) => ({
         label: `⬇️ Enviar ao FUNDO: [${it.card.titlePt || it.card.name}] (${it.card.type} ${it.card.val || 0}, Boost ${it.card.boost || 0})`,
+        card: it.card,
+        cardOwnerId: oppOwner.id,
+        tag: '⬇️ FUNDO',
+        revealBadge,
         idx,
         score: (Number(it.card.val) || 0) * 10
       }));
@@ -1763,6 +1808,10 @@ function brm7ResolveTop3DeckManip(oppOwner, actorPlayer, label, putOneOnBottom, 
     // Escolhe qual fica mais ACIMA (será comprada primeiro pelo oponente -> empurrada por último)
     const opts = remaining.map((c, idx) => ({
       label: `⬆️ Comprar primeiro (TOPO): [${c.titlePt || c.name}] (${c.type} ${c.val || 0}, Boost ${c.boost || 0})`,
+      card: brm7HydrateCardArt(c, oppOwner.id),
+      cardOwnerId: oppOwner.id,
+      tag: '⬆️ 1ª (TOPO)',
+      revealBadge,
       idx,
       score: 10 - (Number(c.val) || 0)
     }));
@@ -1780,6 +1829,10 @@ function brm7ResolveTop3DeckManip(oppOwner, actorPlayer, label, putOneOnBottom, 
         }
         const opts2 = rest.map((c, i2) => ({
           label: `2ª carta a ser comprada: [${c.titlePt || c.name}] (${c.type} ${c.val || 0})`,
+          card: brm7HydrateCardArt(c, oppOwner.id),
+          cardOwnerId: oppOwner.id,
+          tag: '2ª DO TOPO',
+          revealBadge,
           idx: i2,
           score: 10 - (Number(c.val) || 0)
         }));
@@ -1800,6 +1853,10 @@ function brm7ResolveTop3DeckManip(oppOwner, actorPlayer, label, putOneOnBottom, 
   if (putOneOnBottom) {
     const optsB = topCards.map((c, idx) => ({
       label: `⬇️ Enviar ao FUNDO: [${c.titlePt || c.name}] (${c.type} ${c.val || 0}, Boost ${c.boost || 0})`,
+      card: brm7HydrateCardArt(c, oppOwner.id),
+      cardOwnerId: oppOwner.id,
+      tag: '⬇️ FUNDO',
+      revealBadge,
       idx,
       score: (Number(c.val) || 0) * 10
     }));
