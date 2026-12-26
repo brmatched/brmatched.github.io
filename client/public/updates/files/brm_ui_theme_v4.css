@@ -3215,6 +3215,221 @@ body.brm-has-pre-reveal #v59-choice-modal .v59-choice-panel {
 }
 
 /* ============================================================================
+   TUTORIAL VISUAL & INTERATIVO (v7.0.9)
+   ============================================================================ */
+#brm-tutorial .brm-tut-top-meta {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+#brm-tutorial .brm-tut-quiz-score {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(250, 204, 21, 0.55);
+  color: #fde047;
+}
+#brm-tutorial .brm-tut-quiz-score.is-master {
+  background: linear-gradient(180deg, rgba(250, 204, 21, 0.25), rgba(202, 138, 4, 0.25));
+  border-color: #fde047;
+  color: #fef9c3;
+  box-shadow: 0 0 14px rgba(250, 204, 21, 0.45);
+}
+#brm-tutorial .brm-tut-progress-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  overflow: hidden;
+  margin: 2px 0;
+}
+#brm-tutorial .brm-tut-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38bdf8 0%, #facc15 100%);
+  transition: width 0.28s ease;
+}
+#brm-tutorial .brm-tut-tabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+#brm-tutorial .brm-tut-tab {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  background: rgba(9, 14, 28, 0.86);
+  color: #cbd5e1;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+#brm-tutorial .brm-tut-tab:hover {
+  border-color: rgba(250, 204, 21, 0.72);
+  color: #fef08a;
+}
+#brm-tutorial .brm-tut-tab.is-active {
+  background: linear-gradient(180deg, #facc15 0%, #ca8a04 100%);
+  border-color: #fef9c3;
+  color: #0b1120;
+  box-shadow: 0 2px 10px rgba(250, 204, 21, 0.35);
+}
+#brm-tutorial .brm-tut-visual {
+  margin: 8px 0;
+  padding: 10px;
+  border-radius: 12px;
+  background: rgba(5, 9, 20, 0.82);
+  border: 1px solid rgba(56, 189, 248, 0.32);
+}
+#brm-tutorial .brm-tut-vis-cap {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #7dd3fc;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  text-align: center;
+}
+#brm-tutorial .brm-tut-cards-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 8px;
+}
+#brm-tutorial .brm-tut-card-fig {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  flex: 1 1 0;
+  max-width: 108px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: zoom-in;
+  transition: transform 0.16s ease;
+}
+#brm-tutorial .brm-tut-card-fig:hover {
+  transform: translateY(-4px) scale(1.04);
+}
+#brm-tutorial .brm-tut-card-img {
+  width: 100%;
+  max-width: 82px;
+  aspect-ratio: 5 / 7;
+  border-radius: 8px;
+  border: 1.5px solid rgba(250, 204, 21, 0.55);
+  background-size: cover;
+  background-position: center;
+  background-color: #0f172a;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.7);
+}
+#brm-tutorial .brm-tut-card-img.is-square {
+  max-width: 78px;
+  aspect-ratio: 1 / 1;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-color: rgba(15, 23, 42, 0.65);
+}
+#brm-tutorial .brm-tut-card-img.is-wide {
+  max-width: 112px;
+  aspect-ratio: 16 / 10;
+  border-color: rgba(56, 189, 248, 0.6);
+}
+#brm-tutorial .brm-tut-card-tag {
+  font-size: 9px;
+  font-weight: 900;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.92);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  color: #f8fafc;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#brm-tutorial .brm-tut-sim-steps {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+#brm-tutorial .brm-tut-sim-btn {
+  padding: 4px 9px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(15, 23, 42, 0.9);
+  color: #cbd5e1;
+  font-size: 10.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+#brm-tutorial .brm-tut-sim-btn.is-active {
+  background: rgba(250, 204, 21, 0.2);
+  border-color: #facc15;
+  color: #fef08a;
+}
+#brm-tutorial .brm-tut-sim-detail {
+  margin-top: 8px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.9);
+  border-left: 3px solid #facc15;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #e2e8f0;
+  text-align: left;
+}
+#brm-tutorial .brm-tut-keys-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+  gap: 6px;
+}
+#brm-tutorial .brm-tut-key-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  font-size: 11px;
+  color: #e2e8f0;
+}
+#brm-tutorial .brm-tut-key-pill kbd {
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: #facc15;
+  color: #0b1120;
+  font-weight: 900;
+  font-size: 10.5px;
+  font-family: monospace;
+}
+#brm-tutorial .brm-tut-practice-cta {
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;
+}
+#brm-tutorial .brm-tut-practice-cta .brm-btn {
+  width: 100%;
+  font-size: 12.5px;
+}
+
+/* ============================================================================
    FAIXA DE ACESSÓRIOS EXCLUSIVOS NA COLEÇÃO DE BARALHOS (#library-screen)
    ============================================================================ */
 #library-screen .brm-lib-acc-strip {

@@ -1039,18 +1039,32 @@
           <span class="ol-gold-flare right" aria-hidden="true"></span>
         </div>
 
-        <div style="text-align:center;">
+        <div class="brm-tut-top-meta">
           <span class="ol-health-pill" data-state="ok" id="brm-tutorial-progress">PASSO 1 DE 25</span>
+          <span class="brm-tut-quiz-score" id="brm-tut-quiz-score" title="Responda aos desafios de prática nos passos do tutorial">🎓 QUIZ: 0 / 16</span>
+        </div>
+
+        <div class="brm-tut-progress-track" aria-hidden="true">
+          <div class="brm-tut-progress-fill" id="brm-tut-progress-fill" style="width:4%;"></div>
+        </div>
+
+        <div class="brm-tut-tabs" id="brm-tut-tabs" role="tablist" aria-label="Capítulos do tutorial">
+          <button type="button" class="brm-tut-tab is-active" data-chapter="basic" onclick="BRMatchedTutorial.jumpChapter('basic')">🎯 BÁSICO</button>
+          <button type="button" class="brm-tut-tab" data-chapter="combat" onclick="BRMatchedTutorial.jumpChapter('combat')">⚔️ COMBATE</button>
+          <button type="button" class="brm-tut-tab" data-chapter="arenas" onclick="BRMatchedTutorial.jumpChapter('arenas')">🗺️ ARENAS</button>
+          <button type="button" class="brm-tut-tab" data-chapter="heroes" onclick="BRMatchedTutorial.jumpChapter('heroes')">🦸 HERÓIS &amp; ACESSÓRIOS</button>
+          <button type="button" class="brm-tut-tab" data-chapter="online" onclick="BRMatchedTutorial.jumpChapter('online')">🌐 ONLINE &amp; ATALHOS</button>
         </div>
 
         <div class="brm-two-col">
           <div class="brm-subcard brm-subcard-navy">
             <h2 id="brm-tutorial-title" class="brm-section-title">BEM-VINDO AO BRMATCHED</h2>
             <div class="brm-diamond-divider" aria-hidden="true"></div>
-            <div class="ol-field" style="margin-bottom:2px;">
+            <div class="ol-field" style="margin-bottom:4px;">
               <label class="brm-tutorial-nav-label" for="brm-tutorial-jump">ESCOLHA O ASSUNTO</label>
               <select id="brm-tutorial-jump" class="brm-tutorial-jump" aria-label="Escolher uma regra do tutorial"></select>
             </div>
+            <div id="brm-tutorial-visual" class="brm-tut-visual" hidden></div>
             <p id="brm-tutorial-description" class="brm-tut-desc"></p>
             <div class="brm-tutorial-example brm-tut-example" id="brm-tutorial-example" aria-label="Demonstração da etapa"></div>
             <div class="brm-tutorial-controls brm-tut-nav">
@@ -1068,6 +1082,9 @@
               <div id="brm-practice-choices" class="brm-practice-choices" role="group" aria-label="Respostas do exercício"></div>
               <p id="brm-practice-feedback" role="status" aria-live="polite"></p>
             </section>
+            <div class="brm-tut-practice-cta">
+              <button type="button" class="brm-btn brm-btn-green brm-btn-sm" onclick="BRMatchedTutorial.startPracticeMatch()">🎮 TESTAR NA ARENA (PARTIDA TREINO · IA FÁCIL)</button>
+            </div>
             <div class="brm-rules-copy brm-tut-cheatsheet">
               <p><b>⚡ 2 AÇÕES POR TURNO:</b> Manobra (compra + movimento), Esquema (⚡ efeito imediato) ou Ataque (⚔️/🟪).</p>
               <p><b>⏱️ COMBATE:</b> Imediatamente → Durante o Combate → Dano → Após o Combate. Defensor resolve primeiro!</p>
@@ -1075,7 +1092,7 @@
               <p><b>🚪 HEOROT (BETA 4.0):</b> Feche até <b>3 portas</b> (0 mov.) para bloquear rotas e dividir zonas; abrir custa <b>1 mov.</b></p>
               <p><b>⛰️ JARDINS SUSPENSOS (BETA 5.0):</b> Atacar seguindo uma <b>seta +1</b> de Terreno Elevado concede <b>+1 de ataque</b> incancelável.</p>
               <p><b>🔑 MINA DO REI SALOMÃO (BETA 6.0):</b> 6 <b>Passagens Secretas</b> conectam salas em <b>1 passo</b> de movimento (nunca para ataques corpo a corpo).</p>
-              <p><b>⚡ TALES TO AMAZE (BETA 7.0):</b> Arenas <b>Point Pleasant</b> &amp; <b>McMinnville</b> (42 casas) + <b>Nikola Tesla</b> (Bobinas), <b>Dra. Jill Trent</b> (Engenhocas), <b>Annie Christmas</b> (Colar de Pérolas) e <b>Fantomas</b> (+2 antes de manobrar).</p>
+              <p><b>⚡ TALES TO AMAZE (BETA 7.0):</b> Arenas <b>Point Pleasant</b> &amp; <b>McMinnville</b> (42 casas) + <b>Nikola Tesla</b> (Bobinas), <b>Dra. Jill Trent</b> (Engenhocas), <b>Annie Christmas</b> (Colar de Pérolas) e <b>Fantomas</b> (18 PV, +2 antes de manobrar).</p>
             </div>
             <p class="brm-tutorial-footnote" style="margin:4px 0 0; font-size:12px; color:#94a3b8; font-style:italic;">Consulta às regras sem alterar a partida em andamento.</p>
           </div>

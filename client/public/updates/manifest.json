@@ -1,18 +1,18 @@
 {
   "baseVersion": "7.0.0",
-  "patchVersion": "7.0.8",
-  "publishedAt": "2026-12-26T00:14:25.287Z",
+  "patchVersion": "7.0.9",
+  "publishedAt": "2026-12-26T05:08:11.764Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "Coleção de Baralhos agora exibe os Acessórios Exclusivos oficiais de cada herói (Tesla, Dra. Jill Trent, Chapeuzinho, Beowulf, Jekyll/Hyde e Alice) clicáveis para ampliar!",
-    "Auditoria completa das cartas clássicas: corrigido rodapé x2 → x3 em 9 cartas de Medusa, Rei Arthur e Alice (além de Sinbad) + Ajuda de Combate atualizada!"
+    "Novo Tutorial Visual & Interativo: 5 abas temáticas, barra de progresso, cartas/arenas/acessórios reais clicáveis, Simulador das 5 etapas do combate, Quiz (16 perguntas + medalha Mestre das Regras) e botão 1-clique Partida Treino (IA Fácil)!",
+    "Inclui Acessórios na Coleção, 11 cartas clássicas corrigidas (x3), barra dourada Organizar Mão, acessórios ampliados com zoom e Modo MD3 Online!"
   ],
   "files": {
     "index.html": {
       "url": "files/index.html",
-      "sha256": "016ad8e77a26c7726dcee67d6edff36a859f39388638bc47dd66f6e9c4efba5a",
-      "size": 103182
+      "sha256": "7343b1ffebc3fff2283dfe82e8b1649dba732b86c4b40361aee28164c90e53e2",
+      "size": 104745
     },
     "style.css": {
       "url": "files/style.css",
@@ -81,8 +81,8 @@
     },
     "brm_ui_theme_v4.css": {
       "url": "files/brm_ui_theme_v4.css",
-      "sha256": "15c4921aaa4174c003d2cf04682536653df365e18aa1cbc6e6171ac1742cf4ab",
-      "size": 117022
+      "sha256": "44be1b78abe2752fd1e5df50b8a9086c4be62742e8e29a13f217b7dc265978ca",
+      "size": 122266
     },
     "beta5/ui_hud_beta5.css": {
       "url": "files/beta5/ui_hud_beta5.css",
@@ -236,8 +236,8 @@
     },
     "tutorial.js": {
       "url": "files/tutorial.js",
-      "sha256": "6674b63d05b53bcbcda1eb6be556e006a3ba0d1a95ccb04121fddca620d86622",
-      "size": 21207
+      "sha256": "b85ef50bd2d123bc8068da49255eacda839ddce11518763d030818d527acc4c1",
+      "size": 37303
     },
     "interface_v94.js": {
       "url": "files/interface_v94.js",

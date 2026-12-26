@@ -50,13 +50,13 @@ export const STATIC_POSTS = [
 ];
 
 export const LIVE_PATCH_INFO = {
-  version: 'v7.0.8',
+  version: 'v7.0.9',
   baseVersion: 'v7.0.0+',
-  publishedAt: '2026-12-25',
+  publishedAt: '2026-12-26',
   highlights: [
-    'Coleção de Baralhos agora exibe os Acessórios Exclusivos oficiais (Nikola Tesla, Dra. Jill Trent, Chapeuzinho, Beowulf, Jekyll/Hyde e Alice) clicáveis para ampliar + Ajuda de Combate atualizada!',
-    'Auditoria completa das cartas clássicas (Vol. 1): corrigido rodapé x2 → x3 em 11 cartas de Sinbad, Medusa, Rei Arthur e Alice (no jogo e no site)!',
-    'Inclui todas as novidades da série v7.0.x: barra dourada "⇅ ORGANIZAR MÃO" (Tipo / Valor / Reforço), acessórios ampliados com zoom ao passar o mouse, galeria visual nas escolhas de baralho, Seletor 1-clique e Modo MD3 Online!',
+    'Novo Tutorial Visual & Interativo: 5 abas temáticas, barra de progresso, cartas/arenas/acessórios reais clicáveis para ampliar, Simulador Interativo das 5 etapas do combate, Quiz de 16 perguntas com medalha 🎓 Mestre das Regras e botão 1-clique "🎮 Testar na Arena (Partida Treino · IA Fácil)"!',
+    'Coleção de Baralhos com Acessórios Exclusivos oficiais + auditoria completa de 11 cartas clássicas (Sinbad, Medusa, Rei Arthur e Alice corrigidas x2 → x3)!',
+    'Inclui todas as melhorias da série v7.0.x: barra dourada "⇅ ORGANIZAR MÃO", acessórios ampliados com zoom (Tesla & Dra. Jill Trent), galeria visual nas escolhas de baralho, Seletor 1-clique e Modo MD3 Online!',
   ],
 };
 
