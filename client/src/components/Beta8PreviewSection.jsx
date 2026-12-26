@@ -199,7 +199,7 @@ export default function Beta8PreviewSection() {
                   }}
                 >
                   BETA 8.0 — <span style={{ color: '#f5c542' }}>SUN&apos;S ORIGIN</span> &amp;{' '}
-                  <span style={{ color: '#c084fc' }}>MODO TORRES</span>
+                  <span style={{ color: '#c084fc' }}>TORRE DO DESTINO</span>
                 </h2>
                 <p
                   style={{
@@ -212,7 +212,7 @@ export default function Beta8PreviewSection() {
                 >
                   O Japão Feudal chega ao BRMatched com <strong>Oda Nobunaga</strong>,{' '}
                   <strong>Tomoe Gozen</strong>, a arena <strong>Castelo de Azuchi</strong> e o inédito{' '}
-                  <strong>Modo Offline Torres do Destino</strong> inspirado em Mortal Kombat!
+                  <strong>Modo Offline Torre do Destino</strong> (10, 15 e 20 desafios aleatórios)!
                 </p>
               </div>
             </div>
@@ -232,7 +232,7 @@ export default function Beta8PreviewSection() {
           {[
             { id: 'heroes', label: "⚔️ Heróis Sun's Origin (2)", icon: Swords },
             { id: 'arena', label: '🏯 Arena: Castelo de Azuchi', icon: MapPin },
-            { id: 'towers', label: '🏰 Novo Modo: Torres do Destino (MK)', icon: Crown },
+            { id: 'towers', label: '🏰 Novo Modo: Torre do Destino', icon: Crown },
           ].map((tab) => {
             const active = activeTab === tab.id;
             return (
@@ -517,7 +517,7 @@ export default function Beta8PreviewSection() {
           </div>
         )}
 
-        {/* ABA 3: NOVO MODO OFFLINE — TORRES DO DESTINO (MK) */}
+        {/* ABA 3: NOVO MODO OFFLINE — TORRE DO DESTINO */}
         {activeTab === 'towers' && (
           <div
             style={{
@@ -542,9 +542,9 @@ export default function Beta8PreviewSection() {
                 type="button"
                 onClick={() =>
                   setZoomItem({
-                    title: 'Modo Torres do Destino — Tela Real do Jogo',
-                    meta: '3 Torres (10 / 15 / 20 Heróis) • Inspirado em Mortal Kombat',
-                    img: assetUrl('/images/beta8/torres-mk-preview.jpg'),
+                    title: 'Modo Torre do Destino — Tela Real do Jogo',
+                    meta: '3 Torres (10 / 15 / 20 Heróis) • Desafio Survival Arcade',
+                    img: assetUrl('/images/beta8/torre-do-destino-preview.jpg'),
                   })
                 }
                 style={{
@@ -558,8 +558,8 @@ export default function Beta8PreviewSection() {
                 }}
               >
                 <img
-                  src={assetUrl('/images/beta8/torres-mk-preview.jpg')}
-                  alt="Tela Escolha Seu Destino — Modo Torres do BRMatched Beta 8.0"
+                  src={assetUrl('/images/beta8/torre-do-destino-preview.jpg')}
+                  alt="Tela Escolha Seu Destino — Modo Torre do Destino do BRMatched Beta 8.0"
                   style={{ width: '100%', display: 'block' }}
                 />
                 <span
@@ -597,7 +597,7 @@ export default function Beta8PreviewSection() {
                   <Flame size={15} /> NOVO MODO OFFLINE · SURVIVAL ARCADE
                 </span>
                 <h3 style={{ margin: 0, fontSize: '1.75rem', fontWeight: 900, color: '#fff' }}>
-                  TORRES DO DESTINO (ESTILO MORTAL KOMBAT)
+                  TORRE DO DESTINO
                 </h3>
                 <p style={{ margin: 0, color: '#cbd5e1', lineHeight: 1.6, fontSize: '0.94rem' }}>
                   Escolha <strong>1 entre os 24 heróis</strong> e encare uma sequência{' '}
