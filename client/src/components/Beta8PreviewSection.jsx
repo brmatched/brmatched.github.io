@@ -122,7 +122,7 @@ export default function Beta8PreviewSection() {
           <div style={{ position: 'relative', aspectRatio: '16 / 7.5', minHeight: 240, maxHeight: 420, width: '100%' }}>
             <img
               src={assetUrl('/images/beta8/menu-beta8.jpg')}
-              alt="Prévia BRMatched Beta 8.0 — Sun's Origin: Oda Nobunaga vs Tomoe Gozen"
+              alt="Prévia BRMatched Beta 8.0 — Tokyo Origin: Oda Nobunaga vs Tomoe Gozen"
               style={{
                 width: '100%',
                 height: '100%',
@@ -198,7 +198,7 @@ export default function Beta8PreviewSection() {
                     textShadow: '0 4px 20px rgba(0,0,0,0.9)',
                   }}
                 >
-                  BETA 8.0 — <span style={{ color: '#f5c542' }}>SUN&apos;S ORIGIN</span> &amp;{' '}
+                  BETA 8.0 — <span style={{ color: '#f5c542' }}>TOKYO ORIGIN</span> &amp;{' '}
                   <span style={{ color: '#c084fc' }}>TORRE DO DESTINO</span>
                 </h2>
                 <p
@@ -230,7 +230,7 @@ export default function Beta8PreviewSection() {
           }}
         >
           {[
-            { id: 'heroes', label: "⚔️ Heróis Sun's Origin (2)", icon: Swords },
+            { id: 'heroes', label: '⚔️ Heróis Tokyo Origin (2)', icon: Swords },
             { id: 'arena', label: '🏯 Arena: Castelo de Azuchi', icon: MapPin },
             { id: 'towers', label: '🏰 Novo Modo: Torre do Destino', icon: Crown },
           ].map((tab) => {
@@ -483,7 +483,7 @@ export default function Beta8PreviewSection() {
                   letterSpacing: '0.12em',
                 }}
               >
-                <Castle size={15} /> 12ª ARENA OFICIAL · SUN&apos;S ORIGIN
+                <Castle size={15} /> 12ª ARENA OFICIAL · TOKYO ORIGIN
               </span>
               <h3 style={{ margin: 0, fontSize: '1.8rem', fontWeight: 900, color: '#fff' }}>
                 CASTELO DE AZUCHI
