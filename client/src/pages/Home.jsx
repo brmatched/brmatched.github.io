@@ -27,6 +27,7 @@ import {
   ZoomIn,
 } from 'lucide-react';
 import ArenasSection from '../components/ArenasSection';
+import Beta8PreviewSection from '../components/Beta8PreviewSection';
 import DonateSection, { PIX_KEY } from '../components/DonateSection';
 import LeaderboardSection from '../components/LeaderboardSection';
 import NewsSection from '../components/NewsSection';
@@ -786,6 +787,8 @@ export default function Home() {
       </div>
 
       {/* ---------- NEWS & UPCOMING UPDATES ROADMAP (LOGO APÓS O INÍCIO) ---------- */}
+      <Beta8PreviewSection />
+
       <NewsSection posts={posts} onOpenPost={setActivePost} />
 
       {/* ---------- FIGHTER ROSTER & DYNAMIC DOSSIER ---------- */}

@@ -1,5 +1,17 @@
 export const STATIC_POSTS = [
   {
+    id: 11,
+    issue_number: 11,
+    title: "PRÉVIA OFICIAL DO BETA 8.0: SUN'S ORIGIN (ODA NOBUNAGA & TOMOE GOZEN), CASTELO DE AZUCHI & MODO TORRES (MK)!",
+    tag: 'BETA 8.0 • EM BREVE',
+    summary:
+      'Confira em primeira mão o que vem no BRMatched Beta 8.0! O Japão Feudal chega com Oda Nobunaga (+2 Guardas de Honra), Tomoe Gozen, a 12ª arena Castelo de Azuchi e o inédito Modo Offline Torres do Destino (10, 15 e 20 lutas estilo Mortal Kombat)!',
+    content:
+      'O **BRMatched Beta 8.0 — Sun\'s Origin** já está em fase final de testes (24 Heróis · 12 Arenas · 720 Cartas PT-BR em HD!) e traz uma das atualizações mais aguardadas da comunidade:\n\n⚔️ **ODA NOBUNAGA & 2× GUARDA DE HONRA (13 PV / 6 PV cada • Corpo a corpo • Mov. 2 — Mestre Estrategista):** Outros lutadores aliados na zona de Oda Nobunaga recebem **+1** no valor de suas cartas de combate! Seu baralho domina o posicionamento de **Flanqueamento** (2+ aliados adjacentes ao rival) com cartas como *Fogo e Chamas*, *Sol e Lua*, *Rei Demônio do Sexto Céu* e *Armar a Armadilha* — e cada Guarda de Honra tem arte e marcador próprios!\n\n🏹 **TOMOE GOZEN (14 PV • Solo • À Distância • Mov. 2 — Ataque de Oportunidade):** Sempre que um **herói oponente sai da zona** de Tomoe Gozen, sofre **1 de dano** imediato! Combina pressão à distância com golpes fatais corpo a corpo como *Testemunhe Minha Última Batalha* (Ataque 7 jogado com a face para cima!), *Atos de Valor* (dano de combate máximo 2) e *Última Resistência do Lorde Kiso*.\n\n🏯 **12ª ARENA — CASTELO DE AZUCHI:** 31 espaços calibrados e 8 zonas táticas desenhadas sob medida para flanqueamentos e controle de área — jogável no Solo vs IA, 2P Local, Online 24h e Modo Torres!\n\n🏰 **NOVO MODO OFFLINE — TORRES DO DESTINO (INSPIRADO EM MORTAL KOMBAT):** Escolha seu herói e encare **3 Torres** com sequência 100% aleatória de heróis e mapas sorteados após cada partida:\n• **Torre Pequena (Guerreiro):** 10 heróis aleatórios · **3 Continues**\n• **Torre Média (Mestre):** 15 heróis aleatórios · **1 Continue**\n• **Torre Grande (Imortal):** 20 heróis únicos · **0 Continues (perdeu = Game Over!)**\nCom escalada progressiva da IA (*Fácil → Média → Difícil*), Auto-Save entre andares e placar de recordes!\n\n🔥 Enquanto preparamos o lançamento oficial do Beta 8.0, aproveite o **Beta 7.0 (Live Patch v7.0.9)** com o novo Tutorial Visual & Interativo já disponível!',
+    author: 'DevBRMatched',
+    created_at: '2026-12-26 15:05:00',
+  },
+  {
     id: 10,
     issue_number: 10,
     title: 'LIVE PATCH v7.0.8: SELETOR 1-CLIQUE, MODO MD3 ONLINE, BARRA ORGANIZAR MÃO & ACESSÓRIOS EM HD!',
