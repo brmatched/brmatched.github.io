@@ -1,18 +1,18 @@
 {
   "baseVersion": "7.0.0",
-  "patchVersion": "7.0.7",
-  "publishedAt": "2026-12-25T23:05:33.278Z",
+  "patchVersion": "7.0.8",
+  "publishedAt": "2026-12-26T00:14:25.287Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "Nova barra destacada ⇅ ORGANIZAR MÃO com botões diretos para Tipo, Valor e Reforço (funciona também durante o turno da IA e ao mirar ataque)!",
-    "Inclui acessórios ampliados da Dra. Jill Trent & Nikola Tesla com zoom ao passar o mouse, artes corrigidas do Sinbad (x3), galeria visual de cartas, seletor rápido 1-clique e Modo MD3 Online!"
+    "Coleção de Baralhos agora exibe os Acessórios Exclusivos oficiais de cada herói (Tesla, Dra. Jill Trent, Chapeuzinho, Beowulf, Jekyll/Hyde e Alice) clicáveis para ampliar!",
+    "Auditoria completa das cartas clássicas: corrigido rodapé x2 → x3 em 9 cartas de Medusa, Rei Arthur e Alice (além de Sinbad) + Ajuda de Combate atualizada!"
   ],
   "files": {
     "index.html": {
       "url": "files/index.html",
-      "sha256": "f10ad89b269749622f3b58d0d81117e7b0243c472d68f73045f9f23cac31b328",
-      "size": 102790
+      "sha256": "016ad8e77a26c7726dcee67d6edff36a859f39388638bc47dd66f6e9c4efba5a",
+      "size": 103182
     },
     "style.css": {
       "url": "files/style.css",
@@ -81,8 +81,8 @@
     },
     "brm_ui_theme_v4.css": {
       "url": "files/brm_ui_theme_v4.css",
-      "sha256": "45f393b33485ad4f3aaf07fd7a1529c01839b885135acf6072e653a8ea5c88d8",
-      "size": 115394
+      "sha256": "15c4921aaa4174c003d2cf04682536653df365e18aa1cbc6e6171ac1742cf4ab",
+      "size": 117022
     },
     "beta5/ui_hud_beta5.css": {
       "url": "files/beta5/ui_hud_beta5.css",
@@ -161,8 +161,8 @@
     },
     "engine.js": {
       "url": "files/engine.js",
-      "sha256": "b022c96f43aa2d40e370183bb33b3e5da22c529375d0af5ef0188e4b56cbe678",
-      "size": 677567
+      "sha256": "aff5dc21f35caf31aee650c0cc6b8af69d65cb90faaaf6219323831dd4b4e263",
+      "size": 682137
     },
     "beta5/audio_beta5_sfx.js": {
       "url": "files/beta5/audio_beta5_sfx.js",
@@ -278,6 +278,51 @@
       "url": "files/BARALHOS/sinbad/feint.png",
       "sha256": "de26d144100d75168364d5f3cb5f506447381144564b9cb0b6f4f1d3677c0182",
       "size": 3372872
+    },
+    "BARALHOS/medusa/second shot.png": {
+      "url": "files/BARALHOS/medusa/second%20shot.png",
+      "sha256": "1b313774390880ffeab73edd56076600b5d4074ad77d7ff6dc03457943676c8e",
+      "size": 3249270
+    },
+    "BARALHOS/medusa/hiss and slither.png": {
+      "url": "files/BARALHOS/medusa/hiss%20and%20slither.png",
+      "sha256": "d0e477d6a4105ed49da6332629596fd4e61d2042e3c3184d6da435599b2c7f0b",
+      "size": 3185643
+    },
+    "BARALHOS/medusa/snipe.png": {
+      "url": "files/BARALHOS/medusa/snipe.png",
+      "sha256": "11788f14dc7843b64f48f355d6b0dd4df454c7a59c060ff1821a74862c874111",
+      "size": 3159994
+    },
+    "BARALHOS/medusa/clutghing claws.png": {
+      "url": "files/BARALHOS/medusa/clutghing%20claws.png",
+      "sha256": "ebc1384f0420bf53d1d9b54d2953973116c6db2f3bf1e5561203c878cbb33ebb",
+      "size": 3450607
+    },
+    "BARALHOS/medusa/regroup.png": {
+      "url": "files/BARALHOS/medusa/regroup.png",
+      "sha256": "d0a5129e9aae589b9b981583adf38d1ff4eefc2855974f95ec73ff2aa94a9a99",
+      "size": 3374310
+    },
+    "BARALHOS/rei arthur/feint.png": {
+      "url": "files/BARALHOS/rei%20arthur/feint.png",
+      "sha256": "49bd49cf47af0e132c7e99a993a092ccd27ec51f00d91c54f3c1d327b0f218cb",
+      "size": 3123579
+    },
+    "BARALHOS/rei arthur/regroup.png": {
+      "url": "files/BARALHOS/rei%20arthur/regroup.png",
+      "sha256": "3ab34b8ef799f824b6c61364208cfc2ddd2730229e72e5176b20765e458d042a",
+      "size": 3122602
+    },
+    "BARALHOS/alice/im late im late.png": {
+      "url": "files/BARALHOS/alice/im%20late%20im%20late.png",
+      "sha256": "029e3ece8cccab3b4c7015d8b729a7865a9256a897944baa3ed48cc07a0a976d",
+      "size": 3354448
+    },
+    "BARALHOS/alice/regroup.png": {
+      "url": "files/BARALHOS/alice/regroup.png",
+      "sha256": "3c1a5b8c27f1c01a878b240d082de4b81ced27eba0a9124e1117fd755143e9e1",
+      "size": 3247225
     }
   }
 }

@@ -3215,6 +3215,63 @@ body.brm-has-pre-reveal #v59-choice-modal .v59-choice-panel {
 }
 
 /* ============================================================================
+   FAIXA DE ACESSÓRIOS EXCLUSIVOS NA COLEÇÃO DE BARALHOS (#library-screen)
+   ============================================================================ */
+#library-screen .brm-lib-acc-strip {
+  margin: 0 0 14px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(23, 37, 84, 0.72));
+  border: 1px solid rgba(250, 204, 21, 0.35);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+}
+#library-screen .brm-lib-acc-head {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: #fde047;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+#library-screen .brm-lib-acc-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+#library-screen .brm-lib-acc-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px 6px 8px;
+  border-radius: 12px;
+  background: rgba(8, 13, 28, 0.88);
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  color: #f1f5f9;
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+#library-screen .brm-lib-acc-card:hover {
+  transform: translateY(-2px);
+  border-color: #facc15;
+  box-shadow: 0 6px 16px rgba(250, 204, 21, 0.25);
+}
+#library-screen .brm-lib-acc-art {
+  width: 56px;
+  height: 56px;
+  flex: 0 0 56px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.75));
+}
+#library-screen .brm-lib-acc-name {
+  font-size: 12px;
+  font-weight: 800;
+  color: #f8fafc;
+  text-align: left;
+}
+
+/* ============================================================================
    BOTÃO ORGANIZAR MÃO DO JOGADOR (ARENA)
    ============================================================================ */
 #arena-screen .hand-header {

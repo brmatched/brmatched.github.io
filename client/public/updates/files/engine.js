@@ -9706,8 +9706,83 @@ function renderLibrarySidebar() {
   });
 }
 
+const BRM_HERO_ACCESSORIES_CATALOG = {
+  alice: [
+    { name: 'Alice Grande (+2 ATK)', img: 'LAYOUT/ACESSÓRIOS/alicegrande.png', desc: 'Quando Alice está GRANDE, adicione +2 ao valor de todos os seus ataques.' },
+    { name: 'Alice Pequena (+1 DEF)', img: 'LAYOUT/ACESSÓRIOS/alicepequena.png', desc: 'Quando Alice está PEQUENA, adicione +1 ao valor de todas as suas defesas.' },
+  ],
+  jekyll: [
+    { name: 'Forma Dr. Jekyll', img: 'LAYOUT/ACESSÓRIOS/acessorio_jekyll.png', desc: 'Forma controlada: sem dano ao manobrar, ideal para recuperar cartas e preparar combos.' },
+    { name: 'Forma Sr. Hyde', img: 'LAYOUT/ACESSÓRIOS/acessorio_hyde.png', desc: 'Forma brutal: após realizar Manobra sofre 1 de dano, mas desbloqueia ataques devastadores.' },
+  ],
+  beowulf: [
+    { name: 'Medalhão de Fúria (0–3)', img: 'LAYOUT/ACESSÓRIOS/acessorio_beowulf.png', desc: 'Beowulf começa com 1 de Fúria e ganha +1 sempre que sofrer dano (máximo 3). Gaste Fúria para potencializar suas cartas!' },
+  ],
+  littlered: [
+    { name: 'Cesta da Chapeuzinho', img: 'LAYOUT/ACESSÓRIOS/acessorio_cestadachapeuzinho.png', desc: 'A carta no topo do descarte define o símbolo ativo na Cesta, ativando bônus nas cartas jogadas.' },
+    { name: 'Símbolo Coringa', img: 'LAYOUT/ACESSÓRIOS/acessorio_curingasimbolo.png', desc: 'Conta simultaneamente como Lobo, Flor e Lâminas.' },
+    { name: 'Símbolo Lobo', img: 'LAYOUT/ACESSÓRIOS/acessorio_simbolo lobo.png', desc: 'Ativa efeitos ofensivos de Lobo nas cartas da Chapeuzinho.' },
+    { name: 'Símbolo Flor', img: 'LAYOUT/ACESSÓRIOS/acessorio_simbolo flor.png', desc: 'Ativa efeitos de cura, compra e recuperação da Cesta.' },
+    { name: 'Símbolo Lâminas', img: 'LAYOUT/ACESSÓRIOS/acessorio_simbolo laminas.png', desc: 'Ativa efeitos de dano direto e combate afiado.' },
+  ],
+  nikola_tesla: [
+    { name: 'Bobina Carregada (×2)', img: 'LAYOUT/ACESSÓRIOS/bobina carregada acessorio_tesla.png', desc: 'Comece com 1 bobina carregada e carregue +1 ao final de cada turno. No início do turno, com 2 carregadas, causa 1 de dano e empurra inimigos adjacentes (Sobrecarga Elétrica).' },
+    { name: 'Bobina Descarregada', img: 'LAYOUT/ACESSÓRIOS/bobina descarregada acessorio_tesla.png', desc: 'Descarregue 1 ou 2 bobinas nas cartas do Tesla para liberar efeitos extremos (como Raio da Morte com valor 7!).' },
+  ],
+  jill_trent: [
+    { name: 'Disparador de Raios Hipnóticos', img: 'LAYOUT/ACESSÓRIOS/hypnoray blaster_acessorio jill trent.png', desc: 'DURANTE O COMBATE: Se o valor impresso da sua carta for menor que o do oponente, revele o topo do baralho rival e some o REFORÇO ao seu ataque.' },
+    { name: 'Tônico Ultrabiótico', img: 'LAYOUT/ACESSÓRIOS/ultrabiotic tonic_acessorio jill trent.png', desc: 'APÓS O COMBATE: Se o valor impresso da sua carta for maior que o do oponente, Dra. Jill Trent recupera 1 de vida.' },
+  ],
+};
+
+function brmRenderLibraryAccessories(heroId) {
+  const strip = document.getElementById('lib-accessories-strip');
+  if (!strip) return;
+  const list = BRM_HERO_ACCESSORIES_CATALOG[heroId] || [];
+  if (!list.length) {
+    strip.hidden = true;
+    strip.innerHTML = '';
+    return;
+  }
+  strip.hidden = false;
+  strip.innerHTML = '';
+  const head = document.createElement('div');
+  head.className = 'brm-lib-acc-head';
+  head.textContent = `🧩 ACESSÓRIOS EXCLUSIVOS (${list.length}) — clique para ampliar`;
+  const row = document.createElement('div');
+  row.className = 'brm-lib-acc-row';
+  list.forEach((acc) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'brm-lib-acc-card';
+    btn.title = `${acc.name} — ${acc.desc}`;
+    const art = document.createElement('div');
+    art.className = 'brm-lib-acc-art';
+    art.style.backgroundImage = `${formatCardUrl(acc.img)}, ${formatCardUrl(acc.img.replace('ACESSÓRIOS', 'ACESSORIOS'))}`;
+    const cap = document.createElement('span');
+    cap.className = 'brm-lib-acc-name';
+    cap.textContent = acc.name;
+    btn.append(art, cap);
+    btn.onclick = () => {
+      if (typeof brm7InspectAccessory === 'function') {
+        brm7InspectAccessory(acc.img, `🧩 ${acc.name.toUpperCase()}`, acc.desc);
+      } else {
+        const modal = document.getElementById('ability-modal');
+        const img = document.getElementById('ability-modal-img');
+        if (modal && img) {
+          img.src = acc.img;
+          modal.classList.add('active');
+        }
+      }
+    };
+    row.appendChild(btn);
+  });
+  strip.append(head, row);
+}
+
 function loadHeroLibrary(heroId) {
   brmLibraryHeroId = heroId;
+  brmRenderLibraryAccessories(heroId);
   document.querySelectorAll('.lib-hero-btn').forEach(btn => btn.classList.remove('active'));
   const activeTab = document.getElementById(`lib-tab-${heroId}`);
   if (activeTab) activeTab.classList.add('active');

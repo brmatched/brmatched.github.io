@@ -1,5 +1,17 @@
 export const STATIC_POSTS = [
   {
+    id: 10,
+    issue_number: 10,
+    title: 'LIVE PATCH v7.0.8: SELETOR 1-CLIQUE, MODO MD3 ONLINE, BARRA ORGANIZAR MÃO & ACESSÓRIOS EM HD!',
+    tag: 'BETA 7.0 • ATUALIZAÇÃO',
+    summary:
+      'Pacote de qualidade de vida entregue em 1 clique dentro do jogo! Grade rápida com os 22 Heróis e 11 Arenas, Modo Melhor de 3 (MD3), nova barra dourada Organizar Mão, acessórios ampliados com zoom (Tesla & Dra. Jill Trent) na arena e na Coleção + auditoria das cartas clássicas!',
+    content:
+      'O BRMatched Beta 7.0 acaba de receber o super pacote de qualidade de vida **v7.0.8** via **Live Patch automático em 1 clique** (quem está na v7.0.0 ou v7.0.1 atualiza direto ao abrir o jogo!):\n\n⚡ **SELETOR RÁPIDO EM 1 CLIQUE (SOLO, 2P & ONLINE 24H):** Grade compacta clicável com todos os 22 retratos de heróis e faixa direta das 11 arenas (com 🎲 Aleatório no Online) — escolha seu confronto na hora sem passar seta por seta!\n\n🏆 **MODO MELHOR DE 3 (MD3) NAS SALAS ONLINE 24H:** Crie salas em Duelo Livre ou Melhor de 3 (MD3), com selo 🏆 MD3 na lista pública, placar ao vivo na arena, faixa de 👑 Campeão da Série ao fechar 2 vitórias e reinício automático para Nova Série!\n\n🃏 **BARRA DOURADA "⇅ ORGANIZAR MÃO" (TECLA O):** Atalhos diretos em 1 clique para ordenar sua mão por **Tipo**, **Valor** ou **Reforço** — funcionando inclusive durante o turno da IA e ao mirar um ataque!\n\n🧩 **ACESSÓRIOS EM ALTA DEFINIÇÃO (ARENA + COLEÇÃO + SITE):** As **2 Bobinas do Nikola Tesla** (Carregada / Descarregada) e os **2 Dispositivos da Dra. Jill Trent** (Disparador de Raios Hipnóticos + Tônico Ultrabiótico com selo ✓ ATIVO e escolha visual no início do turno) foram ampliados para leitura nítida direto na arena, com zoom instantâneo ao passar o mouse — e agora todos os acessórios oficiais também aparecem na **Coleção de Baralhos**!\n\n👁️ **GALERIA VISUAL NAS ESCOLHAS DE BARALHO + AUDITORIA DAS CARTAS:** Visão Além da Visão (Fantomas), Dedução Perspicaz (Dra. Jill Trent), Radiação de Raio-X (Tesla) e Jogo de Fundo (Annie/Charlie) agora exibem a arte real das cartas; além da correção visual `x2 → x3` em 11 cartas clássicas de Sinbad, Medusa, Rei Arthur e Alice!',
+    author: 'DevBRMatched',
+    created_at: '2026-12-25 20:45:00',
+  },
+  {
     id: 9,
     issue_number: 9,
     title: 'BETA 7.0 NO AR — HISTÓRIAS AMERICANAS: TESLA, DRA. JILL TRENT, ANNIE CHRISTMAS, FANTOMAS & 2 NOVAS ARENAS!',
@@ -38,13 +50,13 @@ export const STATIC_POSTS = [
 ];
 
 export const LIVE_PATCH_INFO = {
-  version: 'v7.0.7',
+  version: 'v7.0.8',
   baseVersion: 'v7.0.0+',
   publishedAt: '2026-12-25',
   highlights: [
-    'Nova barra em destaque "⇅ ORGANIZAR MÃO" na arena com botão dourado + atalhos diretos em 1 clique para Tipo, Valor e Reforço (tecla O), funcionando inclusive durante o turno da IA e ao mirar um ataque!',
-    'Acessórios da Dra. Jill Trent e do Nikola Tesla ampliados em alta definição na arena + zoom instantâneo ao passar o mouse e ampliação total ao clicar!',
-    'Correção nas artes do Sinbad (Por Sorte e Destino e Finta: x3), galeria visual nas escolhas de baralho, Seletor rápido 1-clique e Modo MD3 Online!',
+    'Coleção de Baralhos agora exibe os Acessórios Exclusivos oficiais (Nikola Tesla, Dra. Jill Trent, Chapeuzinho, Beowulf, Jekyll/Hyde e Alice) clicáveis para ampliar + Ajuda de Combate atualizada!',
+    'Auditoria completa das cartas clássicas (Vol. 1): corrigido rodapé x2 → x3 em 11 cartas de Sinbad, Medusa, Rei Arthur e Alice (no jogo e no site)!',
+    'Inclui todas as novidades da série v7.0.x: barra dourada "⇅ ORGANIZAR MÃO" (Tipo / Valor / Reforço), acessórios ampliados com zoom ao passar o mouse, galeria visual nas escolhas de baralho, Seletor 1-clique e Modo MD3 Online!',
   ],
 };
 

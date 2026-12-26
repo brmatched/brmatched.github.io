@@ -9,6 +9,7 @@ import {
   Compass,
   Copy,
   Cpu,
+  Dices,
   Download,
   Footprints,
   HardDrive,
@@ -114,6 +115,49 @@ const ACTION_STEPS = [
 
 const HERO_SLICE_GROUP_SIZE = 6;
 
+const DUEL_ARENAS = [
+  { id: 'point_pleasant', name: 'Point Pleasant', tag: 'Beta 7.0 · 42 espaços', image: assetUrl('/images/arenas/point-pleasant.jpg') },
+  { id: 'mcminnville', name: 'McMinnville', tag: 'Beta 7.0 · 10 zonas', image: assetUrl('/images/arenas/mcminnville.jpg') },
+  { id: 'mina_rei_salomao', name: 'Mina do Rei Salomão', tag: 'Beta 6.0 · 6 Passagens', image: assetUrl('/images/arenas/mina-rei-salomao.jpg') },
+  { id: 'jardins_suspensos', name: 'Jardins Suspensos', tag: 'Beta 5.0 · Terreno +1', image: assetUrl('/images/arenas/jardins-suspensos.jpg') },
+  { id: 'heorot', name: 'Heorot', tag: 'Beta 4.0 · 5 Portas', image: assetUrl('/images/news/heorot-40-preview.png') },
+  { id: 'soho', name: 'Soho', tag: 'Londres · 6 zonas', image: assetUrl('/images/arenas/soho.jpg') },
+  { id: 'mansao_baskerville', name: 'Mansão Baskerville', tag: 'Londres · 4 Passagens', image: assetUrl('/images/arenas/mansao-baskerville.jpg') },
+  { id: 'sherwood', name: 'Floresta de Sherwood', tag: 'Clássica · 5 zonas', image: assetUrl('/images/arenas/sherwood.jpg') },
+  { id: 'yukon', name: 'Yukon', tag: 'Clássica · 5 zonas', image: assetUrl('/images/arenas/yukon.jpg') },
+  { id: 'marmoreal', name: 'Marmoreal', tag: 'Clássica · 7 zonas', image: assetUrl('/images/arenas/marmoreal.jpg') },
+  { id: 'sarpedon', name: 'Sarpedon', tag: 'Clássica · 7 zonas', image: assetUrl('/images/arenas/sarpedon.jpg') },
+];
+
+const HERO_ACCESSORIES = {
+  nikolatesla: [
+    { name: 'Bobina Carregada (×2)', desc: 'Carrega +1 ao fim do turno; com 2 carregadas ativa Sobrecarga Elétrica.', image: assetUrl('/images/acessorios/tesla-bobina-carregada.png') },
+    { name: 'Bobina Descarregada', desc: 'Descarregue 1 ou 2 bobinas nas cartas para efeitos devastadores.', image: assetUrl('/images/acessorios/tesla-bobina-descarregada.png') },
+  ],
+  jilltrent: [
+    { name: 'Disparador de Raios Hipnóticos', desc: 'Ataque com valor menor: revela topo do baralho rival e soma o REFORÇO.', image: assetUrl('/images/acessorios/jill-hypnoray.png') },
+    { name: 'Tônico Ultrabiótico', desc: 'Ataque com valor maior: Dra. Jill Trent recupera +1 de vida após o combate.', image: assetUrl('/images/acessorios/jill-tonic.png') },
+  ],
+  alice: [
+    { name: 'Alice Grande (+2 ATK)', desc: 'Adiciona +2 ao valor de todos os ataques da Alice.', image: assetUrl('/images/acessorios/alice-grande.png') },
+    { name: 'Alice Pequena (+1 DEF)', desc: 'Adiciona +1 ao valor de todas as defesas da Alice.', image: assetUrl('/images/acessorios/alice-pequena.png') },
+  ],
+  jekyll: [
+    { name: 'Dr. Jekyll', desc: 'Forma controlada: sem dano após Manobra.', image: assetUrl('/images/acessorios/jekyll.png') },
+    { name: 'Sr. Hyde', desc: 'Forma brutal: sofre 1 de dano ao manobrar, mas libera combos explosivos.', image: assetUrl('/images/acessorios/hyde.png') },
+  ],
+  beowulf: [
+    { name: 'Medalhão de Fúria (0–3)', desc: 'Ganha +1 Fúria sempre que sofrer dano (até 3) para turbinar suas cartas.', image: assetUrl('/images/acessorios/beowulf-furia.png') },
+  ],
+  littlered: [
+    { name: 'Cesta da Chapeuzinho', desc: 'O topo do descarte ativa o símbolo de combo na Cesta.', image: assetUrl('/images/acessorios/chapeuzinho-cesta.png') },
+    { name: 'Coringa', desc: 'Vale como Lobo, Flor ou Lâminas.', image: assetUrl('/images/acessorios/chapeuzinho-coringa.png') },
+    { name: 'Lobo', desc: 'Símbolo ofensivo da Cesta.', image: assetUrl('/images/acessorios/chapeuzinho-lobo.png') },
+    { name: 'Flor', desc: 'Símbolo de cura e recuperação.', image: assetUrl('/images/acessorios/chapeuzinho-flor.png') },
+    { name: 'Lâminas', desc: 'Símbolo de dano direto e precisão.', image: assetUrl('/images/acessorios/chapeuzinho-laminas.png') },
+  ],
+};
+
 export default function Home() {
   const { user } = useAuth();
   const location = useLocation();
@@ -123,6 +167,31 @@ export default function Home() {
   const [heroPaused, setHeroPaused] = useState(false);
   const [rosterEdition, setRosterEdition] = useState('all');
   const [rosterSearch, setRosterSearch] = useState('');
+  const [drawnDuel, setDrawnDuel] = useState(null);
+  const [duelBo3, setDuelBo3] = useState(true);
+  const [duelCopied, setDuelCopied] = useState(false);
+
+  function rollRandomDuel() {
+    if (FIGHTERS.length < 2) return;
+    const i1 = Math.floor(Math.random() * FIGHTERS.length);
+    let i2 = Math.floor(Math.random() * (FIGHTERS.length - 1));
+    if (i2 >= i1) i2 += 1;
+    const arena = DUEL_ARENAS[Math.floor(Math.random() * DUEL_ARENAS.length)];
+    setDrawnDuel({ p1: FIGHTERS[i1], p2: FIGHTERS[i2], arena });
+    setDuelCopied(false);
+  }
+
+  function copyDuelSummary() {
+    if (!drawnDuel) return;
+    const fmt = duelBo3 ? '🏆 Melhor de 3 (MD3)' : '⚔️ Duelo Livre';
+    const text = `🎲 Duelo Sorteado no BRMatched (${fmt}): ${drawnDuel.p1.name} × ${drawnDuel.p2.name} · 🗺️ Arena: ${drawnDuel.arena.name} — https://brmatched.github.io`;
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(text).then(() => {
+        setDuelCopied(true);
+        setTimeout(() => setDuelCopied(false), 2200);
+      }).catch(() => {});
+    }
+  }
   const [selectedFighter, setSelectedFighter] = useState(FIGHTERS[18] || FIGHTERS[0]);
   const [showFullDeck, setShowFullDeck] = useState(false);
   const [activePost, setActivePost] = useState(null);
@@ -759,29 +828,111 @@ export default function Home() {
             })}
           </div>
 
-          {/* Fast Hero & Card Search */}
-          <div className="roster-search-wrap" data-reveal="delay-1">
-            <Search size={18} className="roster-search-icon" aria-hidden="true" />
-            <input
-              type="search"
-              value={rosterSearch}
-              onChange={(e) => setRosterSearch(e.target.value)}
-              placeholder="Buscar herói ou carta (ex.: Tesla, Fantomas, Raio da Morte, Finta, Excalibur)..."
-              aria-label="Buscar herói ou carta"
-              className="roster-search-input"
-            />
-            {rosterSearch && (
-              <button
-                type="button"
-                onClick={() => setRosterSearch('')}
-                className="roster-search-clear"
-                aria-label="Limpar busca"
-                title="Limpar busca"
-              >
-                <X size={16} />
-              </button>
-            )}
+          {/* Fast Hero & Card Search + Random Duel Roller */}
+          <div className="roster-search-row" data-reveal="delay-1">
+            <div className="roster-search-wrap">
+              <Search size={18} className="roster-search-icon" aria-hidden="true" />
+              <input
+                type="search"
+                value={rosterSearch}
+                onChange={(e) => setRosterSearch(e.target.value)}
+                placeholder="Buscar herói ou carta (ex.: Tesla, Fantomas, Raio da Morte, Finta, Excalibur)..."
+                aria-label="Buscar herói ou carta"
+                className="roster-search-input"
+              />
+              {rosterSearch && (
+                <button
+                  type="button"
+                  onClick={() => setRosterSearch('')}
+                  className="roster-search-clear"
+                  aria-label="Limpar busca"
+                  title="Limpar busca"
+                >
+                  <X size={16} />
+                </button>
+              )}
+            </div>
+            <button
+              type="button"
+              onClick={rollRandomDuel}
+              className="comic-btn comic-btn-yellow duel-roller-trigger"
+              title="Sortear confronto aleatório entre os 22 Heróis e 11 Arenas"
+            >
+              <Dices size={18} />
+              SORTEAR DUELO
+            </button>
           </div>
+
+          {drawnDuel && (
+            <div className="duel-roller-card" role="region" aria-label="Duelo sorteado">
+              <div className="duel-roller-head">
+                <span className="mono" style={{ fontSize: '0.74rem', fontWeight: 800, color: '#facc15', letterSpacing: '0.09em' }}>
+                  🎲 DUELO SORTEADO • 22 HERÓIS × 11 ARENAS
+                </span>
+                <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap', alignItems: 'center' }}>
+                  <button
+                    type="button"
+                    onClick={() => setDuelBo3((v) => !v)}
+                    className={`duel-fmt-pill ${duelBo3 ? 'is-md3' : ''}`}
+                    title="Alternar formato sugerido"
+                  >
+                    {duelBo3 ? '🏆 Melhor de 3 (MD3)' : '⚔️ Duelo Livre'}
+                  </button>
+                  <button type="button" onClick={copyDuelSummary} className="duel-fmt-pill">
+                    {duelCopied ? <><Check size={13} /> Copiado!</> : <><Copy size={13} /> Copiar p/ Discord</>}
+                  </button>
+                  <button type="button" onClick={rollRandomDuel} className="duel-fmt-pill is-roll">
+                    <Dices size={13} /> Novo Sorteio
+                  </button>
+                  <button type="button" onClick={() => setDrawnDuel(null)} className="duel-fmt-pill" aria-label="Fechar sorteador">
+                    <X size={13} />
+                  </button>
+                </div>
+              </div>
+
+              <div className="duel-roller-body">
+                <button
+                  type="button"
+                  className="duel-roller-fighter"
+                  style={{ '--f-color': drawnDuel.p1.color }}
+                  onClick={() => handleSelectHero(drawnDuel.p1, false, true)}
+                >
+                  <img src={drawnDuel.p1.image} alt={drawnDuel.p1.name} />
+                  <div>
+                    <span className="mono" style={{ fontSize: '0.68rem', color: drawnDuel.p1.color, fontWeight: 800 }}>JOGADOR 1</span>
+                    <strong className="comic-title">{drawnDuel.p1.name}</strong>
+                    <small>{drawnDuel.p1.hp} PV · Mov {drawnDuel.p1.move} · {drawnDuel.p1.range}</small>
+                  </div>
+                </button>
+
+                <div className="duel-roller-vs">
+                  <span className="comic-title duel-vs-badge">VS</span>
+                  <div className="duel-arena-chip">
+                    <img src={drawnDuel.arena.image} alt={drawnDuel.arena.name} />
+                    <div>
+                      <span className="mono" style={{ fontSize: '0.64rem', color: '#38bdf8', fontWeight: 800 }}>🗺️ ARENA</span>
+                      <strong>{drawnDuel.arena.name}</strong>
+                      <small>{drawnDuel.arena.tag}</small>
+                    </div>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  className="duel-roller-fighter"
+                  style={{ '--f-color': drawnDuel.p2.color }}
+                  onClick={() => handleSelectHero(drawnDuel.p2, false, true)}
+                >
+                  <img src={drawnDuel.p2.image} alt={drawnDuel.p2.name} />
+                  <div>
+                    <span className="mono" style={{ fontSize: '0.68rem', color: drawnDuel.p2.color, fontWeight: 800 }}>JOGADOR 2</span>
+                    <strong className="comic-title">{drawnDuel.p2.name}</strong>
+                    <small>{drawnDuel.p2.hp} PV · Mov {drawnDuel.p2.move} · {drawnDuel.p2.range}</small>
+                  </div>
+                </button>
+              </div>
+            </div>
+          )}
 
           {matchedSearchCards.length > 0 && (
             <div className="roster-search-results">
@@ -1028,6 +1179,31 @@ export default function Home() {
                     </TiltCard>
                   ))}
                 </div>
+
+                {HERO_ACCESSORIES[selectedFighter.id] && (
+                  <div className="dossier-acc-section">
+                    <div className="mono dossier-acc-title" style={{ color: selectedFighter.color }}>
+                      🧩 ACESSÓRIOS EXCLUSIVOS DE {selectedFighter.name} (clique para ampliar)
+                    </div>
+                    <div className="dossier-acc-grid">
+                      {HERO_ACCESSORIES[selectedFighter.id].map((acc, aIdx) => (
+                        <button
+                          key={acc.name}
+                          type="button"
+                          className="dossier-acc-item"
+                          onClick={() => openCardLightbox(HERO_ACCESSORIES[selectedFighter.id], aIdx, selectedFighter.id)}
+                          title={`${acc.name} — ${acc.desc}`}
+                        >
+                          <img src={acc.image} alt={acc.name} loading="lazy" />
+                          <div className="dossier-acc-info">
+                            <strong>{acc.name}</strong>
+                            <span>{acc.desc}</span>
+                          </div>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
 
                 <div style={{ marginTop: '1.3rem' }}>
                   <button

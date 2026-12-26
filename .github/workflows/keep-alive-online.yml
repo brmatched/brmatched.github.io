@@ -2,8 +2,8 @@ name: Keep Alive — Servidor Online 24h (Render)
 
 on:
   schedule:
-    # Mantém o servidor Online 24h acordado a cada 10 minutos (evita cold-start de ~25s no plano free do Render)
-    - cron: '*/10 * * * *'
+    # Mantém o servidor Online 24h acordado a cada 5 minutos (evita cold-start de ~25s no plano free do Render)
+    - cron: '*/5 * * * *'
   workflow_dispatch:
 
 concurrency:
