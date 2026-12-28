@@ -74,13 +74,13 @@ export const STATIC_POSTS = [
 ];
 
 export const LIVE_PATCH_INFO = {
-  version: 'v8.0.11',
+  version: 'v8.0.12',
   baseVersion: 'v7.0.0+',
   publishedAt: '2026-12-28',
   highlights: [
-    'LIVE PATCH v8.0.11 EM 1 CLIQUE: Tela de Seleção de Heróis ajustada em 100vh — botão "⚔️ INICIAR BATALHA!" e rodapé nunca mais ficam cortados, com grade rápida de 24 heróis em 2 linhas certinhas (12×2)!',
-    'TORRE DO DESTINO 4 COLUNAS LEGÍVEIS + TROFÉUS BRONZE, PRATA E OURO (v8.0.10) + CALIBRAGEM DE MCMINNVILLE & CASTELO DE AZUCHI + ÍCONES TRANSPARENTES!',
-    'ATUALIZAÇÃO DIRETA v7.0+ → v8.0.11 (SEM BAIXAR NOVO .EXE!): Quem já tem o Beta 7.0+ atualiza em 1 clique dentro do jogo!',
+    'LIVE PATCH v8.0.12 EM 1 CLIQUE: Alinhamento perfeito dos 3 marcadores de vida do Oda Nobunaga & 2× Guarda de Honra (alinhados rente à ficha, sem nunca cortar na borda direita/esquerda da tela)!',
+    'TELA DE SELEÇÃO EM 100VH SEM CORTAR "INICIAR BATALHA!" (v8.0.11) + TORRE DO DESTINO 4 COLUNAS COM TROFÉUS BRONZE, PRATA E OURO (v8.0.10) + CALIBRAGEM DE MCMINNVILLE & CASTELO DE AZUCHI!',
+    'ATUALIZAÇÃO DIRETA v7.0+ → v8.0.12 (SEM BAIXAR NOVO .EXE!): Quem já tem o Beta 7.0+ atualiza em 1 clique dentro do jogo!',
   ],
 };
 

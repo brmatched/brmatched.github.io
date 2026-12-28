@@ -1,12 +1,12 @@
 {
   "baseVersion": "7.0.0",
-  "patchVersion": "8.0.11",
-  "publishedAt": "2026-12-28T21:38:39.051Z",
+  "patchVersion": "8.0.12",
+  "publishedAt": "2026-12-28T21:48:24.898Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "LIVE PATCH v8.0.11 — Tela de Seleção ajustada para 100vh: o botão \"⚔️ INICIAR BATALHA!\" e o rodapé nunca mais ficam cortados, e a grade rápida dos 24 heróis agora fecha em 2 linhas certinhas (12×2)!",
-    "Inclui Torre do Destino em 4 colunas legíveis + Troféus Metálicos Bronze, Prata e Ouro (v8.0.10), McMinnville calibrado (v8.0.7), marcador transparente da Tomoe (v8.0.6) e Castelo de Azuchi (v8.0.3)!"
+    "LIVE PATCH v8.0.12 — Alinhamento perfeito dos 3 marcadores de vida do Oda Nobunaga & 2× Guarda de Honra (alinhados rente à ficha, sem nunca cortar na borda da tela)!",
+    "Inclui Tela de Seleção 100vh sem cortar INICIAR BATALHA (v8.0.11), Torre do Destino 4 colunas + Troféus Bronze/Prata/Ouro (v8.0.10), McMinnville (v8.0.7) e Castelo de Azuchi (v8.0.3)!"
   ],
   "files": {
     "index.html": {
@@ -81,8 +81,8 @@
     },
     "brm_ui_theme_v4.css": {
       "url": "files/brm_ui_theme_v4.css",
-      "sha256": "76bd3a47ed1fad510ab85df4ae6c240195350d6911a0515433d5acb65881d42f",
-      "size": 127960
+      "sha256": "f80eb37e1569d3de0cae8f9bb0ac88e5201df5d05deebbbe56d913e4f74dd3fe",
+      "size": 129269
     },
     "beta5/ui_hud_beta5.css": {
       "url": "files/beta5/ui_hud_beta5.css",
