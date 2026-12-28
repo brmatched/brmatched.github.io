@@ -74,13 +74,13 @@ export const STATIC_POSTS = [
 ];
 
 export const LIVE_PATCH_INFO = {
-  version: 'v8.0.8',
+  version: 'v8.0.9',
   baseVersion: 'v7.0.0+',
   publishedAt: '2026-12-28',
   highlights: [
-    'LIVE PATCH v8.0.8 EM 1 CLIQUE: Torre do Destino 100% proporcional a qualquer monitor (768p, 1080p, Ultrawide e 4K — sem cortar o topo nem rolar tela!), ícones dos heróis espaçados sem sobreposição e fundo branco/preto removido de Sherlock Holmes, 3 Irmãs e Guarda de Honra!',
-    'CALIBRAGEM MILIMÉTRICA DE MCMINNVILLE (v8.0.7) & CASTELO DE AZUCHI (v8.0.3) + MARCADOR TRANSPARENTE DA TOMOE GOZEN (v8.0.6) + TELA DE PARABÉNS DA TORRE (v8.0.5)!',
-    'ATUALIZAÇÃO DIRETA v7.0+ → v8.0.8 (SEM BAIXAR NOVO .EXE!): Quem já tem o Beta 7.0+ atualiza em 1 clique dentro do jogo!',
+    'LIVE PATCH v8.0.9 EM 1 CLIQUE: Sistema de Troféus Metálicos na Torre do Destino — Troféu Bronze (Torre Pequena), Troféu Prata (Torre Média) e Troféu Ouro (Torre Grande), exibidos em cada torre e direto nos ícones dos heróis que conquistarem cada torre!',
+    'TORRE DO DESTINO PROPORCIONAL A QUALQUER MONITOR + ÍCONES SEM SOBREPOSIÇÃO (v8.0.8) + CALIBRAGEM DE MCMINNVILLE & CASTELO DE AZUCHI + FUNDOS TRANSPARENTES EM SHERLOCK/TOMOE/IRMÃS!',
+    'ATUALIZAÇÃO DIRETA v7.0+ → v8.0.9 (SEM BAIXAR NOVO .EXE!): Quem já tem o Beta 7.0+ atualiza em 1 clique dentro do jogo!',
   ],
 };
 

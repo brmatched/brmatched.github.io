@@ -258,6 +258,30 @@
     `;
   }
 
+  function buildTrophySvg(tier, size = 18) {
+    const pal = tier === 'large'
+      ? { id: 'gold', c1: '#fffbeb', c2: '#facc15', c3: '#b45309', stroke: '#fef08a', label: 'Troféu Ouro' }
+      : tier === 'medium'
+        ? { id: 'silver', c1: '#ffffff', c2: '#cbd5e1', c3: '#475569', stroke: '#f1f5f9', label: 'Troféu Prata' }
+        : { id: 'bronze', c1: '#fed7aa', c2: '#cd7f32', c3: '#7c2d12', stroke: '#fdba74', label: 'Troféu Bronze' };
+    const gid = `brmTrophy_${pal.id}_${Math.random().toString(36).slice(2, 6)}`;
+    return `<svg class="brm-trophy-svg is-${pal.id}" width="${size}" height="${size}" viewBox="0 0 24 24" aria-label="${pal.label}" role="img">
+      <defs>
+        <linearGradient id="${gid}" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="${pal.c1}"/>
+          <stop offset="52%" stop-color="${pal.c2}"/>
+          <stop offset="100%" stop-color="${pal.c3}"/>
+        </linearGradient>
+      </defs>
+      <path d="M6 4h12v4c0 3.6-2.5 6.4-6 7-3.5-.6-6-3.4-6-7V4z" fill="url(#${gid})" stroke="${pal.stroke}" stroke-width="1.3" stroke-linejoin="round"/>
+      <path d="M6 6H3.2c-.4 0-.7.4-.6.8.5 2.7 1.8 4.4 4.1 4.8" fill="none" stroke="${pal.stroke}" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M18 6h2.8c.4 0 .7.4.6.8-.5 2.7-1.8 4.4-4.1 4.8" fill="none" stroke="${pal.stroke}" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M10.2 14.8h3.6v3.2h-3.6z" fill="url(#${gid})" stroke="${pal.stroke}" stroke-width="1"/>
+      <rect x="7" y="18" width="10" height="3" rx="1" fill="url(#${gid})" stroke="${pal.stroke}" stroke-width="1.1"/>
+      <path d="M12 6.6l.8 1.6 1.8.2-1.3 1.2.3 1.8-1.6-.9-1.6.9.3-1.8-1.3-1.2 1.8-.2z" fill="${pal.c1}" opacity="0.92"/>
+    </svg>`;
+  }
+
   function buildSakuraLayerHtml(isChampion) {
     const count = isChampion ? 16 : 10;
     let petals = '';
@@ -299,25 +323,49 @@
     ` : '';
 
     const heroChipsHtml = heroes.map(h => {
+      const wonSmall = !!rec.small.heroesCleared?.includes(h.id);
+      const wonMedium = !!rec.medium.heroesCleared?.includes(h.id);
+      const wonLarge = !!rec.large.heroesCleared?.includes(h.id);
       const clearedTiers = [];
-      if (rec.small.heroesCleared?.includes(h.id)) clearedTiers.push('Pequena');
-      if (rec.medium.heroesCleared?.includes(h.id)) clearedTiers.push('Média');
-      if (rec.large.heroesCleared?.includes(h.id)) clearedTiers.push('Grande');
-      const crownHtml = clearedTiers.length
-        ? `<span class="brm-tower-hero-crown" title="Campeão da Torre: ${clearedTiers.join(', ')}">🏆</span>`
+      const trophyBadges = [];
+      if (wonSmall) {
+        clearedTiers.push('Torre Pequena (Bronze)');
+        trophyBadges.push(`<span class="brm-tower-hero-trophy is-bronze" title="Troféu Bronze — Concluiu Torre Pequena">${buildTrophySvg('small', 13)}</span>`);
+      }
+      if (wonMedium) {
+        clearedTiers.push('Torre Média (Prata)');
+        trophyBadges.push(`<span class="brm-tower-hero-trophy is-silver" title="Troféu Prata — Concluiu Torre Média">${buildTrophySvg('medium', 13)}</span>`);
+      }
+      if (wonLarge) {
+        clearedTiers.push('Torre Grande (Ouro)');
+        trophyBadges.push(`<span class="brm-tower-hero-trophy is-gold" title="Troféu Ouro — Concluiu Torre Grande Imortal">${buildTrophySvg('large', 13)}</span>`);
+      }
+      const trophyRackHtml = trophyBadges.length
+        ? `<span class="brm-tower-hero-trophies">${trophyBadges.join('')}</span>`
         : '';
-      const titleSuffix = clearedTiers.length ? ` · 🏆 Campeão (${clearedTiers.join(', ')})` : '';
+      const titleSuffix = clearedTiers.length ? ` · Troféus: ${clearedTiers.join(' + ')}` : '';
       return `
       <button type="button"
-        class="brm-tower-hero-chip ${h.id === selectedHeroId ? 'selected' : ''} ${clearedTiers.length ? 'is-champion' : ''}"
+        class="brm-tower-hero-chip ${h.id === selectedHeroId ? 'selected' : ''} ${clearedTiers.length ? 'is-champion' : ''} ${wonLarge ? 'is-gold-champ' : (wonMedium ? 'is-silver-champ' : (wonSmall ? 'is-bronze-champ' : ''))}"
         data-hero-id="${h.id}"
         title="${h.name} (${h.hp} PV · ${h.range > 1 ? 'À Distância' : 'Corpo a Corpo'})${titleSuffix}"
       >
-        <span class="brm-tower-hero-chip-art" style="background-image:${bgUrl(h.iconImg)}">${crownHtml}</span>
+        <span class="brm-tower-hero-chip-art" style="background-image:${bgUrl(h.iconImg)}">${trophyRackHtml}</span>
         <span class="brm-tower-hero-chip-name">${h.name}</span>
       </button>
     `;
     }).join('');
+
+    const selWonSmall = !!rec.small.heroesCleared?.includes(selectedHeroId);
+    const selWonMedium = !!rec.medium.heroesCleared?.includes(selectedHeroId);
+    const selWonLarge = !!rec.large.heroesCleared?.includes(selectedHeroId);
+    const selTrophyStripHtml = `
+      <div class="brm-tower-sel-trophies">
+        <span class="brm-tower-sel-trophy-pill is-bronze ${selWonSmall ? 'is-earned' : ''}" title="${selWonSmall ? 'Conquistado!' : 'Vença a Torre Pequena com este herói'}">${buildTrophySvg('small', 14)} Bronze</span>
+        <span class="brm-tower-sel-trophy-pill is-silver ${selWonMedium ? 'is-earned' : ''}" title="${selWonMedium ? 'Conquistado!' : 'Vença a Torre Média com este herói'}">${buildTrophySvg('medium', 14)} Prata</span>
+        <span class="brm-tower-sel-trophy-pill is-gold ${selWonLarge ? 'is-earned' : ''}" title="${selWonLarge ? 'Conquistado!' : 'Vença a Torre Grande com este herói'}">${buildTrophySvg('large', 14)} Ouro</span>
+      </div>
+    `;
 
     const hasResumeBar = !!(savedRun && savedHero && savedDef && savedRun.status === 'active');
     const heroGridCols = heroes.length > 24 ? 7 : 6;
@@ -356,13 +404,18 @@
         : `<span class="brm-tower-rule-chip">🔥 ${def.continues} Continue${def.continues > 1 ? 's' : ''}</span>`;
 
       const pagodaRoofSvg = buildPagodaRoofHtml(tid);
+      const trophyLabel = tid === 'large' ? 'Troféu Ouro' : (tid === 'medium' ? 'Troféu Prata' : 'Troféu Bronze');
+      const heroClearedThis = !!rec[tid]?.heroesCleared?.includes(selectedHeroId);
 
       return `
         <div class="brm-tower-card ${def.cssClass} ${selectedTowerId === tid ? 'selected' : ''}" data-tower-id="${tid}">
           ${pagodaRoofSvg}
           <div class="brm-pagoda-body">
             <div class="brm-tower-card-head">
-              <span class="brm-tower-tier-badge">🏯 ${def.tierLabel}</span>
+              <div class="brm-tower-trophy-header is-${tid === 'large' ? 'gold' : (tid === 'medium' ? 'silver' : 'bronze')}">
+                <span class="brm-tower-trophy-emblem">${buildTrophySvg(tid, 24)}</span>
+                <span class="brm-tower-tier-badge">${def.tierLabel} · ${trophyLabel}${heroClearedThis ? ' ✓' : ''}</span>
+              </div>
               <h3 class="brm-tower-card-name">${def.name}</h3>
               <div class="brm-tower-card-rules">
                 <span class="brm-tower-rule-chip">⚔️ ${def.floors} Heróis</span>
@@ -403,13 +456,14 @@
               <h3>${selHero?.name || ''}</h3>
               <div class="brm-tower-selected-stats">❤️ ${selHero?.hp || 0} PV · 👣 Mov ${selHero?.move || 2} · ${selHero?.range > 1 ? '🏹 À Distância' : '⚔️ Corpo a Corpo'}</div>
               <div class="brm-tower-selected-passive">${selHero?.passive || ''}</div>
+              ${selTrophyStripHtml}
             </div>
           </div>
           <div class="brm-tower-hero-grid" style="--hero-cols:${heroGridCols};">${heroChipsHtml}</div>
           <div class="brm-tower-records-box">
-            <div class="brm-tower-rec-pill"><span>🥉 Pequena</span><strong>${rec.small.bestFloor}/10 · 🏆${rec.small.clears}</strong></div>
-            <div class="brm-tower-rec-pill"><span>🥈 Média</span><strong>${rec.medium.bestFloor}/15 · 🏆${rec.medium.clears}</strong></div>
-            <div class="brm-tower-rec-pill"><span>🥇 Grande</span><strong>${rec.large.bestFloor}/20 · 🏆${rec.large.clears}</strong></div>
+            <div class="brm-tower-rec-pill"><span class="brm-rec-tier-label">${buildTrophySvg('small', 14)} Pequena</span><strong>${rec.small.bestFloor}/10 · ${rec.small.clears}×</strong></div>
+            <div class="brm-tower-rec-pill"><span class="brm-rec-tier-label">${buildTrophySvg('medium', 14)} Média</span><strong>${rec.medium.bestFloor}/15 · ${rec.medium.clears}×</strong></div>
+            <div class="brm-tower-rec-pill"><span class="brm-rec-tier-label">${buildTrophySvg('large', 14)} Grande</span><strong>${rec.large.bestFloor}/20 · ${rec.large.clears}×</strong></div>
           </div>
         </div>
         <div class="brm-tower-pillars">${pillarsHtml}</div>
@@ -608,15 +662,17 @@
     }
 
     const isBossFloor = !isChampion && !isGameOverRun && curFloor === total - 1;
+    const champTrophyTierClass = run.towerId === 'large' ? 'is-gold' : (run.towerId === 'medium' ? 'is-silver' : 'is-bronze');
+    const champTrophyLabel = run.towerId === 'large' ? 'Troféu Ouro' : (run.towerId === 'medium' ? 'Troféu Prata' : 'Troféu Bronze');
     const rightCardBodyHtml = isChampion ? `
       <div class="brm-tower-champ-showcase">
         <div class="brm-tower-champ-avatar-wrap">
           <div class="brm-tower-champ-avatar" style="background-image:${bgUrl(hero?.iconImg)}"></div>
-          <span class="brm-tower-champ-crown-badge">${run.towerId === 'large' ? '👑' : '🏆'}</span>
+          <span class="brm-tower-champ-crown-badge ${champTrophyTierClass}" title="${champTrophyLabel}">${buildTrophySvg(run.towerId, 24)}</span>
         </div>
         <div class="brm-tower-champ-hero-name">${hero?.name || ''}</div>
         <div class="brm-tower-info-pills" style="margin-bottom:8px;">
-          <span class="brm-tower-pill">🏆 ${total}/${total} Vitórias</span>
+          <span class="brm-tower-pill brm-pill-trophy-${champTrophyTierClass}">${buildTrophySvg(run.towerId, 15)} ${champTrophyLabel} Desbloqueado!</span>
           <span class="brm-tower-pill">${usedCont === 0 ? '⭐ Invicto!' : `🔥 ${usedCont} Continue${usedCont > 1 ? 's' : ''}`}</span>
         </div>
       </div>
