@@ -74,13 +74,13 @@ export const STATIC_POSTS = [
 ];
 
 export const LIVE_PATCH_INFO = {
-  version: 'v8.0.7',
+  version: 'v8.0.8',
   baseVersion: 'v7.0.0+',
   publishedAt: '2026-12-28',
   highlights: [
-    'LIVE PATCH v8.0.7 EM 1 CLIQUE: Calibragem milimétrica das 42 casas de McMinnville (alinhamento exato em 892×512 + nós de 66px e peças proporcionais)!',
-    'MARCADOR TRANSPARENTE DA TOMOE GOZEN (v8.0.6) + TELA DE PARABÉNS DA TORRE DO DESTINO (v8.0.5) + 37 MARCADORES PADRONIZADOS (v8.0.4) + CASTELO DE AZUCHI CALIBRADO (v8.0.3)!',
-    'ATUALIZAÇÃO DIRETA v7.0+ → v8.0.7 (SEM BAIXAR NOVO .EXE!): Quem já tem o Beta 7.0+ atualiza em 1 clique dentro do jogo!',
+    'LIVE PATCH v8.0.8 EM 1 CLIQUE: Torre do Destino 100% proporcional a qualquer monitor (768p, 1080p, Ultrawide e 4K — sem cortar o topo nem rolar tela!), ícones dos heróis espaçados sem sobreposição e fundo branco/preto removido de Sherlock Holmes, 3 Irmãs e Guarda de Honra!',
+    'CALIBRAGEM MILIMÉTRICA DE MCMINNVILLE (v8.0.7) & CASTELO DE AZUCHI (v8.0.3) + MARCADOR TRANSPARENTE DA TOMOE GOZEN (v8.0.6) + TELA DE PARABÉNS DA TORRE (v8.0.5)!',
+    'ATUALIZAÇÃO DIRETA v7.0+ → v8.0.8 (SEM BAIXAR NOVO .EXE!): Quem já tem o Beta 7.0+ atualiza em 1 clique dentro do jogo!',
   ],
 };
 

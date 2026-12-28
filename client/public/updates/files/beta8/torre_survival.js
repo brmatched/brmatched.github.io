@@ -312,21 +312,29 @@
         class="brm-tower-hero-chip ${h.id === selectedHeroId ? 'selected' : ''} ${clearedTiers.length ? 'is-champion' : ''}"
         data-hero-id="${h.id}"
         title="${h.name} (${h.hp} PV · ${h.range > 1 ? 'À Distância' : 'Corpo a Corpo'})${titleSuffix}"
-        style="background-image:${bgUrl(h.iconImg)}"
-      >${crownHtml}<span class="brm-tower-hero-chip-name">${h.name}</span></button>
+      >
+        <span class="brm-tower-hero-chip-art" style="background-image:${bgUrl(h.iconImg)}">${crownHtml}</span>
+        <span class="brm-tower-hero-chip-name">${h.name}</span>
+      </button>
     `;
     }).join('');
+
+    const hasResumeBar = !!(savedRun && savedHero && savedDef && savedRun.status === 'active');
+    const heroGridCols = heroes.length > 24 ? 7 : 6;
 
     const pillarsHtml = ['small', 'medium', 'large'].map(tid => {
       const def = TOWER_DEFS[tid];
       const oppIds = previewSeeds[tid] || [];
-      // Mostra topo (Chefe Final) + degraus visíveis adaptando à altura da tela (aproveita tela cheia/ultrawide!)
+      // Mostra topo (Chefe Final) + degraus visíveis adaptando exatamente à altura da tela (100% proporcional sem cortar o topo!)
       const vh = (typeof window !== 'undefined' && window.innerHeight) ? window.innerHeight : 900;
-      const visibleCount = vh >= 980
+      const baseVis = vh >= 1120
         ? (tid === 'small' ? 7 : (tid === 'medium' ? 9 : 11))
-        : vh >= 840
-          ? (tid === 'small' ? 6 : (tid === 'medium' ? 7 : 9))
-          : (tid === 'small' ? 5 : (tid === 'medium' ? 6 : 7));
+        : vh >= 960
+          ? (tid === 'small' ? 5 : (tid === 'medium' ? 7 : 9))
+          : vh >= 820
+            ? (tid === 'small' ? 4 : (tid === 'medium' ? 6 : 7))
+            : (tid === 'small' ? 4 : (tid === 'medium' ? 5 : 6));
+      const visibleCount = Math.max(3, baseVis - (hasResumeBar ? 1 : 0));
       const topSlice = oppIds.slice(oppIds.length - visibleCount).reverse();
       const hiddenBelow = Math.max(0, oppIds.length - visibleCount);
 
@@ -397,7 +405,7 @@
               <div class="brm-tower-selected-passive">${selHero?.passive || ''}</div>
             </div>
           </div>
-          <div class="brm-tower-hero-grid">${heroChipsHtml}</div>
+          <div class="brm-tower-hero-grid" style="--hero-cols:${heroGridCols};">${heroChipsHtml}</div>
           <div class="brm-tower-records-box">
             <div class="brm-tower-rec-pill"><span>🥉 Pequena</span><strong>${rec.small.bestFloor}/10 · 🏆${rec.small.clears}</strong></div>
             <div class="brm-tower-rec-pill"><span>🥈 Média</span><strong>${rec.medium.bestFloor}/15 · 🏆${rec.medium.clears}</strong></div>
@@ -845,6 +853,22 @@
     rerollAllPreviews();
     if (typeof playSoundEffect === 'function') playSoundEffect('click.mp3', 480, 'triangle', 0.12);
     showTowerScreenView('setup');
+  }
+
+  let _resizeTimer = null;
+  if (typeof window !== 'undefined' && window.addEventListener) {
+    window.addEventListener('resize', () => {
+      const scr = document.getElementById('tower-screen');
+      if (!scr || !scr.classList.contains('active')) return;
+      if (!scr.querySelector('.brm-tower-setup')) return;
+      clearTimeout(_resizeTimer);
+      _resizeTimer = setTimeout(() => {
+        const s2 = document.getElementById('tower-screen');
+        if (s2 && s2.classList.contains('active') && s2.querySelector('.brm-tower-setup')) {
+          renderSetupView(s2);
+        }
+      }, 160);
+    });
   }
 
   globalScope.BRMatchedTower = {

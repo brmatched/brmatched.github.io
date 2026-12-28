@@ -1,12 +1,12 @@
 {
   "baseVersion": "7.0.0",
-  "patchVersion": "8.0.7",
-  "publishedAt": "2026-12-28T20:32:42.997Z",
+  "patchVersion": "8.0.8",
+  "publishedAt": "2026-12-28T20:50:36.390Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "LIVE PATCH v8.0.7 — Calibragem milimétrica das 42 casas de McMinnville (alinhamento exato em 892×512 + nós proporcionais de 66px e peças ajustadas ao círculo)!",
-    "Inclui marcador transparente da Tomoe Gozen (v8.0.6), tela de Parabéns da Torre do Destino (v8.0.5), 37 marcadores padronizados (v8.0.4) e Castelo de Azuchi calibrado (v8.0.3)!"
+    "LIVE PATCH v8.0.8 — Torre do Destino 100% proporcional a qualquer monitor (sem cortar o topo!), ícones dos 24 heróis espaçados sem sobreposição e fundo branco/preto removido de Sherlock Holmes, 3 Irmãs e Guarda de Honra!",
+    "Inclui calibragem de McMinnville (v8.0.7), marcador transparente da Tomoe Gozen (v8.0.6), tela de Parabéns da Torre (v8.0.5), 37 marcadores padronizados (v8.0.4) e Castelo de Azuchi (v8.0.3)!"
   ],
   "files": {
     "index.html": {
@@ -91,8 +91,8 @@
     },
     "beta8/torre_survival.css": {
       "url": "files/beta8/torre_survival.css",
-      "sha256": "cac431c79ac3ce5ce427897cb6b9537caecf8d0d3cc7b55a55951369f7d52c2e",
-      "size": 29515
+      "sha256": "626e0cdd9d2a4b53523d1e117a28ce854a991ae1f5d77df56680e70989dc4fb6",
+      "size": 30311
     },
     "dados.js": {
       "url": "files/dados.js",
@@ -211,8 +211,8 @@
     },
     "beta8/torre_survival.js": {
       "url": "files/beta8/torre_survival.js",
-      "sha256": "73b7ad35701e41fab56497282bff9daa282718a967f99880f3df9c353ab49d29",
-      "size": 38154
+      "sha256": "14b8a69178fafc11f8cffd69cd0d5bf6c6d05f0b566165f43524c5e22ebf3038",
+      "size": 39191
     },
     "online_multiplayer.js": {
       "url": "files/online_multiplayer.js",
@@ -425,9 +425,9 @@
       "size": 3045829
     },
     "LAYOUT/ICONES DOS HEROIS/guarda de honra 1.png": {
-      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_28_layout_icones_dos_herois_guarda_de_honra_1_png.png",
-      "sha256": "84a621128fc34c4447c09655d79689794b0c2c4ed087bb42ee4227c43af82f68",
-      "size": 2602388
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_ico_guarda_honra_1_clean.png",
+      "sha256": "d91cd95628c8cc956020f4cc47bf272eba42edadd53275a23aafdeca3de262b4",
+      "size": 3379459
     },
     "LAYOUT/ICONES DOS HEROIS/guarda de honra 2.png": {
       "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_29_layout_icones_dos_herois_guarda_de_honra_2_png.png",
@@ -733,6 +733,26 @@
       "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_m_cacador_marcador.png",
       "sha256": "a28e4554f97409a97112a88cf72154e0d281f3fc86b4f60a60f1336f2d74f8e9",
       "size": 2096323
+    },
+    "LAYOUT/ICONES DOS HEROIS/sherlock holmes.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_ico_sherlock_holmes_clean.png",
+      "sha256": "d93aeeed788a85c84f43ef58869c520da3de06fc20a4fe6c2b03ba0e7688fec9",
+      "size": 3644893
+    },
+    "LAYOUT/ICONES DOS HEROIS/irma1.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_ico_irma1_clean.png",
+      "sha256": "cbe8997f1a6d08cc77e7931dc1974827b77a431f967c05b42114e8c97ee83e7c",
+      "size": 3533228
+    },
+    "LAYOUT/ICONES DOS HEROIS/irma2.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_ico_irma2_clean.png",
+      "sha256": "5fcf9b6360d14b73a9d23582a8751a88e399b520637150104c148bdfd1a2dda3",
+      "size": 3623838
+    },
+    "LAYOUT/ICONES DOS HEROIS/irma3.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_ico_irma3_clean.png",
+      "sha256": "ec749961065494b9ea58789aac297eaa3cb78d03eaef5b4d5e94554324e45dda",
+      "size": 3295057
     }
   }
 }

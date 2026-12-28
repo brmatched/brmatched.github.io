@@ -5,13 +5,15 @@
 #tower-screen {
   position: fixed;
   inset: 0;
+  height: 100vh;
+  max-height: 100vh;
   z-index: 200;
   opacity: 1 !important;
   display: none;
   flex-direction: column;
-  overflow-y: auto;
-  overflow-x: hidden;
-  padding: clamp(12px, 1.5vh, 22px) clamp(20px, 2.6vw, 48px) clamp(16px, 2vh, 28px);
+  justify-content: space-between;
+  overflow: hidden;
+  padding: clamp(8px, 1.2vh, 18px) clamp(16px, 2.2vw, 42px) clamp(10px, 1.4vh, 20px);
   color: #f8fafc;
   background:
     linear-gradient(180deg, rgba(10, 7, 16, 0.72) 0%, rgba(16, 9, 24, 0.62) 45%, rgba(8, 5, 13, 0.86) 100%),
@@ -19,18 +21,26 @@
     radial-gradient(ellipse at 50% 24%, rgba(185, 28, 28, 0.28) 0%, rgba(88, 28, 135, 0.22) 38%, #09060e 82%);
 }
 
+@media (max-height: 679px), (max-width: 980px) {
+  #tower-screen {
+    overflow-y: auto;
+    height: 100vh;
+  }
+}
+
 #tower-screen.active {
   display: flex;
 }
 
 .brm-tower-topbar {
+  flex: 0 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  max-width: min(96vw, 2240px);
+  gap: 14px;
+  max-width: min(97vw, 2340px);
   width: 100%;
-  margin: 0 auto clamp(8px, 1.2vh, 16px);
+  margin: 0 auto clamp(6px, 0.9vh, 12px);
   flex-wrap: wrap;
 }
 
@@ -93,17 +103,18 @@
 
 /* Resume active run banner */
 .brm-tower-resume-bar {
-  max-width: min(96vw, 2240px);
+  flex: 0 0 auto;
+  max-width: min(97vw, 2340px);
   width: 100%;
-  margin: 0 auto clamp(10px, 1.4vh, 18px);
-  padding: 12px 22px;
-  border-radius: 14px;
+  margin: 0 auto clamp(6px, 0.9vh, 12px);
+  padding: clamp(7px, 0.9vh, 11px) 18px;
+  border-radius: 12px;
   border: 1.5px solid rgba(250, 204, 21, 0.6);
   background: linear-gradient(90deg, rgba(153, 27, 27, 0.72), rgba(49, 20, 42, 0.84), rgba(15, 12, 22, 0.92));
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 12px;
   flex-wrap: wrap;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.58);
 }
@@ -134,16 +145,17 @@
   flex-wrap: wrap;
 }
 
-/* Main Setup Layout: Hero Picker + 3 Japanese Pagoda Towers */
+/* Main Setup Layout: Hero Picker + 3 Japanese Pagoda Towers (100% proportional per screen!) */
 .brm-tower-setup {
-  max-width: min(96vw, 2280px);
+  max-width: min(97vw, 2340px);
   width: 100%;
-  flex: 1;
+  flex: 1 1 0;
+  min-height: 0;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: clamp(430px, 35vw, 720px) 1fr;
-  gap: clamp(20px, 2.2vw, 38px);
-  align-items: end;
+  grid-template-columns: clamp(460px, 38vw, 800px) 1fr;
+  gap: clamp(16px, 2vw, 34px);
+  align-items: stretch;
 }
 
 @media (max-width: 980px) {
@@ -159,20 +171,23 @@
   border: 2px solid rgba(250, 204, 21, 0.44);
   border-top: 4px solid #b91c1c;
   border-radius: 16px;
-  padding: clamp(14px, 1.4vw, 22px);
+  padding: clamp(10px, 1.3vh, 18px) clamp(12px, 1.3vw, 20px);
   box-shadow: 0 16px 38px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(253, 224, 71, 0.25);
-  align-self: stretch;
+  height: 100%;
+  min-height: 0;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  gap: clamp(8px, 1vh, 12px);
+  overflow: hidden;
 }
 
 .brm-tower-panel-head {
+  flex: 0 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 12px;
-  font-size: clamp(0.82rem, 0.9vw, 0.96rem);
+  margin-bottom: 0;
+  font-size: clamp(0.78rem, 0.9vw, 0.96rem);
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -180,113 +195,122 @@
 }
 
 .brm-tower-selected-hero {
+  flex: 0 0 auto;
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: clamp(10px, 1vw, 15px);
+  gap: 12px;
+  padding: clamp(8px, 1vh, 12px) clamp(10px, 1vw, 14px);
   border-radius: 12px;
   background: rgba(127, 29, 29, 0.24);
   border: 1px solid rgba(250, 204, 21, 0.36);
-  margin-bottom: 14px;
+  margin-bottom: 0;
 }
 
 .brm-tower-selected-avatar {
-  width: clamp(74px, 5vw, 102px);
-  height: clamp(74px, 5vw, 102px);
+  width: clamp(58px, 6.2vh, 88px);
+  height: clamp(58px, 6.2vh, 88px);
   border-radius: 50%;
-  border: 3px solid #facc15;
-  background-size: cover;
+  border: 2.5px solid #facc15;
+  background-size: contain;
+  background-repeat: no-repeat;
   background-position: center;
   flex-shrink: 0;
-  box-shadow: 0 0 22px rgba(250, 204, 21, 0.42);
+  box-shadow: 0 0 20px rgba(250, 204, 21, 0.38);
 }
 
 .brm-tower-selected-meta h3 {
   margin: 0;
-  font-size: clamp(1.15rem, 1.35vw, 1.52rem);
+  font-size: clamp(1rem, 1.8vh, 1.38rem);
   font-weight: 900;
   color: #fff;
 }
 
 .brm-tower-selected-stats {
-  font-size: clamp(0.82rem, 0.92vw, 0.98rem);
+  font-size: clamp(0.74rem, 1.25vh, 0.92rem);
   color: #fde68a;
-  margin-top: 4px;
+  margin-top: 2px;
   font-weight: 700;
 }
 
 .brm-tower-selected-passive {
-  font-size: clamp(0.76rem, 0.86vw, 0.92rem);
+  font-size: clamp(0.7rem, 1.15vh, 0.86rem);
   color: #e2e8f0;
-  margin-top: 6px;
-  line-height: 1.42;
+  margin-top: 4px;
+  line-height: 1.35;
 }
 
 .brm-tower-hero-grid {
+  flex: 1 1 0;
+  min-height: 0;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: clamp(8px, 0.75vw, 12px);
-  margin: auto 0;
-  padding: 4px 2px;
-  max-height: 54vh;
+  grid-template-columns: repeat(var(--hero-cols, 6), minmax(0, 1fr));
+  grid-auto-rows: max-content;
+  align-content: center;
+  gap: clamp(6px, 1vh, 12px) clamp(6px, 0.7vw, 12px);
+  padding: 4px;
   overflow-y: auto;
+  overflow-x: hidden;
   scrollbar-width: thin;
   scrollbar-color: rgba(250, 204, 21, 0.5) rgba(15, 8, 16, 0.6);
 }
 
-@media (min-width: 1920px) {
-  .brm-tower-hero-grid {
-    grid-template-columns: repeat(4, 1fr);
-    max-height: 60vh;
-  }
-}
-
 .brm-tower-hero-chip {
-  aspect-ratio: 1.06 / 1;
-  min-height: 82px;
-  border-radius: 11px;
-  border: 2px solid rgba(250, 204, 21, 0.3);
-  background-color: #160c14;
-  background-size: cover;
-  background-position: center 20%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 3px;
+  padding: 4px 3px 5px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(250, 204, 21, 0.2);
+  background: rgba(18, 9, 18, 0.78);
   cursor: pointer;
   position: relative;
-  overflow: hidden;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
-  padding: 0;
+  min-width: 0;
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+}
+
+.brm-tower-hero-chip-art {
+  width: min(100%, clamp(52px, 9.2vh, 108px));
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background-color: transparent;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  position: relative;
+  display: block;
+  flex-shrink: 0;
 }
 
 .brm-tower-hero-chip-name {
   width: 100%;
-  padding: 12px 5px 4px;
-  background: linear-gradient(180deg, rgba(10, 6, 14, 0) 0%, rgba(10, 6, 14, 0.84) 48%, rgba(8, 4, 12, 0.96) 100%);
-  color: #fffbeb;
-  font-size: clamp(0.68rem, 0.78vw, 0.84rem);
+  padding: 0 2px;
+  color: #f1f5f9;
+  font-size: clamp(0.62rem, 1.05vh, 0.78rem);
   font-weight: 800;
-  line-height: 1.1;
+  line-height: 1.15;
   text-align: center;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
   pointer-events: none;
 }
 
 .brm-tower-hero-chip:hover {
-  transform: scale(1.05);
+  transform: translateY(-2px);
   border-color: #fde047;
-  box-shadow: 0 6px 18px rgba(250, 204, 21, 0.32);
+  background: rgba(54, 20, 32, 0.9);
+  box-shadow: 0 6px 16px rgba(250, 204, 21, 0.28);
   z-index: 2;
 }
 
 .brm-tower-hero-chip.selected {
   border-color: #facc15;
-  border-width: 2.5px;
-  box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.65), 0 0 22px rgba(250, 204, 21, 0.82);
-  transform: scale(1.05);
+  border-width: 2px;
+  background: linear-gradient(180deg, rgba(153, 27, 27, 0.52), rgba(45, 18, 28, 0.94));
+  box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.5), 0 0 18px rgba(250, 204, 21, 0.7);
   z-index: 3;
 }
 
@@ -295,29 +319,30 @@
 }
 
 .brm-tower-hero-chip.is-champion {
-  border-color: rgba(250, 204, 21, 0.78);
+  border-color: rgba(250, 204, 21, 0.68);
 }
 
 .brm-tower-hero-crown {
   position: absolute;
-  top: 4px;
-  right: 4px;
-  width: 22px;
-  height: 22px;
+  top: -2px;
+  right: -2px;
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
   background: linear-gradient(180deg, #fde047, #d97706);
   border: 1.5px solid #fffbeb;
   display: grid;
   place-items: center;
-  font-size: 12px;
+  font-size: 11px;
   line-height: 1;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
   pointer-events: none;
 }
 
 .brm-tower-records-box {
-  margin-top: 14px;
-  padding-top: 12px;
+  flex: 0 0 auto;
+  margin-top: 0;
+  padding-top: clamp(6px, 0.9vh, 10px);
   border-top: 1px solid rgba(250, 204, 21, 0.22);
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -328,15 +353,15 @@
   background: rgba(20, 10, 18, 0.85);
   border: 1px solid rgba(250, 204, 21, 0.25);
   border-radius: 10px;
-  padding: 8px 6px;
+  padding: clamp(5px, 0.7vh, 8px) 6px;
   text-align: center;
-  font-size: clamp(0.72rem, 0.78vw, 0.84rem);
+  font-size: clamp(0.68rem, 1.05vh, 0.82rem);
 }
 
 .brm-tower-rec-pill strong {
   display: block;
   color: #fde68a;
-  font-size: clamp(0.8rem, 0.88vw, 0.96rem);
+  font-size: clamp(0.76rem, 1.2vh, 0.94rem);
   margin-top: 2px;
 }
 
@@ -344,11 +369,13 @@
    THE 3 JAPANESE PAGODA TOWERS (GOJŪNOTŌ / TENSHUKAKU ARCHITECTURE)
    ============================================================================ */
 .brm-tower-pillars {
+  height: 100%;
+  min-height: 0;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: clamp(18px, 2.2vw, 36px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 1.9vw, 32px);
   align-items: end;
-  padding-top: 8px;
+  padding-top: 4px;
 }
 
 @media (max-width: 780px) {
@@ -612,11 +639,12 @@
 }
 
 .brm-stone-portrait {
-  width: clamp(28px, 2.2vw, 38px);
-  height: clamp(28px, 2.2vw, 38px);
-  border-radius: 6px;
-  border: 1.5px solid rgba(250, 204, 21, 0.7);
-  background-size: cover;
+  width: clamp(24px, 2.7vh, 36px);
+  height: clamp(24px, 2.7vh, 36px);
+  border-radius: 50%;
+  border: 1.5px solid rgba(250, 204, 21, 0.65);
+  background-size: contain;
+  background-repeat: no-repeat;
   background-position: center;
   flex-shrink: 0;
 }
