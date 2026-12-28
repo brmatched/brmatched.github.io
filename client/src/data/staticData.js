@@ -23,54 +23,6 @@ export const STATIC_POSTS = [
     author: 'DevBRMatched',
     created_at: '2026-12-28 14:15:00',
   },
-  {
-    id: 10,
-    issue_number: 10,
-    title: 'LIVE PATCH v7.0.8: SELETOR 1-CLIQUE, MODO MD3 ONLINE, BARRA ORGANIZAR MÃO & ACESSÓRIOS EM HD!',
-    tag: 'BETA 7.0 • ATUALIZAÇÃO',
-    summary:
-      'Pacote de qualidade de vida entregue em 1 clique dentro do jogo! Grade rápida com os 22 Heróis e 11 Arenas, Modo Melhor de 3 (MD3), nova barra dourada Organizar Mão, acessórios ampliados com zoom (Tesla & Dra. Jill Trent) na arena e na Coleção + auditoria das cartas clássicas!',
-    content:
-      'O BRMatched Beta 7.0 acaba de receber o super pacote de qualidade de vida **v7.0.8** via **Live Patch automático em 1 clique** (quem está na v7.0.0 ou v7.0.1 atualiza direto ao abrir o jogo!):\n\n⚡ **SELETOR RÁPIDO EM 1 CLIQUE (SOLO, 2P & ONLINE 24H):** Grade compacta clicável com todos os 22 retratos de heróis e faixa direta das 11 arenas (com 🎲 Aleatório no Online) — escolha seu confronto na hora sem passar seta por seta!\n\n🏆 **MODO MELHOR DE 3 (MD3) NAS SALAS ONLINE 24H:** Crie salas em Duelo Livre ou Melhor de 3 (MD3), com selo 🏆 MD3 na lista pública, placar ao vivo na arena, faixa de 👑 Campeão da Série ao fechar 2 vitórias e reinício automático para Nova Série!\n\n🃏 **BARRA DOURADA "⇅ ORGANIZAR MÃO" (TECLA O):** Atalhos diretos em 1 clique para ordenar sua mão por **Tipo**, **Valor** ou **Reforço** — funcionando inclusive durante o turno da IA e ao mirar um ataque!\n\n🧩 **ACESSÓRIOS EM ALTA DEFINIÇÃO (ARENA + COLEÇÃO + SITE):** As **2 Bobinas do Nikola Tesla** (Carregada / Descarregada) e os **2 Dispositivos da Dra. Jill Trent** (Disparador de Raios Hipnóticos + Tônico Ultrabiótico com selo ✓ ATIVO e escolha visual no início do turno) foram ampliados para leitura nítida direto na arena, com zoom instantâneo ao passar o mouse — e agora todos os acessórios oficiais também aparecem na **Coleção de Baralhos**!\n\n👁️ **GALERIA VISUAL NAS ESCOLHAS DE BARALHO + AUDITORIA DAS CARTAS:** Visão Além da Visão (Fantomas), Dedução Perspicaz (Dra. Jill Trent), Radiação de Raio-X (Tesla) e Jogo de Fundo (Annie/Charlie) agora exibem a arte real das cartas; além da correção visual `x2 → x3` em 11 cartas clássicas de Sinbad, Medusa, Rei Arthur e Alice!',
-    author: 'DevBRMatched',
-    created_at: '2026-12-25 20:45:00',
-  },
-  {
-    id: 9,
-    issue_number: 9,
-    title: 'BETA 7.0 NO AR — HISTÓRIAS AMERICANAS: TESLA, DRA. JILL TRENT, ANNIE CHRISTMAS, FANTOMAS & 2 NOVAS ARENAS!',
-    tag: 'BETA 7.0 • NO AR',
-    summary:
-      'A maior expansão gratuita da história do BRMatched já está disponível para download no PC Windows e nas Salas Online 24h! 22 heróis jogáveis, 11 arenas ilustradas e 660 cartas PT-BR em HD!',
-    content:
-      'O BRMatched BETA 7.0 — HISTÓRIAS AMERICANAS já está oficialmente NO AR para download gratuito no PC Windows (instalador atualizado v7.0.1!) e no servidor Online 24h v7!\n\nO elenco saltou de 18 para 22 heróis jogáveis (660 cartas oficiais em PT-BR, todas padronizadas em HD 5:7!) e de 9 para 11 arenas ilustradas — acompanhado da nova arte épica do Menu Inicial, efeitos visuais & sonoros exclusivos para os 22/22 heróis, Seletor Rápido em 1 clique (22 Heróis & 11 Arenas) e Modo Melhor de 3 (MD3) nas Salas Online 24h:\n\n⚡ NIKOLA TESLA (14 PV • Solo • À Distância • Mov. 2 — Sobrecarga Elétrica): Começa com 1 bobina carregada e carrega 1 bobina ao final de cada turno. No início do turno, se ambas estiverem carregadas, causa 1 de dano e empurra inimigos adjacentes — além de poder descarregar 1 ou 2 bobinas para turbinar cartas como Raio da Morte (Valor 7!) e Tempestade Elétrica!\n\n🔬 DRA. JILL TRENT & DAISY (13 PV / Daisy 6 PV • Corpo a corpo • Mov. 2 — Tecnologia de Combate): No início de cada turno, escolhe seu dispositivo ativo (Disparador de Raios Hipnóticos ou Tônico Ultrabiótico) e aplica seu efeito em todos os ataques de Jill Trent — acompanhada de invenções como Difusor de Estase e Tecido Indestrutível!\n\n⚓ ANNIE CHRISTMAS & CHARLIE (14 PV / Charlie 8 PV À Distância • Mov. 2 — Colar de Pérolas): Adiciona +2 ao valor dos ataques de Annie sempre que ela tiver menos vida que o defensor! Com cartas táticas como Um Extra de Brinde e Rainha do Mississipi (não cai abaixo de 1 PV!), quanto mais arriscado o duelo, mais letal Annie fica!\n\n💀 FANTOMAS (18 PV • Solo • Corpo a corpo • Mov. 3 — O Primeiro Super-Herói): Se ainda não realizou uma ação de Manobra neste turno, adiciona +2 ao valor de TODOS os seus ataques! Puro poder explosivo com Raios Vaporizantes, Grito Aterrorizante e Um Golpe Para Abalar a Terra!\n\n🗺️ 2 NOVAS ARENAS (10ª e 11ª ARENAS): Point Pleasant (cidade noturna das pontes com 42 espaços e 7 zonas) e McMinnville (plantações de Oregon com 42 espaços e 10 zonas) — 100% calibradas e jogáveis no Solo vs IA, 1v1 Local e Online 24h!\n\n🚀 Baixe agora gratuitamente o instalador oficial v7.0.1 para Windows 10/11 e venha duelar no Online 24h e no nosso Discord Oficial!',
-    author: 'DevBRMatched',
-    created_at: '2026-12-25 14:15:00',
-  },
-  {
-    id: 8,
-    issue_number: 8,
-    title: 'BETA 6.0 NO AR: HOUDINI × O GÊNIO & MINA DO REI SALOMÃO (18 HERÓIS E 9 ARENAS)!',
-    tag: 'BETA 6.0 • NO AR',
-    summary:
-      'O ilusionismo encontra a magia cósmica! O BRMatched Beta 6.0 já está disponível para download grátis no PC Windows com Harry Houdini & Bess, O Gênio e a 9ª arena, Mina do Rei Salomão!',
-    content:
-      'O BRMatched BETA 6.0 — HOUDINI × O GÊNIO já está oficialmente NO AR para download gratuito no Windows PC e no servidor Online 24h!\n\nO elenco saltou de 16 para 18 heróis lendários (540 cartas oficiais em PT-BR, todas padronizadas em HD 5:7!) com dois duelistas icônicos e uma nova arena cheia de passagens secretas:\n\n🎩 HOUDINI & BESS (14 PV / 5 PV • Corpo a corpo • Mov. 2 — Artista da Fuga): Quando você realizar a ação de Manobra e usar REFORÇO, pode colocar Houdini em QUALQUER espaço vazio do tabuleiro em vez de movê-lo — além de disparar efeitos extras poderosos sempre que usar cartas com faixa de REFORÇO (curar 2, +1 ação, comprar carta, 2 de dano em qualquer lutador ou descartar carta rival)! Inclui Parte do Espetáculo (incancelável, evita derrota com 4 PV!), A Grande Fuga e A Grande Revelação (reforço duplo!).\n\n🧞‍♂️ O GÊNIO (16 PV • Solo • À Distância • Mov. 3 — Poder Infinito): No início do seu turno, você pode descartar 1 carta para ganhar +1 ação! Seu baralho traz TRÊS DESEJOS (ganhe 1 ação e escolha: comprar 5 cartas, tornar todos os seus valores 4 inalteráveis pelo resto do turno ou fazer o oponente descartar 2 cartas!), além de Eu Estou Livre, De Volta à Lâmpada e Isso Não É Truque de Salão.\n\n💎 NOVA ARENA (9ª ARENA) — MINA DO REI SALOMÃO: 29 espaços calibrados, 7 zonas, 6 Passagens Secretas, fundo exclusivo, clima animado de poeira de ouro e trilha sonora própria!\n\n🚀 Baixe agora gratuitamente o BRMatched Beta 6.0 para Windows 10/11 e entre no nosso Servidor Oficial do Discord para combinar duelos no Online 24h!',
-    author: 'DevBRMatched',
-    created_at: '2026-12-16 23:55:00',
-  },
-  {
-    id: 7,
-    issue_number: 7,
-    title: 'BETA 5.0 NO AR: AQUILES, BLOODY MARY, SUN WUKONG, YENNENGA E JARDINS SUSPENSOS!',
-    tag: 'BETA 5.0 • NO AR',
-    summary:
-      'A maior expansão gratuita do BRMatched já está disponível para download! 4 novos heróis lendários (16 heróis / 480 cartas PT-BR) e a arena Jardins Suspensos com Terreno Elevado (+1 ATK)!',
-    content:
-      'O BRMatched BETA 5.0 — Batalha das Lendas Vol. 2 — já está disponível para download gratuito no Windows PC e no servidor Online 24h!\n\nO elenco saltou de 12 para 16 heróis jogáveis (480 cartas oficiais em PT-BR) com a entrada de quatro novos combatentes lendários e uma mecânica inédita de mapa:\n\n⚔️ AQUILES & PÁTROCLO (18 PV / 6 PV • Corpo a corpo): Lute em dupla com Pátroclo. Quando Pátroclo é derrotado, Aquiles descarta 2 cartas aleatórias e desperta a FÚRIA DE AQUILES — ganhando +2 de ataque incancelável em todos os ataques e comprando 1 carta sempre que vencer um combate!\n\n🪞 BLOODY MARY (16 PV • Solo • Mov. 3): Se começar seu turno com exatamente 3 cartas na mão, ganha +1 ação (total de 3 ações no turno!), desbloqueando combos devastadores na 3ª ação como Diga Três Vezes (Valor 7) e Toque Espectral (+3 PV), além do Ataque Bônus Réquiem Sangrento.\n\n🐒 SUN WUKONG & 3 CLONES (17 PV / 3×1 PV): Começa sem nenhum Clone no tabuleiro e pode sofrer 1 de dano no início do turno para invocar um Clone adjacente. Todas as cartas do baralho podem ser jogadas tanto por Wukong quanto pelos Clones — incluindo Forma de Boi (Valor 7 incancelável) e Cota de Malha Dourada (reflete todo dano de combate!).\n\n🏹 YENNENGA & 2 ARQUEIRAS (15 PV / 2×2 PV • À distância): Sempre que Yennenga sofrer dano de qualquer fonte, você pode redirecionar parte desse dano às Arqueiras na mesma zona — além de Chuva de Flechas (Ataque Bônus Projétil) e Carga do Garanhão (atravessa inimigos causando dano).\n\n⛰️ NOVA ARENA — JARDINS SUSPENSOS DA BABILÔNIA: 33 espaços calibrados, 8 zonas e a mecânica inédita de TERRENO ELEVADO (+1 ATK incancelável ao atacar seguindo as setas douradas, inclusive em Ataques Bônus!).\n\n🚀 Baixe agora gratuitamente o BRMatched Beta 5.0 para Windows 10/11 e duele no Solo vs IA, 1v1 Local ou nas Salas Online 24h!',
-    author: 'DevBRMatched',
-    created_at: '2026-12-08 13:45:00',
-  },
 ];
 
 export const LIVE_PATCH_INFO = {
