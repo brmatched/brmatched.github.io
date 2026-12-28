@@ -1,12 +1,12 @@
 {
   "baseVersion": "7.0.0",
-  "patchVersion": "8.0.10",
-  "publishedAt": "2026-12-28T21:17:32.747Z",
+  "patchVersion": "8.0.11",
+  "publishedAt": "2026-12-28T21:38:39.051Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "LIVE PATCH v8.0.10 — Seleção de Heróis da Torre do Destino em 4 colunas grandes e muito mais legíveis (retratos até 126px, nomes completos e ficha ampliada) + Troféus Metálicos Bronze, Prata e Ouro nas 3 Torres e nos ícones dos heróis campeões!",
-    "Inclui Torre proporcional a qualquer monitor (v8.0.8), McMinnville calibrado (v8.0.7), marcador transparente da Tomoe (v8.0.6) e tela de Parabéns (v8.0.5)!"
+    "LIVE PATCH v8.0.11 — Tela de Seleção ajustada para 100vh: o botão \"⚔️ INICIAR BATALHA!\" e o rodapé nunca mais ficam cortados, e a grade rápida dos 24 heróis agora fecha em 2 linhas certinhas (12×2)!",
+    "Inclui Torre do Destino em 4 colunas legíveis + Troféus Metálicos Bronze, Prata e Ouro (v8.0.10), McMinnville calibrado (v8.0.7), marcador transparente da Tomoe (v8.0.6) e Castelo de Azuchi (v8.0.3)!"
   ],
   "files": {
     "index.html": {
@@ -81,8 +81,8 @@
     },
     "brm_ui_theme_v4.css": {
       "url": "files/brm_ui_theme_v4.css",
-      "sha256": "7e4f5ce25d3322f880ebb1b8c64ec1db64077b6c0c2cd8b2f64ca33de72d07f3",
-      "size": 124657
+      "sha256": "76bd3a47ed1fad510ab85df4ae6c240195350d6911a0515433d5acb65881d42f",
+      "size": 127960
     },
     "beta5/ui_hud_beta5.css": {
       "url": "files/beta5/ui_hud_beta5.css",

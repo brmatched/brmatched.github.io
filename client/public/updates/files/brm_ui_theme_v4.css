@@ -3661,17 +3661,18 @@ body.brm-has-pre-reveal #v59-choice-modal .v59-choice-panel {
    ========================================================================== */
 .brm-quick-roster {
   display: grid;
-  grid-template-columns: repeat(11, minmax(0, 1fr));
-  gap: 4px;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 3px;
   width: 100%;
-  max-width: 376px;
-  padding: 6px;
-  margin-top: 2px;
+  max-width: 100%;
+  padding: 5px;
+  margin-top: 0;
   border-radius: 10px;
   background: rgba(6, 11, 22, 0.82);
   border: 1px solid rgba(250, 204, 21, 0.34);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 6px 18px rgba(0, 0, 0, 0.55);
   box-sizing: border-box;
+  flex-shrink: 0;
 }
 .brm-quick-roster.is-readonly {
   opacity: 0.72;
@@ -3903,4 +3904,111 @@ body.brm-has-pre-reveal #v59-choice-modal .v59-choice-panel {
 }
 .brm-mh-tower-chip.is-gold strong {
   color: #fde047;
+}
+
+/* v8.0.11 — Ajuste responsivo 100vh da Tela de Seleção (nunca corta o botão INICIAR BATALHA nem a barra inferior!) */
+#hero-select-screen.active {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100vh !important;
+  max-height: 100vh !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+#hero-select-screen .select-top-bar {
+  flex: 0 0 auto !important;
+  min-height: 54px !important;
+  padding-top: 6px !important;
+  padding-bottom: 6px !important;
+}
+#hero-select-screen .select-layout {
+  flex: 1 1 0 !important;
+  min-height: 0 !important;
+  height: auto !important;
+  max-height: calc(100vh - 64px) !important;
+  padding: clamp(6px, 1vh, 12px) clamp(12px, 1.8vw, 28px) clamp(10px, 1.4vh, 16px) !important;
+  box-sizing: border-box !important;
+  align-items: stretch !important;
+  overflow: visible !important;
+}
+#hero-select-screen .select-col,
+#hero-select-screen .select-col-center {
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: 100% !important;
+  padding: clamp(8px, 1vh, 12px) 12px clamp(8px, 1vh, 12px) !important;
+  gap: clamp(5px, 0.7vh, 8px) !important;
+  justify-content: flex-start !important;
+  overflow: hidden !important;
+}
+#hero-select-screen .ribbon-banner,
+#hero-select-screen .mode-badge,
+#hero-select-screen .btn-confirm,
+#hero-select-screen .btn-start,
+#hero-select-screen .brm-quick-roster,
+#hero-select-screen .brm-quick-arenas,
+#hero-select-screen .selection-random-actions,
+#hero-select-screen .selection-random-status,
+#hero-select-screen .selection-ready-hint,
+#hero-select-screen .stats-legend-bar {
+  flex: 0 0 auto !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+#hero-select-screen .hero-frame.gold-frame {
+  flex: 1 1 0 !important;
+  min-height: 0 !important;
+  height: auto !important;
+  max-height: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+}
+#hero-select-screen .hero-frame.gold-frame .hero-card-art {
+  flex: 1 1 0 !important;
+  min-height: 0 !important;
+  height: 100% !important;
+  background-size: contain !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+}
+#hero-select-screen .arena-picker {
+  flex: 1 1 0 !important;
+  min-height: 0 !important;
+  height: auto !important;
+  align-items: stretch !important;
+}
+#hero-select-screen .arena-picker .arena-preview-box {
+  flex: 1 1 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: 100% !important;
+}
+#hero-select-screen .brm-quick-arenas {
+  max-width: 100% !important;
+  padding: 4px 5px !important;
+  gap: 3px !important;
+}
+#hero-select-screen .selection-random-status:empty {
+  display: none !important;
+}
+#hero-select-screen .btn-confirm {
+  padding: clamp(6px, 0.85vh, 10px) 12px !important;
+}
+#hero-select-screen .btn-start {
+  padding: clamp(8px, 1.05vh, 12px) 14px !important;
+}
+#hero-select-screen .selection-ready-hint {
+  font-size: 11px !important;
+  line-height: 1.2 !important;
+}
+#hero-select-screen .stats-legend-bar {
+  padding: 4px 6px !important;
+  font-size: 10px !important;
+  line-height: 1.2 !important;
+}
+@media (max-height: 640px) {
+  #hero-select-screen.active {
+    overflow-y: auto !important;
+  }
 }
