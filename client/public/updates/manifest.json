@@ -1,12 +1,13 @@
 {
-  "baseVersion": "8.0.0",
+  "baseVersion": "7.0.0",
   "patchVersion": "8.0.0",
-  "publishedAt": "2026-12-28T17:12:23.010Z",
-  "requiresFullInstaller": true,
+  "publishedAt": "2026-12-28T18:28:28.163Z",
+  "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "BETA 8.0 NO AR — Tokyo Origin: Oda Nobunaga & Guarda de Honra, Tomoe Gozen, 12ª Arena Castelo de Azuchi e Modo Offline Torre do Destino (10/15/20 lutas)!",
-    "Inclui IA justa sem espiar cartas viradas (Ruyi Jingu Bang), 44 marcadores de vida padronizados e Tutorial/Quiz 18/18!"
+    "ATUALIZAÇÃO EM 1 CLIQUE (SEM BAIXAR NOVO .EXE!) — BETA 8.0 TOKYO ORIGIN & TORRE DO DESTINO!",
+    "Novos Heróis: Oda Nobunaga (+2 Guardas de Honra & Flanqueamento) e Tomoe Gozen (Ataque de Oportunidade), 12ª Arena Castelo de Azuchi e Modo Offline Torre do Destino (10/15/20 lutas)!",
+    "Inclui IA de Defesa 100% justa (sem espiar cartas viradas como Ruyi Jingu Bang), Tutorial/Quiz 18/18 e Online 24h v8.0.0!"
   ],
   "files": {
     "index.html": {
@@ -288,6 +289,286 @@
       "url": "files/animacoes_v96_11.js",
       "sha256": "5fdcb618e9e60706782cbb4e74e5322bca76e1d19692467cd3c32dba067d68f0",
       "size": 3023
+    },
+    "BARALHOS/oda nobunaga/battle maneuvers.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_01_baralhos_oda_nobunaga_battle_maneuvers_png.png",
+      "sha256": "42506cf935ae04383042f961f11e640b224970c628ca3cf5bb56c852e79e97e6",
+      "size": 2425670
+    },
+    "BARALHOS/oda nobunaga/demon king of the sixth heaven.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_02_baralhos_oda_nobunaga_demon_king_of_the_sixth_heaven_png.png",
+      "sha256": "204c9a8e613f498e3f71011dd630e10579759c5d5f1fa2aa8feb6d700ce5bf01",
+      "size": 2722114
+    },
+    "BARALHOS/oda nobunaga/fire and flames.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_03_baralhos_oda_nobunaga_fire_and_flames_png.png",
+      "sha256": "2bcf8e7215303e8bf43e48cf4556569a08926e852c18bb2e31cc989003fc4ab7",
+      "size": 2595531
+    },
+    "BARALHOS/oda nobunaga/lightning and thunder.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_04_baralhos_oda_nobunaga_lightning_and_thunder_png.png",
+      "sha256": "a6a93f90c1b65d1fe26b135e948c49a5958fca5d82fe551f6704486f2062b56d",
+      "size": 3706864
+    },
+    "BARALHOS/oda nobunaga/momentous shift.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_05_baralhos_oda_nobunaga_momentous_shift_png.png",
+      "sha256": "9249027d292c351c1c229e85cc25a8d08ed36cfccd3453b594a252f96ebf612e",
+      "size": 2552712
+    },
+    "BARALHOS/oda nobunaga/patience and strategy.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_06_baralhos_oda_nobunaga_patience_and_strategy_png.png",
+      "sha256": "15fa37914fe51ce9faa860786edf2b1734bc210940094168fe2ff064ea3230eb",
+      "size": 2378928
+    },
+    "BARALHOS/oda nobunaga/pragmatism.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_07_baralhos_oda_nobunaga_pragmatism_png.png",
+      "sha256": "f26958475c34416aabb03b40b9d6e25cd50f1aad0bd75ce34d6628ae3f4be706",
+      "size": 3468824
+    },
+    "BARALHOS/oda nobunaga/reinforce.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_08_baralhos_oda_nobunaga_reinforce_png.png",
+      "sha256": "b7402305b7b59fb88bb79fd3fcdd5a776f24ed6fd8e865d7401f4393d214c395",
+      "size": 2321858
+    },
+    "BARALHOS/oda nobunaga/spring the trap.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_09_baralhos_oda_nobunaga_spring_the_trap_png.png",
+      "sha256": "92ea1e25a3be629da59e3ea0d8aa2fc0dbdad245ea2c84934e40a8bd31daed8d",
+      "size": 2477367
+    },
+    "BARALHOS/oda nobunaga/student of war.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_10_baralhos_oda_nobunaga_student_of_war_png.png",
+      "sha256": "735d72691285780f744ea387c7d97fe6546e41c434e072e91ad787fc12c1a077",
+      "size": 2516712
+    },
+    "BARALHOS/oda nobunaga/sun and moon.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_11_baralhos_oda_nobunaga_sun_and_moon_png.png",
+      "sha256": "243c47585a1aa5b4355a5920a7a46cb7cedd525cd4f3e951e730679f957996a4",
+      "size": 2470715
+    },
+    "BARALHOS/tomoe gozen/a warrior's way.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_12_baralhos_tomoe_gozen_a_warrior_s_way_png.png",
+      "sha256": "77c8a3ab9e677f0a23e83aba3bd7a4637c5eb0a291f603f8e4628840819dac72",
+      "size": 4091677
+    },
+    "BARALHOS/tomoe gozen/a worthy opponent.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_13_baralhos_tomoe_gozen_a_worthy_opponent_png.png",
+      "sha256": "46cc543a387593735b78df9d222b18fcd59db31d7231f96657342ad54a486b82",
+      "size": 3093494
+    },
+    "BARALHOS/tomoe gozen/confront and demon or god.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_14_baralhos_tomoe_gozen_confront_and_demon_or_god_png.png",
+      "sha256": "4b4811591d79b3e4b5d7d90e9037236c5ec6fb03c8ca55e87082ba65227d020e",
+      "size": 2976906
+    },
+    "BARALHOS/tomoe gozen/deeds of valor.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_15_baralhos_tomoe_gozen_deeds_of_valor_png.png",
+      "sha256": "18687f8670e84aa5febcf6cf01ec7cd06c5b68cf74de64341674110de035ae69",
+      "size": 2870392
+    },
+    "BARALHOS/tomoe gozen/falsh of steel.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_16_baralhos_tomoe_gozen_falsh_of_steel_png.png",
+      "sha256": "e1aed37e11ac20b77d866dcac3fc41d33417cf4de1f294d2c22f8c92587ae4ca",
+      "size": 2781603
+    },
+    "BARALHOS/tomoe gozen/fearsome strength.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_17_baralhos_tomoe_gozen_fearsome_strength_png.png",
+      "sha256": "549484465f77b4cee95cfb7d440e5e8b01471da29c8e7783de0611929225a6fb",
+      "size": 2921388
+    },
+    "BARALHOS/tomoe gozen/five against thousands.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_18_baralhos_tomoe_gozen_five_against_thousands_png.png",
+      "sha256": "67195cb423b1bfdd4d69688e06fe06a4413676457091fc88f7bb2acac8475d3a",
+      "size": 4152814
+    },
+    "BARALHOS/tomoe gozen/lord kiso's final stand.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_19_baralhos_tomoe_gozen_lord_kiso_s_final_stand_png.png",
+      "sha256": "0085c907178229405fd67bf2d893c19e26f2cb13ea2cfc8e7afd7af2ee9086c9",
+      "size": 4181272
+    },
+    "BARALHOS/tomoe gozen/piercing shot.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_20_baralhos_tomoe_gozen_piercing_shot_png.png",
+      "sha256": "d54c332937e2202acf06d56aa9948bc2bdca086587609c83f7cdf71b2eb62345",
+      "size": 2698237
+    },
+    "BARALHOS/tomoe gozen/refuse to retreat.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_21_baralhos_tomoe_gozen_refuse_to_retreat_png.png",
+      "sha256": "0c41af652e9d0c6178b572718eb1966f046a89ef26458c21ae2997befc74968d",
+      "size": 4079006
+    },
+    "BARALHOS/tomoe gozen/skirmish.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_22_baralhos_tomoe_gozen_skirmish_png.png",
+      "sha256": "f6e5b22f703858e8ee6df64f9ec2ba536a55d87e6f8a69b7e749ec8b5b608ad1",
+      "size": 2688861
+    },
+    "BARALHOS/tomoe gozen/witness my last battle.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_23_baralhos_tomoe_gozen_witness_my_last_battle_png.png",
+      "sha256": "bd187ad41cd2c7d958ef99a70200e8d1591055ab737fd950aee65f8547cb27a5",
+      "size": 2485790
+    },
+    "LAYOUT/HABILIDADES/oda nobunaga_habilidade.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_24_layout_habilidades_oda_nobunaga_habilidade_png.png",
+      "sha256": "685c2aab5a7332b89b5d7a8fe0c539d3b25430724a5c5482922e9deb559678c8",
+      "size": 4417705
+    },
+    "LAYOUT/HABILIDADES/tomoe gozen_habilidade.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_25_layout_habilidades_tomoe_gozen_habilidade_png.png",
+      "sha256": "a708fd87544e136866d7c4d7a84150bcdf2de31e935a06e785aa6fc5aeaebf90",
+      "size": 2972547
+    },
+    "LAYOUT/ICONES DOS HEROIS/oda nobunaga.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_26_layout_icones_dos_herois_oda_nobunaga_png.png",
+      "sha256": "8f291b6ea52d1c0207aa82392ac806983d804b9e2530da9381f24fb2d3d04c22",
+      "size": 2761853
+    },
+    "LAYOUT/ICONES DOS HEROIS/tomoe gozen.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_27_layout_icones_dos_herois_tomoe_gozen_png.png",
+      "sha256": "5d9f74d79b2dae51571ea7622a0b69e18c924f50a161c6c69c12467061e0bff6",
+      "size": 3045829
+    },
+    "LAYOUT/ICONES DOS HEROIS/guarda de honra 1.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_28_layout_icones_dos_herois_guarda_de_honra_1_png.png",
+      "sha256": "84a621128fc34c4447c09655d79689794b0c2c4ed087bb42ee4227c43af82f68",
+      "size": 2602388
+    },
+    "LAYOUT/ICONES DOS HEROIS/guarda de honra 2.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_29_layout_icones_dos_herois_guarda_de_honra_2_png.png",
+      "sha256": "9f2864e3aac092049e18676c2128b2b8eb849918f3099078846305cfa5778597",
+      "size": 2741221
+    },
+    "LAYOUT/VERSO DO BARALHO/oda nobunaga_verso.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_30_layout_verso_do_baralho_oda_nobunaga_verso_png.png",
+      "sha256": "6632c3b61eeb9029da20c9e07ea8200e69216f573ab80ce7b4fe00ce3481120c",
+      "size": 4643974
+    },
+    "LAYOUT/VERSO DO BARALHO/tomoe gozen_verso.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_31_layout_verso_do_baralho_tomoe_gozen_verso_png.png",
+      "sha256": "5c8bc6569423ec8bf938ca9e70bb0907a25cd3f34af65231d45dbd59a1a4f752",
+      "size": 2948549
+    },
+    "LAYOUT/MAPAS/castelo de azuchi.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_32_layout_mapas_castelo_de_azuchi_png.png",
+      "sha256": "42ac9738e3c48d9f2372a99383d8db2b9b71888e791aa7aa2f3070fc9ed47fff",
+      "size": 3189242
+    },
+    "LAYOUT/MAPAS/castelo de azuchi_fundo.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_33_layout_mapas_castelo_de_azuchi_fundo_png.png",
+      "sha256": "18f448a3a93212d06117427e85b703d0ba47972a8f2f4fb3e2c7b07ad55ab1dd",
+      "size": 2576518
+    },
+    "LAYOUT/MAPAS/handarena/castelo de azuchi_hand arena.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_34_layout_mapas_handarena_castelo_de_azuchi_hand_arena_png.png",
+      "sha256": "4e0c94835f313c5c2c1480730bbc13ad7cf5163a65158a5cd575a09ce0cedb9e",
+      "size": 2045425
+    },
+    "LAYOUT/fundo_menu.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_35_layout_fundo_menu_png.png",
+      "sha256": "316008e9a9a83377f94b6b79dfcf3c9a9a845b81faaf5eb9f81c1795be03d88d",
+      "size": 2777602
+    },
+    "LAYOUT/fundo_seleção8.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_36_layout_fundo_selecao8_png.png",
+      "sha256": "4864e7f6ae24b0694cbd8913d1124b33f02ad9249b824e20538ea76b20fa6d8e",
+      "size": 2608220
+    },
+    "LAYOUT/torre_destino_fundo.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_37_layout_torre_destino_fundo_png.png",
+      "sha256": "b837d4e56fc0828d49851c9205d104c6f82c02171ce21e5275e26fb92728f3e9",
+      "size": 1485590
+    },
+    "LAYOUT/MARCADORES/oda nobunaga_marcador.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_38_layout_marcadores_oda_nobunaga_marcador_png.png",
+      "sha256": "f57836045b06995a86c40da2158f1b4e0640a914aa03a00b8407b5069ddff517",
+      "size": 2223437
+    },
+    "LAYOUT/MARCADORES/tomoe gozen_marcador.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_39_layout_marcadores_tomoe_gozen_marcador_png.png",
+      "sha256": "32a53b90aa239087f28864f765ef463dff69d7f7023662f6603902b70df7a257",
+      "size": 2281470
+    },
+    "LAYOUT/MARCADORES/guarda de honra 1_marcador.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_40_layout_marcadores_guarda_de_honra_1_marcador_png.png",
+      "sha256": "f3326747f5fb2f60bbf4a4344363ff408b2a9d26292c2b262210e464c3eadf5e",
+      "size": 2162153
+    },
+    "LAYOUT/MARCADORES/guarda de honra 2_marcador.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_41_layout_marcadores_guarda_de_honra_2_marcador_png.png",
+      "sha256": "757588d0470db60165c1a9c557a5beb278f3c0f462c9e9abc9254636b930c830",
+      "size": 2205658
+    },
+    "LAYOUT/ACESSÓRIOS/bobina carregada acessorio_tesla.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_42_layout_acessorios_bobina_carregada_acessorio_tesla_png.png",
+      "sha256": "5258d46d8ccabe84c360203e0b35d48f67fb11a3db225a0aa91ee9ca7130cd00",
+      "size": 2367721
+    },
+    "LAYOUT/ACESSÓRIOS/bobina descarregada acessorio_tesla.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_43_layout_acessorios_bobina_descarregada_acessorio_tesla_png.png",
+      "sha256": "370641c49367bd2795966e4f97c98a8804501e8ec8129764b6a0d8942c376c6d",
+      "size": 2257709
+    },
+    "LAYOUT/ACESSÓRIOS/hypnoray blaster_acessorio jill trent.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_44_layout_acessorios_hypnoray_blaster_acessorio_jill_trent_png.png",
+      "sha256": "3940282405cc6847bd5776d3dab1fb11ba1d983b3d2a6a6dc310fd2fba1ee2e6",
+      "size": 2373674
+    },
+    "LAYOUT/ACESSÓRIOS/ultrabiotic tonic_acessorio jill trent.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_45_layout_acessorios_ultrabiotic_tonic_acessorio_jill_trent_png.png",
+      "sha256": "292081881c6a0e4cd50fce8439b77d26d5c618785dfaf78f9fbb3651e9a429dc",
+      "size": 2407700
+    },
+    "BARALHOS/alice/im late im late.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_46_baralhos_alice_im_late_im_late_png.png",
+      "sha256": "029e3ece8cccab3b4c7015d8b729a7865a9256a897944baa3ed48cc07a0a976d",
+      "size": 3354448
+    },
+    "BARALHOS/alice/regroup.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_47_baralhos_alice_regroup_png.png",
+      "sha256": "3c1a5b8c27f1c01a878b240d082de4b81ced27eba0a9124e1117fd755143e9e1",
+      "size": 3247225
+    },
+    "BARALHOS/medusa/clutghing claws.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_48_baralhos_medusa_clutghing_claws_png.png",
+      "sha256": "ebc1384f0420bf53d1d9b54d2953973116c6db2f3bf1e5561203c878cbb33ebb",
+      "size": 3450607
+    },
+    "BARALHOS/medusa/hiss and slither.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_49_baralhos_medusa_hiss_and_slither_png.png",
+      "sha256": "d0e477d6a4105ed49da6332629596fd4e61d2042e3c3184d6da435599b2c7f0b",
+      "size": 3185643
+    },
+    "BARALHOS/medusa/regroup.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_50_baralhos_medusa_regroup_png.png",
+      "sha256": "d0a5129e9aae589b9b981583adf38d1ff4eefc2855974f95ec73ff2aa94a9a99",
+      "size": 3374310
+    },
+    "BARALHOS/medusa/second shot.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_51_baralhos_medusa_second_shot_png.png",
+      "sha256": "1b313774390880ffeab73edd56076600b5d4074ad77d7ff6dc03457943676c8e",
+      "size": 3249270
+    },
+    "BARALHOS/medusa/snipe.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_52_baralhos_medusa_snipe_png.png",
+      "sha256": "11788f14dc7843b64f48f355d6b0dd4df454c7a59c060ff1821a74862c874111",
+      "size": 3159994
+    },
+    "BARALHOS/rei arthur/feint.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_53_baralhos_rei_arthur_feint_png.png",
+      "sha256": "49bd49cf47af0e132c7e99a993a092ccd27ec51f00d91c54f3c1d327b0f218cb",
+      "size": 3123579
+    },
+    "BARALHOS/rei arthur/regroup.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_54_baralhos_rei_arthur_regroup_png.png",
+      "sha256": "3ab34b8ef799f824b6c61364208cfc2ddd2730229e72e5176b20765e458d042a",
+      "size": 3122602
+    },
+    "BARALHOS/sinbad/by fortune and fate.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_55_baralhos_sinbad_by_fortune_and_fate_png.png",
+      "sha256": "78173d703c289fb8d3002dd42238f5984fa07399904fc39bda18171eb282f632",
+      "size": 3212213
+    },
+    "BARALHOS/sinbad/feint.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_56_baralhos_sinbad_feint_png.png",
+      "sha256": "de26d144100d75168364d5f3cb5f506447381144564b9cb0b6f4f1d3677c0182",
+      "size": 3372872
     }
   }
 }

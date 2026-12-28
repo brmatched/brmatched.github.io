@@ -75,12 +75,12 @@ export const STATIC_POSTS = [
 
 export const LIVE_PATCH_INFO = {
   version: 'v8.0.0',
-  baseVersion: 'v8.0.0+',
+  baseVersion: 'v7.0.0+',
   publishedAt: '2026-12-28',
   highlights: [
-    'Expansão Beta 8.0 — Tokyo Origin no ar! Oda Nobunaga (+2 Guardas de Honra & Flanqueamento), Tomoe Gozen (Ataque de Oportunidade & Testemunhe Minha Última Batalha) e a 12ª arena Castelo de Azuchi (total: 24 Heróis · 12 Arenas · 720 Cartas PT-BR)!',
-    'Novo Modo Offline Torre do Destino: 3 torres de pagodes japoneses (10/15/20 lutas aleatórias com 3/1/0 continues), mapas sorteados a cada luta, escalada de IA, Auto-Save, coroas 🏆 e recordes no Histórico!',
-    'IA de Defesa 100% justa (sem espiar cartas viradas para baixo — blefes como Ruyi Jingu Bang funcionam de verdade!), 44 marcadores de vida padronizados em HD, VFX/SFX Tokyo Origin e Tutorial/Quiz atualizado (27 passos · 18 perguntas)!',
+    'ATUALIZAÇÃO EM 1 CLIQUE (SEM BAIXAR NOVO .EXE!): Quem já tem o Beta 7.0+ instalado atualiza direto para o Beta 8.0 dentro do próprio jogo baixando apenas ~156 MB (em vez de 1,64 GB)!',
+    'Expansão Beta 8.0 — Tokyo Origin no ar! Oda Nobunaga (+2 Guardas de Honra & Flanqueamento), Tomoe Gozen (Ataque de Oportunidade), 12ª arena Castelo de Azuchi e Novo Modo Offline Torre do Destino (10/15/20 lutas)!',
+    'IA de Defesa 100% justa (sem espiar cartas viradas — blefes como Ruyi Jingu Bang funcionam de verdade!), 44 marcadores padronizados, VFX/SFX Tokyo Origin e Tutorial/Quiz 18/18!',
   ],
 };
 
