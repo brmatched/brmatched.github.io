@@ -1,12 +1,12 @@
 {
   "baseVersion": "7.0.0",
-  "patchVersion": "8.0.4",
-  "publishedAt": "2026-12-28T20:00:37.455Z",
+  "patchVersion": "8.0.5",
+  "publishedAt": "2026-12-28T20:08:19.108Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "LIVE PATCH v8.0.4 — Todos os 44 marcadores de vida padronizados no mesmo tamanho em HD (Medusa, Rei Arthur, Alice, Sinbad e todos os clássicos agora do mesmo tamanho da Dra. Jill Trent)!",
-    "Inclui calibragem milimétrica do Castelo de Azuchi (v8.0.3) e Torre do Destino em Tela Cheia com seletor de heróis ampliado (v8.0.2)!"
+    "LIVE PATCH v8.0.5 — Mensagem épica de Parabéns ao concluir cada Torre do Destino, avisando que você já está pronto para a próxima torre (com botão 1-clique para encarar a Torre Média ou Torre Imortal)!",
+    "Inclui todos os 37 marcadores de vida padronizados (v8.0.4), calibragem milimétrica do Castelo de Azuchi (v8.0.3) e Torre em Tela Cheia com seletor de heróis ampliado (v8.0.2)!"
   ],
   "files": {
     "index.html": {
@@ -91,8 +91,8 @@
     },
     "beta8/torre_survival.css": {
       "url": "files/beta8/torre_survival.css",
-      "sha256": "7dd1dcee36bc8b11facf26d5862026aeb7e0d603ed145d4c10dbaf62a2fb1afc",
-      "size": 26973
+      "sha256": "cac431c79ac3ce5ce427897cb6b9537caecf8d0d3cc7b55a55951369f7d52c2e",
+      "size": 29515
     },
     "dados.js": {
       "url": "files/dados.js",
@@ -211,8 +211,8 @@
     },
     "beta8/torre_survival.js": {
       "url": "files/beta8/torre_survival.js",
-      "sha256": "7082b9ef26ed86c210a0af05ad15a76af4716263f56054041011feef31ccb161",
-      "size": 34179
+      "sha256": "73b7ad35701e41fab56497282bff9daa282718a967f99880f3df9c353ab49d29",
+      "size": 38154
     },
     "online_multiplayer.js": {
       "url": "files/online_multiplayer.js",

@@ -910,8 +910,114 @@
 
 .brm-tower-outcome-banner.is-champion {
   background: linear-gradient(135deg, rgba(234, 179, 8, 0.36), rgba(185, 28, 28, 0.32));
-  border: 1px solid #facc15;
+  border: 1.5px solid #facc15;
   color: #fef9c3;
+  box-shadow: 0 0 24px rgba(250, 204, 21, 0.28);
+}
+
+.brm-tower-champ-title {
+  font-size: clamp(1rem, 1.18vw, 1.24rem);
+  font-weight: 900;
+  color: #fef08a;
+  letter-spacing: 0.04em;
+  margin-bottom: 5px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
+}
+
+.brm-tower-champ-sub {
+  font-size: clamp(0.84rem, 0.92vw, 0.95rem);
+  font-weight: 600;
+  line-height: 1.45;
+  color: #fffbeb;
+}
+
+.brm-tower-champ-showcase {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 12px;
+}
+
+.brm-tower-champ-avatar-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.brm-tower-champ-avatar {
+  width: clamp(96px, 6.4vw, 126px);
+  height: clamp(96px, 6.4vw, 126px);
+  border-radius: 50%;
+  border: 3.5px solid #fde047;
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 0 32px rgba(250, 204, 21, 0.62), 0 0 12px rgba(220, 38, 38, 0.45);
+}
+
+.brm-tower-champ-crown-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #fef08a, #d97706);
+  border: 2px solid #fffbeb;
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.75);
+}
+
+.brm-tower-champ-hero-name {
+  font-size: clamp(1.15rem, 1.3vw, 1.42rem);
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.brm-tower-next-callout {
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  text-align: left;
+  border: 1.5px solid rgba(250, 204, 21, 0.55);
+  background: linear-gradient(135deg, rgba(22, 101, 52, 0.28), rgba(180, 83, 9, 0.3));
+}
+
+.brm-tower-next-callout.is-next-large {
+  border-color: rgba(248, 113, 113, 0.7);
+  background: linear-gradient(135deg, rgba(185, 28, 28, 0.34), rgba(180, 83, 9, 0.3));
+}
+
+.brm-tower-next-callout.is-immortal-done {
+  border-color: #fde047;
+  background: linear-gradient(135deg, rgba(234, 179, 8, 0.26), rgba(124, 58, 237, 0.28));
+}
+
+.brm-tower-next-callout-title {
+  font-size: clamp(0.82rem, 0.92vw, 0.96rem);
+  font-weight: 900;
+  color: #fde047;
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+
+.brm-tower-next-callout p {
+  margin: 0;
+  font-size: clamp(0.8rem, 0.88vw, 0.9rem);
+  line-height: 1.45;
+  color: #f1f5f9;
+}
+
+.brm-tower-next-tier-btn {
+  margin: 0 !important;
+  width: 100% !important;
+  background: linear-gradient(180deg, #22c55e 0%, #15803d 100%) !important;
+  color: #fff !important;
+  border-color: #bbf7d0 !important;
+  box-shadow: 0 6px 24px rgba(34, 197, 94, 0.45) !important;
 }
 
 .brm-tower-action-stack {

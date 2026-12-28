@@ -522,9 +522,51 @@
       `;
     }
 
+    const nextTowerId = run.towerId === 'small' ? 'medium' : (run.towerId === 'medium' ? 'large' : null);
+    const nextDef = nextTowerId ? TOWER_DEFS[nextTowerId] : null;
+    const usedCont = run.continuesUsed || 0;
+    const continuesSummary = def.continues === 0
+      ? ' sem nenhuma derrota (0 Continues!)'
+      : (usedCont === 0 ? ' de forma invicta (sem usar nenhum Continue!)' : ` usando ${usedCont} Continue${usedCont > 1 ? 's' : ''}`);
+
+    let championHeadline = `🎉 PARABÉNS! VOCÊ CONCLUIU A ${def.name.toUpperCase()}!`;
+    let championTopTitle = '🏆 PARABÉNS, CAMPEÃO!';
+    let championNextBox = '';
+    if (run.towerId === 'small') {
+      championTopTitle = '🏆 PARABÉNS, GUERREIRO CAMPEÃO!';
+      championNextBox = `
+        <div class="brm-tower-next-callout is-next-medium">
+          <div class="brm-tower-next-callout-title">🔥 VOCÊ JÁ ESTÁ PRONTO PARA A PRÓXIMA TORRE!</div>
+          <p>Você dominou a Torre Pequena com maestria. Hora de subir o nível e encarar a <strong>${nextDef.name}</strong> (<strong>${nextDef.floors} Heróis</strong> · apenas <strong>1 Continue</strong>)!</p>
+        </div>
+      `;
+    } else if (run.towerId === 'medium') {
+      championTopTitle = '🏆 PARABÉNS, MESTRE DA TORRE!';
+      championNextBox = `
+        <div class="brm-tower-next-callout is-next-large">
+          <div class="brm-tower-next-callout-title">🔥 VOCÊ JÁ ESTÁ PRONTO PARA A TORRE FINAL!</div>
+          <p>Você superou 15 batalhas intensas! O desafio supremo aguarda na <strong>${nextDef.name}</strong> (<strong>${nextDef.floors} Heróis únicos</strong> · <strong>0 Continues</strong>)!</p>
+        </div>
+      `;
+    } else {
+      championTopTitle = '👑 PARABÉNS, LENDA IMORTAL!';
+      championHeadline = '👑 PARABÉNS! VOCÊ CONQUISTOU A TORRE IMORTAL!';
+      championNextBox = `
+        <div class="brm-tower-next-callout is-immortal-done">
+          <div class="brm-tower-next-callout-title">✨ MESTRE ABSOLUTO DA TORRE DO DESTINO!</div>
+          <p>Feito lendário! <strong>${hero?.name || 'Seu herói'}</strong> agora ostenta a coroa 🏆 permanente. Desafie-se a conquistar a Torre Imortal com outros heróis!</p>
+        </div>
+      `;
+    }
+
     let bannerHtml = '';
     if (isChampion) {
-      bannerHtml = `<div class="brm-tower-outcome-banner is-champion">🏆 CAMPEÃO DA ${def.name.toUpperCase()}!<br>Você derrotou todos os ${total} heróis com ${hero?.name}!</div>`;
+      bannerHtml = `
+        <div class="brm-tower-outcome-banner is-champion">
+          <div class="brm-tower-champ-title">${championHeadline}</div>
+          <div class="brm-tower-champ-sub">Você derrotou todos os <strong>${total} heróis</strong> com <strong>${hero?.name || ''}</strong>${continuesSummary}!</div>
+        </div>
+      `;
     } else if (isGameOverRun) {
       bannerHtml = `<div class="brm-tower-outcome-banner is-gameover">💀 GAME OVER NO ANDAR ${curFloor + 1}/${total}!<br>${opp?.name} encerrou sua escalada (${run.floorIdx} vitória${run.floorIdx === 1 ? '' : 's'}).</div>`;
     } else if (isContinuePrompt) {
@@ -536,8 +578,9 @@
     let actionsHtml = '';
     if (isChampion) {
       actionsHtml = `
-        <button type="button" class="brm-tower-start-btn" id="brm-tower-btn-new-same">🔄 JOGAR NOVAMENTE</button>
-        <button type="button" class="brm-tower-btn-secondary" id="brm-tower-btn-choose-other">🏰 ESCOLHER OUTRA TORRE</button>
+        ${nextDef ? `<button type="button" class="brm-tower-start-btn brm-tower-next-tier-btn" id="brm-tower-btn-next-tier">⚔️ ENCARAR PRÓXIMA TORRE — ${nextDef.tierLabel} (${nextDef.floors} HERÓIS)</button>` : `<button type="button" class="brm-tower-start-btn" id="brm-tower-btn-choose-other-primary">🏰 CONQUISTAR COM OUTRO HERÓI</button>`}
+        <button type="button" class="brm-tower-btn-secondary" id="brm-tower-btn-new-same">🔄 JOGAR ${def.tierLabel} NOVAMENTE</button>
+        <button type="button" class="brm-tower-btn-secondary" id="brm-tower-btn-choose-other">🏰 ESCOLHER OUTRA TORRE / HERÓI</button>
       `;
     } else if (isGameOverRun) {
       actionsHtml = `
@@ -557,13 +600,48 @@
     }
 
     const isBossFloor = !isChampion && !isGameOverRun && curFloor === total - 1;
+    const rightCardBodyHtml = isChampion ? `
+      <div class="brm-tower-champ-showcase">
+        <div class="brm-tower-champ-avatar-wrap">
+          <div class="brm-tower-champ-avatar" style="background-image:${bgUrl(hero?.iconImg)}"></div>
+          <span class="brm-tower-champ-crown-badge">${run.towerId === 'large' ? '👑' : '🏆'}</span>
+        </div>
+        <div class="brm-tower-champ-hero-name">${hero?.name || ''}</div>
+        <div class="brm-tower-info-pills" style="margin-bottom:8px;">
+          <span class="brm-tower-pill">🏆 ${total}/${total} Vitórias</span>
+          <span class="brm-tower-pill">${usedCont === 0 ? '⭐ Invicto!' : `🔥 ${usedCont} Continue${usedCont > 1 ? 's' : ''}`}</span>
+        </div>
+      </div>
+      ${championNextBox}
+    ` : `
+      <div class="brm-tower-vs-row">
+        <div class="brm-tower-vs-fighter">
+          <div class="brm-tower-vs-avatar" style="background-image:${bgUrl(hero?.iconImg)}"></div>
+          <strong>${hero?.name || ''}</strong>
+        </div>
+        <div class="brm-tower-vs-badge">VS</div>
+        <div class="brm-tower-vs-fighter is-enemy">
+          <div class="brm-tower-vs-avatar" style="background-image:${bgUrl(opp?.iconImg)}"></div>
+          <strong>${opp?.name || ''}</strong>
+        </div>
+      </div>
+      <div class="brm-tower-info-pills">
+        <span class="brm-tower-pill diff-${diff}">🤖 ${difficultyLabelPt(diff)}</span>
+        <span class="brm-tower-pill">🏆 Vitórias: ${run.floorIdx}/${total}</span>
+      </div>
+      <div class="brm-tower-arena-preview">
+        <div class="brm-tower-arena-thumb" style="background-image:${bgUrl(arena?.bgImage || arena?.image)}"></div>
+        <div style="font-size:0.76rem;color:#fde68a;font-weight:800;">🎲 ARENA SORTEADA: ${arena?.name || 'Marmoreal'}</div>
+      </div>
+    `;
+
     screen.innerHTML = `
       ${buildSakuraLayerHtml(isChampion)}
       <div class="brm-tower-topbar">
         <button type="button" class="brm-tower-btn-back" id="brm-tower-back-select">⬅ TORRES</button>
         <div class="brm-tower-title-wrap">
           <div class="brm-tower-eyebrow">${def.tierLabel} · ${def.name.toUpperCase()}</div>
-          <h1 class="brm-tower-title">${isChampion ? 'CAMPEÃO IMORTAL!' : (isGameOverRun ? 'GAME OVER' : `ANDAR ${curFloor + 1} DE ${total}`)}</h1>
+          <h1 class="brm-tower-title">${isChampion ? championTopTitle : (isGameOverRun ? 'GAME OVER' : `ANDAR ${curFloor + 1} DE ${total}`)}</h1>
         </div>
         <div class="brm-tower-pill">${def.continues === 0 ? '💀 0 Continues' : `🔥 Continues: ${run.continuesLeft}/${def.continues}`}</div>
       </div>
@@ -576,25 +654,7 @@
         </div>
         <div class="brm-tower-matchup-card ${isBossFloor ? 'is-boss-matchup' : ''} ${isChampion ? 'is-champion-card' : ''}">
           ${bannerHtml}
-          <div class="brm-tower-vs-row">
-            <div class="brm-tower-vs-fighter">
-              <div class="brm-tower-vs-avatar" style="background-image:${bgUrl(hero?.iconImg)}"></div>
-              <strong>${hero?.name || ''}</strong>
-            </div>
-            <div class="brm-tower-vs-badge">VS</div>
-            <div class="brm-tower-vs-fighter is-enemy">
-              <div class="brm-tower-vs-avatar" style="background-image:${bgUrl(opp?.iconImg)}"></div>
-              <strong>${opp?.name || ''}</strong>
-            </div>
-          </div>
-          <div class="brm-tower-info-pills">
-            <span class="brm-tower-pill diff-${diff}">🤖 ${difficultyLabelPt(diff)}</span>
-            <span class="brm-tower-pill">🏆 Vitórias: ${run.floorIdx}/${total}</span>
-          </div>
-          <div class="brm-tower-arena-preview">
-            <div class="brm-tower-arena-thumb" style="background-image:${bgUrl(arena?.bgImage || arena?.image)}"></div>
-            <div style="font-size:0.76rem;color:#fde68a;font-weight:800;">🎲 ARENA SORTEADA: ${arena?.name || 'Marmoreal'}</div>
-          </div>
+          ${rightCardBodyHtml}
           <div class="brm-tower-action-stack">${actionsHtml}</div>
         </div>
       </div>
@@ -641,6 +701,20 @@
       saveActiveRun(null);
       activeRun = { ...run, status: 'gameover' };
       renderClimbView(screen);
+    });
+
+    screen.querySelector('#brm-tower-btn-next-tier')?.addEventListener('click', () => {
+      if (!nextTowerId) return;
+      selectedHeroId = run.heroId;
+      selectedTowerId = nextTowerId;
+      rerollAllPreviews();
+      startNewTower(nextTowerId, run.heroId);
+    });
+
+    screen.querySelector('#brm-tower-btn-choose-other-primary')?.addEventListener('click', () => {
+      saveActiveRun(null);
+      rerollAllPreviews();
+      renderSetupView(screen);
     });
 
     screen.querySelector('#brm-tower-btn-new-same')?.addEventListener('click', () => {

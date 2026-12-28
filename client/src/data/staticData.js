@@ -74,13 +74,13 @@ export const STATIC_POSTS = [
 ];
 
 export const LIVE_PATCH_INFO = {
-  version: 'v8.0.4',
+  version: 'v8.0.5',
   baseVersion: 'v7.0.0+',
   publishedAt: '2026-12-28',
   highlights: [
-    'LIVE PATCH v8.0.4 EM 1 CLIQUE: Todos os 44 marcadores de vida padronizados exatamente no mesmo tamanho circular em HD (Medusa e todos os clássicos idênticos ao tamanho da Dra. Jill Trent)!',
-    'CALIBRAGEM MILIMÉTRICA DO CASTELO DE AZUCHI (v8.0.3) + TORRE DO DESTINO EM TELA CHEIA / ULTRAWIDE (v8.0.2): 31 casas alinhadas ao pixel com anéis de 86px e seletor de heróis ampliado com nomes!',
-    'ATUALIZAÇÃO DIRETA v7.0+ → v8.0.4 (SEM BAIXAR NOVO .EXE!): Quem já tem o Beta 7.0+ atualiza em 1 clique dentro do jogo!',
+    'LIVE PATCH v8.0.5 EM 1 CLIQUE: Tela de Parabéns personalizada ao zerar cada Torre do Destino — avisando que você já está pronto para a próxima torre (com botão 1-clique para encarar a Torre Média ou Torre Imortal)!',
+    'TODOS OS 37 MARCADORES DE VIDA PADRONIZADOS (v8.0.4) + CALIBRAGEM MILIMÉTRICA DO CASTELO DE AZUCHI (v8.0.3) + TORRE EM TELA CHEIA COM SELETOR DE HERÓIS AMPLIADO (v8.0.2)!',
+    'ATUALIZAÇÃO DIRETA v7.0+ → v8.0.5 (SEM BAIXAR NOVO .EXE!): Quem já tem o Beta 7.0+ atualiza em 1 clique dentro do jogo!',
   ],
 };
 
