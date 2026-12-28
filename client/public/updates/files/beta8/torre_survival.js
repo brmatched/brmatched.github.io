@@ -320,8 +320,13 @@
     const pillarsHtml = ['small', 'medium', 'large'].map(tid => {
       const def = TOWER_DEFS[tid];
       const oppIds = previewSeeds[tid] || [];
-      // Mostra topo (Chefe Final) + degraus visíveis de cima para baixo
-      const visibleCount = tid === 'small' ? 5 : (tid === 'medium' ? 6 : 7);
+      // Mostra topo (Chefe Final) + degraus visíveis adaptando à altura da tela (aproveita tela cheia/ultrawide!)
+      const vh = (typeof window !== 'undefined' && window.innerHeight) ? window.innerHeight : 900;
+      const visibleCount = vh >= 980
+        ? (tid === 'small' ? 7 : (tid === 'medium' ? 9 : 11))
+        : vh >= 840
+          ? (tid === 'small' ? 6 : (tid === 'medium' ? 7 : 9))
+          : (tid === 'small' ? 5 : (tid === 'medium' ? 6 : 7));
       const topSlice = oppIds.slice(oppIds.length - visibleCount).reverse();
       const hiddenBelow = Math.max(0, oppIds.length - visibleCount);
 

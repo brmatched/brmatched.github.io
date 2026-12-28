@@ -1,13 +1,12 @@
 {
   "baseVersion": "7.0.0",
-  "patchVersion": "8.0.0",
-  "publishedAt": "2026-12-28T18:28:28.163Z",
+  "patchVersion": "8.0.1",
+  "publishedAt": "2026-12-28T18:48:37.039Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "ATUALIZAÇÃO EM 1 CLIQUE (SEM BAIXAR NOVO .EXE!) — BETA 8.0 TOKYO ORIGIN & TORRE DO DESTINO!",
-    "Novos Heróis: Oda Nobunaga (+2 Guardas de Honra & Flanqueamento) e Tomoe Gozen (Ataque de Oportunidade), 12ª Arena Castelo de Azuchi e Modo Offline Torre do Destino (10/15/20 lutas)!",
-    "Inclui IA de Defesa 100% justa (sem espiar cartas viradas como Ruyi Jingu Bang), Tutorial/Quiz 18/18 e Online 24h v8.0.0!"
+    "LIVE PATCH v8.0.1 — Torre do Destino otimizada para Tela Cheia e Ultrawide (aproveita até 96% da tela, retratos maiores, texto da passiva completo sem cortes e mais andares visíveis nos 3 pagodes japoneses)!",
+    "Inclui toda a expansão Beta 8.0 — Tokyo Origin (Oda Nobunaga, Tomoe Gozen, Castelo de Azuchi), IA justa (Ruyi Jingu Bang) e Tutorial/Quiz 18/18!"
   ],
   "files": {
     "index.html": {
@@ -92,8 +91,8 @@
     },
     "beta8/torre_survival.css": {
       "url": "files/beta8/torre_survival.css",
-      "sha256": "6d06249febd8c59929c90494e0c2d537185338085d7664ab3ccbbc06540946d7",
-      "size": 25043
+      "sha256": "fbc63366f11899873d290f4165b65c6dbb9700521fb85ffa484f34dbc03514f8",
+      "size": 25975
     },
     "dados.js": {
       "url": "files/dados.js",
@@ -212,8 +211,8 @@
     },
     "beta8/torre_survival.js": {
       "url": "files/beta8/torre_survival.js",
-      "sha256": "45cf5cf152c83407ee9c4e8cbe8c786ee4698fd131bc20982f87a1c1c2fd2c79",
-      "size": 33813
+      "sha256": "c408576d2e6a6c119322f872e463c9815c8c4db888bd48ca0391b823f481d2b0",
+      "size": 34124
     },
     "online_multiplayer.js": {
       "url": "files/online_multiplayer.js",
