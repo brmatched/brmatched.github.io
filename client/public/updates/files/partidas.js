@@ -19,6 +19,7 @@
         ![1,2].includes(activePlayer) || !Number.isInteger(actionsLeft) || actionsLeft < 1 || actionsLeft > 6 ||
         !fighter1?.id || !fighter2?.id || !Array.isArray(fighter1?.hand) || !Array.isArray(fighter2?.hand)) return false;
     if (currentGameMode === 'online') return false;
+    if (typeof window !== 'undefined' && window.BRMatchedTower?.isMatchActive?.()) return false;
     if (currentGameMode === 'solo' && activePlayer !== 1) return false;
     if (currentGameMode === 'multi' && (localHandLocked() || localPrivateEffectCallback)) return false;
     if (isProcessingTurn || pendingAttackCard || pendingDefenseCard || pendingArthurBoostCard ||
@@ -31,6 +32,7 @@
         (typeof pendingBoardPick !== 'undefined' && pendingBoardPick) ||
         (typeof pendingHandPick !== 'undefined' && pendingHandPick) ||
         (typeof brm5PendingBonusAttack !== 'undefined' && brm5PendingBonusAttack) ||
+        (typeof window !== 'undefined' && window._brm8SchemeMoveCallback) ||
         (typeof v59ChoiceActive !== 'undefined' && v59ChoiceActive)) return false;
     return true;
   }
@@ -162,6 +164,7 @@
       if (typeof pendingBewildermentAfterEffect !== 'undefined') pendingBewildermentAfterEffect=null;
       if (typeof v59PendingChoices !== 'undefined') v59PendingChoices=[];
       if (typeof v59ChoiceActive !== 'undefined') v59ChoiceActive=false;
+      if (typeof window !== 'undefined') window._brm8SchemeMoveCallback=null;
       localPrivateEffectPlayer=0;localPrivateEffectCallback=null;
       isMapEditorActive=false;draggedNodeId=null;edgeSourceNode=null;edgeDelSourceNode=null;
       fighter1=rebindFighter(state.f1,h1);fighter2=rebindFighter(state.f2,h2);
@@ -181,6 +184,7 @@
         if (typeof rebuildGraph === 'function') rebuildGraph();
       }
       drawBoardSvg();
+      if (typeof brm8SyncTomoeTrackersSilent === 'function') brm8SyncTomoeTrackersSilent();
       if (typeof brmHistoryRestore === 'function') brmHistoryRestore(state.history);
       else {const log=$('battle-log-content');if(log)log.textContent=state.log||'';}
       if ($('combat-banner')) $('combat-banner').textContent= '💾 Partida retomada. '+(state.banner||'');

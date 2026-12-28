@@ -1,23 +1,23 @@
 {
-  "baseVersion": "7.0.0",
-  "patchVersion": "7.0.9",
-  "publishedAt": "2026-12-26T05:08:11.764Z",
-  "requiresFullInstaller": false,
+  "baseVersion": "8.0.0",
+  "patchVersion": "8.0.0",
+  "publishedAt": "2026-12-28T17:12:23.010Z",
+  "requiresFullInstaller": true,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "Novo Tutorial Visual & Interativo: 5 abas temáticas, barra de progresso, cartas/arenas/acessórios reais clicáveis, Simulador das 5 etapas do combate, Quiz (16 perguntas + medalha Mestre das Regras) e botão 1-clique Partida Treino (IA Fácil)!",
-    "Inclui Acessórios na Coleção, 11 cartas clássicas corrigidas (x3), barra dourada Organizar Mão, acessórios ampliados com zoom e Modo MD3 Online!"
+    "BETA 8.0 NO AR — Tokyo Origin: Oda Nobunaga & Guarda de Honra, Tomoe Gozen, 12ª Arena Castelo de Azuchi e Modo Offline Torre do Destino (10/15/20 lutas)!",
+    "Inclui IA justa sem espiar cartas viradas (Ruyi Jingu Bang), 44 marcadores de vida padronizados e Tutorial/Quiz 18/18!"
   ],
   "files": {
     "index.html": {
       "url": "files/index.html",
-      "sha256": "7343b1ffebc3fff2283dfe82e8b1649dba732b86c4b40361aee28164c90e53e2",
-      "size": 104745
+      "sha256": "7f9d84a7ba46a9346384120a7df678175fb19368a666a6929909013a8630ad69",
+      "size": 106149
     },
     "style.css": {
       "url": "files/style.css",
-      "sha256": "a783c3872de9a308e31e9e7b8619f1cd687e4ae5ca5cb2064f9109adc1a8d101",
-      "size": 212736
+      "sha256": "e91ec8780fd8c1df2118a81a9ebd8f3e4ac663d2353641f7a4337e891ae1abf5",
+      "size": 212737
     },
     "interface_v62.css": {
       "url": "files/interface_v62.css",
@@ -66,13 +66,13 @@
     },
     "animacoes_beta3.css": {
       "url": "files/animacoes_beta3.css",
-      "sha256": "7c489a483caeaa3bfed73ba337e674af047a263cb24f473cfab50ea646780acb",
-      "size": 57043
+      "sha256": "bc973e6dfc792bd6fd88126de551eda362d63b652387cfb5392698b38e8127ae",
+      "size": 64195
     },
     "online_multiplayer.css": {
       "url": "files/online_multiplayer.css",
-      "sha256": "262b19fe9365643004ec1c7ca56eeccb6f82f05a569d38a469a706ae5ac79736",
-      "size": 43827
+      "sha256": "043ea81721edd80dd1c109d18216a7767d433604a162a636e05e3782f95bf645",
+      "size": 43845
     },
     "audio_v96_12.css": {
       "url": "files/audio_v96_12.css",
@@ -81,18 +81,23 @@
     },
     "brm_ui_theme_v4.css": {
       "url": "files/brm_ui_theme_v4.css",
-      "sha256": "44be1b78abe2752fd1e5df50b8a9086c4be62742e8e29a13f217b7dc265978ca",
-      "size": 122266
+      "sha256": "bc428781742eef991c0dd6635b30d0cd4e67ac1811494b1439b002fc8967d0fe",
+      "size": 124139
     },
     "beta5/ui_hud_beta5.css": {
       "url": "files/beta5/ui_hud_beta5.css",
       "sha256": "a4769a5b811a03feccd3196c4d04ec7d381e524e79779af0a642d3b0bcb5a0b0",
       "size": 7542
     },
+    "beta8/torre_survival.css": {
+      "url": "files/beta8/torre_survival.css",
+      "sha256": "6d06249febd8c59929c90494e0c2d537185338085d7664ab3ccbbc06540946d7",
+      "size": 25043
+    },
     "dados.js": {
       "url": "files/dados.js",
-      "sha256": "77e7dbda1f0fc47f10e42f88aeeee130543c2864806d95d9b374c5bc29507344",
-      "size": 175234
+      "sha256": "e68993487a619901b94b3577e339823004fe63b83798357febbb76360a569a4b",
+      "size": 190177
     },
     "beta5/regras_beta5.js": {
       "url": "files/beta5/regras_beta5.js",
@@ -141,13 +146,13 @@
     },
     "audio_catalogo_v96_12.js": {
       "url": "files/audio_catalogo_v96_12.js",
-      "sha256": "78e9f986e9b4c78c2d19d09b519beb5493d3c0e952b9ed6282bf929856b6ec87",
-      "size": 4644
+      "sha256": "07b0718cd472fcec36c04600702b3d69c6eb772179540e269fd8843ea7e5b9b9",
+      "size": 4947
     },
     "audio_v96_12.js": {
       "url": "files/audio_v96_12.js",
-      "sha256": "81fa9e534de9e28369b7608ed24d1a1a5af1940fd658fd84290ade5843ef6be5",
-      "size": 14826
+      "sha256": "67dabea7f433bbf2e1603e120bc1bad332f24c6dd78738b44120c5969a8f8c74",
+      "size": 14878
     },
     "resources_v98_4_5.js": {
       "url": "files/resources_v98_4_5.js",
@@ -161,8 +166,8 @@
     },
     "engine.js": {
       "url": "files/engine.js",
-      "sha256": "aff5dc21f35caf31aee650c0cc6b8af69d65cb90faaaf6219323831dd4b4e263",
-      "size": 682137
+      "sha256": "4cdeb678f156f17ffaebfdf53ef5898c2e08e786b369c580747db4c54fe70af8",
+      "size": 693634
     },
     "beta5/audio_beta5_sfx.js": {
       "url": "files/beta5/audio_beta5_sfx.js",
@@ -194,10 +199,25 @@
       "sha256": "783ba1d27a3bc67d112dd135367bcb6f36f5c62daeb5eb30ad68bb459f65b456",
       "size": 114716
     },
+    "beta8/audio_beta8_sfx.js": {
+      "url": "files/beta8/audio_beta8_sfx.js",
+      "sha256": "d426c4447a2d1e47bbd446046626bf08daebf941ef1f671133e2fbc8b847a670",
+      "size": 7618
+    },
+    "beta8/engine_beta8_bridge.js": {
+      "url": "files/beta8/engine_beta8_bridge.js",
+      "sha256": "8e8f5ec2aaebc024db331e840d2093f26e78f7a0d72a9113de0d5d34a11edc8e",
+      "size": 56379
+    },
+    "beta8/torre_survival.js": {
+      "url": "files/beta8/torre_survival.js",
+      "sha256": "45cf5cf152c83407ee9c4e8cbe8c786ee4698fd131bc20982f87a1c1c2fd2c79",
+      "size": 33813
+    },
     "online_multiplayer.js": {
       "url": "files/online_multiplayer.js",
-      "sha256": "4e61426feac71d6a0516f7b005608664d75f556f98dbc942720a81e772dc14b5",
-      "size": 86621
+      "sha256": "5c7da575e400845ea566e742a488877e2e55e53282076c31786560f537a1e568",
+      "size": 86715
     },
     "atualizador_ui.js": {
       "url": "files/atualizador_ui.js",
@@ -216,13 +236,13 @@
     },
     "efeitos.js": {
       "url": "files/efeitos.js",
-      "sha256": "846c1ae22c4e0951a5ab3d33eac0ef5d59b714b62c666402209c03af42e9d731",
-      "size": 70564
+      "sha256": "6c0704ecbb4ddc65358de5aec75266ea4ca08fe4c0491f3311838cd650d2b323",
+      "size": 81972
     },
     "partidas.js": {
       "url": "files/partidas.js",
-      "sha256": "3e87cb2b4684a5ec79252cf23209448e0342366668539f9896f548783787af45",
-      "size": 13578
+      "sha256": "fed66dd735448d503f9179c119a7534b99a9f686974171c14bc443b06da1b446",
+      "size": 13922
     },
     "desfecho.js": {
       "url": "files/desfecho.js",
@@ -236,8 +256,8 @@
     },
     "tutorial.js": {
       "url": "files/tutorial.js",
-      "sha256": "b85ef50bd2d123bc8068da49255eacda839ddce11518763d030818d527acc4c1",
-      "size": 37303
+      "sha256": "1637687418bfb735bcddf576e800793a3bbddc2c27ac0f899c3f3179a1fb1dc6",
+      "size": 40267
     },
     "interface_v94.js": {
       "url": "files/interface_v94.js",
@@ -251,8 +271,8 @@
     },
     "animacoes_v96_8.js": {
       "url": "files/animacoes_v96_8.js",
-      "sha256": "dabb197180fa3d7ea47fc52211c0ba29f6a93059ced5b8ea3ae67ea280739b6d",
-      "size": 12931
+      "sha256": "405364c00e905e67e70e534078c8d9b6c617b716a62bfc7f485f8c57abc9bfc9",
+      "size": 13400
     },
     "animacoes_v96_9.js": {
       "url": "files/animacoes_v96_9.js",
@@ -261,68 +281,13 @@
     },
     "animacoes_v96_10.js": {
       "url": "files/animacoes_v96_10.js",
-      "sha256": "a4a1f41dce74cf5569fbc4b7b7f214920294196b5de3353a2f5ab8e81f4177b2",
-      "size": 6149
+      "sha256": "0d311cfdcc0cf11fe42b3fbf57ba0e476bdc8a74ea1897bc817d8011c11bfb08",
+      "size": 6226
     },
     "animacoes_v96_11.js": {
       "url": "files/animacoes_v96_11.js",
       "sha256": "5fdcb618e9e60706782cbb4e74e5322bca76e1d19692467cd3c32dba067d68f0",
       "size": 3023
-    },
-    "BARALHOS/sinbad/by fortune and fate.png": {
-      "url": "files/BARALHOS/sinbad/by%20fortune%20and%20fate.png",
-      "sha256": "78173d703c289fb8d3002dd42238f5984fa07399904fc39bda18171eb282f632",
-      "size": 3212213
-    },
-    "BARALHOS/sinbad/feint.png": {
-      "url": "files/BARALHOS/sinbad/feint.png",
-      "sha256": "de26d144100d75168364d5f3cb5f506447381144564b9cb0b6f4f1d3677c0182",
-      "size": 3372872
-    },
-    "BARALHOS/medusa/second shot.png": {
-      "url": "files/BARALHOS/medusa/second%20shot.png",
-      "sha256": "1b313774390880ffeab73edd56076600b5d4074ad77d7ff6dc03457943676c8e",
-      "size": 3249270
-    },
-    "BARALHOS/medusa/hiss and slither.png": {
-      "url": "files/BARALHOS/medusa/hiss%20and%20slither.png",
-      "sha256": "d0e477d6a4105ed49da6332629596fd4e61d2042e3c3184d6da435599b2c7f0b",
-      "size": 3185643
-    },
-    "BARALHOS/medusa/snipe.png": {
-      "url": "files/BARALHOS/medusa/snipe.png",
-      "sha256": "11788f14dc7843b64f48f355d6b0dd4df454c7a59c060ff1821a74862c874111",
-      "size": 3159994
-    },
-    "BARALHOS/medusa/clutghing claws.png": {
-      "url": "files/BARALHOS/medusa/clutghing%20claws.png",
-      "sha256": "ebc1384f0420bf53d1d9b54d2953973116c6db2f3bf1e5561203c878cbb33ebb",
-      "size": 3450607
-    },
-    "BARALHOS/medusa/regroup.png": {
-      "url": "files/BARALHOS/medusa/regroup.png",
-      "sha256": "d0a5129e9aae589b9b981583adf38d1ff4eefc2855974f95ec73ff2aa94a9a99",
-      "size": 3374310
-    },
-    "BARALHOS/rei arthur/feint.png": {
-      "url": "files/BARALHOS/rei%20arthur/feint.png",
-      "sha256": "49bd49cf47af0e132c7e99a993a092ccd27ec51f00d91c54f3c1d327b0f218cb",
-      "size": 3123579
-    },
-    "BARALHOS/rei arthur/regroup.png": {
-      "url": "files/BARALHOS/rei%20arthur/regroup.png",
-      "sha256": "3ab34b8ef799f824b6c61364208cfc2ddd2730229e72e5176b20765e458d042a",
-      "size": 3122602
-    },
-    "BARALHOS/alice/im late im late.png": {
-      "url": "files/BARALHOS/alice/im%20late%20im%20late.png",
-      "sha256": "029e3ece8cccab3b4c7015d8b729a7865a9256a897944baa3ed48cc07a0a976d",
-      "size": 3354448
-    },
-    "BARALHOS/alice/regroup.png": {
-      "url": "files/BARALHOS/alice/regroup.png",
-      "sha256": "3c1a5b8c27f1c01a878b240d082de4b81ced27eba0a9124e1117fd755143e9e1",
-      "size": 3247225
     }
   }
 }

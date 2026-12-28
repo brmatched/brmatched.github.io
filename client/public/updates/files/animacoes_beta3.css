@@ -1219,6 +1219,161 @@
   100% { transform: translate(-50%, -50%) scale(4.2); opacity: 0; }
 }
 
+/* === BETA 8.0 — TOKYO ORIGIN (ODA NOBUNAGA & TOMOE GOZEN) === */
+.brm-strike-oda_nobunaga    { --strike-color: #dc2626; }
+.brm-strike-tomoe_gozen     { --strike-color: #f43f5e; }
+.brm-hero-oda_nobunaga      { --hero-fx-color: #ef4444; color: #fef08a; }
+.brm-hero-tomoe_gozen       { --hero-fx-color: #fb7185; color: #ffe4e6; }
+.brm9610-victory.oda_nobunaga { border-color: #ef4444; color: #fef08a; box-shadow: 0 0 28px rgba(220, 38, 38, 0.58), 0 0 14px rgba(250, 204, 21, 0.45); }
+.brm9610-victory.tomoe_gozen  { border-color: #fb7185; color: #ffe4e6; box-shadow: 0 0 28px rgba(244, 63, 94, 0.58), 0 0 14px rgba(253, 164, 175, 0.45); }
+.brm3-claw-oda_nobunaga span  { background: linear-gradient(180deg, transparent, #b91c1c 22%, #facc15 52%, #fef08a 64%, #dc2626 86%, transparent); }
+.brm3-claw-tomoe_gozen span   { background: linear-gradient(180deg, transparent, #be123c 22%, #fda4af 48%, #ffffff 58%, #f43f5e 85%, transparent); }
+.brm3-proj-flame  { width: 66px; height: 14px; border-radius: 999px; background: linear-gradient(90deg, transparent, #991b1b 22%, #ef4444 52%, #facc15 82%, #ffffff 100%); box-shadow: 0 0 24px #ef4444, 0 0 14px #facc15; }
+.brm3-proj-sakura { width: 64px; height: 10px; border-radius: 999px; background: linear-gradient(90deg, transparent, #e11d48 28%, #fb7185 68%, #fff1f2 100%); box-shadow: 0 0 22px #f43f5e, 0 0 12px #fda4af; }
+.brm8-cell-oda   { box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.94), 0 0 30px rgba(250, 204, 21, 0.82) !important; }
+.brm8-cell-tomoe { box-shadow: 0 0 0 4px rgba(251, 113, 133, 0.94), 0 0 28px rgba(244, 63, 94, 0.8) !important; }
+
+/* Oda Nobunaga — Selo Kamon / Onda de Comando Imperial */
+.brm8-fx-oda-kamon {
+  position: fixed;
+  z-index: 3382;
+  pointer-events: none;
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 32px;
+  color: #fef08a;
+  background: radial-gradient(circle, rgba(220, 38, 38, 0.44), rgba(153, 27, 27, 0.24) 58%, transparent 76%);
+  border: 2.5px solid #facc15;
+  box-shadow: 0 0 30px rgba(239, 68, 68, 0.85), inset 0 0 16px rgba(250, 204, 21, 0.55);
+  transform: translate(-50%, -50%);
+  animation: brm8OdaKamon 0.96s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.brm8-fx-oda-kamon.is-lightning {
+  border-color: #38bdf8;
+  background: radial-gradient(circle, rgba(250, 204, 21, 0.45), rgba(56, 189, 248, 0.24) 58%, transparent 76%);
+  box-shadow: 0 0 32px rgba(56, 189, 248, 0.88), 0 0 18px rgba(250, 204, 21, 0.8);
+}
+@keyframes brm8OdaKamon {
+  0%   { transform: translate(-50%, -50%) scale(0.38) rotate(-24deg); opacity: 0; }
+  32%  { transform: translate(-50%, -50%) scale(1.18) rotate(8deg); opacity: 1; }
+  74%  { transform: translate(-50%, -50%) scale(1.06) rotate(0deg); opacity: 0.92; }
+  100% { transform: translate(-50%, -50%) scale(1.68) rotate(14deg); opacity: 0; }
+}
+
+/* Oda Nobunaga — Chamas do Rei Demônio do Sexto Céu */
+.brm8-fx-oda-flame-ring {
+  position: fixed;
+  z-index: 3368;
+  pointer-events: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 4px solid #f97316;
+  background: radial-gradient(circle, rgba(250, 204, 21, 0.36), rgba(220, 38, 38, 0.26) 62%, transparent 78%);
+  box-shadow: 0 0 30px rgba(239, 68, 68, 0.92), inset 0 0 18px rgba(250, 204, 21, 0.72);
+  transform: translate(-50%, -50%);
+  animation: brm8DemonFlame 0.92s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes brm8DemonFlame {
+  0%   { transform: translate(-50%, -50%) scale(0.4); opacity: 1; }
+  62%  { transform: translate(-50%, -50%) scale(3.8); opacity: 0.78; }
+  100% { transform: translate(-50%, -50%) scale(5.1); opacity: 0; }
+}
+.brm8-fx-ember {
+  position: fixed;
+  z-index: 3376;
+  pointer-events: none;
+  font-size: 18px;
+  line-height: 1;
+  color: #fde047;
+  text-shadow: 0 0 12px #ef4444, 0 0 22px #f97316;
+}
+
+/* Arco de Troca Tática (Armar a Armadilha / Força Intimidadora) */
+.brm8-fx-swap-beam {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 3365;
+  pointer-events: none;
+}
+.brm8-fx-swap-beam line {
+  stroke: #facc15;
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  stroke-dasharray: 12 8;
+  filter: drop-shadow(0 0 10px rgba(239, 68, 68, 0.9));
+  animation: brm8SwapLine 0.78s ease-out forwards;
+}
+.brm8-fx-swap-beam.is-tomoe line {
+  stroke: #fda4af;
+  filter: drop-shadow(0 0 10px rgba(244, 63, 94, 0.92));
+}
+@keyframes brm8SwapLine {
+  0%   { stroke-dashoffset: 48; opacity: 0.98; }
+  70%  { stroke-dashoffset: 0; opacity: 0.9; }
+  100% { stroke-dashoffset: -24; opacity: 0; }
+}
+
+/* Tomoe Gozen — Flecha de Oportunidade, Clarão de Aço & Pétalas de Sakura */
+.brm8-fx-sakura-petal {
+  position: fixed;
+  z-index: 3378;
+  pointer-events: none;
+  width: 14px;
+  height: 10px;
+  border-radius: 80% 0 80% 20%;
+  background: linear-gradient(135deg, #fff1f2 0%, #fda4af 52%, #f43f5e 100%);
+  box-shadow: 0 0 10px rgba(251, 113, 133, 0.82);
+}
+.brm8-fx-steel-slash {
+  position: fixed;
+  z-index: 3386;
+  pointer-events: none;
+  width: 148px;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent 0%, #fb7185 20%, #ffffff 50%, #fda4af 80%, transparent 100%);
+  box-shadow: 0 0 24px #f43f5e, 0 0 14px #ffffff;
+  transform: translate(-50%, -50%) rotate(-32deg) scaleX(0.2);
+  animation: brm8SteelSlash 0.62s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.brm8-fx-steel-slash.is-last-battle {
+  width: 210px;
+  height: 12px;
+  background: linear-gradient(90deg, transparent 0%, #facc15 16%, #fb7185 38%, #ffffff 52%, #fb7185 68%, #facc15 86%, transparent 100%);
+  box-shadow: 0 0 32px #f43f5e, 0 0 22px #facc15, 0 0 14px #ffffff;
+}
+@keyframes brm8SteelSlash {
+  0%   { transform: translate(-50%, -50%) rotate(-32deg) scaleX(0.15); opacity: 0; }
+  25%  { transform: translate(-50%, -50%) rotate(-32deg) scaleX(1.18); opacity: 1; }
+  100% { transform: translate(-50%, -50%) rotate(-32deg) scaleX(1.55); opacity: 0; }
+}
+.brm8-fx-arrow-beam {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 3375;
+  pointer-events: none;
+}
+.brm8-fx-arrow-beam line {
+  stroke: #ffe4e6;
+  stroke-width: 4;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 12px #f43f5e) drop-shadow(0 0 6px #ffffff);
+  animation: brm8ArrowFlash 0.56s ease-out forwards;
+}
+@keyframes brm8ArrowFlash {
+  0%   { opacity: 0; stroke-width: 2; }
+  22%  { opacity: 1; stroke-width: 5.5; }
+  100% { opacity: 0; stroke-width: 1.5; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .brm3-fx-blood-orb,.brm3-fx-fog-drift,.brm3-fx-vanish,.brm3-fx-transform,
   .brm3-fx-deduce,.brm3-fx-area,.brm3-fx-portal,.brm3-fx-portal-beam,.brm3-fog-band,
@@ -1230,9 +1385,27 @@
   .brm6-fx-houdini-smoke,.brm6-fx-houdini-revive,.brm6-fx-houdini-card,.brm6-fx-houdini-arc,
   .brm6-fx-genio-vortex,.brm6-fx-genio-spark,.brm6-fx-genio-wave,.brm6-fx-genio-beam,
   .brm7-fx-tesla-spark,.brm7-fx-tesla-ring,.brm7-fx-jill-ring,.brm7-fx-jill-bubble,
-  .brm7-fx-annie-pearl,.brm7-fx-annie-queen,.brm7-fx-fantomas-flare,.brm7-fx-fantomas-quake,.brm7-fx-fantomas-scream {
+  .brm7-fx-annie-pearl,.brm7-fx-annie-queen,.brm7-fx-fantomas-flare,.brm7-fx-fantomas-quake,.brm7-fx-fantomas-scream,
+  .brm8-fx-oda-kamon,.brm8-fx-oda-flame-ring,.brm8-fx-ember,.brm8-fx-swap-beam,
+  .brm8-fx-sakura-petal,.brm8-fx-steel-slash,.brm8-fx-arrow-beam {
     display: none !important; animation: none !important;
   }
+}
+body.graphics-no-motion .brm8-fx-oda-kamon,
+body.graphics-no-motion .brm8-fx-oda-flame-ring,
+body.graphics-no-motion .brm8-fx-ember,
+body.graphics-no-motion .brm8-fx-swap-beam,
+body.graphics-no-motion .brm8-fx-sakura-petal,
+body.graphics-no-motion .brm8-fx-steel-slash,
+body.graphics-no-motion .brm8-fx-arrow-beam,
+body.graphics-low .brm8-fx-oda-kamon,
+body.graphics-low .brm8-fx-oda-flame-ring,
+body.graphics-low .brm8-fx-ember,
+body.graphics-low .brm8-fx-swap-beam,
+body.graphics-low .brm8-fx-sakura-petal,
+body.graphics-low .brm8-fx-steel-slash,
+body.graphics-low .brm8-fx-arrow-beam {
+  display: none !important; animation: none !important;
 }
 body.graphics-no-motion .brm3-fx-blood-orb,
 body.graphics-no-motion .brm3-fx-fog-drift,

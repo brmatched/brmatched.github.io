@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BRMATCHED — Beta 7.0 (Salas Online 24h)</title>
+  <title>BRMATCHED — Beta 8.0 (Tokyo Origin &amp; Torre do Destino)</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="interface_v62.css">
   <link rel="stylesheet" href="interface_v94.css">
@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="audio_v96_12.css">
   <link rel="stylesheet" href="brm_ui_theme_v4.css">
   <link rel="stylesheet" href="beta5/ui_hud_beta5.css">
+  <link rel="stylesheet" href="beta8/torre_survival.css">
 </head>
 <body>
 
@@ -42,6 +43,9 @@
         </button>
         <button type="button" class="btn-menu btn-menu-red" onclick="openHeroSelect('solo')">
           <span class="btn-ico">⚔️</span> MODO SOLO (VS IA)
+        </button>
+        <button type="button" class="btn-menu btn-menu-tower" id="btn-tower-mode" onclick="BRMatchedTower.open()">
+          <span class="btn-ico">🏰</span> TORRE DO DESTINO
         </button>
         <button type="button" class="btn-menu btn-menu-blue" onclick="openHeroSelect('multi')">
           <span class="btn-ico">👥</span> 2 JOGADORES (MESMO COMPUTADOR)
@@ -99,6 +103,7 @@
         <button type="button" class="brm-win-close" onclick="BRMatchedMatchHistory.close()" aria-label="Fechar histórico">✕</button>
       </div>
       <div id="brm-mh-career" class="brm-mh-career"></div>
+      <div id="brm-mh-tower-bar" class="brm-mh-tower-bar" hidden></div>
       <div class="brm-mh-tabs" role="tablist" aria-label="Seções do histórico e ranking">
         <button type="button" id="brm-mh-tab-matches" class="brm-mh-tab active" role="tab" aria-selected="true" onclick="BRMatchedMatchHistory.setTab('matches')">📜 Partidas Salvas</button>
         <button type="button" id="brm-mh-tab-heroes" class="brm-mh-tab" role="tab" aria-selected="false" onclick="BRMatchedMatchHistory.setTab('heroes')">📊 Estatísticas por Herói</button>
@@ -154,7 +159,7 @@
     <div class="ol-frame-corner top-right" aria-hidden="true"></div>
     <div class="ol-frame-corner bottom-left" aria-hidden="true"></div>
     <div class="ol-frame-corner bottom-right" aria-hidden="true"></div>
-    <div class="ol-version-badge" aria-hidden="true">BETA 7.0</div>
+    <div class="ol-version-badge" aria-hidden="true">BETA 8.0</div>
 
     <div class="brm-theme-shell" onclick="event.stopPropagation()">
       <div class="brm-std-window">
@@ -200,6 +205,7 @@
             <p><b>⛰️ JARDINS SUSPENSOS (BETA 5.0):</b> Atacar seguindo uma <b>seta amarela +1</b> de Terreno Elevado concede <b>+1 de ataque</b> (incancelável e vale em Ataques Bônus!).</p>
             <p><b>🔑 MINA DO REI SALOMÃO (BETA 6.0):</b> 6 <b>Passagens Secretas</b> conectam túneis distantes em <b>1 passo</b> de movimento (nunca para ataques corpo a corpo).</p>
             <p><b>⚡ POINT PLEASANT &amp; MCMINNVILLE (BETA 7.0):</b> Duas grandes arenas de <b>42 espaços</b> (7 e 10 zonas) acompanhando <b>Nikola Tesla</b> (2 Bobinas), <b>Dra. Jill Trent &amp; Daisy</b> (Engenhocas), <b>Annie Christmas &amp; Charlie</b> (+2 com menos PV) e <b>Fantomas</b> (+2 antes de manobrar)!</p>
+            <p><b>🏯 CASTELO DE AZUCHI &amp; TORRE DO DESTINO (BETA 8.0 — TOKYO ORIGIN):</b> Nova arena japonesa de <b>31 espaços</b> (8 zonas) com <b>Oda Nobunaga</b> (+1 para Guardas na zona &amp; bônus de <b>Flanqueado</b>), <b>Tomoe Gozen</b> (1 dano ao herói rival sair da zona) e o novo modo offline <b>🏰 Torre do Destino</b> (10/15/20 desafios aleatórios com 3/1/0 Continues)!</p>
           </div>
         </div>
 
@@ -209,7 +215,7 @@
 
         <div class="brm-win-footer">
           <span class="ol-gold-flare left" aria-hidden="true"></span>
-          <span>SISTEMA DBT · 22 HERÓIS · 11 ARENAS</span>
+          <span>SISTEMA DBT · 24 HERÓIS · 12 ARENAS</span>
           <span class="ol-gold-flare right" aria-hidden="true"></span>
         </div>
       </div>
@@ -222,7 +228,7 @@
     <div class="ol-frame-corner top-right" aria-hidden="true"></div>
     <div class="ol-frame-corner bottom-left" aria-hidden="true"></div>
     <div class="ol-frame-corner bottom-right" aria-hidden="true"></div>
-    <div class="ol-version-badge" aria-hidden="true">BETA 7.0</div>
+    <div class="ol-version-badge" aria-hidden="true">BETA 8.0</div>
 
     <div class="brm-theme-shell" onclick="event.stopPropagation()">
       <img src="LAYOUT/titulo_menu.png" alt="BRMatched" class="ol-hero-logo brm-modal-logo" onerror="this.hidden=true;">
@@ -296,6 +302,7 @@
                 <label>Mina do Rei Salomão <input type="text" id="cfg-track-mina_rei_salomao" placeholder="mina do rei salomão_theme.mp3" spellcheck="false"></label>
                 <label>Point Pleasant <input type="text" id="cfg-track-point_pleasant" placeholder="point pleasant_theme.mp3" spellcheck="false"></label>
                 <label>McMinnville <input type="text" id="cfg-track-mcminnville" placeholder="mcminnville_theme.mp3" spellcheck="false"></label>
+                <label>Castelo de Azuchi <input type="text" id="cfg-track-castelo_azuchi" placeholder="marmoreal_theme.mp3" spellcheck="false"></label>
                 <label>Vitória <input type="text" id="cfg-track-victory" placeholder="victory_theme.mp3" spellcheck="false"></label>
                 <label>Derrota <input type="text" id="cfg-track-defeat" placeholder="defeat_theme.mp3" spellcheck="false"></label>
                 <label>Alerta de perigo <input type="text" id="cfg-track-danger" placeholder="damage_theme.mp3" spellcheck="false"></label>
@@ -468,7 +475,7 @@
 
         <div class="brm-win-footer">
           <span class="ol-gold-flare left" aria-hidden="true"></span>
-          <span>PREFERÊNCIAS SALVAS AUTOMATICAMENTE · BETA 7.0</span>
+          <span>PREFERÊNCIAS SALVAS AUTOMATICAMENTE · BETA 8.0</span>
           <span class="ol-gold-flare right" aria-hidden="true"></span>
         </div>
       </div>
@@ -758,7 +765,7 @@
         <section><h3>⚡ Reforço</h3><p>Quando disponível, descarte uma carta para somar seu valor de reforço ao movimento. O Rei Arthur também possui reforço de ataque por habilidade.</p></section>
         <section><h3>⚔️ Ataque</h3><p>Selecione uma carta de ataque ou versátil e um adversário válido. O alcance depende do combatente; personagens à distância utilizam as zonas do tabuleiro.</p></section>
         <section><h3>🛡️ Defesa</h3><p>Quando atacado, escolha uma carta de defesa ou versátil, ou aceite o ataque sem defender. Os efeitos das cartas são resolvidos durante o combate.</p></section>
-        <section><h3>🗺️ Arenas &amp; Mão</h3><p>Use a barra dourada <b>⇅ ORGANIZAR</b> (tecla <b>O</b>) para ordenar sua mão por Tipo, Valor ou Reforço. 11 arenas jogáveis — incluindo <b>Point Pleasant</b> e <b>McMinnville</b> (Beta 7.0)!</p></section>
+        <section><h3>🗺️ Arenas &amp; Mão</h3><p>Use a barra dourada <b>⇅ ORGANIZAR</b> (tecla <b>O</b>) para ordenar sua mão por Tipo, Valor ou Reforço. 12 arenas jogáveis — incluindo <b>Point Pleasant</b>, <b>McMinnville</b> e <b>Castelo de Azuchi</b> (Beta 8.0)!</p></section>
         <section><h3>🎯 Tabuleiro</h3><p>Espaços destacados em verde indicam destinos válidos. Os alvos válidos são destacados durante a escolha de ataque. Os espaços e conexões do Marmoreal permanecem inalterados.</p></section>
         <section><h3>🃏 Cartas e turno</h3><p>Você normalmente dispõe de duas ações por turno. O limite da mão ao terminar o turno é de sete cartas. As habilidades especiais de cada herói estão nas fichas laterais.</p></section>
       </div>
@@ -939,7 +946,7 @@
         <h1>🃏 COLEÇÃO DE BARALHOS</h1>
         <span class="brm-lib-line" aria-hidden="true"></span>
       </div>
-      <div class="brm-lib-version-pill">22 HERÓIS · 660 CARTAS</div>
+      <div class="brm-lib-version-pill">24 HERÓIS · 720 CARTAS</div>
     </div>
 
     <div class="library-container">
@@ -1021,7 +1028,7 @@
     <div class="ol-frame-corner top-right" aria-hidden="true"></div>
     <div class="ol-frame-corner bottom-left" aria-hidden="true"></div>
     <div class="ol-frame-corner bottom-right" aria-hidden="true"></div>
-    <div class="ol-version-badge" aria-hidden="true">BETA 7.0</div>
+    <div class="ol-version-badge" aria-hidden="true">BETA 8.0</div>
 
     <div class="brm-theme-shell" onclick="event.stopPropagation()">
       <img src="LAYOUT/titulo_menu.png" alt="BRMatched" class="ol-hero-logo brm-modal-logo" onerror="this.hidden=true;">
@@ -1040,8 +1047,8 @@
         </div>
 
         <div class="brm-tut-top-meta">
-          <span class="ol-health-pill" data-state="ok" id="brm-tutorial-progress">PASSO 1 DE 25</span>
-          <span class="brm-tut-quiz-score" id="brm-tut-quiz-score" title="Responda aos desafios de prática nos passos do tutorial">🎓 QUIZ: 0 / 16</span>
+          <span class="ol-health-pill" data-state="ok" id="brm-tutorial-progress">PASSO 1 DE 27</span>
+          <span class="brm-tut-quiz-score" id="brm-tut-quiz-score" title="Responda aos desafios de prática nos passos do tutorial">🎓 QUIZ: 0 / 18</span>
         </div>
 
         <div class="brm-tut-progress-track" aria-hidden="true">
@@ -1093,6 +1100,7 @@
               <p><b>⛰️ JARDINS SUSPENSOS (BETA 5.0):</b> Atacar seguindo uma <b>seta +1</b> de Terreno Elevado concede <b>+1 de ataque</b> incancelável.</p>
               <p><b>🔑 MINA DO REI SALOMÃO (BETA 6.0):</b> 6 <b>Passagens Secretas</b> conectam salas em <b>1 passo</b> de movimento (nunca para ataques corpo a corpo).</p>
               <p><b>⚡ TALES TO AMAZE (BETA 7.0):</b> Arenas <b>Point Pleasant</b> &amp; <b>McMinnville</b> (42 casas) + <b>Nikola Tesla</b> (Bobinas), <b>Dra. Jill Trent</b> (Engenhocas), <b>Annie Christmas</b> (Colar de Pérolas) e <b>Fantomas</b> (18 PV, +2 antes de manobrar).</p>
+              <p><b>🏯 TOKYO ORIGIN (BETA 8.0):</b> Arena <b>Castelo de Azuchi</b> (31 casas) + <b>Oda Nobunaga</b> (Mestre Estrategista +1 &amp; Flanqueado), <b>Tomoe Gozen</b> (Ataque de Oportunidade ao sair da zona) e o modo offline <b>🏰 Torre do Destino</b> (10/15/20 heróis, mapas aleatórios e 3/1/0 Continues)!</p>
             </div>
             <p class="brm-tutorial-footnote" style="margin:4px 0 0; font-size:12px; color:#94a3b8; font-style:italic;">Consulta às regras sem alterar a partida em andamento.</p>
           </div>
@@ -1100,7 +1108,7 @@
 
         <div class="brm-win-footer">
           <span class="ol-gold-flare left" aria-hidden="true"></span>
-          <span>22 HERÓIS · 11 ARENAS · SISTEMA DBT</span>
+          <span>24 HERÓIS · 12 ARENAS · SISTEMA DBT</span>
           <span class="ol-gold-flare right" aria-hidden="true"></span>
         </div>
       </div>
@@ -1143,7 +1151,7 @@
     <div class="ol-frame-corner top-right" aria-hidden="true"></div>
     <div class="ol-frame-corner bottom-left" aria-hidden="true"></div>
     <div class="ol-frame-corner bottom-right" aria-hidden="true"></div>
-    <div class="ol-version-badge" aria-hidden="true">BETA 7.0</div>
+    <div class="ol-version-badge" aria-hidden="true">BETA 8.0</div>
 
     <div class="ol-shell">
       <!-- Cabeçalho Épico da Entrada Online (Oculto quando já estiver dentro da sala) -->
@@ -1248,7 +1256,7 @@
         </div>
         <div class="ol-footer-tagline">
           <span class="ol-gold-flare left" aria-hidden="true"></span>
-          <span>22 HERÓIS · 11 ARENAS · DUELOS EM TEMPO REAL</span>
+          <span>24 HERÓIS · 12 ARENAS · DUELOS EM TEMPO REAL</span>
           <span class="ol-gold-flare right" aria-hidden="true"></span>
         </div>
       </div>
@@ -1446,6 +1454,9 @@
   <script src="beta6/engine_beta6_bridge.js"></script>
   <script src="beta7/audio_beta7_sfx.js"></script>
   <script src="beta7/engine_beta7_bridge.js"></script>
+  <script src="beta8/audio_beta8_sfx.js"></script>
+  <script src="beta8/engine_beta8_bridge.js"></script>
+  <script src="beta8/torre_survival.js"></script>
   <script src="online_multiplayer.js"></script>
   <script src="atualizador_ui.js"></script>
   <script src="calibrador_mapas_v98_4_9.js"></script>

@@ -561,6 +561,58 @@ const RAW_FIGHTERS = [
       { name: 'GRITO ATERRORIZANTE', image: '/images/decks/fantomas/terrifying-roar.jpg' },
     ],
   },
+  {
+    id: 'odanobunaga',
+    name: 'ODA NOBUNAGA',
+    subtitle: 'Mestre Estrategista • Clã Oda',
+    collection: 'Beta 8.0 • Tokyo Origin',
+    image: '/images/fighter-odanobunaga.jpg?v=800',
+    cardPosition: '50% 18%',
+    dossierPosition: '50% 18%',
+    color: '#EF4444',
+    accentSoft: 'rgba(239, 68, 68, 0.24)',
+    accentGlow: 'rgba(239, 68, 68, 0.56)',
+    textColor: '#ffffff',
+    hp: 13,
+    move: 2,
+    range: 'Corpo a Corpo',
+    sidekick: '2× Guarda de Honra (6 de Vida cada • Corpo a Corpo)',
+    abilityTitle: 'MESTRE ESTRATEGISTA (+1 NA ZONA & FLANQUEAMENTO)',
+    abilityText:
+      'Outros lutadores aliados na zona de Oda Nobunaga recebem +1 no valor das cartas de combate que jogam! Cerque inimigos com os Guardas de Honra para ativar FLANQUEADO em cartas como Fogo e Chamas, Sol e Lua e Rei Demônio do Sexto Céu!',
+    quote: '"A vitória nasce antes do primeiro golpe — quando o inimigo percebe o cerco, já foi derrotado."',
+    cards: [
+      { name: 'REI DEMÔNIO DO SEXTO CÉU', image: '/images/decks/odanobunaga/demon-king-of-the-sixth-heaven.jpg' },
+      { name: 'FOGO E CHAMAS', image: '/images/decks/odanobunaga/fire-and-flames.jpg' },
+      { name: 'SOL E LUA', image: '/images/decks/odanobunaga/sun-and-moon.jpg' },
+    ],
+  },
+  {
+    id: 'tomoegozen',
+    name: 'TOMOE GOZEN',
+    subtitle: 'A Lendária Onna-Musha',
+    collection: 'Beta 8.0 • Tokyo Origin',
+    image: '/images/fighter-tomoegozen.jpg?v=800',
+    cardPosition: '50% 18%',
+    dossierPosition: '50% 18%',
+    color: '#C084FC',
+    accentSoft: 'rgba(192, 132, 252, 0.24)',
+    accentGlow: 'rgba(192, 132, 252, 0.56)',
+    textColor: '#ffffff',
+    hp: 14,
+    move: 2,
+    range: 'À Distância',
+    sidekick: 'Heroína Solo (Pressão à Distância & Finalização Corpo a Corpo)',
+    abilityTitle: 'ATAQUE DE OPORTUNIDADE (1 DE DANO AO SAIR DA ZONA)',
+    abilityText:
+      'Sempre que um herói oponente sair da zona de Tomoe Gozen, cause 1 de dano imediato a ele! Pressione à distância e finalize no corpo a corpo com Testemunhe Minha Última Batalha (Ataque 7 jogado com a face para cima!).',
+    quote: '"Nenhuma lâmina ou demônio me fará recuar — testemunhe minha última batalha!"',
+    cards: [
+      { name: 'TESTEMUNHE MINHA ÚLTIMA BATALHA', image: '/images/decks/tomoegozen/witness-my-last-battle.jpg' },
+      { name: 'ENFRENTE QUALQUER DEMÔNIO OU DEUS', image: '/images/decks/tomoegozen/confront-and-demon-or-god.jpg' },
+      { name: 'ÚLTIMA RESISTÊNCIA DO LORDE KISO', image: '/images/decks/tomoegozen/lord-kiso-s-final-stand.jpg' },
+    ],
+  },
 ];
 
 export const FIGHTERS = RAW_FIGHTERS.map((f) => {
@@ -571,8 +623,13 @@ export const FIGHTERS = RAW_FIGHTERS.map((f) => {
   let isNewBeta5 = false;
   let isNewBeta6 = false;
   let isNewBeta7 = false;
+  let isNewBeta8 = false;
 
-  if (f.collection.includes('Beta 7.0')) {
+  if (f.collection.includes('Beta 8.0')) {
+    editionKey = 'beta-8-0';
+    editionShort = 'Beta 8.0';
+    isNewBeta8 = true;
+  } else if (f.collection.includes('Beta 7.0')) {
     editionKey = 'beta-7-0';
     editionShort = 'Beta 7.0';
     isNewBeta7 = true;
@@ -606,6 +663,7 @@ export const FIGHTERS = RAW_FIGHTERS.map((f) => {
     isNewBeta5,
     isNewBeta6,
     isNewBeta7,
+    isNewBeta8,
     image: assetUrl(f.image),
     cards: f.cards.map((c) => ({ ...c, image: assetUrl(c.image) })),
   };
@@ -614,10 +672,15 @@ export const FIGHTERS = RAW_FIGHTERS.map((f) => {
 export const FIGHTER_EDITIONS = [
   { id: 'all', label: 'Todos os Heróis', count: FIGHTERS.length },
   {
+    id: 'beta-8-0',
+    label: 'Tokyo Origin • Beta 8.0',
+    count: FIGHTERS.filter((f) => f.editionKey === 'beta-8-0').length,
+    highlight: true,
+  },
+  {
     id: 'beta-7-0',
     label: 'Histórias Americanas • Beta 7.0',
     count: FIGHTERS.filter((f) => f.editionKey === 'beta-7-0').length,
-    highlight: true,
   },
   {
     id: 'beta-6-0',

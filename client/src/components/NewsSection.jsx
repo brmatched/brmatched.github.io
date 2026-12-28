@@ -17,48 +17,49 @@ import { assetUrl } from '../utils/assets';
 
 const ROADMAP_UPDATES = [
   {
-    version: 'BETA 7.0 • NO AR',
+    version: 'BETA 8.0 • NO AR',
     status: 'DISPONÍVEL',
     statusColor: '#10d876',
     statusText: '#05150e',
-    title: 'Histórias Americanas (22 Heróis & 11 Arenas!)',
+    title: 'Tokyo Origin & Torre do Destino (24 Heróis & 12 Arenas!)',
     icon: Flame,
     items: [
-      '⚡ JÁ JOGÁVEL — NIKOLA TESLA (14 PV • 2 Bobinas) e 🔬 DRA. JILL TRENT + DAISY (13/6 PV • Dispositivos) com efeitos exclusivos!',
-      '⚓ ANNIE CHRISTMAS + CHARLIE (14/8 PV • Colar de Pérolas +2) e 💀 FANTOMAS (18 PV • Primeiro Super-Herói +2 ATK)!',
-      '🗺️ 2 NOVAS ARENAS NO AR: Point Pleasant (42 espaços / 7 zonas) e McMinnville (42 espaços / 10 zonas) + 10 sons exclusivos Beta 7.0!',
+      '⚔️ JÁ JOGÁVEL — ODA NOBUNAGA & 2× GUARDA DE HONRA (13/6 PV • Mestre Estrategista +1 na zona & Flanqueamento com selo 🔥 FLANQUEADO)!',
+      '🏹 TOMOE GOZEN (14 PV • Solo À Distância • Ataque de Oportunidade & Testemunhe Minha Última Batalha) + 12ª Arena CASTELO DE AZUCHI!',
+      '🏰 NOVO MODO OFFLINE TORRE DO DESTINO (10, 15 e 20 lutas aleatórias), IA de Defesa 100% justa e Online 24h v8.0.0!',
     ],
   },
   {
-    version: 'BETA 6.0 • INCLUSO',
+    version: 'BETA 7.0 • INCLUSO',
     status: 'COMPLETO',
     statusColor: '#24d1ff',
     statusText: '#04141d',
-    title: 'Houdini × O Gênio (18 Heróis & 9 Arenas)',
+    title: 'Histórias Americanas (22 Heróis & 11 Arenas)',
     icon: Sparkles,
     items: [
-      '🎩 HOUDINI & BESS (14/5 PV • Artista da Fuga) e 🧞‍♂️ O GÊNIO (16 PV • Poder Infinito + Três Desejos) já inclusos grátis!',
-      '💎 9ª ARENA: Mina do Rei Salomão (6 Passagens Secretas) + Botão "⇅ Organizar Mão" (tecla O) e FX completos 22/22!',
-      '🌐 ONLINE 24H v7: Salas Públicas, Ranking Comunitário ao vivo, Revanche 1 clique, Emotes Táticos e Relógio de Turno!',
+      '⚡ NIKOLA TESLA (14 PV • 2 Bobinas), 🔬 DRA. JILL TRENT & DAISY (Dispositivos), ⚓ ANNIE CHRISTMAS & CHARLIE (+2 ATK) e 💀 FANTOMAS (+2 ATK)!',
+      '🗺️ Point Pleasant e McMinnville + Seletor 1-Clique, Modo Melhor de 3 (MD3) Online, barra Organizar Mão e Tutorial/Quiz interativo!',
+      '💎 Também inclui Houdini × O Gênio (Beta 6.0) e Mina do Rei Salomão grátis no mesmo instalador!',
     ],
   },
   {
-    version: 'BETA 1.0–5.0 • INCLUSO',
+    version: 'BETA 1.0–6.0 • INCLUSO',
     status: 'COMPLETO',
     statusColor: '#f5c542',
     statusText: '#08101a',
-    title: 'Vol. 2, Heorot, Londres & Clássicos (16 Heróis)',
+    title: 'Houdini × Gênio, Vol. 2, Heorot, Londres & Clássicos (18 Heróis)',
     icon: Swords,
     items: [
-      '16 heróis clássicos liberados grátis: Aquiles, Bloody Mary, Sun Wukong, Yennenga, Beowulf, Chapeuzinho, Sherlock, Drácula, Homem Invisível, Jekyll & Hyde, Robin Hood, Pé-Grande, Medusa, Rei Arthur, Alice e Sinbad.',
-      '8 arenas clássicas com Terreno Elevado (Jardins Suspensos), Portas Táticas (Heorot), Passagens Secretas (Baskerville) e Névoa (Soho).',
-      'Total de 660 cartas oficiais em PT-BR no Beta 7.0, todas padronizadas em HD 5:7 com Caixa de Leitura!',
+      '18 heróis clássicos liberados grátis: Houdini, O Gênio, Aquiles, Bloody Mary, Sun Wukong, Yennenga, Beowulf, Chapeuzinho, Sherlock, Drácula, Homem Invisível, Jekyll & Hyde, Robin Hood, Pé-Grande, Medusa, Rei Arthur, Alice e Sinbad.',
+      '9 arenas clássicas com Passagens Secretas (Mina do Rei Salomão & Baskerville), Terreno Elevado (Jardins Suspensos) e Portas Táticas (Heorot).',
+      'Total de 720 cartas oficiais em PT-BR no Beta 8.0, todas padronizadas em HD 5:7 com Caixa de Leitura!',
     ],
   },
 ];
 
 const NEWS_FILTERS = [
   { key: 'ALL', label: 'Todas' },
+  { key: 'BETA 8.0', label: 'Beta 8.0' },
   { key: 'BETA 7.0', label: 'Beta 7.0' },
   { key: 'BETA 6.0', label: 'Beta 6.0' },
   { key: 'BETA 5.0', label: 'Beta 5.0' },
@@ -67,7 +68,8 @@ const NEWS_FILTERS = [
 function matchesFilter(post, filterKey) {
   if (filterKey === 'ALL') return true;
   const tag = String(post.tag || '').toUpperCase();
-  if (filterKey === 'BETA 7.0') return tag.includes('7.0') || tag.includes('EM BREVE') || tag.includes('PRÉVIA');
+  if (filterKey === 'BETA 8.0') return tag.includes('8.0');
+  if (filterKey === 'BETA 7.0') return tag.includes('7.0');
   if (filterKey === 'BETA 6.0') return tag.includes('6.0');
   if (filterKey === 'BETA 5.0') return tag.includes('5.0');
   return tag.includes(filterKey);
@@ -183,7 +185,7 @@ export default function NewsSection({ posts = [], onOpenPost }) {
 
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.55rem', alignItems: 'center' }}>
                 <Link to="/downloads" className="comic-btn comic-btn-sm comic-btn-emerald">
-                  <Rocket size={14} /> Baixar Beta 7.0 Grátis Agora!
+                  <Rocket size={14} /> Baixar Beta 8.0 Grátis Agora!
                 </Link>
                 {['2 Bobinas (Tesla)', 'Dispositivos (Jill Trent)', 'Colar de Pérolas (+2)', 'Point Pleasant & McMinnville'].map(
                   (tag) => (
@@ -522,9 +524,10 @@ export default function NewsSection({ posts = [], onOpenPost }) {
         >
           {filteredPosts.map((post) => {
             const tagUp = String(post.tag || '').toUpperCase();
+            const isBeta8 = tagUp.includes('8.0');
             const isBeta7 = tagUp.includes('7.0');
             const isBeta6 = tagUp.includes('6.0') || tagUp.includes('EM BREVE') || tagUp.includes('PRÉVIA');
-            const isUpcoming = isBeta7 || isBeta6 || tagUp.includes('UPDATE') || tagUp.includes('4.0');
+            const isUpcoming = isBeta8 || isBeta7 || isBeta6 || tagUp.includes('UPDATE') || tagUp.includes('4.0');
             return (
               <article
                 key={post.id}
@@ -534,15 +537,15 @@ export default function NewsSection({ posts = [], onOpenPost }) {
                   display: 'flex',
                   flexDirection: 'column',
                   gap: '0.85rem',
-                  borderColor: isBeta7 ? 'rgba(16, 216, 118, 0.6)' : (isBeta6 ? 'rgba(168, 85, 247, 0.55)' : (isUpcoming ? 'rgba(245, 197, 66, 0.3)' : undefined)),
+                  borderColor: isBeta8 ? 'rgba(239, 68, 68, 0.72)' : (isBeta7 ? 'rgba(16, 216, 118, 0.6)' : (isBeta6 ? 'rgba(168, 85, 247, 0.55)' : (isUpcoming ? 'rgba(245, 197, 66, 0.3)' : undefined))),
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
                   <span
                     className="comic-tag"
                     style={{
-                      background: isBeta7 ? 'linear-gradient(135deg, #10d876, #24d1ff)' : (isBeta6 ? 'linear-gradient(135deg, #a855f7, #06b6d4)' : (isUpcoming ? '#f5c542' : '#24d1ff')),
-                      color: isBeta7 ? '#05150e' : (isBeta6 ? '#ffffff' : '#060a11'),
+                      background: isBeta8 ? 'linear-gradient(135deg, #ef4444, #f59e0b)' : (isBeta7 ? 'linear-gradient(135deg, #10d876, #24d1ff)' : (isBeta6 ? 'linear-gradient(135deg, #a855f7, #06b6d4)' : (isUpcoming ? '#f5c542' : '#24d1ff'))),
+                      color: isBeta8 ? '#ffffff' : (isBeta7 ? '#05150e' : (isBeta6 ? '#ffffff' : '#060a11')),
                     }}
                   >
                     {post.tag}

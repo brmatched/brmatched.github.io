@@ -1,4 +1,4 @@
-// Metadados padronizados das cartas e habilidades (sincronizados com dados.js do BRMATCHED Beta 7.0 — 22 Heróis)
+// Metadados padronizados das cartas e habilidades (sincronizados com dados.js do BRMATCHED Beta 8.0 — 24 Heróis)
 // Permite exibir a Caixa de Leitura Padronizada (fonte e tamanho fixos) no visualizador do site.
 
 const CARD_SPECS_BY_HERO = {
@@ -5731,6 +5731,78 @@ const CARD_SPECS_BY_HERO = {
         "count": 3,
         "desc": "APÓS O COMBATE: Seu oponente descarta 1 carta aleatória."
       }
+    }
+  },
+  "odanobunaga": {
+    "ability": {
+      "title": "Oda Nobunaga",
+      "type": "HABILIDADE",
+      "hp": 13,
+      "move": 2,
+      "range": "Corpo a Corpo",
+      "sidekick": "2× Guarda de Honra · 6 PV cada",
+      "desc": "MESTRE ESTRATEGISTA: Outros lutadores aliados na zona de Oda Nobunaga recebem +1 no valor das cartas de combate que jogam (Oda não recebe esse bônus)."
+    },
+    "cards": {
+      "odanobunaga-battle-maneuvers": { "title": "Manobras de Batalha", "type": "VERSATIL", "val": 2, "boost": 2, "who": "Qualquer", "count": 4, "desc": "APÓS O COMBATE: Compre 1 carta. Então, mova cada um de seus lutadores em até 2 espaços." },
+      "manobras-de-batalha": { "title": "Manobras de Batalha", "type": "VERSATIL", "val": 2, "boost": 2, "who": "Qualquer", "count": 4, "desc": "APÓS O COMBATE: Compre 1 carta. Então, mova cada um de seus lutadores em até 2 espaços." },
+      "odanobunaga-demon-king-of-the-sixth-heaven": { "title": "Rei Demônio do Sexto Céu", "type": "ESQUEMA", "val": 0, "boost": 3, "who": "Oda Nobunaga", "count": 2, "desc": "Cause 2 de dano a cada lutador oponente flanqueado." },
+      "rei-demonio-do-sexto-ceu": { "title": "Rei Demônio do Sexto Céu", "type": "ESQUEMA", "val": 0, "boost": 3, "who": "Oda Nobunaga", "count": 2, "desc": "Cause 2 de dano a cada lutador oponente flanqueado." },
+      "odanobunaga-fire-and-flames": { "title": "Fogo e Chamas", "type": "ATAQUE", "val": 3, "boost": 3, "who": "Qualquer", "count": 3, "desc": "DURANTE O COMBATE: Se o lutador oponente estiver flanqueado, o valor desta carta é 5." },
+      "fogo-e-chamas": { "title": "Fogo e Chamas", "type": "ATAQUE", "val": 3, "boost": 3, "who": "Qualquer", "count": 3, "desc": "DURANTE O COMBATE: Se o lutador oponente estiver flanqueado, o valor desta carta é 5." },
+      "odanobunaga-lightning-and-thunder": { "title": "Relâmpago e Trovão", "type": "ATAQUE", "val": 4, "boost": 1, "who": "Guarda de Honra", "count": 3, "desc": "INSTANTÂNEO: Se o lutador oponente estiver flanqueado, cancele todos os efeitos da carta dele. APÓS O COMBATE: Mova o seu lutador em até 2 espaços." },
+      "relampago-e-trovao": { "title": "Relâmpago e Trovão", "type": "ATAQUE", "val": 4, "boost": 1, "who": "Guarda de Honra", "count": 3, "desc": "INSTANTÂNEO: Se o lutador oponente estiver flanqueado, cancele todos os efeitos da carta dele. APÓS O COMBATE: Mova o seu lutador em até 2 espaços." },
+      "odanobunaga-momentous-shift": { "title": "Mudança Decisiva", "type": "VERSATIL", "val": 3, "boost": 2, "who": "Qualquer", "count": 2, "desc": "DURANTE O COMBATE: Se o seu lutador iniciou este turno em um espaço diferente, o valor desta carta é 5." },
+      "mudanca-decisiva": { "title": "Mudança Decisiva", "type": "VERSATIL", "val": 3, "boost": 2, "who": "Qualquer", "count": 2, "desc": "DURANTE O COMBATE: Se o seu lutador iniciou este turno em um espaço diferente, o valor desta carta é 5." },
+      "odanobunaga-patience-and-strategy": { "title": "Paciência e Estratégia", "type": "VERSATIL", "val": 1, "boost": 1, "who": "Qualquer", "count": 3, "desc": "APÓS O COMBATE: Se o lutador oponente estiver flanqueado, o seu lutador recupera 2 de vida." },
+      "paciencia-e-estrategia": { "title": "Paciência e Estratégia", "type": "VERSATIL", "val": 1, "boost": 1, "who": "Qualquer", "count": 3, "desc": "APÓS O COMBATE: Se o lutador oponente estiver flanqueado, o seu lutador recupera 2 de vida." },
+      "odanobunaga-pragmatism": { "title": "Pragmatismo", "type": "DEFESA", "val": 3, "boost": 1, "who": "Oda Nobunaga", "count": 3, "desc": "INSTANTÂNEO: Cancele todos os efeitos da carta do seu oponente." },
+      "pragmatismo": { "title": "Pragmatismo", "type": "DEFESA", "val": 3, "boost": 1, "who": "Oda Nobunaga", "count": 3, "desc": "INSTANTÂNEO: Cancele todos os efeitos da carta do seu oponente." },
+      "odanobunaga-reinforce": { "title": "Reforço", "type": "ESQUEMA", "val": 0, "boost": 2, "who": "Qualquer", "count": 3, "desc": "Escolha dois efeitos diferentes: cada lutador aliado recupera 1 de vida · compre 2 cartas · ganhe 1 ação." },
+      "reforco": { "title": "Reforço", "type": "ESQUEMA", "val": 0, "boost": 2, "who": "Qualquer", "count": 3, "desc": "Escolha dois efeitos diferentes: cada lutador aliado recupera 1 de vida · compre 2 cartas · ganhe 1 ação." },
+      "odanobunaga-spring-the-trap": { "title": "Armar a Armadilha", "type": "DEFESA", "val": 2, "boost": 2, "who": "Qualquer", "count": 3, "desc": "INSTANTÂNEO: Seu lutador pode trocar de espaço com um lutador aliado adjacente (que passa a ser o defensor). APÓS O COMBATE: Cause 1 de dano ao lutador oponente." },
+      "armar-a-armadilha": { "title": "Armar a Armadilha", "type": "DEFESA", "val": 2, "boost": 2, "who": "Qualquer", "count": 3, "desc": "INSTANTÂNEO: Seu lutador pode trocar de espaço com um lutador aliado adjacente (que passa a ser o defensor). APÓS O COMBATE: Cause 1 de dano ao lutador oponente." },
+      "odanobunaga-student-of-war": { "title": "Discípulo da Guerra", "type": "ATAQUE", "val": 5, "boost": 2, "who": "Oda Nobunaga", "count": 2, "desc": "APÓS O COMBATE: Compre um número de cartas igual à quantidade de dano de combate causado ao lutador oponente." },
+      "discipulo-da-guerra": { "title": "Discípulo da Guerra", "type": "ATAQUE", "val": 5, "boost": 2, "who": "Oda Nobunaga", "count": 2, "desc": "APÓS O COMBATE: Compre um número de cartas igual à quantidade de dano de combate causado ao lutador oponente." },
+      "odanobunaga-sun-and-moon": { "title": "Sol e Lua", "type": "ATAQUE", "val": 2, "boost": 1, "who": "Guarda de Honra", "count": 2, "desc": "DURANTE O COMBATE: Se o lutador oponente estiver flanqueado, ignore o valor da carta do seu oponente." },
+      "sol-e-lua": { "title": "Sol e Lua", "type": "ATAQUE", "val": 2, "boost": 1, "who": "Guarda de Honra", "count": 2, "desc": "DURANTE O COMBATE: Se o lutador oponente estiver flanqueado, ignore o valor da carta do seu oponente." }
+    }
+  },
+  "tomoegozen": {
+    "ability": {
+      "title": "Tomoe Gozen",
+      "type": "HABILIDADE",
+      "hp": 14,
+      "move": 2,
+      "range": "À Distância",
+      "sidekick": "Solo",
+      "desc": "ATAQUE DE OPORTUNIDADE: Quando um herói oponente sair da zona de Tomoe Gozen, cause 1 de dano àquele herói."
+    },
+    "cards": {
+      "tomoegozen-a-warrior-s-way": { "title": "O Caminho da Guerreira", "type": "ATAQUE", "val": 2, "boost": 1, "who": "Tomoe Gozen", "count": 2, "desc": "APÓS O COMBATE: Mova o lutador oponente em até 3 espaços. Depois, se ele for um herói, coloque Tomoe Gozen em um espaço adjacente a ele." },
+      "o-caminho-da-guerreira": { "title": "O Caminho da Guerreira", "type": "ATAQUE", "val": 2, "boost": 1, "who": "Tomoe Gozen", "count": 2, "desc": "APÓS O COMBATE: Mova o lutador oponente em até 3 espaços. Depois, se ele for um herói, coloque Tomoe Gozen em um espaço adjacente a ele." },
+      "tomoegozen-a-worthy-opponent": { "title": "Uma Oponente à Altura", "type": "VERSATIL", "val": 3, "boost": 3, "who": "Tomoe Gozen", "count": 3, "desc": "DURANTE O COMBATE: Se o lutador oponente for um herói, o valor desta carta é 5 em vez disso." },
+      "uma-oponente-a-altura": { "title": "Uma Oponente à Altura", "type": "VERSATIL", "val": 3, "boost": 3, "who": "Tomoe Gozen", "count": 3, "desc": "DURANTE O COMBATE: Se o lutador oponente for um herói, o valor desta carta é 5 em vez disso." },
+      "tomoegozen-confront-and-demon-or-god": { "title": "Enfrente Qualquer Demônio ou Deus", "type": "VERSATIL", "val": 3, "boost": 3, "who": "Tomoe Gozen", "count": 2, "desc": "APÓS O COMBATE: Compre 1 carta. Então, se você perdeu o combate, olhe a mão do seu oponente e escolha 1 carta para ele descartar." },
+      "enfrente-qualquer-demonio-ou-deus": { "title": "Enfrente Qualquer Demônio ou Deus", "type": "VERSATIL", "val": 3, "boost": 3, "who": "Tomoe Gozen", "count": 2, "desc": "APÓS O COMBATE: Compre 1 carta. Então, se você perdeu o combate, olhe a mão do seu oponente e escolha 1 carta para ele descartar." },
+      "tomoegozen-deeds-of-valor": { "title": "Atos de Valor", "type": "DEFESA", "val": 2, "boost": 2, "who": "Tomoe Gozen", "count": 3, "desc": "DURANTE O COMBATE: Tomoe Gozen não pode sofrer mais do que 2 de dano de combate neste combate." },
+      "atos-de-valor": { "title": "Atos de Valor", "type": "DEFESA", "val": 2, "boost": 2, "who": "Tomoe Gozen", "count": 3, "desc": "DURANTE O COMBATE: Tomoe Gozen não pode sofrer mais do que 2 de dano de combate neste combate." },
+      "tomoegozen-falsh-of-steel": { "title": "Clarão de Aço", "type": "VERSATIL", "val": 2, "boost": 1, "who": "Tomoe Gozen", "count": 3, "desc": "INSTANTÂNEO: Se o lutador oponente for um herói, cancele todos os efeitos na carta do seu oponente. APÓS O COMBATE: Se o lutador oponente estiver adjacente, cause 1 de dano a ele." },
+      "clarao-de-aco": { "title": "Clarão de Aço", "type": "VERSATIL", "val": 2, "boost": 1, "who": "Tomoe Gozen", "count": 3, "desc": "INSTANTÂNEO: Se o lutador oponente for um herói, cancele todos os efeitos na carta do seu oponente. APÓS O COMBATE: Se o lutador oponente estiver adjacente, cause 1 de dano a ele." },
+      "tomoegozen-fearsome-strength": { "title": "Força Intimidadora", "type": "ATAQUE", "val": 3, "boost": 1, "who": "Tomoe Gozen", "count": 2, "desc": "INSTANTÂNEO: Tomoe Gozen pode trocar de espaço com um lutador adjacente. APÓS O COMBATE: Cause 1 de dano a um lutador adjacente." },
+      "forca-intimidadora": { "title": "Força Intimidadora", "type": "ATAQUE", "val": 3, "boost": 1, "who": "Tomoe Gozen", "count": 2, "desc": "INSTANTÂNEO: Tomoe Gozen pode trocar de espaço com um lutador adjacente. APÓS O COMBATE: Cause 1 de dano a um lutador adjacente." },
+      "tomoegozen-five-against-thousands": { "title": "Cinco Contra Milhares", "type": "ATAQUE", "val": 4, "boost": 1, "who": "Tomoe Gozen", "count": 2, "desc": "APÓS O COMBATE: Se Tomoe Gozen estiver adjacente ao lutador oponente, você pode descartar 1 carta para colocar esta carta de volta na sua mão." },
+      "cinco-contra-milhares": { "title": "Cinco Contra Milhares", "type": "ATAQUE", "val": 4, "boost": 1, "who": "Tomoe Gozen", "count": 2, "desc": "APÓS O COMBATE: Se Tomoe Gozen estiver adjacente ao lutador oponente, você pode descartar 1 carta para colocar esta carta de volta na sua mão." },
+      "tomoegozen-lord-kiso-s-final-stand": { "title": "Última Resistência do Lorde Kiso", "type": "ESQUEMA", "val": 0, "boost": 2, "who": "Tomoe Gozen", "count": 3, "desc": "Mova Tomoe Gozen até 3 espaços (pode atravessar ajudantes). Depois, escolha um: recupera 2 de vida · ou ganhe 1 ação." },
+      "ultima-resistencia-do-lorde-kiso": { "title": "Última Resistência do Lorde Kiso", "type": "ESQUEMA", "val": 0, "boost": 2, "who": "Tomoe Gozen", "count": 3, "desc": "Mova Tomoe Gozen até 3 espaços (pode atravessar ajudantes). Depois, escolha um: recupera 2 de vida · ou ganhe 1 ação." },
+      "tomoegozen-piercing-shot": { "title": "Tiro Perfurante", "type": "ATAQUE", "val": 2, "boost": 1, "who": "Tomoe Gozen", "count": 3, "desc": "APÓS O COMBATE: Compre 2 cartas." },
+      "tiro-perfurante": { "title": "Tiro Perfurante", "type": "ATAQUE", "val": 2, "boost": 1, "who": "Tomoe Gozen", "count": 3, "desc": "APÓS O COMBATE: Compre 2 cartas." },
+      "tomoegozen-refuse-to-retreat": { "title": "Recusar a Retirada", "type": "DEFESA", "val": 3, "boost": 2, "who": "Tomoe Gozen", "count": 2, "desc": "INSTANTÂNEO: Tomoe Gozen não pode sair do seu espaço pelo restante do turno. APÓS O COMBATE: Se o lutador oponente estiver adjacente, seu oponente descarta 1 carta." },
+      "recusar-a-retirada": { "title": "Recusar a Retirada", "type": "DEFESA", "val": 3, "boost": 2, "who": "Tomoe Gozen", "count": 2, "desc": "INSTANTÂNEO: Tomoe Gozen não pode sair do seu espaço pelo restante do turno. APÓS O COMBATE: Se o lutador oponente estiver adjacente, seu oponente descarta 1 carta." },
+      "tomoegozen-skirmish": { "title": "Escaramuça", "type": "VERSATIL", "val": 4, "boost": 1, "who": "Tomoe Gozen", "count": 3, "desc": "APÓS O COMBATE: Se você venceu o combate, mova um lutador no combate em até 2 espaços." },
+      "escaramuca": { "title": "Escaramuça", "type": "VERSATIL", "val": 4, "boost": 1, "who": "Tomoe Gozen", "count": 3, "desc": "APÓS O COMBATE: Se você venceu o combate, mova um lutador no combate em até 2 espaços." },
+      "tomoegozen-witness-my-last-battle": { "title": "Testemunhe Minha Última Batalha", "type": "ATAQUE", "val": 7, "boost": 4, "who": "Tomoe Gozen", "count": 2, "desc": "Só pode ter como alvo um lutador adjacente. Jogue com a face para cima. APÓS O COMBATE: Encerre o turno." },
+      "testemunhe-minha-ultima-batalha": { "title": "Testemunhe Minha Última Batalha", "type": "ATAQUE", "val": 7, "boost": 4, "who": "Tomoe Gozen", "count": 2, "desc": "Só pode ter como alvo um lutador adjacente. Jogue com a face para cima. APÓS O COMBATE: Encerre o turno." }
     }
   }
 };

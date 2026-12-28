@@ -256,7 +256,9 @@ function showValueTag(nodeId, before, after) {
     nikola_tesla:    { label:'⚡', defLabel:'⚡', css:'nikola_tesla',    proj:'tesla',   slash:false, name:'Descarga Elétrica de Nikola Tesla' },
     jill_trent:      { label:'🔬', defLabel:'🛡️', css:'jill_trent',      proj:'laser',   slash:false, name:'Tecnologia de Combate da Dra. Jill Trent' },
     annie_christmas: { label:'⚓', defLabel:'💎', css:'annie_christmas', proj:'pearl',   slash:true,  name:'Golpe Poderoso de Annie Christmas' },
-    fantomas:        { label:'💀', defLabel:'🦇', css:'fantomas',        proj:'goldray', slash:true,  name:'Poder Dourado de Fantomas' }
+    fantomas:        { label:'💀', defLabel:'🦇', css:'fantomas',        proj:'goldray', slash:true,  name:'Poder Dourado de Fantomas' },
+    oda_nobunaga:    { label:'⚔️', defLabel:'🛡️', css:'oda_nobunaga',    proj:'flame',   slash:true,  name:'Katana Imperial de Oda Nobunaga' },
+    tomoe_gozen:     { label:'🏹', defLabel:'🌸', css:'tomoe_gozen',     proj:'sakura',  slash:true,  name:'Flecha e Naginata de Tomoe Gozen' }
   });
   function resolveHeroTheme(owner, piece) {
     const id = owner?.id || '';
@@ -443,7 +445,9 @@ function showValueTag(nodeId, before, after) {
     nikola_tesla:    { cls: 'brm-hero-nikola_tesla',    icon: '⚡', description: 'Sobrecarga Elétrica de Tesla' },
     jill_trent:      { cls: 'brm-hero-jill_trent',      icon: '🔬', description: 'Tecnologia da Dra. Jill Trent' },
     annie_christmas: { cls: 'brm-hero-annie_christmas', icon: '⚓', description: 'Colar de Pérolas de Annie' },
-    fantomas:        { cls: 'brm-hero-fantomas',        icon: '💀', description: 'O Primeiro Super-Herói' }
+    fantomas:        { cls: 'brm-hero-fantomas',        icon: '💀', description: 'O Primeiro Super-Herói' },
+    oda_nobunaga:    { cls: 'brm-hero-oda_nobunaga',    icon: '⚔️', description: 'Mestre Estrategista — Oda Nobunaga' },
+    tomoe_gozen:     { cls: 'brm-hero-tomoe_gozen',     icon: '🏹', description: 'Ataque de Oportunidade — Tomoe Gozen' }
   });
   function heroAbility(hero, nodeId, abilityKind = '') {
     if (!allowed() || !Number.isInteger(nodeId)) return false;
@@ -1413,5 +1417,225 @@ function showValueTag(nodeId, before, after) {
     return true;
   }
 
-  window.BRMatchedFX = { draw, syncDiscard, combatStart, combatResult, power, moveUnit, heroAbility, openHelp, closeHelp, turnChange, choicePrompt, cancel, heal, forcedDiscard, exhaust, combatValue, reinforce, simultaneousKO, bloodDrain, fogDrift, vanishFX, transformFX, deduceFX, secretPassage, areaBurst, rageFX, basketFX, doorFX, highGroundFX, bonusAttackFX, goldenReflectFX, helmSwapFX, achillesFuryFX, mirrorShatterFX, wukongCloneFX, yennengaVolleyFX, yennengaShieldFX, houdiniEscapeFX, houdiniReviveFX, houdiniBoostFX, genioWishFX, genioFreedFX, teslaCoilFX, jillGadgetFX, anniePearlsFX, fantomasGoldFX };
+  // Beta 8.0 — Efeitos exclusivos de Oda Nobunaga & Tomoe Gozen (Tokyo Origin)
+  function spawnSakuraPetals(pt, count = 8, spread = 66) {
+    if (!pt) return;
+    for (let i = 0; i < count; i++) {
+      const petal = document.createElement('div');
+      petal.className = 'brm8-fx-sakura-petal';
+      petal.setAttribute('aria-hidden', 'true');
+      petal.style.left = `${pt.x}px`;
+      petal.style.top = `${pt.y}px`;
+      document.body.appendChild(petal);
+      const angle = (Math.PI * 2 * i) / count + (i % 2) * 0.28;
+      const dist = spread + (i % 3) * 16;
+      const dx = Math.cos(angle) * dist;
+      const dy = Math.sin(angle) * dist + 14;
+      const rot = (i % 2 ? 1 : -1) * (200 + i * 35);
+      const done = () => petal.remove();
+      if (petal.animate) {
+        const anim = petal.animate([
+          { transform: 'translate(-50%,-50%) scale(.45) rotate(0deg)', opacity: 0.95 },
+          { transform: `translate(calc(-50% + ${dx * 0.58}px), calc(-50% + ${dy * 0.45 - 14}px)) scale(1.18) rotate(${rot * 0.55}deg)`, opacity: 1, offset: 0.48 },
+          { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(.6) rotate(${rot}deg)`, opacity: 0 }
+        ], { duration: 760 + i * 38, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+        anim.addEventListener('finish', done, { once: true });
+        anim.addEventListener('cancel', done, { once: true });
+      }
+      window.setTimeout(done, 1180);
+    }
+  }
+
+  function spawnOdaEmbers(pt, count = 7, symbol = '🔥') {
+    if (!pt) return;
+    for (let i = 0; i < count; i++) {
+      const ember = document.createElement('div');
+      ember.className = 'brm8-fx-ember';
+      ember.setAttribute('aria-hidden', 'true');
+      ember.textContent = i % 2 === 0 ? symbol : '✦';
+      ember.style.left = `${pt.x}px`;
+      ember.style.top = `${pt.y}px`;
+      document.body.appendChild(ember);
+      const angle = (Math.PI * 2 * i) / count - Math.PI / 2;
+      const dist = 54 + (i % 3) * 15;
+      const dx = Math.cos(angle) * dist;
+      const dy = Math.sin(angle) * dist - 12;
+      const done = () => ember.remove();
+      if (ember.animate) {
+        const anim = ember.animate([
+          { transform: 'translate(-50%,-50%) scale(.35)', opacity: 1 },
+          { transform: `translate(calc(-50% + ${dx * 0.6}px), calc(-50% + ${dy * 0.6}px)) scale(1.25)`, opacity: 1, offset: 0.48 },
+          { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(.5)`, opacity: 0 }
+        ], { duration: 680 + i * 35, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+        anim.addEventListener('finish', done, { once: true });
+        anim.addEventListener('cancel', done, { once: true });
+      }
+      window.setTimeout(done, 1080);
+    }
+  }
+
+  function odaCommandFX(nodeId, message = '', variant = 'command') {
+    if (typeof window.playBeta8Sfx === 'function') {
+      window.playBeta8Sfx(variant === 'lightning' ? 'oda_lightning' : 'oda_command');
+    }
+    if (!allowed() || document.hidden) return false;
+    heroAbility('oda_nobunaga', nodeId, variant || 'command');
+    const c = Number.isInteger(nodeId) && nodeId >= 0 ? cellCenter(nodeId) : null;
+    if (c) {
+      if (c.cell) effectPulseElement(c.cell, 'brm8-cell-oda', 1020);
+      const kamon = document.createElement('div');
+      kamon.className = 'brm8-fx-oda-kamon' + (variant === 'lightning' ? ' is-lightning' : '');
+      kamon.setAttribute('aria-hidden', 'true');
+      kamon.style.left = `${c.x}px`;
+      kamon.style.top = `${c.y}px`;
+      kamon.innerHTML = variant === 'lightning' ? '<span>⚡</span>' : (variant === 'sun_moon' ? '<span>☀</span>' : '<span>⚔️</span>');
+      document.body.appendChild(kamon);
+      const done = () => kamon.remove();
+      kamon.addEventListener('animationend', done, { once: true });
+      window.setTimeout(done, 1150);
+      spawnOdaEmbers(c, variant === 'lightning' ? 7 : 5, variant === 'lightning' ? '⚡' : '✦');
+      if (variant === 'lightning' || variant === 'sun_moon') {
+        areaBurst(nodeId, variant === 'lightning' ? 'blue' : 'gold');
+      }
+    }
+    if (message) toast(message, 'brm-toast-choice', 1600);
+    return true;
+  }
+
+  function odaDemonKingFX(fromNodeId, targetNodeIds = [], message = '') {
+    if (typeof window.playBeta8Sfx === 'function') window.playBeta8Sfx('oda_demon_king');
+    if (!allowed() || document.hidden) return false;
+    heroAbility('oda_nobunaga', fromNodeId, 'demon_king');
+    const nodes = [fromNodeId, ...(Array.isArray(targetNodeIds) ? targetNodeIds : [targetNodeIds])]
+      .filter(n => Number.isInteger(n) && n >= 0);
+    const seen = new Set();
+    nodes.forEach((nid, idx) => {
+      if (seen.has(nid)) return;
+      seen.add(nid);
+      const c = cellCenter(nid);
+      if (!c) return;
+      window.setTimeout(() => {
+        if (c.cell) effectPulseElement(c.cell, 'brm8-cell-oda', 1120);
+        const ring = document.createElement('div');
+        ring.className = 'brm8-fx-oda-flame-ring';
+        ring.setAttribute('aria-hidden', 'true');
+        ring.style.left = `${c.x}px`;
+        ring.style.top = `${c.y}px`;
+        document.body.appendChild(ring);
+        const done = () => ring.remove();
+        ring.addEventListener('animationend', done, { once: true });
+        window.setTimeout(done, 1120);
+        spawnOdaEmbers(c, 8, '🔥');
+        areaBurst(nid, 'red');
+      }, idx * 70);
+    });
+    window.BRMatchedCineFX?.impact?.();
+    if (message) toast(message, 'brm-toast-choice', 1700);
+    return true;
+  }
+
+  function odaTrapSwapFX(nodeA, nodeB, message = '', heroId = 'oda_nobunaga') {
+    const isTomoe = heroId === 'tomoe_gozen';
+    if (typeof window.playBeta8Sfx === 'function') {
+      window.playBeta8Sfx(isTomoe ? 'tomoe_steel' : 'oda_command');
+    }
+    if (!allowed() || document.hidden) return false;
+    const a = Number.isInteger(nodeA) && nodeA >= 0 ? cellCenter(nodeA) : null;
+    const b = Number.isInteger(nodeB) && nodeB >= 0 ? cellCenter(nodeB) : null;
+    if (a && b && nodeA !== nodeB) {
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('class', 'brm8-fx-swap-beam' + (isTomoe ? ' is-tomoe' : ''));
+      svg.setAttribute('viewBox', `0 0 ${window.innerWidth} ${window.innerHeight}`);
+      const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      line.setAttribute('x1', a.x); line.setAttribute('y1', a.y);
+      line.setAttribute('x2', b.x); line.setAttribute('y2', b.y);
+      svg.appendChild(line);
+      document.body.appendChild(svg);
+      window.setTimeout(() => svg.remove(), 860);
+    }
+    [a, b].forEach(pt => {
+      if (!pt) return;
+      if (pt.cell) effectPulseElement(pt.cell, isTomoe ? 'brm8-cell-tomoe' : 'brm8-cell-oda', 950);
+      if (isTomoe) spawnSakuraPetals(pt, 5, 48);
+      else spawnOdaEmbers(pt, 5, '✦');
+    });
+    if (message) toast(message, 'brm-toast-turn', 1550);
+    return true;
+  }
+
+  function tomoeOpportunityFX(tomoeNodeId, targetNodeId, message = '🏹 ATAQUE DE OPORTUNIDADE!') {
+    if (typeof window.playBeta8Sfx === 'function') window.playBeta8Sfx('tomoe_opportunity');
+    if (!allowed() || document.hidden) return false;
+    heroAbility('tomoe_gozen', targetNodeId, 'opportunity');
+    const from = Number.isInteger(tomoeNodeId) && tomoeNodeId >= 0 ? cellCenter(tomoeNodeId) : null;
+    const to = Number.isInteger(targetNodeId) && targetNodeId >= 0 ? cellCenter(targetNodeId) : null;
+    if (from && to && tomoeNodeId !== targetNodeId) {
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('class', 'brm8-fx-arrow-beam');
+      svg.setAttribute('viewBox', `0 0 ${window.innerWidth} ${window.innerHeight}`);
+      const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      line.setAttribute('x1', from.x); line.setAttribute('y1', from.y);
+      line.setAttribute('x2', to.x); line.setAttribute('y2', to.y);
+      svg.appendChild(line);
+      document.body.appendChild(svg);
+      window.setTimeout(() => svg.remove(), 660);
+      const dx = to.x - from.x, dy = to.y - from.y;
+      const angle = Math.atan2(dy, dx) * (180 / Math.PI);
+      const proj = document.createElement('div');
+      proj.className = 'brm3-proj brm3-proj-sakura brm-strike-tomoe_gozen';
+      proj.setAttribute('aria-hidden', 'true');
+      proj.style.left = `${from.x}px`;
+      proj.style.top = `${from.y}px`;
+      document.body.appendChild(proj);
+      const doneProj = () => proj.remove();
+      if (proj.animate) {
+        const anim = proj.animate([
+          { transform: `translate(-50%,-50%) rotate(${angle}deg) scale(.7)`, opacity: 0.35 },
+          { transform: `translate(calc(-50% + ${dx * 0.55}px), calc(-50% + ${dy * 0.55}px)) rotate(${angle}deg) scale(1.18)`, opacity: 1, offset: 0.5 },
+          { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) rotate(${angle}deg) scale(1.3)`, opacity: 0 }
+        ], { duration: 340, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+        anim.addEventListener('finish', doneProj, { once: true });
+        anim.addEventListener('cancel', doneProj, { once: true });
+      }
+      window.setTimeout(doneProj, 480);
+    }
+    if (to) {
+      window.setTimeout(() => {
+        if (to.cell) effectPulseElement(to.cell, 'brm8-cell-tomoe', 980);
+        spawnSakuraPetals(to, 8, 62);
+      }, 95);
+    }
+    if (message) toast(message, 'brm-toast-choice', 1550);
+    return true;
+  }
+
+  function tomoeSakuraBladeFX(nodeId, message = '', variant = 'steel') {
+    if (typeof window.playBeta8Sfx === 'function') {
+      window.playBeta8Sfx(variant === 'last_battle' ? 'tomoe_last_battle' : 'tomoe_steel');
+    }
+    if (!allowed() || document.hidden) return false;
+    heroAbility('tomoe_gozen', nodeId, variant || 'steel');
+    const c = Number.isInteger(nodeId) && nodeId >= 0 ? cellCenter(nodeId) : null;
+    if (c) {
+      if (c.cell) effectPulseElement(c.cell, 'brm8-cell-tomoe', 1050);
+      const slash = document.createElement('div');
+      slash.className = 'brm8-fx-steel-slash' + (variant === 'last_battle' ? ' is-last-battle' : '');
+      slash.setAttribute('aria-hidden', 'true');
+      slash.style.left = `${c.x}px`;
+      slash.style.top = `${c.y}px`;
+      document.body.appendChild(slash);
+      const done = () => slash.remove();
+      slash.addEventListener('animationend', done, { once: true });
+      window.setTimeout(done, 800);
+      spawnSakuraPetals(c, variant === 'last_battle' ? 12 : 7, variant === 'last_battle' ? 84 : 60);
+      if (variant === 'last_battle') {
+        areaBurst(nodeId, 'red');
+        window.BRMatchedCineFX?.impact?.();
+      }
+    }
+    if (message) toast(message, variant === 'last_battle' ? 'brm-toast-choice' : 'brm-toast-turn', 1650);
+    return true;
+  }
+
+  window.BRMatchedFX = { draw, syncDiscard, combatStart, combatResult, power, moveUnit, heroAbility, openHelp, closeHelp, turnChange, choicePrompt, cancel, heal, forcedDiscard, exhaust, combatValue, reinforce, simultaneousKO, bloodDrain, fogDrift, vanishFX, transformFX, deduceFX, secretPassage, areaBurst, rageFX, basketFX, doorFX, highGroundFX, bonusAttackFX, goldenReflectFX, helmSwapFX, achillesFuryFX, mirrorShatterFX, wukongCloneFX, yennengaVolleyFX, yennengaShieldFX, houdiniEscapeFX, houdiniReviveFX, houdiniBoostFX, genioWishFX, genioFreedFX, teslaCoilFX, jillGadgetFX, anniePearlsFX, fantomasGoldFX, odaCommandFX, odaDemonKingFX, odaTrapSwapFX, tomoeOpportunityFX, tomoeSakuraBladeFX };
 })();

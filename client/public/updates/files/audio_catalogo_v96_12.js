@@ -16,6 +16,7 @@ window.BRMatchedAudioCatalog = Object.freeze({
     mina_rei_salomao: 'mina do rei salomão_theme.mp3',
     point_pleasant: 'point pleasant_theme.mp3',
     mcminnville: 'mcminnville_theme.mp3',
+    castelo_azuchi: 'marmoreal_theme.mp3',
     victory: 'victory_theme.mp3',
     defeat: 'defeat_theme.mp3',
     danger: 'damage_theme.mp3'
@@ -91,6 +92,9 @@ window.BRMatchedAudioCatalog = Object.freeze({
     nikola_tesla:'tesla_atack.mp3', tesla:'tesla_atack.mp3',
     jill_trent:'jill_trent_atack.mp3', daisy:'jill_trent_atack.mp3',
     annie_christmas:'annie_christmas_atack.mp3', charlie:'annie_christmas_atack.mp3',
-    fantomas:'fantomas_atack.mp3'
+    fantomas:'fantomas_atack.mp3',
+    oda_nobunaga:'reiarthur_atack.mp3', oda:'reiarthur_atack.mp3',
+    'guarda de honra':'reiarthur_atack.mp3', 'guarda de honra 1':'reiarthur_atack.mp3', 'guarda de honra 2':'reiarthur_atack.mp3',
+    tomoe_gozen:'medusa_atack.mp3', tomoe:'medusa_atack.mp3'
   })
 });

@@ -1,6 +1,6 @@
 ﻿import { assetUrl } from '../utils/assets';
 
-// Baralhos oficiais do BRMatched (Beta 7.0 — 22 Heróis) com rótulos em PT-BR
+// Baralhos oficiais do BRMatched (Beta 8.0 — 24 Heróis) com rótulos em PT-BR
 const RAW_HERO_DECKS = {
   arthur: [
     { label: 'Auxílio ao Escolhido', id: 'arthur-aid-the-chosen-one', image: '/images/decks/arthur/aid-the-chosen-one.jpg' },
@@ -325,6 +325,33 @@ const RAW_HERO_DECKS = {
     { label: "Grito Aterrorizante", id: "fantomas-terrifying-roar", image: "/images/decks/fantomas/terrifying-roar.jpg" },
     { label: "Raios Vaporizantes", id: "fantomas-vaporizing-eyebeams", image: "/images/decks/fantomas/vaporizing-eyebeams.jpg" },
   ],
+  odanobunaga: [
+    { label: "Manobras de Batalha", id: "odanobunaga-battle-maneuvers", image: "/images/decks/odanobunaga/battle-maneuvers.jpg" },
+    { label: "Rei Demônio do Sexto Céu", id: "odanobunaga-demon-king-of-the-sixth-heaven", image: "/images/decks/odanobunaga/demon-king-of-the-sixth-heaven.jpg" },
+    { label: "Fogo e Chamas", id: "odanobunaga-fire-and-flames", image: "/images/decks/odanobunaga/fire-and-flames.jpg" },
+    { label: "Relâmpago e Trovão", id: "odanobunaga-lightning-and-thunder", image: "/images/decks/odanobunaga/lightning-and-thunder.jpg" },
+    { label: "Mudança Decisiva", id: "odanobunaga-momentous-shift", image: "/images/decks/odanobunaga/momentous-shift.jpg" },
+    { label: "Paciência e Estratégia", id: "odanobunaga-patience-and-strategy", image: "/images/decks/odanobunaga/patience-and-strategy.jpg" },
+    { label: "Pragmatismo", id: "odanobunaga-pragmatism", image: "/images/decks/odanobunaga/pragmatism.jpg" },
+    { label: "Reforço", id: "odanobunaga-reinforce", image: "/images/decks/odanobunaga/reinforce.jpg" },
+    { label: "Armar a Armadilha", id: "odanobunaga-spring-the-trap", image: "/images/decks/odanobunaga/spring-the-trap.jpg" },
+    { label: "Discípulo da Guerra", id: "odanobunaga-student-of-war", image: "/images/decks/odanobunaga/student-of-war.jpg" },
+    { label: "Sol e Lua", id: "odanobunaga-sun-and-moon", image: "/images/decks/odanobunaga/sun-and-moon.jpg" },
+  ],
+  tomoegozen: [
+    { label: "O Caminho da Guerreira", id: "tomoegozen-a-warrior-s-way", image: "/images/decks/tomoegozen/a-warrior-s-way.jpg" },
+    { label: "Uma Oponente à Altura", id: "tomoegozen-a-worthy-opponent", image: "/images/decks/tomoegozen/a-worthy-opponent.jpg" },
+    { label: "Enfrente Qualquer Demônio ou Deus", id: "tomoegozen-confront-and-demon-or-god", image: "/images/decks/tomoegozen/confront-and-demon-or-god.jpg" },
+    { label: "Atos de Valor", id: "tomoegozen-deeds-of-valor", image: "/images/decks/tomoegozen/deeds-of-valor.jpg" },
+    { label: "Clarão de Aço", id: "tomoegozen-falsh-of-steel", image: "/images/decks/tomoegozen/falsh-of-steel.jpg" },
+    { label: "Força Intimidadora", id: "tomoegozen-fearsome-strength", image: "/images/decks/tomoegozen/fearsome-strength.jpg" },
+    { label: "Cinco Contra Milhares", id: "tomoegozen-five-against-thousands", image: "/images/decks/tomoegozen/five-against-thousands.jpg" },
+    { label: "Última Resistência do Lorde Kiso", id: "tomoegozen-lord-kiso-s-final-stand", image: "/images/decks/tomoegozen/lord-kiso-s-final-stand.jpg" },
+    { label: "Tiro Perfurante", id: "tomoegozen-piercing-shot", image: "/images/decks/tomoegozen/piercing-shot.jpg" },
+    { label: "Recusar a Retirada", id: "tomoegozen-refuse-to-retreat", image: "/images/decks/tomoegozen/refuse-to-retreat.jpg" },
+    { label: "Escaramuça", id: "tomoegozen-skirmish", image: "/images/decks/tomoegozen/skirmish.jpg" },
+    { label: "Testemunhe Minha Última Batalha", id: "tomoegozen-witness-my-last-battle", image: "/images/decks/tomoegozen/witness-my-last-battle.jpg" },
+  ],
 };
 
 const HERO_ABILITY_LABELS = {
@@ -350,6 +377,8 @@ const HERO_ABILITY_LABELS = {
   jilltrent: "Carta de Habilidade — Dra. Jill Trent (Tecnologia de Combate)",
   anniechristmas: "Carta de Habilidade — Annie Christmas (Colar de Pérolas)",
   fantomas: "Carta de Habilidade — Fantomas (O Primeiro Super-Herói)",
+  odanobunaga: "Carta de Habilidade — Oda Nobunaga (Mestre Estrategista)",
+  tomoegozen: "Carta de Habilidade — Tomoe Gozen (Ataque de Oportunidade)",
 };
 
 export const HERO_DECKS = Object.fromEntries(

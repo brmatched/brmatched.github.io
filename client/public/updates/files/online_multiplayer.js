@@ -804,7 +804,7 @@
     const btn = $('ol-public-refresh-btn');
     if (btn && !silent) { btn.disabled = true; btn.textContent = '⏳...'; }
     try {
-      const res = await api('GET', '/api/rooms/public?protocol=7');
+      const res = await api('GET', '/api/rooms/public?protocol=8');
       state.publicRooms = Array.isArray(res?.rooms) ? res.rooms : [];
       renderPublicRoomsList(res?.serverNow || Date.now());
     } catch (err) {
@@ -896,7 +896,7 @@
     try {
       const res = await api('POST', '/api/rooms', {
         playerName: state.playerName,
-        protocolVersion: 7,
+        protocolVersion: 8,
         isPublic,
         turnTimerSec: Number(state.createTurnTimerSec || 0),
         seriesFormat: state.createSeriesFormat === 'bo3' ? 'bo3' : 'free',
@@ -948,7 +948,7 @@
         roomCode: code,
         playerName: state.playerName,
         spectate: !!asSpectator,
-        protocolVersion: 7,
+        protocolVersion: 8,
       });
       stopPublicRoomsPolling();
       state.roomCode = res.roomCode;
@@ -1470,7 +1470,7 @@
     const container = $(seatNum === 1 ? 'ol-p1-quick-roster' : 'ol-p2-quick-roster');
     if (!container || typeof HEROES_DATA === 'undefined' || !Array.isArray(HEROES_DATA)) return;
     const isMe = seatNum === state.seat && !state.isSpectator && state.seat > 0;
-    const beta7Ids = new Set(['nikola_tesla', 'jill_trent', 'annie_christmas', 'fantomas']);
+    const beta7Ids = new Set(['nikola_tesla', 'jill_trent', 'annie_christmas', 'fantomas', 'oda_nobunaga', 'tomoe_gozen']);
     container.innerHTML = '';
     container.classList.toggle('is-readonly', !isMe);
 
@@ -1523,12 +1523,13 @@
     const strip = $('ol-arena-quick-strip');
     if (!strip || typeof ARENAS_DATA === 'undefined') return;
     const isHost = state.seat === 1 && !state.isSpectator;
-    const beta7Maps = new Set(['point_pleasant', 'mcminnville']);
+    const beta7Maps = new Set(['point_pleasant', 'mcminnville', 'castelo_azuchi']);
     const shortNames = {
       marmoreal: 'Marmoreal', sarpedon: 'Sarpedon', floresta_sherwood: 'Sherwood', yukon: 'Yukon',
       soho: 'Soho', mansao_baskerville: 'Baskerville', heorot: 'Heorot',
       jardins_suspensos: 'Jardins +1', mina_rei_salomao: 'Mina Salomão',
-      point_pleasant: '⚡ Point Pleasant', mcminnville: '⚡ McMinnville'
+      point_pleasant: '⚡ Point Pleasant', mcminnville: '⚡ McMinnville',
+      castelo_azuchi: '🏯 Castelo Azuchi'
     };
     strip.innerHTML = '';
     strip.classList.toggle('is-readonly', !isHost);

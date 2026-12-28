@@ -4,6 +4,18 @@ import { assetUrl } from '../utils/assets';
 
 const ARENAS = [
   {
+    id: 'castelo_azuchi',
+    name: 'CASTELO DE AZUCHI',
+    collection: 'Beta 8.0 • Tokyo Origin',
+    image: assetUrl('/images/arenas/castelo-azuchi.jpg'),
+    color: '#EF4444',
+    zones: '8 Zonas • 31 Espaços',
+    players: '2 Jogadores',
+    style: 'Fortaleza Feudal, Flanqueamento & Sakura',
+    description:
+      'A 12ª arena oficial leva o duelo ao majestoso Castelo de Azuchi no Japão Feudal! São 31 espaços calibrados em 8 zonas táticas, desenhadas sob medida para cercos, flanqueamentos com Oda Nobunaga e controle de área com Tomoe Gozen!',
+  },
+  {
     id: 'point_pleasant',
     name: 'POINT PLEASANT',
     collection: 'Beta 7.0 • Histórias Americanas',
@@ -147,7 +159,7 @@ export default function ArenasSection() {
         <div className="section-header" data-reveal="">
           <div>
             <span className="eyebrow" style={{ color: '#24d1ff' }}>
-              <Compass size={13} /> Tabuleiros Oficiais • Beta 7.0 (11 Arenas)
+              <Compass size={13} /> Tabuleiros Oficiais • Beta 8.0 (12 Arenas)
             </span>
             <h2 className="comic-title section-heading">ARENAS DE BATALHA ILUSTRADAS</h2>
           </div>

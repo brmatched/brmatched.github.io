@@ -20,7 +20,9 @@
     'death ray','raio da morte','lightning storm','tempestade elétrica','fully charged','carga completa','polyphase coils','bobinas polifásicas',
     'battle of wits','batalha de inteligência','indestructible fabric','tecido indestrutível','hypnotist','hipnotista','stasis diffuser','difusor de estase',
     'queen of the mississippi','rainha do mississipi','captain\'s orders','ordens da capitã','a few more pearls','mais algumas pérolas','a pair to spare','um par de brinde',
-    'a punch to shake the earth','um golpe para abalar a terra','terrifying roar','grito aterrorizante','flash of golden light','flash de luz dourada','alpine fortress','fortaleza alpina','arrive just in time','chegada no exato momento'
+    'a punch to shake the earth','um golpe para abalar a terra','terrifying roar','grito aterrorizante','flash of golden light','flash de luz dourada','alpine fortress','fortaleza alpina','arrive just in time','chegada no exato momento',
+    'demon king of the sixth heaven','rei demônio do sexto céu','student of war','discípulo da guerra','lightning and thunder','relâmpago e trovão','sun and moon','sol e lua',
+    'witness my last battle','testemunhe minha última batalha','confront any demon or god','enfrente qualquer demônio ou deus','five against thousands','cinco contra milhares','lord kiso\'s final stand','última resistência do lorde kiso'
   ];
   const enabled=()=>!document.hidden && !document.body.classList.contains('graphics-no-motion') && !document.body.classList.contains('graphics-low') && !(window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches??false);
   const boardLocal=()=>$('#board-nodes-container');
@@ -61,7 +63,8 @@
       yukon: 'brm-ambient-yukon',
       floresta_sherwood: 'brm-ambient-sherwood',
       marmoreal: 'brm-ambient-marmoreal',
-      sarpedon: 'brm-ambient-sarpedon'
+      sarpedon: 'brm-ambient-sarpedon',
+      castelo_azuchi: 'brm-ambient-jardins'
     };
     const themeCls = AMBIENT_MAP[arenaId] || '';
     if(ambientContainer?.isConnected && ambientContainer.parentElement === b.parentElement){

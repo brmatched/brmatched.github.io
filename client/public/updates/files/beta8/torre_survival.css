@@ -1,0 +1,1011 @@
+/* ============================================================================
+   BRMATCHED BETA 8.0 — MODO TORRE DO DESTINO (PAGODES JAPONESES • TOKYO ORIGIN)
+   ============================================================================ */
+
+#tower-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  opacity: 1 !important;
+  display: none;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 12px 24px 14px;
+  color: #f8fafc;
+  background:
+    linear-gradient(180deg, rgba(10, 7, 16, 0.72) 0%, rgba(16, 9, 24, 0.62) 45%, rgba(8, 5, 13, 0.86) 100%),
+    url('../LAYOUT/torre_destino_fundo.png') center center / cover no-repeat fixed,
+    radial-gradient(ellipse at 50% 24%, rgba(185, 28, 28, 0.28) 0%, rgba(88, 28, 135, 0.22) 38%, #09060e 82%);
+}
+
+#tower-screen.active {
+  display: flex;
+}
+
+.brm-tower-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  max-width: 1340px;
+  width: 100%;
+  margin: 0 auto 8px;
+  flex-wrap: wrap;
+}
+
+.brm-tower-title-wrap {
+  text-align: center;
+  flex: 1;
+  min-width: 260px;
+}
+
+.brm-tower-eyebrow {
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #fda4af;
+  text-shadow: 0 0 12px rgba(244, 63, 94, 0.55);
+}
+
+.brm-tower-title {
+  margin: 2px 0 0;
+  font-size: clamp(1.55rem, 2.9vw, 2.4rem);
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: linear-gradient(180deg, #fffbeb 0%, #fde68a 46%, #f59e0b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.92));
+}
+
+.brm-tower-subtitle {
+  margin: 4px 0 0;
+  font-size: 0.86rem;
+  color: #e2e8f0;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+}
+
+.brm-tower-btn-back,
+.brm-tower-btn-reroll {
+  border: 1.5px solid rgba(250, 204, 21, 0.52);
+  background: linear-gradient(180deg, rgba(44, 16, 26, 0.92), rgba(18, 9, 16, 0.96));
+  color: #fef08a;
+  font-weight: 800;
+  font-size: 0.84rem;
+  padding: 9px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  letter-spacing: 0.05em;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.brm-tower-btn-back:hover,
+.brm-tower-btn-reroll:hover {
+  transform: translateY(-1px);
+  border-color: #facc15;
+  box-shadow: 0 0 18px rgba(250, 204, 21, 0.35);
+}
+
+/* Resume active run banner */
+.brm-tower-resume-bar {
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto 8px;
+  padding: 12px 18px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(250, 204, 21, 0.6);
+  background: linear-gradient(90deg, rgba(153, 27, 27, 0.72), rgba(49, 20, 42, 0.84), rgba(15, 12, 22, 0.92));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.58);
+}
+
+.brm-tower-resume-bar[hidden] { display: none; }
+
+.brm-tower-resume-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.brm-tower-resume-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid #facc15;
+  background-size: cover;
+  background-position: center;
+  flex-shrink: 0;
+}
+
+.brm-tower-resume-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Main Setup Layout: Hero Picker + 3 Japanese Pagoda Towers */
+.brm-tower-setup {
+  max-width: 1340px;
+  width: 100%;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 330px 1fr;
+  gap: 22px;
+  align-items: end;
+}
+
+@media (max-width: 980px) {
+  .brm-tower-setup {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+  }
+}
+
+.brm-tower-hero-panel {
+  background:
+    linear-gradient(180deg, rgba(28, 14, 22, 0.92), rgba(13, 8, 16, 0.96));
+  border: 2px solid rgba(250, 204, 21, 0.44);
+  border-top: 4px solid #b91c1c;
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(253, 224, 71, 0.25);
+  align-self: start;
+}
+
+.brm-tower-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #fde68a;
+}
+
+.brm-tower-selected-hero {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border-radius: 10px;
+  background: rgba(127, 29, 29, 0.22);
+  border: 1px solid rgba(250, 204, 21, 0.34);
+  margin-bottom: 12px;
+}
+
+.brm-tower-selected-avatar {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  border: 2.5px solid #facc15;
+  background-size: cover;
+  background-position: center;
+  flex-shrink: 0;
+  box-shadow: 0 0 18px rgba(250, 204, 21, 0.36);
+}
+
+.brm-tower-selected-meta h3 {
+  margin: 0;
+  font-size: 1.04rem;
+  font-weight: 900;
+  color: #fff;
+}
+
+.brm-tower-selected-stats {
+  font-size: 0.77rem;
+  color: #fde68a;
+  margin-top: 3px;
+  font-weight: 700;
+}
+
+.brm-tower-selected-passive {
+  font-size: 0.71rem;
+  color: #e2e8f0;
+  margin-top: 4px;
+  line-height: 1.32;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.brm-tower-hero-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+}
+
+.brm-tower-hero-chip {
+  aspect-ratio: 1;
+  border-radius: 8px;
+  border: 2px solid rgba(250, 204, 21, 0.24);
+  background-color: #160c14;
+  background-size: cover;
+  background-position: center;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+  padding: 0;
+}
+
+.brm-tower-hero-chip:hover {
+  transform: scale(1.09);
+  border-color: #fde047;
+  z-index: 2;
+}
+
+.brm-tower-hero-chip.selected {
+  border-color: #facc15;
+  box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.55), 0 0 18px rgba(250, 204, 21, 0.75);
+  transform: scale(1.09);
+  z-index: 3;
+}
+
+.brm-tower-hero-chip.is-champion {
+  border-color: rgba(250, 204, 21, 0.78);
+}
+
+.brm-tower-hero-crown {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #fde047, #d97706);
+  border: 1px solid #fffbeb;
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+  line-height: 1;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
+  pointer-events: none;
+}
+
+.brm-tower-records-box {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(250, 204, 21, 0.22);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.brm-tower-rec-pill {
+  background: rgba(20, 10, 18, 0.85);
+  border: 1px solid rgba(250, 204, 21, 0.25);
+  border-radius: 8px;
+  padding: 6px 4px;
+  text-align: center;
+  font-size: 0.69rem;
+}
+
+.brm-tower-rec-pill strong {
+  display: block;
+  color: #fde68a;
+  font-size: 0.76rem;
+}
+
+/* ============================================================================
+   THE 3 JAPANESE PAGODA TOWERS (GOJŪNOTŌ / TENSHUKAKU ARCHITECTURE)
+   ============================================================================ */
+.brm-tower-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  align-items: end;
+  padding-top: 8px;
+}
+
+@media (max-width: 780px) {
+  .brm-tower-pillars {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+  }
+}
+
+.brm-tower-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.brm-tower-card:hover {
+  transform: translateY(-6px);
+  filter: drop-shadow(0 16px 32px rgba(245, 158, 11, 0.26));
+}
+
+.brm-tower-card.selected .brm-pagoda-body {
+  border-color: #facc15;
+  box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.35), 0 20px 44px rgba(245, 158, 11, 0.34);
+}
+
+.brm-tower-card.tier-hard.selected .brm-pagoda-body {
+  border-color: #f87171;
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.42), 0 22px 48px rgba(220, 38, 38, 0.42);
+}
+
+/* Pagoda Finial Spire + Curved Upturned Japanese Roof (Irimoya-zukuri) */
+.brm-pagoda-roof-wrap {
+  position: relative;
+  width: 108%;
+  margin-left: -4%;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  margin-bottom: -4px;
+}
+
+.brm-pagoda-spire {
+  width: 8px;
+  height: 22px;
+  border-radius: 4px 4px 0 0;
+  background: linear-gradient(180deg, #fef08a 0%, #f59e0b 65%, #92400e 100%);
+  box-shadow: 0 0 14px rgba(250, 204, 21, 0.72);
+  position: relative;
+}
+
+.brm-pagoda-spire::before {
+  content: '';
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fffbeb, #f59e0b 68%, #92400e);
+  box-shadow: 0 0 14px rgba(250, 204, 21, 0.85);
+}
+
+.brm-pagoda-roof-svg {
+  width: 100%;
+  height: 46px;
+  display: block;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.75));
+}
+
+/* Main Lacquered Wood & Stone Pagoda Body */
+.brm-pagoda-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 9px 12px 11px;
+  border-radius: 4px 4px 12px 12px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.02) 0px,
+      rgba(255, 255, 255, 0.02) 2px,
+      transparent 2px,
+      transparent 16px
+    ),
+    linear-gradient(180deg, rgba(42, 16, 22, 0.96) 0%, rgba(24, 12, 18, 0.97) 58%, rgba(16, 10, 14, 0.98) 100%);
+  border: 2px solid rgba(250, 204, 21, 0.36);
+  border-top: 3px solid #d97706;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.74), inset 0 0 24px rgba(127, 29, 29, 0.28);
+}
+
+/* Red lacquer pillars flanking the pagoda walls */
+.brm-pagoda-body::before,
+.brm-pagoda-body::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 10px;
+  width: 6px;
+  background: linear-gradient(180deg, #b91c1c 0%, #7f1d1d 55%, #450a0a 100%);
+  border-left: 1px solid rgba(253, 224, 71, 0.25);
+  border-right: 1px solid rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+}
+
+.brm-pagoda-body::before { left: 4px; }
+.brm-pagoda-body::after { right: 4px; }
+
+.tier-small .brm-pagoda-body::before,
+.tier-small .brm-pagoda-body::after {
+  background: linear-gradient(180deg, #166534 0%, #14532d 60%, #052e16 100%);
+}
+
+.tier-medium .brm-pagoda-body::before,
+.tier-medium .brm-pagoda-body::after {
+  background: linear-gradient(180deg, #b45309 0%, #78350f 60%, #451a03 100%);
+}
+
+/* Stone Foundation Base (Ishigaki) under each Pagoda */
+.brm-pagoda-base {
+  width: 104%;
+  margin-left: -2%;
+  height: 16px;
+  margin-top: -2px;
+  border-radius: 2px 2px 8px 8px;
+  background:
+    repeating-linear-gradient(90deg, rgba(0,0,0,0.38) 0 2px, transparent 2px 34px),
+    linear-gradient(180deg, #57534e 0%, #44403c 55%, #292524 100%);
+  border: 1px solid rgba(250, 204, 21, 0.3);
+  border-bottom: 3px solid #0c0a09;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.72);
+}
+
+.brm-tower-card-head {
+  text-align: center;
+  margin-bottom: 8px;
+  padding: 0 8px;
+}
+
+.brm-tower-tier-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.69rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.tier-small .brm-tower-tier-badge { background: rgba(22, 163, 74, 0.24); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.55); }
+.tier-medium .brm-tower-tier-badge { background: rgba(217, 119, 6, 0.26); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.6); }
+.tier-hard .brm-tower-tier-badge { background: rgba(220, 38, 38, 0.28); color: #fecaca; border: 1px solid rgba(248, 113, 113, 0.65); }
+
+.brm-tower-card-name {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fffbeb;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+}
+
+.brm-tower-card-rules {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.brm-tower-rule-chip {
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(15, 10, 16, 0.82);
+  border: 1px solid rgba(250, 204, 21, 0.28);
+  color: #fef3c7;
+}
+
+.brm-tower-rule-chip.is-danger {
+  border-color: rgba(239, 68, 68, 0.6);
+  color: #fecaca;
+  background: rgba(127, 29, 29, 0.52);
+}
+
+/* Pagoda Wooden/Shoji Floors inside each tower */
+.brm-stone-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 6px 6px 9px;
+  padding: 6px 6px;
+  border-radius: 8px;
+  background: rgba(10, 6, 10, 0.72);
+  border: 1px solid rgba(250, 204, 21, 0.22);
+}
+
+.brm-stone-block {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 9px;
+  border-radius: 3px;
+  background:
+    linear-gradient(90deg, rgba(250, 204, 21, 0.08) 0%, transparent 18%, transparent 82%, rgba(250, 204, 21, 0.08) 100%),
+    linear-gradient(180deg, #3c2628 0%, #29181b 52%, #1a0f12 100%);
+  border-top: 2px solid #92400e;
+  border-left: 1px solid rgba(253, 224, 71, 0.22);
+  border-right: 1px solid rgba(253, 224, 71, 0.22);
+  border-bottom: 2px solid #0d0709;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.55);
+  font-size: 0.76rem;
+}
+
+/* Mini pagoda eave line on top of every floor */
+.brm-stone-block::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -4px;
+  right: -4px;
+  height: 3px;
+  background: linear-gradient(90deg, #f59e0b 0%, #475569 12%, #64748b 50%, #475569 88%, #f59e0b 100%);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.brm-stone-block.is-boss {
+  background:
+    linear-gradient(90deg, rgba(250, 204, 21, 0.18), rgba(185, 28, 28, 0.55), rgba(250, 204, 21, 0.18)),
+    linear-gradient(180deg, #7f1d1d 0%, #450a0a 100%);
+  border-top-color: #facc15;
+}
+
+.brm-stone-floor-num {
+  font-weight: 900;
+  color: #fde68a;
+  font-size: 0.72rem;
+  min-width: 28px;
+}
+
+.brm-stone-opp-name {
+  flex: 1;
+  font-weight: 700;
+  color: #fffbeb;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.brm-stone-portrait {
+  width: 28px;
+  height: 28px;
+  border-radius: 5px;
+  border: 1.5px solid rgba(250, 204, 21, 0.7);
+  background-size: cover;
+  background-position: center;
+  flex-shrink: 0;
+}
+
+.brm-stone-more {
+  text-align: center;
+  font-size: 0.71rem;
+  color: #fda4af;
+  padding: 3px 0 1px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.brm-tower-start-btn {
+  width: calc(100% - 12px);
+  margin: 0 6px;
+  border: 1.5px solid #fef08a;
+  border-radius: 9px;
+  padding: 11px 12px;
+  font-weight: 900;
+  font-size: 0.88rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  color: #1c1008;
+  background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+  box-shadow: 0 6px 20px rgba(245, 158, 11, 0.38);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.tier-hard .brm-tower-start-btn {
+  color: #fffbeb;
+  border-color: #fde047;
+  background: linear-gradient(180deg, #dc2626 0%, #7f1d1d 100%);
+  box-shadow: 0 6px 22px rgba(220, 38, 38, 0.48);
+}
+
+.brm-tower-start-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+
+/* ============================================================================
+   CLIMB / PROGRESS VIEW (ACTIVE TOWER RUN — PAGODA ASCENT)
+   ============================================================================ */
+.brm-tower-climb-wrap {
+  max-width: 1180px;
+  width: 100%;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 390px;
+  gap: 22px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .brm-tower-climb-wrap {
+    grid-template-columns: 1fr;
+  }
+}
+
+.brm-tower-climb-pagoda {
+  display: flex;
+  flex-direction: column;
+  padding-top: 8px;
+}
+
+.brm-tower-climb-pagoda .brm-pagoda-roof-wrap {
+  width: 103%;
+  margin-left: -1.5%;
+}
+
+.brm-tower-climb-pagoda .brm-pagoda-base {
+  width: 102%;
+  margin-left: -1%;
+}
+
+.brm-tower-ladder-box {
+  background: linear-gradient(180deg, rgba(32, 15, 22, 0.94), rgba(14, 8, 14, 0.97));
+  border: 2px solid rgba(250, 204, 21, 0.42);
+  border-top: 3px solid #d97706;
+  border-radius: 4px 4px 10px 10px;
+  padding: 14px;
+  max-height: 62vh;
+  overflow-y: auto;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.65);
+}
+
+.brm-ladder-step {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  margin-bottom: 7px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #3c2628 0%, #241518 100%);
+  border: 1px solid rgba(250, 204, 21, 0.22);
+  border-top: 2px solid #92400e;
+  border-bottom: 3px solid #10080a;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.brm-ladder-step.is-cleared {
+  opacity: 0.62;
+  background: linear-gradient(180deg, #1b3328 0%, #11221a 100%);
+  border-color: rgba(34, 197, 94, 0.42);
+}
+
+.brm-ladder-step.is-current {
+  background: linear-gradient(90deg, rgba(185, 28, 28, 0.68), rgba(180, 83, 9, 0.46), rgba(30, 16, 26, 0.95));
+  border: 2px solid #facc15;
+  box-shadow: 0 0 24px rgba(250, 204, 21, 0.36);
+  transform: scale(1.015);
+}
+
+.brm-ladder-step.is-boss {
+  border-left: 4px solid #ef4444;
+}
+
+.brm-ladder-player-medallion {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid #facc15;
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 0 14px rgba(250, 204, 21, 0.8);
+  flex-shrink: 0;
+  animation: brmTowerPulse 1.5s infinite;
+}
+
+@keyframes brmTowerPulse {
+  0%, 100% { box-shadow: 0 0 10px rgba(250, 204, 21, 0.55); }
+  50% { box-shadow: 0 0 22px rgba(250, 204, 21, 0.95); }
+}
+
+.brm-ladder-opp-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  border: 1.5px solid rgba(250, 204, 21, 0.55);
+  background-size: cover;
+  background-position: center;
+  flex-shrink: 0;
+}
+
+.brm-ladder-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.brm-ladder-meta strong {
+  display: block;
+  font-size: 0.92rem;
+  color: #fff;
+}
+
+.brm-ladder-meta span {
+  font-size: 0.74rem;
+  color: #e2e8f0;
+}
+
+.brm-ladder-status {
+  font-size: 0.74rem;
+  font-weight: 900;
+  padding: 4px 8px;
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+
+.brm-ladder-status.done { background: rgba(34, 197, 94, 0.24); color: #86efac; }
+.brm-ladder-status.next { background: rgba(250, 204, 21, 0.26); color: #fde047; }
+.brm-ladder-status.wait { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; }
+
+/* Matchup Card on Right */
+.brm-tower-matchup-card {
+  background: linear-gradient(180deg, rgba(36, 16, 24, 0.95), rgba(14, 9, 16, 0.98));
+  border: 2px solid rgba(250, 204, 21, 0.5);
+  border-top: 4px solid #b91c1c;
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.7);
+  text-align: center;
+}
+
+.brm-tower-vs-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 14px 0;
+}
+
+.brm-tower-vs-fighter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 118px;
+}
+
+.brm-tower-vs-avatar {
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  border: 3px solid #facc15;
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 0 22px rgba(250, 204, 21, 0.35);
+}
+
+.brm-tower-vs-fighter.is-enemy .brm-tower-vs-avatar {
+  border-color: #ef4444;
+  box-shadow: 0 0 22px rgba(239, 68, 68, 0.42);
+}
+
+.brm-tower-vs-badge {
+  font-size: 1.5rem;
+  font-weight: 900;
+  font-style: italic;
+  color: #facc15;
+  text-shadow: 0 0 16px rgba(245, 158, 11, 0.65);
+}
+
+.brm-tower-arena-preview {
+  margin: 12px 0 14px;
+  padding: 10px;
+  border-radius: 12px;
+  background: rgba(15, 10, 18, 0.84);
+  border: 1px solid rgba(250, 204, 21, 0.28);
+}
+
+.brm-tower-arena-thumb {
+  width: 100%;
+  height: 112px;
+  border-radius: 8px;
+  background-size: cover;
+  background-position: center;
+  border: 1px solid rgba(250, 204, 21, 0.35);
+  margin-bottom: 7px;
+}
+
+.brm-tower-info-pills {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.brm-tower-pill {
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(28, 14, 22, 0.92);
+  border: 1px solid rgba(250, 204, 21, 0.38);
+  color: #fde68a;
+}
+
+.brm-tower-pill.diff-easy { border-color: rgba(34, 197, 94, 0.55); color: #86efac; }
+.brm-tower-pill.diff-normal { border-color: rgba(250, 204, 21, 0.58); color: #fde047; }
+.brm-tower-pill.diff-hard { border-color: rgba(239, 68, 68, 0.68); color: #fca5a5; }
+
+.brm-tower-outcome-banner {
+  margin-bottom: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+
+.brm-tower-outcome-banner.is-win {
+  background: rgba(22, 163, 74, 0.24);
+  border: 1px solid rgba(34, 197, 94, 0.6);
+  color: #bbf7d0;
+}
+
+.brm-tower-outcome-banner.is-continue {
+  background: rgba(217, 119, 6, 0.28);
+  border: 1px solid rgba(251, 191, 36, 0.68);
+  color: #fef08a;
+}
+
+.brm-tower-outcome-banner.is-gameover {
+  background: rgba(185, 28, 28, 0.34);
+  border: 1px solid rgba(248, 113, 113, 0.7);
+  color: #fecaca;
+}
+
+.brm-tower-outcome-banner.is-champion {
+  background: linear-gradient(135deg, rgba(234, 179, 8, 0.36), rgba(185, 28, 28, 0.32));
+  border: 1px solid #facc15;
+  color: #fef9c3;
+}
+
+.brm-tower-action-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.brm-tower-btn-secondary {
+  width: 100%;
+  border: 1px solid rgba(250, 204, 21, 0.32);
+  background: rgba(20, 10, 18, 0.88);
+  color: #f1f5f9;
+  font-weight: 800;
+  font-size: 0.84rem;
+  padding: 10px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.brm-tower-btn-secondary:hover {
+  border-color: #facc15;
+  color: #fef08a;
+}
+
+/* Floating HUD pill inside Arena during a Tower Fight */
+#brm-tower-arena-hud {
+  position: fixed;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  display: none;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(36, 12, 18, 0.95), rgba(127, 29, 29, 0.9), rgba(36, 12, 18, 0.95));
+  border: 1.5px solid rgba(250, 204, 21, 0.72);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.68);
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #fef08a;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+#brm-tower-arena-hud.active {
+  display: flex;
+}
+
+/* Menu button accent for Tower Mode + keep 9 menu buttons cleanly without scrollbar */
+#main-menu .menu-box {
+  overflow: visible !important;
+  max-height: none !important;
+}
+#main-menu .menu-buttons-list {
+  gap: 8px !important;
+}
+#main-menu .btn-menu {
+  padding-top: 9px !important;
+  padding-bottom: 9px !important;
+}
+.btn-menu-tower {
+  background: linear-gradient(135deg, rgba(153, 27, 27, 0.92), rgba(180, 83, 9, 0.9)) !important;
+  border-color: rgba(250, 204, 21, 0.78) !important;
+  color: #fef9c3 !important;
+  box-shadow: 0 6px 22px rgba(185, 28, 28, 0.42) !important;
+}
+
+.btn-menu-tower:hover {
+  filter: brightness(1.12);
+  box-shadow: 0 8px 28px rgba(245, 158, 11, 0.5) !important;
+}
+
+/* Ambiente de Pétalas de Sakura & Destaques de Chefe Final / Campeão na Torre do Destino */
+.brm-tower-sakura-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+#tower-screen > *:not(.brm-tower-sakura-layer) {
+  position: relative;
+  z-index: 2;
+}
+.brm-tower-petal {
+  position: absolute;
+  top: -18px;
+  width: 12px;
+  height: 9px;
+  border-radius: 80% 0 80% 20%;
+  background: linear-gradient(135deg, rgba(255, 241, 242, 0.92), rgba(253, 164, 175, 0.85) 55%, rgba(244, 63, 94, 0.78));
+  box-shadow: 0 0 8px rgba(251, 113, 133, 0.45);
+  opacity: 0.75;
+  animation: brmTowerPetalFall 8s linear infinite;
+}
+.brm-tower-petal.is-gold {
+  width: 11px;
+  height: 11px;
+  border-radius: 50% 0 50% 0;
+  background: linear-gradient(135deg, #fffbeb, #fde047 55%, #f59e0b);
+  box-shadow: 0 0 12px rgba(250, 204, 21, 0.75);
+}
+@keyframes brmTowerPetalFall {
+  0%   { transform: translate3d(0, -10px, 0) rotate(0deg); opacity: 0; }
+  12%  { opacity: 0.82; }
+  50%  { transform: translate3d(34px, 50vh, 0) rotate(190deg); opacity: 0.78; }
+  88%  { opacity: 0.7; }
+  100% { transform: translate3d(-18px, 104vh, 0) rotate(390deg); opacity: 0; }
+}
+.brm-tower-matchup-card.is-boss-matchup {
+  border-color: rgba(239, 68, 68, 0.92) !important;
+  box-shadow: 0 0 34px rgba(220, 38, 38, 0.42), 0 0 18px rgba(250, 204, 21, 0.35), 0 16px 36px rgba(0, 0, 0, 0.65) !important;
+  animation: brmBossCardPulse 2.2s ease-in-out infinite;
+}
+@keyframes brmBossCardPulse {
+  0%, 100% { box-shadow: 0 0 26px rgba(220, 38, 38, 0.38), 0 16px 36px rgba(0, 0, 0, 0.65); }
+  50%      { box-shadow: 0 0 42px rgba(239, 68, 68, 0.66), 0 0 24px rgba(250, 204, 21, 0.48), 0 16px 36px rgba(0, 0, 0, 0.65); }
+}
+.brm-tower-matchup-card.is-champion-card {
+  border-color: #fde047 !important;
+  box-shadow: 0 0 42px rgba(250, 204, 21, 0.55), 0 16px 36px rgba(0, 0, 0, 0.65) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .brm-tower-sakura-layer { display: none !important; }
+  .brm-tower-matchup-card.is-boss-matchup { animation: none !important; }
+}
+body.graphics-low .brm-tower-sakura-layer,
+body.graphics-no-motion .brm-tower-sakura-layer {
+  display: none !important;
+}
+body.graphics-low .brm-tower-matchup-card.is-boss-matchup,
+body.graphics-no-motion .brm-tower-matchup-card.is-boss-matchup {
+  animation: none !important;
+}

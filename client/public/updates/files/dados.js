@@ -47,7 +47,9 @@ const HABILIDADES_ARTS = {
   nikola_tesla: 'LAYOUT/HABILIDADES/tesla_habilidade.png',
   jill_trent: 'LAYOUT/HABILIDADES/dra jill trent_habilidade.png',
   annie_christmas: 'LAYOUT/HABILIDADES/annie christmas_habilidade.png',
-  fantomas: 'LAYOUT/HABILIDADES/fantomas_habilidade.png'
+  fantomas: 'LAYOUT/HABILIDADES/fantomas_habilidade.png',
+  oda_nobunaga: 'LAYOUT/HABILIDADES/oda nobunaga_habilidade.png',
+  tomoe_gozen: 'LAYOUT/HABILIDADES/tomoe gozen_habilidade.png'
 };
 
 const MEDUSA_ARTS = {
@@ -2790,6 +2792,161 @@ HEROES_DATA.push(
       { name: 'Super Strength', titlePt: 'Superforça', type: 'ATAQUE', val: 5, boost: 1, count: 2, who: 'HERO', brm7key: 'fantomas', img: 'BARALHOS/Fantomas/super strength.png', desc: 'Ataque poderoso de valor 5 sem efeito adicional.' },
       { name: 'Terrifying Roar', titlePt: 'Grito Aterrorizante', type: 'VERSATIL', val: 3, boost: 1, count: 3, who: 'HERO', brm7key: 'fantomas', img: 'BARALHOS/Fantomas/terrifying roar.png', desc: 'INSTANTÂNEO: Os lutadores não podem sair de seus espaços pelo restante do turno.' },
       { name: 'Vaporizing Eyebeams', titlePt: 'Raios Vaporizantes', type: 'ATAQUE', val: 2, boost: 2, count: 3, who: 'HERO', brm7key: 'fantomas', randomDiscardOpponent: 1, img: 'BARALHOS/Fantomas/vaporizing eyebeams.png', desc: 'APÓS O COMBATE: Seu oponente descarta 1 carta aleatória.' }
+    ]
+  }
+);
+
+// ============================================================================
+// BETA 8.0 — TOKYO ORIGIN: CASTELO DE AZUCHI (12ª ARENA)
+// ============================================================================
+ARENAS_DATA.castelo_azuchi = {
+  id: 'castelo_azuchi',
+  name: 'Castelo de Azuchi',
+  subtitle: 'Fortaleza Imperial do Clã Oda — 31 Espaços & 8 Zonas',
+  image: 'LAYOUT/MAPAS/castelo de azuchi.png',
+  bgImage: 'LAYOUT/MAPAS/castelo de azuchi_fundo.png',
+  handArenaImage: 'LAYOUT/MAPAS/handarena/castelo de azuchi_hand arena.png',
+  width: 900,
+  height: 520,
+  calibrationVersion: 1,
+  calibrated: true,
+  ready: true,
+  nodes: [
+    { id: 0,  x: 138, y: 52,  zones: ['pink', 'orange', 'gold'],    colors: ['pink', 'orange', 'gold'],    divisions: 3, diameter: 9.2 },
+    { id: 1,  x: 58,  y: 124, zones: ['pink', 'gold', 'red'],       colors: ['pink', 'gold', 'red'],       divisions: 3, diameter: 9.2 },
+    { id: 2,  x: 64,  y: 228, zones: ['pink'],                      colors: ['pink'],                      divisions: 1, diameter: 9.2 },
+    { id: 3,  x: 122, y: 318, zones: ['pink', 'red'],               colors: ['pink', 'red'],               divisions: 2, diameter: 9.2 },
+    { id: 4,  x: 67,  y: 420, zones: ['pink', 'cream'],             colors: ['pink', 'cream'],             divisions: 2, diameter: 9.2 },
+    { id: 5,  x: 338, y: 52,  zones: ['orange'],                    colors: ['orange'],                    divisions: 1, diameter: 9.2 },
+    { id: 6,  x: 454, y: 52,  zones: ['orange'],                    colors: ['orange'],                    divisions: 1, diameter: 9.2 },
+    { id: 7,  x: 571, y: 52,  zones: ['orange'],                    colors: ['orange'],                    divisions: 1, diameter: 9.2 },
+    { id: 8,  x: 226, y: 120, zones: ['gold'],                      colors: ['gold'],                      divisions: 1, diameter: 9.2 },
+    { id: 9,  x: 190, y: 217, zones: ['gold', 'purple'],            colors: ['gold', 'purple'],            divisions: 2, diameter: 9.2 },
+    { id: 10, x: 223, y: 349, zones: ['gold', 'purple', 'brown'],   colors: ['gold', 'purple', 'brown'],   divisions: 3, diameter: 9.2 },
+    { id: 11, x: 392, y: 171, zones: ['purple', 'red'],             colors: ['purple', 'red'],             divisions: 2, diameter: 9.2 },
+    { id: 12, x: 315, y: 248, zones: ['purple'],                    colors: ['purple'],                    divisions: 1, diameter: 9.2 },
+    { id: 13, x: 328, y: 355, zones: ['brown'],                     colors: ['brown'],                     divisions: 1, diameter: 9.2 },
+    { id: 14, x: 454, y: 336, zones: ['brown', 'purple'],           colors: ['brown', 'purple'],           divisions: 2, diameter: 9.2 },
+    { id: 15, x: 550, y: 257, zones: ['purple'],                    colors: ['purple'],                    divisions: 1, diameter: 9.2 },
+    { id: 16, x: 665, y: 330, zones: ['purple', 'red'],             colors: ['purple', 'red'],             divisions: 2, diameter: 9.2 },
+    { id: 17, x: 492, y: 160, zones: ['red'],                       colors: ['red'],                       divisions: 1, diameter: 9.2 },
+    { id: 18, x: 595, y: 160, zones: ['red'],                       colors: ['red'],                       divisions: 1, diameter: 9.2 },
+    { id: 19, x: 765, y: 62,  zones: ['red'],                       colors: ['red'],                       divisions: 1, diameter: 9.2 },
+    { id: 20, x: 718, y: 155, zones: ['red'],                       colors: ['red'],                       divisions: 1, diameter: 9.2 },
+    { id: 21, x: 835, y: 151, zones: ['red'],                       colors: ['red'],                       divisions: 1, diameter: 9.2 },
+    { id: 22, x: 187, y: 468, zones: ['pink', 'cream'],             colors: ['pink', 'cream'],             divisions: 2, diameter: 9.2 },
+    { id: 23, x: 298, y: 468, zones: ['cream'],                     colors: ['cream'],                     divisions: 1, diameter: 9.2 },
+    { id: 24, x: 411, y: 468, zones: ['cream'],                     colors: ['cream'],                     divisions: 1, diameter: 9.2 },
+    { id: 25, x: 523, y: 468, zones: ['cream'],                     colors: ['cream'],                     divisions: 1, diameter: 9.2 },
+    { id: 26, x: 758, y: 269, zones: ['gold', 'green'],             colors: ['gold', 'green'],             divisions: 2, diameter: 9.2 },
+    { id: 27, x: 849, y: 319, zones: ['green'],                     colors: ['green'],                     divisions: 1, diameter: 9.2 },
+    { id: 28, x: 758, y: 400, zones: ['green'],                     colors: ['green'],                     divisions: 1, diameter: 9.2 },
+    { id: 29, x: 650, y: 468, zones: ['green'],                     colors: ['green'],                     divisions: 1, diameter: 9.2 },
+    { id: 30, x: 845, y: 468, zones: ['green'],                     colors: ['green'],                     divisions: 1, diameter: 9.2 }
+  ],
+  edges: [
+    [0, 1], [0, 5], [0, 8],
+    [1, 2], [1, 8],
+    [2, 3], [2, 4],
+    [3, 4], [3, 22],
+    [4, 22],
+    [5, 6], [5, 8],
+    [6, 7],
+    [7, 19],
+    [8, 9],
+    [9, 10], [9, 12],
+    [10, 13],
+    [11, 12], [11, 15], [11, 17],
+    [12, 14],
+    [13, 14],
+    [14, 15],
+    [15, 16],
+    [16, 20],
+    [17, 18],
+    [18, 19], [18, 20],
+    [19, 20], [19, 21],
+    [20, 21],
+    [21, 26], [21, 27],
+    [22, 23],
+    [23, 24],
+    [24, 25],
+    [25, 29],
+    [26, 27], [26, 28],
+    [27, 28], [27, 30],
+    [28, 29], [28, 30]
+  ],
+  startNodes: [0, 30],
+  allStartNodes: [0, 30, 19, 4, 12]
+};
+
+// ============================================================================
+// BETA 8.0 — TOKYO ORIGIN: 2 NOVOS HERÓIS (24 HERÓIS / 12 ARENAS / 720 CARTAS)
+// ============================================================================
+HEROES_DATA.push(
+  {
+    id: 'oda_nobunaga',
+    name: 'Oda Nobunaga',
+    iconImg: 'LAYOUT/ICONES DOS HEROIS/oda nobunaga.png',
+    iconFallback: '⚔️',
+    hp: 13,
+    move: 2,
+    range: 1,
+    colorClass: 'color-oda_nobunaga',
+    cardBack: 'LAYOUT/VERSO DO BARALHO/oda nobunaga_verso.png',
+    abilityCard: HABILIDADES_ARTS.oda_nobunaga,
+    passive: 'MESTRE ESTRATEGISTA: Outros lutadores aliados na zona de Oda Nobunaga recebem +1 no valor das cartas de combate que jogam. Oda Nobunaga não recebe esse bônus.',
+    sidekick: {
+      name: 'Guarda de Honra',
+      count: 2,
+      hp: 6,
+      range: 1,
+      iconImg: 'LAYOUT/ICONES DOS HEROIS/guarda de honra 1.png',
+      iconImgs: [
+        'LAYOUT/ICONES DOS HEROIS/guarda de honra 1.png',
+        'LAYOUT/ICONES DOS HEROIS/guarda de honra 2.png'
+      ],
+      iconFallback: '🛡️'
+    },
+    cards: [
+      { name: 'Battle Maneuvers', titlePt: 'Manobras de Batalha', type: 'VERSATIL', val: 2, boost: 2, count: 4, who: 'ANY', brm8key: 'oda_nobunaga', img: 'BARALHOS/oda nobunaga/battle maneuvers.png', desc: 'APÓS O COMBATE: Compre 1 carta. Então, mova cada um de seus lutadores em até 2 espaços.' },
+      { name: 'Demon King of the Sixth Heaven', titlePt: 'Rei Demônio do Sexto Céu', type: 'ESQUEMA', val: 0, boost: 3, count: 2, who: 'HERO', brm8key: 'oda_nobunaga', img: 'BARALHOS/oda nobunaga/demon king of the sixth heaven.png', desc: 'Cause 2 de dano a cada lutador oponente flanqueado.' },
+      { name: 'Fire and Flames', titlePt: 'Fogo e Chamas', type: 'ATAQUE', val: 3, boost: 3, count: 3, who: 'ANY', brm8key: 'oda_nobunaga', img: 'BARALHOS/oda nobunaga/fire and flames.png', desc: 'DURANTE O COMBATE: Se o lutador oponente estiver flanqueado, o valor desta carta é 5.' },
+      { name: 'Lightning and Thunder', titlePt: 'Relâmpago e Trovão', type: 'ATAQUE', val: 4, boost: 1, count: 3, who: 'SIDEKICK', brm8key: 'oda_nobunaga', pushSelf: 2, img: 'BARALHOS/oda nobunaga/lightning and thunder.png', desc: 'INSTANTÂNEO: Se o lutador oponente estiver flanqueado, cancele todos os efeitos da carta dele. APÓS O COMBATE: Mova o seu lutador em até 2 espaços.' },
+      { name: 'Momentous Shift', titlePt: 'Mudança Decisiva', type: 'VERSATIL', val: 3, boost: 2, count: 2, who: 'ANY', brm8key: 'oda_nobunaga', img: 'BARALHOS/oda nobunaga/momentous shift.png', desc: 'DURANTE O COMBATE: Se o seu lutador iniciou este turno em um espaço diferente, o valor desta carta é 5.' },
+      { name: 'Patience and Strategy', titlePt: 'Paciência e Estratégia', type: 'VERSATIL', val: 1, boost: 1, count: 3, who: 'ANY', brm8key: 'oda_nobunaga', img: 'BARALHOS/oda nobunaga/patience and strategy.png', desc: 'APÓS O COMBATE: Se o lutador oponente estiver flanqueado, o seu lutador recupera 2 de vida.' },
+      { name: 'Pragmatism', titlePt: 'Pragmatismo', type: 'DEFESA', val: 3, boost: 1, count: 3, who: 'HERO', brm8key: 'oda_nobunaga', isFeint: true, img: 'BARALHOS/oda nobunaga/pragmatism.png', desc: 'INSTANTÂNEO: Cancele todos os efeitos da carta do seu oponente.' },
+      { name: 'Reinforce', titlePt: 'Reforço', type: 'ESQUEMA', val: 0, boost: 2, count: 3, who: 'ANY', brm8key: 'oda_nobunaga', img: 'BARALHOS/oda nobunaga/reinforce.png', desc: 'Escolha dois efeitos diferentes: ► cada lutador aliado recupera 1 de vida ► compre 2 cartas ► ganhe 1 ação.' },
+      { name: 'Spring the Trap', titlePt: 'Armar a Armadilha', type: 'DEFESA', val: 2, boost: 2, count: 3, who: 'ANY', brm8key: 'oda_nobunaga', img: 'BARALHOS/oda nobunaga/spring the trap.png', desc: 'INSTANTÂNEO: Seu lutador pode trocar de espaço com um lutador aliado adjacente. Se ele fizer isso, o outro lutador agora é o defensor. APÓS O COMBATE: Cause 1 de dano ao lutador oponente.' },
+      { name: 'Student of War', titlePt: 'Discípulo da Guerra', type: 'ATAQUE', val: 5, boost: 2, count: 2, who: 'HERO', brm8key: 'oda_nobunaga', img: 'BARALHOS/oda nobunaga/student of war.png', desc: 'APÓS O COMBATE: Compre um número de cartas igual à quantidade de dano de combate causado ao lutador oponente.' },
+      { name: 'Sun and Moon', titlePt: 'Sol e Lua', type: 'ATAQUE', val: 2, boost: 1, count: 2, who: 'SIDEKICK', brm8key: 'oda_nobunaga', img: 'BARALHOS/oda nobunaga/sun and moon.png', desc: 'DURANTE O COMBATE: Se o lutador oponente estiver flanqueado, ignore o valor da carta do seu oponente.' }
+    ]
+  },
+  {
+    id: 'tomoe_gozen',
+    name: 'Tomoe Gozen',
+    iconImg: 'LAYOUT/ICONES DOS HEROIS/tomoe gozen.png',
+    iconFallback: '🏹',
+    hp: 14,
+    move: 2,
+    range: 2,
+    colorClass: 'color-tomoe_gozen',
+    cardBack: 'LAYOUT/VERSO DO BARALHO/tomoe gozen_verso.png',
+    abilityCard: HABILIDADES_ARTS.tomoe_gozen,
+    passive: 'ATAQUE DE OPORTUNIDADE: Quando um herói oponente sair da zona de Tomoe Gozen, cause 1 de dano àquele herói.',
+    sidekick: null,
+    cards: [
+      { name: "A Warrior's Way", titlePt: 'O Caminho da Guerreira', type: 'ATAQUE', val: 2, boost: 1, count: 2, who: 'HERO', brm8key: 'tomoe_gozen', img: "BARALHOS/tomoe gozen/a warrior's way.png", desc: 'APÓS O COMBATE: Mova o lutador oponente em até 3 espaços. Depois, se ele for um herói, coloque Tomoe Gozen em um espaço adjacente a ele.' },
+      { name: 'A Worthy Opponent', titlePt: 'Uma Oponente à Altura', type: 'VERSATIL', val: 3, boost: 3, count: 3, who: 'HERO', brm8key: 'tomoe_gozen', img: 'BARALHOS/tomoe gozen/a worthy opponent.png', desc: 'DURANTE O COMBATE: Se o lutador oponente for um herói, o valor desta carta é 5 em vez disso.' },
+      { name: 'Confront Any Demon or God', titlePt: 'Enfrente Qualquer Demônio ou Deus', type: 'VERSATIL', val: 3, boost: 3, count: 2, who: 'HERO', brm8key: 'tomoe_gozen', img: 'BARALHOS/tomoe gozen/confront and demon or god.png', desc: 'APÓS O COMBATE: Compre 1 carta. Então, se você perdeu o combate, olhe a mão do seu oponente e escolha 1 carta para ele descartar.' },
+      { name: 'Deeds of Valor', titlePt: 'Atos de Valor', type: 'DEFESA', val: 2, boost: 2, count: 3, who: 'HERO', brm8key: 'tomoe_gozen', img: 'BARALHOS/tomoe gozen/deeds of valor.png', desc: 'DURANTE O COMBATE: Tomoe Gozen não pode sofrer mais do que 2 de dano de combate neste combate.' },
+      { name: 'Flash of Steel', titlePt: 'Clarão de Aço', type: 'VERSATIL', val: 2, boost: 1, count: 3, who: 'HERO', brm8key: 'tomoe_gozen', img: 'BARALHOS/tomoe gozen/falsh of steel.png', desc: 'INSTANTÂNEO: Se o lutador oponente for um herói, cancele todos os efeitos na carta do seu oponente. APÓS O COMBATE: Se o lutador oponente estiver adjacente, cause 1 de dano a ele.' },
+      { name: 'Fearsome Strength', titlePt: 'Força Intimidadora', type: 'ATAQUE', val: 3, boost: 1, count: 2, who: 'HERO', brm8key: 'tomoe_gozen', img: 'BARALHOS/tomoe gozen/fearsome strength.png', desc: 'INSTANTÂNEO: Tomoe Gozen pode trocar de espaço com um lutador adjacente. APÓS O COMBATE: Cause 1 de dano a um lutador adjacente.' },
+      { name: 'Five Against Thousands', titlePt: 'Cinco Contra Milhares', type: 'ATAQUE', val: 4, boost: 1, count: 2, who: 'HERO', brm8key: 'tomoe_gozen', img: 'BARALHOS/tomoe gozen/five against thousands.png', desc: 'APÓS O COMBATE: Se Tomoe Gozen estiver adjacente ao lutador oponente, você pode descartar 1 carta para colocar esta carta de volta na sua mão.' },
+      { name: "Lord Kiso's Final Stand", titlePt: 'Última Resistência do Lorde Kiso', type: 'ESQUEMA', val: 0, boost: 2, count: 3, who: 'HERO', brm8key: 'tomoe_gozen', img: "BARALHOS/tomoe gozen/lord kiso's final stand.png", desc: 'Mova Tomoe Gozen até 3 espaços. Ela pode se mover através de ajudantes. Depois, escolha um: ► Tomoe Gozen recupera 2 de vida ► ganhe 1 ação.' },
+      { name: 'Piercing Shot', titlePt: 'Tiro Perfurante', type: 'ATAQUE', val: 2, boost: 1, count: 3, who: 'HERO', brm8key: 'tomoe_gozen', draw: 2, img: 'BARALHOS/tomoe gozen/piercing shot.png', desc: 'APÓS O COMBATE: Compre 2 cartas.' },
+      { name: 'Refuse to Retreat', titlePt: 'Recusar a Retirada', type: 'DEFESA', val: 3, boost: 2, count: 2, who: 'HERO', brm8key: 'tomoe_gozen', img: 'BARALHOS/tomoe gozen/refuse to retreat.png', desc: 'INSTANTÂNEO: Tomoe Gozen não pode sair do seu espaço pelo restante do turno. APÓS O COMBATE: Se o lutador oponente estiver adjacente, seu oponente descarta 1 carta.' },
+      { name: 'Skirmish', titlePt: 'Escaramuça', type: 'VERSATIL', val: 4, boost: 1, count: 3, who: 'HERO', brm8key: 'tomoe_gozen', isSkirmish: true, img: 'BARALHOS/tomoe gozen/skirmish.png', desc: 'APÓS O COMBATE: Se você venceu o combate, mova um lutador no combate em até 2 espaços.' },
+      { name: 'Witness My Last Battle', titlePt: 'Testemunhe Minha Última Batalha', type: 'ATAQUE', val: 7, boost: 4, count: 2, who: 'HERO', brm8key: 'tomoe_gozen', adjacentOnlyAttack: true, faceUpAttack: true, img: 'BARALHOS/tomoe gozen/witness my last battle.png', desc: 'Este ataque só pode ter como alvo um lutador adjacente a Tomoe Gozen. Jogue esta carta com a face para cima. APÓS O COMBATE: Encerre o turno.' }
     ]
   }
 );

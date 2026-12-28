@@ -117,6 +117,7 @@ const ACTION_STEPS = [
 const HERO_SLICE_GROUP_SIZE = 6;
 
 const DUEL_ARENAS = [
+  { id: 'castelo_azuchi', name: 'Castelo de Azuchi', tag: 'Beta 8.0 · 31 espaços', image: assetUrl('/images/arenas/castelo-azuchi.jpg') },
   { id: 'point_pleasant', name: 'Point Pleasant', tag: 'Beta 7.0 · 42 espaços', image: assetUrl('/images/arenas/point-pleasant.jpg') },
   { id: 'mcminnville', name: 'McMinnville', tag: 'Beta 7.0 · 10 zonas', image: assetUrl('/images/arenas/mcminnville.jpg') },
   { id: 'mina_rei_salomao', name: 'Mina do Rei Salomão', tag: 'Beta 6.0 · 6 Passagens', image: assetUrl('/images/arenas/mina-rei-salomao.jpg') },
@@ -164,7 +165,7 @@ export default function Home() {
   const location = useLocation();
   const [stats, setStats] = useState(null);
   const [posts, setPosts] = useState([]);
-  const [heroActiveIdx, setHeroActiveIdx] = useState(18); // Nikola Tesla (Beta 7.0) spotlight by default
+  const [heroActiveIdx, setHeroActiveIdx] = useState(22); // Oda Nobunaga (Beta 8.0) spotlight by default
   const [heroPaused, setHeroPaused] = useState(false);
   const [rosterEdition, setRosterEdition] = useState('all');
   const [rosterSearch, setRosterSearch] = useState('');
@@ -193,7 +194,7 @@ export default function Home() {
       }).catch(() => {});
     }
   }
-  const [selectedFighter, setSelectedFighter] = useState(FIGHTERS[18] || FIGHTERS[0]);
+  const [selectedFighter, setSelectedFighter] = useState(FIGHTERS[22] || FIGHTERS[0]);
   const [showFullDeck, setShowFullDeck] = useState(false);
   const [activePost, setActivePost] = useState(null);
   const [lightboxState, setLightboxState] = useState(null);
@@ -462,8 +463,8 @@ export default function Home() {
                 <strong style={{ color: '#10d876' }}>100% gratuito para PC Windows</strong> de{' '}
                 <strong>Deck-Building com Tabuleiro (Sistema DBT)</strong>, com artes em estilo{' '}
                 <em>graphic novel</em> e baralhos assimétricos em português. Jogue agora o{' '}
-                <strong>Beta 7.0 — Histórias Americanas</strong> com{' '}
-                <strong style={{ color: '#38bdf8' }}>Salas Online 24h</strong>, 22 heróis e 11 arenas!
+                <strong>Beta 8.0 — Tokyo Origin &amp; Torre do Destino</strong> com{' '}
+                <strong style={{ color: '#38bdf8' }}>Salas Online 24h</strong>, 24 heróis e 12 arenas!
               </p>
 
               <div className="hero-cta-row">
@@ -512,11 +513,11 @@ export default function Home() {
                   <div className="hero-stat-label">Downloads PC</div>
                 </div>
                 <div className="hero-stat-card" style={{ '--stat-color': '#24d1ff' }}>
-                  <div className="hero-stat-value">22 HERÓIS</div>
-                  <div className="hero-stat-label">No Beta 7.0</div>
+                  <div className="hero-stat-value">24 HERÓIS</div>
+                  <div className="hero-stat-label">No Beta 8.0</div>
                 </div>
                 <div className="hero-stat-card" style={{ '--stat-color': '#10d876' }}>
-                  <div className="hero-stat-value">660</div>
+                  <div className="hero-stat-value">720</div>
                   <div className="hero-stat-label">Cartas PT-BR</div>
                 </div>
               </div>
@@ -578,7 +579,7 @@ export default function Home() {
               }}
             >
               <div className="sfx-badge hero-float-badge">
-                <Sparkles size={14} /> 22 HERÓIS • BETA 7.0 NO AR!
+                <Sparkles size={14} /> 24 HERÓIS • BETA 8.0 NO AR!
               </div>
 
               <div className="hero-slash-frame" style={{ '--active-color': heroSpotlight.color }}>
@@ -706,7 +707,7 @@ export default function Home() {
                 </div>
 
                 {/* 16-HERO QUICK-SELECT PORTRAIT STRIP */}
-                <div className="hero-slash-roster" role="tablist" aria-label="Selecionar qualquer um dos 22 heróis">
+                <div className="hero-slash-roster" role="tablist" aria-label="Selecionar qualquer um dos 24 heróis">
                   {FIGHTERS.map((f, idx) => {
                     const isActive = idx === heroActiveIdx;
                     return (
@@ -768,9 +769,9 @@ export default function Home() {
       {/* ---------- EDITORIAL MARQUEE RIBBON ---------- */}
       <div className="marquee-wrap" aria-hidden="true">
         <div className="marquee-track">
-          <span style={{ color: '#c084fc' }}>🔥 BETA 7.0 NO AR • ⚡ TESLA • 🔬 JILL TRENT • ⚓ ANNIE CHRISTMAS • 💀 FANTOMAS</span>
+          <span style={{ color: '#ef4444' }}>🔥 BETA 8.0 NO AR • ⚔️ ODA NOBUNAGA • 🏹 TOMOE GOZEN • 🏯 CASTELO DE AZUCHI • 🏰 TORRE DO DESTINO</span>
           <span className="marquee-sep" />
-          <span style={{ color: '#f5c542' }}>22 HERÓIS JOGÁVEIS • 11 ARENAS ILUSTRADAS • 660 CARTAS PT-BR • ONLINE 24H</span>
+          <span style={{ color: '#f5c542' }}>24 HERÓIS JOGÁVEIS • 12 ARENAS ILUSTRADAS • 720 CARTAS PT-BR • ONLINE 24H</span>
           <span className="marquee-sep" />
           <span>EM BATALHA, NÃO HÁ IGUAIS</span>
           <span className="marquee-sep" />
@@ -778,9 +779,9 @@ export default function Home() {
           <span className="marquee-sep" />
           <span>ARTES OFICIAIS ESTILO GRAPHIC NOVEL</span>
           <span className="marquee-sep" />
-          <span style={{ color: '#c084fc' }}>🔥 BETA 7.0 NO AR • ⚡ TESLA • 🔬 JILL TRENT • ⚓ ANNIE CHRISTMAS • 💀 FANTOMAS</span>
+          <span style={{ color: '#ef4444' }}>🔥 BETA 8.0 NO AR • ⚔️ ODA NOBUNAGA • 🏹 TOMOE GOZEN • 🏯 CASTELO DE AZUCHI • 🏰 TORRE DO DESTINO</span>
           <span className="marquee-sep" />
-          <span style={{ color: '#f5c542' }}>22 HERÓIS JOGÁVEIS • 11 ARENAS ILUSTRADAS • 660 CARTAS PT-BR • ONLINE 24H</span>
+          <span style={{ color: '#f5c542' }}>24 HERÓIS JOGÁVEIS • 12 ARENAS ILUSTRADAS • 720 CARTAS PT-BR • ONLINE 24H</span>
           <span className="marquee-sep" />
           <span>EM BATALHA, NÃO HÁ IGUAIS</span>
         </div>
@@ -797,15 +798,15 @@ export default function Home() {
           <div className="section-header" data-reveal="">
             <div>
               <span className="eyebrow" style={{ color: '#e63946' }}>
-                Catálogo Oficial • Beta 7.0 (22 Heróis Jogáveis)
+                Catálogo Oficial • Beta 8.0 (24 Heróis Jogáveis)
               </span>
-              <h2 className="comic-title section-heading">OS 22 LUTADORES DO BETA 7.0</h2>
+              <h2 className="comic-title section-heading">OS 24 LUTADORES DO BETA 8.0</h2>
             </div>
             <p className="section-subtitle">
               De <strong style={{ color: 'var(--text-main)' }}>Lendas Vol. 1</strong> e{' '}
-              <strong style={{ color: '#10d876' }}>Houdini × O Gênio</strong> até{' '}
-              <strong style={{ color: '#c084fc' }}>Histórias Americanas (Beta 7.0)</strong>: cada um
-              dos 22 heróis traz estilo próprio, ajudantes e um baralho completo de{' '}
+              <strong style={{ color: '#c084fc' }}>Histórias Americanas</strong> até{' '}
+              <strong style={{ color: '#ef4444' }}>Tokyo Origin (Beta 8.0)</strong>: cada um
+              dos 24 heróis traz estilo próprio, ajudantes e um baralho completo de{' '}
               <strong style={{ color: 'var(--text-main)' }}>30 cartas oficiais em PT-BR</strong>.
               Selecione qualquer cartão para abrir a ficha tática e o baralho completo.
             </p>
@@ -839,7 +840,7 @@ export default function Home() {
                 type="search"
                 value={rosterSearch}
                 onChange={(e) => setRosterSearch(e.target.value)}
-                placeholder="Buscar herói ou carta (ex.: Tesla, Fantomas, Raio da Morte, Finta, Excalibur)..."
+                placeholder="Buscar herói ou carta (ex.: Oda, Tomoe, Tesla, Fantomas, Finta, Excalibur)..."
                 aria-label="Buscar herói ou carta"
                 className="roster-search-input"
               />
@@ -859,7 +860,7 @@ export default function Home() {
               type="button"
               onClick={rollRandomDuel}
               className="comic-btn comic-btn-yellow duel-roller-trigger"
-              title="Sortear confronto aleatório entre os 22 Heróis e 11 Arenas"
+              title="Sortear confronto aleatório entre os 24 Heróis e 12 Arenas"
             >
               <Dices size={18} />
               SORTEAR DUELO
@@ -870,7 +871,7 @@ export default function Home() {
             <div className="duel-roller-card" role="region" aria-label="Duelo sorteado">
               <div className="duel-roller-head">
                 <span className="mono" style={{ fontSize: '0.74rem', fontWeight: 800, color: '#facc15', letterSpacing: '0.09em' }}>
-                  🎲 DUELO SORTEADO • 22 HERÓIS × 11 ARENAS
+                  🎲 DUELO SORTEADO • 24 HERÓIS × 12 ARENAS
                 </span>
                 <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap', alignItems: 'center' }}>
                   <button
@@ -986,7 +987,7 @@ export default function Home() {
                 className="comic-btn comic-btn-sm comic-btn-yellow"
                 style={{ marginLeft: '0.6rem' }}
               >
-                Mostrar todos os 22 heróis
+                Mostrar todos os 24 heróis
               </button>
             </div>
           ) : (
@@ -1301,13 +1302,13 @@ export default function Home() {
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', flexWrap: 'wrap' }}>
               <span className="comic-tag" style={{ background: '#10d876', color: '#05150e' }}>
-                BETA 7.0 NO AR • JÁ DISPONÍVEL!
+                BETA 8.0 NO AR • JÁ DISPONÍVEL!
               </span>
               <span style={{ color: 'var(--text-soft)', fontSize: '0.95rem' }}>
-                <strong style={{ color: 'var(--text-main)' }}>Novo no Beta 7.0 — Histórias Americanas:</strong>{' '}
-                Nikola Tesla (2 Bobinas), Dra. Jill Trent &amp; Daisy (Dispositivos), Annie Christmas &amp; Charlie (+2 ATK com menos vida), Fantomas (+2 ATK antes de manobrar) e as arenas Point Pleasant &amp; McMinnville!{' '}
+                <strong style={{ color: 'var(--text-main)' }}>Novo no Beta 8.0 — Tokyo Origin &amp; Torre do Destino:</strong>{' '}
+                Oda Nobunaga &amp; 2× Guarda de Honra (Mestre Estrategista &amp; Flanqueamento), Tomoe Gozen (Ataque de Oportunidade &amp; Testemunhe Minha Última Batalha), arena Castelo de Azuchi e o novo Modo Offline Torre do Destino (10/15/20 lutas)!{' '}
                 <Link to="/downloads" style={{ color: '#f5c542', fontWeight: 700, textDecoration: 'underline' }}>
-                  Baixar Beta 7.0 agora →
+                  Baixar Beta 8.0 agora →
                 </Link>
               </span>
             </div>
@@ -1436,8 +1437,8 @@ export default function Home() {
                 PRONTO PARA TESTAR ESSAS ESTRATÉGIAS NA ARENA?
               </div>
               <p style={{ margin: 0, color: 'var(--text-soft)', fontSize: '0.94rem' }}>
-                Baixe o <strong style={{ color: '#f5c542' }}>BRMatched Beta 7.0</strong> grátis para
-                Windows PC e jogue com os 22 heróis, 11 arenas oficiais (incl. Point Pleasant, McMinnville e Mina do Rei Salomão) e Salas Online 24h!
+                Baixe o <strong style={{ color: '#f5c542' }}>BRMatched Beta 8.0</strong> grátis para
+                Windows PC e jogue com os 24 heróis, 12 arenas oficiais (incl. Castelo de Azuchi, Point Pleasant e McMinnville), Modo Torre do Destino e Salas Online 24h!
               </p>
             </div>
             {latest ? (
@@ -1480,7 +1481,7 @@ export default function Home() {
                 </h2>
                 <p style={{ fontSize: '1.03rem', lineHeight: 1.65, color: 'var(--text-soft)', margin: '0 0 1.6rem' }}>
                   {latest
-                    ? `Versão atual: ${latest.version} — "${latest.title}". Todos os 22 heróis jogáveis (incluindo Nikola Tesla, Dra. Jill Trent, Annie Christmas, Fantomas, Houdini e O Gênio), 11 arenas e Salas Online 24h prontos para Windows 10 e 11.`
+                    ? `Versão atual: ${latest.version} — "${latest.title}". Todos os 24 heróis jogáveis (incluindo Oda Nobunaga, Tomoe Gozen, Nikola Tesla, Dra. Jill Trent, Annie Christmas e Fantomas), 12 arenas, Torre do Destino e Salas Online 24h prontos para Windows 10 e 11.`
                     : 'Baixe a build mais recente do BRMatched para Windows PC com atualizações diretas pelo portal.'}
                 </p>
 

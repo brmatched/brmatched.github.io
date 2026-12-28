@@ -179,7 +179,7 @@ body {
 #hero-select-screen { 
   background-color: #1a103c;
   background-image: 
-    url("LAYOUT/fundo_seleção.png"), 
+    url("LAYOUT/fundo_seleção8.png"), 
     radial-gradient(circle at 50% 35%, #4c1d95 0%, #1e1b4b 55%, #090d16 100%);
   background-size: cover;
   background-position: center;

@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Castle, Crown, Flame, MapPin, Shield, Sparkles, Swords, X, ZoomIn } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Castle, Crown, Download, Flame, MapPin, Shield, Sparkles, Swords, X, ZoomIn } from 'lucide-react';
 import { assetUrl } from '../utils/assets';
 
 const PREVIEW_HEROES = [
@@ -158,17 +159,17 @@ export default function Beta8PreviewSection() {
                     gap: 8,
                     padding: '6px 14px',
                     borderRadius: 999,
-                    background: 'linear-gradient(90deg, #dc2626, #9333ea)',
+                    background: 'linear-gradient(90deg, #10d876, #24d1ff)',
                     border: '1.5px solid #fde047',
-                    color: '#fff',
+                    color: '#05150e',
                     fontWeight: 900,
                     fontSize: '0.78rem',
                     letterSpacing: '0.12em',
                     textTransform: 'uppercase',
-                    boxShadow: '0 4px 18px rgba(220, 38, 38, 0.45)',
+                    boxShadow: '0 4px 18px rgba(16, 216, 118, 0.45)',
                   }}
                 >
-                  <Sparkles size={14} /> PRÉVIA EXCLUSIVA · EM BREVE
+                  <Sparkles size={14} /> LANÇAMENTO OFICIAL · JÁ DISPONÍVEL!
                 </span>
                 <span
                   style={{
@@ -210,10 +211,15 @@ export default function Beta8PreviewSection() {
                     lineHeight: 1.5,
                   }}
                 >
-                  O Japão Feudal chega ao BRMatched com <strong>Oda Nobunaga</strong>,{' '}
+                  O Japão Feudal já está no ar no BRMatched! Jogue agora com <strong>Oda Nobunaga</strong>,{' '}
                   <strong>Tomoe Gozen</strong>, a arena <strong>Castelo de Azuchi</strong> e o inédito{' '}
                   <strong>Modo Offline Torre do Destino</strong> (10, 15 e 20 desafios aleatórios)!
                 </p>
+                <div style={{ marginTop: 14, display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+                  <Link to="/downloads" className="comic-btn comic-btn-sm comic-btn-emerald">
+                    <Download size={15} /> Baixar Beta 8.0 Grátis Agora!
+                  </Link>
+                </div>
               </div>
             </div>
           </div>

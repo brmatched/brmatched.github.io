@@ -1,4 +1,4 @@
-/* BRMATCHED Beta 7.0 (v7.0.9) — Tutorial Visual & Interativo (cartas reais, simulador de combate, quiz e treino 1-clique). */
+/* BRMATCHED Beta 8.0 — Tutorial Visual & Interativo (24 Heróis, 12 Arenas, Tokyo Origin, Torre do Destino, quiz 18/18 e treino 1-clique). */
 (() => {
   'use strict';
 
@@ -6,8 +6,8 @@
     { key: 'basic',  start: 0,  end: 6 },
     { key: 'combat', start: 7,  end: 13 },
     { key: 'arenas', start: 14, end: 16 },
-    { key: 'heroes', start: 17, end: 22 },
-    { key: 'online', start: 23, end: 24 },
+    { key: 'heroes', start: 17, end: 23 },
+    { key: 'online', start: 24, end: 26 },
   ];
 
   const COMBAT_SIM_PHASES = [
@@ -51,16 +51,16 @@
     },
     {
       chapter: 'basic',
-      title: 'ESCOLHA SEU PERSONAGEM (22 HERÓIS)',
-      body: 'O BRMATCHED reúne 22 heróis de 6 expansões — incluindo Nikola Tesla, Dra. Jill Trent, Annie Christmas e Fantomas no Beta 7.0! Use a nova grade rápida de 22 retratos na Seleção para escolher qualquer herói ou arena em 1 clique.',
+      title: 'ESCOLHA SEU PERSONAGEM (24 HERÓIS)',
+      body: 'O BRMATCHED reúne 24 heróis de 7 expansões — incluindo Oda Nobunaga e Tomoe Gozen no Beta 8.0 (Tokyo Origin)! Use a grade rápida de 24 retratos na Seleção para escolher qualquer herói ou uma das 12 arenas em 1 clique.',
       example: '🃏 Na Coleção de Baralhos você consulta todas as 30 cartas, a habilidade e os Acessórios Exclusivos de cada herói.',
       visual: {
         kind: 'cards',
-        caption: '4 NOVOS HERÓIS DO BETA 7.0 — HISTÓRIAS AMERICANAS',
+        caption: 'DESTAQUES DO BETA 7.0 & BETA 8.0 — TOKYO ORIGIN',
         items: [
+          { img: 'LAYOUT/HABILIDADES/oda nobunaga_habilidade.png', tag: '⚔️ Oda Nobunaga' },
+          { img: 'LAYOUT/HABILIDADES/tomoe gozen_habilidade.png', tag: '🏹 Tomoe Gozen' },
           { img: 'LAYOUT/HABILIDADES/tesla_habilidade.png', tag: '⚡ Tesla' },
-          { img: 'LAYOUT/HABILIDADES/dra jill trent_habilidade.png', tag: '🔬 Dra. Jill Trent' },
-          { img: 'LAYOUT/HABILIDADES/annie christmas_habilidade.png', tag: '⚓ Annie Christmas' },
           { img: 'LAYOUT/HABILIDADES/fantomas_habilidade.png', tag: '💀 Fantomas' },
         ],
       },
@@ -155,13 +155,13 @@
     },
     {
       chapter: 'arenas',
-      title: 'MECÂNICAS ESPECIAIS DAS 11 ARENAS',
-      body: 'Em HEOROT, portas fechadas bloqueiam movimento e ataques até serem abertas. Na MANSÃO BASKERVILLE e na MINA DO REI SALOMÃO (Beta 6.0), Passagens Secretas conectam salas distantes em 1 passo de movimento. Nos JARDINS SUSPENSOS (Beta 5.0), atacar seguindo uma seta amarela +1 de Terreno Elevado soma +1 ATK incancelável! Já POINT PLEASANT e MCMINNVILLE (Beta 7.0) trazem 42 espaços amplos (7 e 10 zonas).',
+      title: 'MECÂNICAS ESPECIAIS DAS 12 ARENAS',
+      body: 'Em HEOROT, portas fechadas bloqueiam movimento e ataques até serem abertas. Na MANSÃO BASKERVILLE e na MINA DO REI SALOMÃO (Beta 6.0), Passagens Secretas conectam salas distantes em 1 passo de movimento. Nos JARDINS SUSPENSOS (Beta 5.0), atacar seguindo uma seta amarela +1 de Terreno Elevado soma +1 ATK incancelável! Já POINT PLEASANT e MCMINNVILLE (Beta 7.0) trazem 42 espaços amplos, e o CASTELO DE AZUCHI (Beta 8.0 — Tokyo Origin) oferece 31 casas com 8 zonas táticas perfeitas para cercos e flanqueamentos!',
       example: '🔑 Passagens Secretas valem para movimento (1 passo), nunca para ataques corpo a corpo.',
       visual: {
         kind: 'arenas',
         caption: 'ARENAS EM DESTAQUE (clique para ampliar)',
-        ids: ['point_pleasant', 'mcminnville', 'mina_rei_salomao', 'jardins_suspensos'],
+        ids: ['castelo_azuchi', 'point_pleasant', 'mcminnville', 'mina_rei_salomao'],
       },
     },
     {
@@ -276,6 +276,22 @@
       },
     },
     {
+      chapter: 'heroes',
+      title: 'ODA NOBUNAGA & TOMOE GOZEN (BETA 8.0 — TOKYO ORIGIN)',
+      body: 'Oda Nobunaga (13 PV, mov. 2) lidera 2 Guardas de Honra (6 PV cada, com marcadores próprios): outros lutadores aliados na zona do Oda recebem +1 no valor de suas cartas de combate! Seu baralho brilha quando o rival está FLANQUEADO (adjacente a 2+ aliados do Oda — indicado pelo selo 🔥 FLANQUEADO no mapa). Tomoe Gozen (14 PV, à distância, solo) causa 1 de dano automático (Ataque de Oportunidade) sempre que um herói oponente sai da zona dela, e possui Testemunhe Minha Última Batalha (Ataque 7 jogado com a face para cima somente contra alvo adjacente!).',
+      example: '⚔️ Oda: cerque o alvo para ativar Flanqueado (+dano, cancelar defesa e ignorar valor!). 🏹 Tomoe: empurre heróis para fora da sua zona!',
+      visual: {
+        kind: 'cards',
+        caption: 'BETA 8.0 — TOKYO ORIGIN & CASTELO DE AZUCHI (clique para ampliar)',
+        items: [
+          { img: 'LAYOUT/HABILIDADES/oda nobunaga_habilidade.png', tag: '⚔️ Oda Nobunaga' },
+          { img: 'LAYOUT/HABILIDADES/tomoe gozen_habilidade.png', tag: '🏹 Tomoe Gozen' },
+          { img: 'LAYOUT/MAPAS/castelo de azuchi.png', tag: '🏯 Castelo Azuchi' },
+          { img: 'BARALHOS/tomoe gozen/witness my last battle.png', tag: '🌸 Ataque 7 Face↑' },
+        ],
+      },
+    },
+    {
       chapter: 'online',
       title: 'FIM DO TURNO, EXAUSTÃO & ORGANIZAR MÃO',
       body: 'Ao encerrar seu turno com mais de 7 cartas na mão, você deve descartar o excesso até ficar com 7. Se precisar comprar uma carta com o baralho vazio, todos os seus combatentes vivos sofrem 2 pontos de dano por exaustão. Use a barra dourada ⇅ ORGANIZAR (ou a tecla O) acima da sua mão para ordenar por Tipo, Valor ou Reforço a qualquer momento!',
@@ -299,6 +315,12 @@
         ],
       },
     },
+    {
+      chapter: 'online',
+      title: 'MODO TORRE DO DESTINO (OFFLINE SURVIVAL)',
+      body: 'No Menu Inicial, clique em 🏰 TORRE DO DESTINO para escolher 1 dos 24 heróis e encarar 3 Torres Pagode com adversários e mapas sorteados aleatoriamente após cada luta! Torre Pequena (Guerreiro): 10 heróis e 3 Continues. Torre Média (Mestre): 15 heróis e 1 Continue. Torre Grande (Imortal): 20 heróis únicos e 0 Continues (perdeu = Game Over!). A dificuldade da IA escala (Fácil → Média → Difícil) até o Chefe Final, com Auto-Save entre andares e troféus por herói!',
+      example: '🏯 Dica: cada vitória restaura vida/baralho e sorteia uma nova arena — conquiste todas as 3 Torres para ganhar a coroa 🏆 no seu herói!',
+    },
   ];
 
   const exercises = [
@@ -316,8 +338,10 @@
     { at: 21, q: 'O que acontece quando Houdini usa REFORÇO durante uma Manobra?', choices: ['Ele pode ser colocado em QUALQUER espaço vazio do tabuleiro', 'Ele apenas ganha +1 de defesa'], correct: 0, why: 'Artista da Fuga permite teletransportar Houdini para qualquer casa vazia ao reforçar uma Manobra!' },
     { at: 22, q: 'Como Nikola Tesla ativa a Sobrecarga Elétrica no início do turno?', choices: ['Começando o turno com ambas as 2 Bobinas carregadas', 'Descartando 3 cartas'], correct: 0, why: 'Com 2/2 Bobinas carregadas no início do turno, Tesla causa 1 de dano e empurra inimigos adjacentes!' },
     { at: 22, q: 'Como Fantomas ativa o bônus +2 de ataque de sua habilidade especial?', choices: ['Atacando antes de fazer uma Manobra neste turno', 'Depois de manobrar duas vezes'], correct: 0, why: 'Fantomas recebe +2 no valor de seus ataques enquanto ainda não tiver realizado uma Manobra no turno atual.' },
-    { at: 23, q: 'Você terminou o turno com 9 cartas. O que deve fazer?', choices: ['Descartar até ficar com 7', 'Manter todas', 'Comprar mais uma'], correct: 0, why: 'Ao fim do turno, o limite máximo da mão é 7 cartas.' },
-    { at: 24, q: 'No Modo Melhor de 3 (MD3) Online, quantas vitórias coroam o Campeão da Série?', choices: ['2 vitórias', '3 vitórias seguidas'], correct: 0, why: 'Na Melhor de 3 (MD3), quem alcançar 2 vitórias primeiro conquista a série!' },
+    { at: 23, q: 'Quando um lutador inimigo é considerado FLANQUEADO por Oda Nobunaga?', choices: ['Quando está adjacente a 2 ou mais lutadores aliados do Oda', 'Quando está em qualquer casa da mesma zona'], correct: 0, why: 'Um lutador está Flanqueado quando tem 2 ou mais lutadores adversários adjacentes a ele (destacado por 🔥 FLANQUEADO no mapa)!' },
+    { at: 24, q: 'Você terminou o turno com 9 cartas. O que deve fazer?', choices: ['Descartar até ficar com 7', 'Manter todas', 'Comprar mais uma'], correct: 0, why: 'Ao fim do turno, o limite máximo da mão é 7 cartas.' },
+    { at: 25, q: 'No Modo Melhor de 3 (MD3) Online, quantas vitórias coroam o Campeão da Série?', choices: ['2 vitórias', '3 vitórias seguidas'], correct: 0, why: 'Na Melhor de 3 (MD3), quem alcançar 2 vitórias primeiro conquista a série!' },
+    { at: 26, q: 'O que acontece se você perder uma luta na Torre Grande (Imortal — 20 heróis) da Torre do Destino?', choices: ['Game Over imediato — precisa recomeçar do 1º andar', 'Você ganha 3 Continues grátis'], correct: 0, why: 'Na Torre Grande não há Continues (0 Continues): 1 derrota encerra a escalada!' },
   ];
 
   // Garante 1 exercício único por passo para renderização limpa (move o 2º do passo 22 para o passo 16)
@@ -542,7 +566,7 @@
 
   function open(topic = 'start') {
     lastFocus = document.activeElement;
-    const named = { start: 0, rules: 0, combat: 7, immediate: 9, during: 10, after: 11, arenas: 14, maps: 14, bonus: 15, abilities: 17, beta5: 19, beta6: 21, beta7: 22, online: 23 };
+    const named = { start: 0, rules: 0, combat: 7, immediate: 9, during: 10, after: 11, arenas: 14, maps: 14, bonus: 15, abilities: 17, beta5: 20, beta6: 21, beta7: 22, beta8: 23, online: 25, tower: 26 };
     index = typeof topic === 'number' ? Math.max(0, Math.min(steps.length - 1, topic)) : (named[topic] ?? 0);
     render();
     $('brm-tutorial').hidden = false;

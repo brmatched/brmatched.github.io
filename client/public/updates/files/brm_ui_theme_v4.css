@@ -692,9 +692,8 @@
   background-color: #070e1c !important;
   background-image:
     radial-gradient(circle at 50% 45%, rgba(6, 12, 26, 0.35) 0%, rgba(4, 9, 20, 0.85) 100%),
-    url("LAYOUT/fundo_seleção4.png"),
-    url("LAYOUT/fundo_sele%C3%A7%C3%A3o4.png"),
-    url("LAYOUT/fundo_seleção.png") !important;
+    url("LAYOUT/fundo_seleção8.png"),
+    url("LAYOUT/fundo_sele%C3%A7%C3%A3o8.png") !important;
   background-size: cover !important;
   background-position: center !important;
 }
@@ -790,10 +789,8 @@
   background-color: #070e1c !important;
   background-image:
     radial-gradient(circle at 50% 45%, rgba(6, 12, 26, 0.22) 0%, rgba(4, 9, 20, 0.72) 100%),
-    url("LAYOUT/fundo_seleção4.png"),
-    url("LAYOUT/fundo_sele%C3%A7%C3%A3o4.png"),
-    url("LAYOUT/fundo_selecao4.png"),
-    url("LAYOUT/fundo_seleção.png") !important;
+    url("LAYOUT/fundo_seleção8.png"),
+    url("LAYOUT/fundo_sele%C3%A7%C3%A3o8.png") !important;
   background-size: cover !important;
   background-position: center center !important;
   background-repeat: no-repeat !important;
@@ -1313,7 +1310,7 @@ body.brm-viewport-compact #arena-screen .hud-bottom {
   position: relative;
   background:
     radial-gradient(circle at 50% 18%, rgba(30, 58, 138, 0.28), rgba(4, 10, 22, 0.86) 72%),
-    url('LAYOUT/fundo_seleção4.png') center center / cover no-repeat fixed !important;
+    url('LAYOUT/fundo_seleção8.png') center center / cover no-repeat fixed !important;
   padding: 12px 20px 18px !important;
   box-sizing: border-box !important;
   overflow: hidden !important;
@@ -3824,3 +3821,73 @@ body.brm-has-pre-reveal #v59-choice-modal .v59-choice-panel {
 
 
 
+
+/* Beta 8.0 — Selo visual discreto 🔥 FLANQUEADO no tabuleiro (Oda Nobunaga) */
+.board-cell.brm8-flanked-cell {
+  overflow: visible !important;
+  z-index: 28 !important;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.96), 0 0 20px rgba(249, 115, 22, 0.88) !important;
+}
+.board-cell.brm8-flanked-cell::after {
+  content: attr(data-brm-flanked);
+  position: absolute;
+  left: 50%;
+  bottom: -12px;
+  transform: translateX(-50%);
+  z-index: 40;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(153, 27, 27, 0.98), rgba(234, 88, 12, 0.98));
+  border: 1.5px solid #fde047;
+  color: #fffbeb;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.85), 0 0 8px rgba(249, 115, 22, 0.6);
+}
+
+/* Beta 8.0 — Resumo compacto da Torre do Destino no modal Histórico & Ranking */
+.brm-mh-tower-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 10px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, rgba(69, 10, 10, 0.72), rgba(28, 13, 24, 0.88) 55%, rgba(69, 26, 3, 0.72));
+  border: 1px solid rgba(250, 204, 21, 0.42);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.42);
+}
+.brm-mh-tower-bar[hidden] { display: none !important; }
+.brm-mh-tower-title {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: #fde047;
+  margin-right: 4px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+}
+.brm-mh-tower-chip {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #e2e8f0;
+  background: rgba(10, 12, 22, 0.62);
+  border: 1px solid rgba(248, 250, 252, 0.14);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+.brm-mh-tower-chip strong {
+  color: #ffffff;
+}
+.brm-mh-tower-chip.is-gold {
+  border-color: rgba(250, 204, 21, 0.55);
+  background: rgba(113, 63, 18, 0.45);
+  color: #fef08a;
+}
+.brm-mh-tower-chip.is-gold strong {
+  color: #fde047;
+}

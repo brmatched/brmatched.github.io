@@ -9,8 +9,8 @@
   background-color: #070e1c;
   background-image:
     radial-gradient(circle at 50% 48%, rgba(6, 12, 26, 0.25) 0%, rgba(4, 9, 20, 0.72) 100%),
-    url("LAYOUT/fundo_seleção4.png"),
-    url("LAYOUT/fundo_seleção.png");
+    url("LAYOUT/fundo_seleção8.png"),
+    url("LAYOUT/fundo_sele%C3%A7%C3%A3o8.png");
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;
@@ -775,8 +775,8 @@
   background-color: #070e1c !important;
   background-image:
     radial-gradient(circle at 50% 48%, rgba(6, 12, 26, 0.32) 0%, rgba(4, 9, 20, 0.8) 100%),
-    url("LAYOUT/fundo_seleção4.png"),
-    url("LAYOUT/fundo_seleção.png") !important;
+    url("LAYOUT/fundo_seleção8.png"),
+    url("LAYOUT/fundo_sele%C3%A7%C3%A3o8.png") !important;
   background-size: cover !important;
   background-position: center center !important;
   background-repeat: no-repeat !important;

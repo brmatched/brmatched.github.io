@@ -2,14 +2,14 @@ export const STATIC_POSTS = [
   {
     id: 11,
     issue_number: 11,
-    title: 'PRÉVIA OFICIAL DO BETA 8.0: TOKYO ORIGIN (ODA NOBUNAGA & TOMOE GOZEN), CASTELO DE AZUCHI & TORRE DO DESTINO!',
-    tag: 'BETA 8.0 • EM BREVE',
+    title: 'BETA 8.0 NO AR: TOKYO ORIGIN (ODA NOBUNAGA & TOMOE GOZEN), CASTELO DE AZUCHI & TORRE DO DESTINO!',
+    tag: 'BETA 8.0 • NO AR',
     summary:
-      'Confira em primeira mão o que vem no BRMatched Beta 8.0! O Japão Feudal chega com Oda Nobunaga (+2 Guardas de Honra), Tomoe Gozen, a 12ª arena Castelo de Azuchi e o inédito Modo Offline Torre do Destino (10, 15 e 20 lutas aleatórias)!',
+      'O Japão Feudal já está disponível para download grátis no PC Windows e Online 24h! 24 Heróis (Oda Nobunaga & 2× Guarda de Honra + Tomoe Gozen), 12 Arenas (Castelo de Azuchi), 720 cartas PT-BR e o inédito Modo Offline Torre do Destino!',
     content:
-      'O **BRMatched Beta 8.0 — Tokyo Origin** já está em fase final de testes (24 Heróis · 12 Arenas · 720 Cartas PT-BR em HD!) e traz uma das atualizações mais aguardadas da comunidade:\n\n⚔️ **ODA NOBUNAGA & 2× GUARDA DE HONRA (13 PV / 6 PV cada • Corpo a corpo • Mov. 2 — Mestre Estrategista):** Outros lutadores aliados na zona de Oda Nobunaga recebem **+1** no valor de suas cartas de combate! Seu baralho domina o posicionamento de **Flanqueamento** (2+ aliados adjacentes ao rival) com cartas como *Fogo e Chamas*, *Sol e Lua*, *Rei Demônio do Sexto Céu* e *Armar a Armadilha* — e cada Guarda de Honra tem arte e marcador próprios!\n\n🏹 **TOMOE GOZEN (14 PV • Solo • À Distância • Mov. 2 — Ataque de Oportunidade):** Sempre que um **herói oponente sai da zona** de Tomoe Gozen, sofre **1 de dano** imediato! Combina pressão à distância com golpes fatais corpo a corpo como *Testemunhe Minha Última Batalha* (Ataque 7 jogado com a face para cima!), *Atos de Valor* (dano de combate máximo 2) e *Última Resistência do Lorde Kiso*.\n\n🏯 **12ª ARENA — CASTELO DE AZUCHI:** 31 espaços calibrados e 8 zonas táticas desenhadas sob medida para flanqueamentos e controle de área — jogável no Solo vs IA, 2P Local, Online 24h e Torre do Destino!\n\n🏰 **NOVO MODO OFFLINE — TORRE DO DESTINO:** Escolha seu herói e encare **3 Torres** com sequência 100% aleatória de heróis e mapas sorteados após cada partida:\n• **Torre Pequena (Guerreiro):** 10 heróis aleatórios · **3 Continues**\n• **Torre Média (Mestre):** 15 heróis aleatórios · **1 Continue**\n• **Torre Grande (Imortal):** 20 heróis únicos · **0 Continues (perdeu = Game Over!)**\nCom escalada progressiva da IA (*Fácil → Média → Difícil*), Auto-Save entre andares e placar de recordes!\n\n🔥 Enquanto preparamos o lançamento oficial do Beta 8.0, aproveite o **Beta 7.0 (Live Patch v7.0.9)** com o novo Tutorial Visual & Interativo já disponível!',
+      'O **BRMatched Beta 8.0 — Tokyo Origin & Torre do Destino** já está oficialmente NO AR para download gratuito no PC Windows (instalador v8.0.0!) e no servidor Online 24h v8 (24 Heróis · 12 Arenas · 720 Cartas PT-BR em HD!):\n\n⚔️ **ODA NOBUNAGA & 2× GUARDA DE HONRA (13 PV / 6 PV cada • Corpo a corpo • Mov. 2 — Mestre Estrategista):** Outros lutadores aliados na zona de Oda Nobunaga recebem **+1** no valor de suas cartas de combate! Seu baralho domina o posicionamento de **Flanqueamento** (com selo visual 🔥 FLANQUEADO no tabuleiro!) com cartas como *Fogo e Chamas*, *Sol e Lua*, *Rei Demônio do Sexto Céu* e *Armar a Armadilha* — e cada Guarda de Honra tem arte e marcador próprios!\n\n🏹 **TOMOE GOZEN (14 PV • Solo • À Distância • Mov. 2 — Ataque de Oportunidade):** Sempre que um **herói oponente sai da zona** de Tomoe Gozen, sofre **1 de dano** imediato! Combina pressão à distância com golpes fatais corpo a corpo como *Testemunhe Minha Última Batalha* (Ataque 7 jogado com a face para cima!), *Atos de Valor* (dano de combate máximo 2) e *Última Resistência do Lorde Kiso*.\n\n🏯 **12ª ARENA — CASTELO DE AZUCHI:** 31 espaços calibrados, 8 zonas táticas, pétalas de sakura e efeitos visuais exclusivos — jogável no Solo vs IA, 2P Local, Online 24h e Torre do Destino!\n\n🏰 **NOVO MODO OFFLINE — TORRE DO DESTINO:** Escolha seu herói e encare **3 Torres** com arte de pagodes japoneses, sequência 100% aleatória de heróis e mapas sorteados após cada partida:\n• **Torre Pequena (Guerreiro):** 10 heróis aleatórios · **3 Continues**\n• **Torre Média (Mestre):** 15 heróis aleatórios · **1 Continue**\n• **Torre Grande (Imortal):** 20 heróis únicos · **0 Continues (perdeu = Game Over!)**\nCom escalada progressiva da IA (*Fácil → Média → Difícil*), Auto-Save entre andares, coroas 🏆 nos heróis campeões e placar de recordes no Histórico!\n\n🛡️ **IA DE DEFESA 100% JUSTA + POLIMENTO GERAL:** O Bot não espia mais cartas viradas para baixo (blefes como *Ruyi Jingu Bang* do Sun Wukong agora funcionam de verdade!), 44 marcadores de vida padronizados em HD e Tutorial Visual & Quiz ampliado para 27 passos / 18 perguntas!',
     author: 'DevBRMatched',
-    created_at: '2026-12-26 15:05:00',
+    created_at: '2026-12-28 14:15:00',
   },
   {
     id: 10,
@@ -62,17 +62,38 @@ export const STATIC_POSTS = [
 ];
 
 export const LIVE_PATCH_INFO = {
-  version: 'v7.0.9',
-  baseVersion: 'v7.0.0+',
-  publishedAt: '2026-12-26',
+  version: 'v8.0.0',
+  baseVersion: 'v8.0.0+',
+  publishedAt: '2026-12-28',
   highlights: [
-    'Novo Tutorial Visual & Interativo: 5 abas temáticas, barra de progresso, cartas/arenas/acessórios reais clicáveis para ampliar, Simulador Interativo das 5 etapas do combate, Quiz de 16 perguntas com medalha 🎓 Mestre das Regras e botão 1-clique "🎮 Testar na Arena (Partida Treino · IA Fácil)"!',
-    'Coleção de Baralhos com Acessórios Exclusivos oficiais + auditoria completa de 11 cartas clássicas (Sinbad, Medusa, Rei Arthur e Alice corrigidas x2 → x3)!',
-    'Inclui todas as melhorias da série v7.0.x: barra dourada "⇅ ORGANIZAR MÃO", acessórios ampliados com zoom (Tesla & Dra. Jill Trent), galeria visual nas escolhas de baralho, Seletor 1-clique e Modo MD3 Online!',
+    'Expansão Beta 8.0 — Tokyo Origin no ar! Oda Nobunaga (+2 Guardas de Honra & Flanqueamento), Tomoe Gozen (Ataque de Oportunidade & Testemunhe Minha Última Batalha) e a 12ª arena Castelo de Azuchi (total: 24 Heróis · 12 Arenas · 720 Cartas PT-BR)!',
+    'Novo Modo Offline Torre do Destino: 3 torres de pagodes japoneses (10/15/20 lutas aleatórias com 3/1/0 continues), mapas sorteados a cada luta, escalada de IA, Auto-Save, coroas 🏆 e recordes no Histórico!',
+    'IA de Defesa 100% justa (sem espiar cartas viradas para baixo — blefes como Ruyi Jingu Bang funcionam de verdade!), 44 marcadores de vida padronizados em HD, VFX/SFX Tokyo Origin e Tutorial/Quiz atualizado (27 passos · 18 perguntas)!',
   ],
 };
 
 export const FALLBACK_RELEASES = [
+  {
+    id: 'beta-8.0.0',
+    version: 'v8.0.0-beta',
+    title: 'Beta 8.0.0 — Tokyo Origin & Torre do Destino (24 Heróis, 12 Arenas & Online 24h v8)',
+    channel: 'beta',
+    platform: 'Windows 10/11 (x64)',
+    file_name: 'BRMATCHED-Beta-8.0.0-Setup-Windows-x64.exe',
+    file_size: 1759349515,
+    sha256: '178f93f38abc19300b533d4aaa7a827ce54174fd0dba0423268644d49ff6875e',
+    changelog: [
+      'EXPANSÃO BETA 8.0 — TOKYO ORIGIN (24 HERÓIS & 720 CARTAS PT-BR): ⚔️ Oda Nobunaga & 2× Guarda de Honra (13 PV / 6 PV cada • Mestre Estrategista +1 na zona & Flanqueamento com selo visual 🔥 FLANQUEADO) e 🏹 Tomoe Gozen (14 PV • Solo À Distância • Ataque de Oportunidade + Testemunhe Minha Última Batalha com face para cima)!',
+      '12ª ARENA OFICIAL — CASTELO DE AZUCHI: 31 espaços calibrados, 8 zonas táticas, fundo exclusivo, pétalas de sakura e efeitos visuais & sonoros temáticos!',
+      'NOVO MODO OFFLINE — TORRE DO DESTINO: 3 torres japonesas com sequência 100% aleatória de heróis e mapas sorteados a cada luta — Pequena (10 lutas · 3 Continues), Média (15 lutas · 1 Continue) e Grande Imortal (20 lutas · 0 Continues), Auto-Save, coroas 🏆 e recordes no Histórico!',
+      'IA DE DEFESA 100% JUSTA & POLIMENTO VISUAL: O Bot não espia mais cartas viradas para baixo (blefes como Ruyi Jingu Bang do Sun Wukong agora funcionam de verdade!), 44 marcadores de vida padronizados em HD e nova arte de Menu/Seleção Beta 8.0!',
+      'TUTORIAL 18/18 & ONLINE 24H v8.0.0: Tutorial Visual & Quiz atualizado com Tokyo Origin e Torre do Destino (27 passos / 18 perguntas) + Salas Online 24h v8 com Modo Melhor de 3 (MD3), Seletor 1-Clique e Ranking Comunitário ao vivo — 100% gratuito com Live Patch SHA-256.',
+    ].join('\n'),
+    download_count: 0,
+    is_latest: 1,
+    external_url: 'https://github.com/brmatched/brmatched.github.io/releases/download/v8.0.0-beta/BRMATCHED-Beta-8.0.0-Setup-Windows-x64.exe',
+    created_at: '2026-12-28 14:15:00',
+  },
   {
     id: 'beta-7.0.1',
     version: 'v7.0.1-beta',
@@ -90,7 +111,7 @@ export const FALLBACK_RELEASES = [
       'EFEITOS EXCLUSIVOS, NOVA TELA INICIAL & CORREÇÕES: Nova arte do Menu Inicial, 10 sons WebAudio exclusivos, partículas no tabuleiro, Tutorial de 25 passos, botão "⇅ Organizar Mão" (tecla O), correções de zoom de carta, IA e Online 24h — 100% gratuito com Live Patch SHA-256.',
     ].join('\n'),
     download_count: 0,
-    is_latest: 1,
+    is_latest: 0,
     external_url: 'https://github.com/brmatched/brmatched.github.io/releases/download/v7.0.1-beta/BRMATCHED-Beta-7.0.1-Setup-Windows-x64.exe',
     created_at: '2026-12-25 14:15:00',
   },

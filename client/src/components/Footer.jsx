@@ -101,7 +101,7 @@ export default function Footer() {
               Entre na Arena
             </h4>
             <p style={{ color: 'var(--text-soft)', fontSize: '0.93rem', lineHeight: 1.6, margin: '0 0 1.2rem' }}>
-              Baixe o Beta 7.0 do BRMatched para Windows 10/11 e duele offline ou nas Salas Online 24h com todos os 22 heróis e 11 arenas!
+              Baixe o Beta 8.0 do BRMatched para Windows 10/11 e duele na Torre do Destino, offline ou nas Salas Online 24h com todos os 24 heróis e 12 arenas!
             </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem' }}>
               <Link to="/downloads" className="comic-btn comic-btn-sm comic-btn-emerald">
