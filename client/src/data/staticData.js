@@ -1,5 +1,17 @@
 export const STATIC_POSTS = [
   {
+    id: 12,
+    issue_number: 12,
+    title: 'PRÉVIA OFICIAL DO BETA 9.0 — PRIMAL: T-REX, RAPTORS, CHEFE NEANDERTAL, MULHER-LAGARTO & 3 NOVAS ARENAS!',
+    tag: 'BETA 9.0 • EM BREVE',
+    summary:
+      'Confira em primeira mão a próxima grande expansão gratuita do BRMatched! 28 Heróis, 15 Arenas e 840 Cartas PT-BR — estreando a 1ª Lutadora Grande de 2 espaços (T-Rex), bando de 3 Heróis Raptors, 8 Armadilhas Neandertais, Fichas de Percepção e 3 mapas pré-históricos!',
+    content:
+      'Enquanto a comunidade duela no **Beta 8.0 — Tokyo Origin & Torre do Destino**, a próxima expansão gratuita **BRMatched Beta 9.0 — PRIMAL** já está em fase final de testes (saltando para **28 Heróis · 15 Arenas · 840 Cartas PT-BR em HD!**):\n\n🦖 **T-REX (27 PV • Solo • Lutadora Grande de 2 Espaços • Alcance 2 • Mov. 1):** A primeira Lutadora Grande do BRMatched! Ocupa **2 espaços conectados** no tabuleiro (cabeça + cauda), ataca alvos a até **2 espaços mesmo sobre outros lutadores**, ignora setas de sentido único e compra 1 carta grátis ao final do turno!\n\n🦎 **RAPTORS (3× Heróis • 7 PV cada • Corpo a Corpo • Mov. 3 — Caça em Grupo):** Todos os 3 Velociraptors são Heróis! Sempre que um Raptor ataca, soma **+1** ao ataque para cada outro Raptor adjacente ao defensor — com combos relâmpago como *Ataque Coordenado* e *Caçadores em Grupo*!\n\n🦴 **CHEFE NEANDERTAL & 3× GUERREIRO NEANDERTAL (14 PV / 3× 1 PV • À Distância • Mov. 3 — Mestre das Armadilhas):** Começa com **8 Armadilhas**! Coloca 1 armadilha na zona no início do turno — inimigos que pisarem param o movimento, sofrem 1 de dano e fazem você comprar 1 carta!\n\n🐊 **MULHER-LAGARTO & HOMEM-LAGARTO (13 PV / 7 PV • Corpo a Corpo • Mov. 2 — Instinto Reptiliano):** Começa com **5 Fichas de Percepção** e marca espaços ao se mover! Consome as fichas acumuladas no tabuleiro para curar, teleportar e explodir golpes como *Instinto Predador* e *Herdeira da Terra*!\n\n🌋 **3 NOVAS ARENAS PRÉ-HISTÓRICAS (13ª, 14ª e 15ª ARENAS):**\n• **Recinto do T-Rex** (26 espaços · 6 zonas sob tempestade)\n• **Recinto dos Raptores** (28 espaços · 6 zonas + **6 Setas de Sentido Único** inéditas!)\n• **Vale Primitivo** (31 espaços · 6 zonas — caverna e rio jurássico)\n\n🔥 Tudo com **efeitos visuais cinematográficos** (tremores sísmicos, garras triplas, estalos de armadilhas e runas brilhantes) e **12 sons WebAudio exclusivos** — chegando em breve grátis para todos!',
+    author: 'DevBRMatched',
+    created_at: '2026-12-28 15:05:00',
+  },
+  {
     id: 11,
     issue_number: 11,
     title: 'BETA 8.0 NO AR: TOKYO ORIGIN (ODA NOBUNAGA & TOMOE GOZEN), CASTELO DE AZUCHI & TORRE DO DESTINO!',

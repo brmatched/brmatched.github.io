@@ -59,6 +59,7 @@ const ROADMAP_UPDATES = [
 
 const NEWS_FILTERS = [
   { key: 'ALL', label: 'Todas' },
+  { key: 'BETA 9.0', label: 'Beta 9.0 (Em Breve)' },
   { key: 'BETA 8.0', label: 'Beta 8.0' },
   { key: 'BETA 7.0', label: 'Beta 7.0' },
   { key: 'BETA 6.0', label: 'Beta 6.0' },
@@ -68,6 +69,7 @@ const NEWS_FILTERS = [
 function matchesFilter(post, filterKey) {
   if (filterKey === 'ALL') return true;
   const tag = String(post.tag || '').toUpperCase();
+  if (filterKey === 'BETA 9.0') return tag.includes('9.0') || tag.includes('EM BREVE') || tag.includes('PRÉVIA');
   if (filterKey === 'BETA 8.0') return tag.includes('8.0');
   if (filterKey === 'BETA 7.0') return tag.includes('7.0');
   if (filterKey === 'BETA 6.0') return tag.includes('6.0');
@@ -524,10 +526,11 @@ export default function NewsSection({ posts = [], onOpenPost }) {
         >
           {filteredPosts.map((post) => {
             const tagUp = String(post.tag || '').toUpperCase();
+            const isBeta9 = tagUp.includes('9.0');
             const isBeta8 = tagUp.includes('8.0');
             const isBeta7 = tagUp.includes('7.0');
             const isBeta6 = tagUp.includes('6.0') || tagUp.includes('EM BREVE') || tagUp.includes('PRÉVIA');
-            const isUpcoming = isBeta8 || isBeta7 || isBeta6 || tagUp.includes('UPDATE') || tagUp.includes('4.0');
+            const isUpcoming = isBeta9 || isBeta8 || isBeta7 || isBeta6 || tagUp.includes('UPDATE') || tagUp.includes('4.0');
             return (
               <article
                 key={post.id}
@@ -537,15 +540,15 @@ export default function NewsSection({ posts = [], onOpenPost }) {
                   display: 'flex',
                   flexDirection: 'column',
                   gap: '0.85rem',
-                  borderColor: isBeta8 ? 'rgba(239, 68, 68, 0.72)' : (isBeta7 ? 'rgba(16, 216, 118, 0.6)' : (isBeta6 ? 'rgba(168, 85, 247, 0.55)' : (isUpcoming ? 'rgba(245, 197, 66, 0.3)' : undefined))),
+                  borderColor: isBeta9 ? 'rgba(16, 185, 129, 0.78)' : (isBeta8 ? 'rgba(239, 68, 68, 0.72)' : (isBeta7 ? 'rgba(16, 216, 118, 0.6)' : (isBeta6 ? 'rgba(168, 85, 247, 0.55)' : (isUpcoming ? 'rgba(245, 197, 66, 0.3)' : undefined)))),
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
                   <span
                     className="comic-tag"
                     style={{
-                      background: isBeta8 ? 'linear-gradient(135deg, #ef4444, #f59e0b)' : (isBeta7 ? 'linear-gradient(135deg, #10d876, #24d1ff)' : (isBeta6 ? 'linear-gradient(135deg, #a855f7, #06b6d4)' : (isUpcoming ? '#f5c542' : '#24d1ff'))),
-                      color: isBeta8 ? '#ffffff' : (isBeta7 ? '#05150e' : (isBeta6 ? '#ffffff' : '#060a11')),
+                      background: isBeta9 ? 'linear-gradient(135deg, #059669, #dc2626)' : (isBeta8 ? 'linear-gradient(135deg, #ef4444, #f59e0b)' : (isBeta7 ? 'linear-gradient(135deg, #10d876, #24d1ff)' : (isBeta6 ? 'linear-gradient(135deg, #a855f7, #06b6d4)' : (isUpcoming ? '#f5c542' : '#24d1ff')))),
+                      color: (isBeta9 || isBeta8) ? '#ffffff' : (isBeta7 ? '#05150e' : (isBeta6 ? '#ffffff' : '#060a11')),
                     }}
                   >
                     {post.tag}

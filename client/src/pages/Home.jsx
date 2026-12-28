@@ -28,6 +28,7 @@ import {
 } from 'lucide-react';
 import ArenasSection from '../components/ArenasSection';
 import Beta8PreviewSection from '../components/Beta8PreviewSection';
+import Beta9PreviewSection from '../components/Beta9PreviewSection';
 import DonateSection, { PIX_KEY } from '../components/DonateSection';
 import LeaderboardSection from '../components/LeaderboardSection';
 import NewsSection from '../components/NewsSection';
@@ -787,8 +788,10 @@ export default function Home() {
         </div>
       </div>
 
-      {/* ---------- NEWS & UPCOMING UPDATES ROADMAP (LOGO APÓS O INÍCIO) ---------- */}
+      {/* ---------- BETA 8.0 NO AR + PRÉVIA BETA 9.0 PRIMAL + NOTÍCIAS ---------- */}
       <Beta8PreviewSection />
+
+      <Beta9PreviewSection />
 
       <NewsSection posts={posts} onOpenPost={setActivePost} />
 
