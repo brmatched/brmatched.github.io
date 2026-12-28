@@ -98,7 +98,10 @@ function brm8IsFlanked(targetUnit, flankingOwner) {
   if (!unit || unit.hp <= 0 || !Number.isInteger(unit.pos) || unit.pos < 0 || !flankingOwner) return false;
   let adjCount = 0;
   for (const ally of brm8AlliedUnitsOf(flankingOwner)) {
-    if (ally.pos >= 0 && calcDistance(ally.pos, unit.pos) === 1) {
+    const dist = (typeof brm9DistanceBetweenUnits === 'function')
+      ? brm9DistanceBetweenUnits(ally, unit)
+      : calcDistance(ally.pos, unit.pos);
+    if (ally.pos >= 0 && dist === 1) {
       adjCount++;
       if (adjCount >= 2) return true;
     }
@@ -376,11 +379,15 @@ function brm8ResolveScheme(owner, card, actorPlayer) {
       return true;
     }
 
-    // Jogador humano escolhe o destino (ou permanecer parado clicando em cancelar / botão)
-    const opts = [{ label: '🛑 Permanecer no mesmo espaço', nodeId: owner.pos, score: 10 }];
-    // Usa o seletor visual de espaços do tabuleiro via postCombatQueue + callback!
-    v59SchemeMoveUnit(owner, actorPlayer, 3, 'sidekicks', '🌸 Última Resistência do Lorde Kiso: mova Tomoe Gozen até 3 espaços (atravessa ajudantes)', () => {
+    // Jogador humano escolhe o destino clicando no tabuleiro (ou na própria Tomoe para ficar parada)
+    const startPos = owner.pos;
+    v59SchemeMoveUnit(owner, actorPlayer, 3, 'sidekicks', '🌸 Última Resistência do Lorde Kiso: escolha onde mover Tomoe Gozen (até 3 espaços, atravessa ajudantes)', () => {
       brm8SyncTomoeTrackersSilent();
+      if (owner.pos !== startPos) {
+        addBattleLog(`🌸 [Última Resistência do Lorde Kiso]: Tomoe Gozen moveu-se para a casa #${owner.pos + 1}.`, pTag);
+      } else {
+        addBattleLog(`🌸 [Última Resistência do Lorde Kiso]: Tomoe Gozen permaneceu na casa #${owner.pos + 1}.`, pTag);
+      }
       afterMoveChoice();
     });
     return true;
@@ -389,16 +396,14 @@ function brm8ResolveScheme(owner, card, actorPlayer) {
   return false;
 }
 
-// Helper limpo de movimento interativo no tabuleiro para esquemas Beta 8
+// Helper limpo de movimento interativo no tabuleiro para esquemas/efeitos Beta 8
 function v59SchemeMoveUnit(unit, controllerPlayer, maxDist, ignoreEnemies, bannerText, onDone) {
   const routes = getLegalMovementRoutes(unit, maxDist, controllerPlayer, ignoreEnemies);
   const validIds = [...routes.keys()];
   if (!validIds.length) { onDone(); return; }
 
-  // Reaproveita o mecanismo nativo de pós-combate se existir, ou modal/clique seguro
-  if (typeof window !== 'undefined' && typeof document !== 'undefined' && document.getElementById('board-container')) {
-    const prevInteraction = interactionState;
-    const prevCallback = window._brm8SchemeMoveCallback;
+  // Verifica o container real do tabuleiro (#board-nodes-container) para permitir escolha interativa do jogador
+  if (typeof window !== 'undefined' && typeof document !== 'undefined' && (document.getElementById('board-nodes-container') || document.getElementById('board-container'))) {
     window._brm8SchemeMoveCallback = {
       unit,
       controllerPlayer,
@@ -418,7 +423,7 @@ function v59SchemeMoveUnit(unit, controllerPlayer, maxDist, ignoreEnemies, banne
     };
     interactionState = 'B8_SCHEME_MOVE';
     validTargets = [...validIds, unit.pos];
-    setBannerLog(`${bannerText} (clique no espaço verde ou na própria peça para ficar parado).`, controllerPlayer === 1 ? 'p1' : 'p2', true);
+    setBannerLog(`${bannerText} (clique num espaço verde ou na própria peça para ficar parado).`, controllerPlayer === 1 ? 'p1' : 'p2', true);
     updateArenaUI();
     return;
   }
