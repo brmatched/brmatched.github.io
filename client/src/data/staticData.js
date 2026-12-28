@@ -74,13 +74,13 @@ export const STATIC_POSTS = [
 ];
 
 export const LIVE_PATCH_INFO = {
-  version: 'v8.0.9',
+  version: 'v8.0.10',
   baseVersion: 'v7.0.0+',
   publishedAt: '2026-12-28',
   highlights: [
-    'LIVE PATCH v8.0.9 EM 1 CLIQUE: Sistema de Troféus Metálicos na Torre do Destino — Troféu Bronze (Torre Pequena), Troféu Prata (Torre Média) e Troféu Ouro (Torre Grande), exibidos em cada torre e direto nos ícones dos heróis que conquistarem cada torre!',
-    'TORRE DO DESTINO PROPORCIONAL A QUALQUER MONITOR + ÍCONES SEM SOBREPOSIÇÃO (v8.0.8) + CALIBRAGEM DE MCMINNVILLE & CASTELO DE AZUCHI + FUNDOS TRANSPARENTES EM SHERLOCK/TOMOE/IRMÃS!',
-    'ATUALIZAÇÃO DIRETA v7.0+ → v8.0.9 (SEM BAIXAR NOVO .EXE!): Quem já tem o Beta 7.0+ atualiza em 1 clique dentro do jogo!',
+    'LIVE PATCH v8.0.10 EM 1 CLIQUE: Seleção de Heróis da Torre do Destino com 4 colunas bem mais amplas e legíveis (retratos até 126px, nomes completos sem cortes, ficha do herói ampliada) + Troféus Metálicos Bronze, Prata e Ouro nas 3 Torres e nos ícones dos heróis campeões!',
+    'TORRE PROPORCIONAL A QUALQUER MONITOR + CALIBRAGEM DE MCMINNVILLE & CASTELO DE AZUCHI + FUNDOS TRANSPARENTES EM SHERLOCK/TOMOE/IRMÃS!',
+    'ATUALIZAÇÃO DIRETA v7.0+ → v8.0.10 (SEM BAIXAR NOVO .EXE!): Quem já tem o Beta 7.0+ atualiza em 1 clique dentro do jogo!',
   ],
 };
 

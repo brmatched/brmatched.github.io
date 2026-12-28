@@ -368,7 +368,7 @@
     `;
 
     const hasResumeBar = !!(savedRun && savedHero && savedDef && savedRun.status === 'active');
-    const heroGridCols = heroes.length > 24 ? 7 : 6;
+    const heroGridCols = 4;
 
     const pillarsHtml = ['small', 'medium', 'large'].map(tid => {
       const def = TOWER_DEFS[tid];

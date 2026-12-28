@@ -1,12 +1,12 @@
 {
   "baseVersion": "7.0.0",
-  "patchVersion": "8.0.9",
-  "publishedAt": "2026-12-28T21:10:09.495Z",
+  "patchVersion": "8.0.10",
+  "publishedAt": "2026-12-28T21:17:32.747Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "LIVE PATCH v8.0.9 — Troféus Metálicos na Torre do Destino: Troféu Bronze (Torre Pequena), Troféu Prata (Torre Média) e Troféu Ouro (Torre Grande), exibidos em cada torre e direto nos ícones dos heróis que conquistarem cada torre!",
-    "Inclui Torre proporcional a qualquer monitor sem sobreposição + ícones limpos (v8.0.8), McMinnville calibrado (v8.0.7), marcador transparente da Tomoe (v8.0.6) e tela de Parabéns (v8.0.5)!"
+    "LIVE PATCH v8.0.10 — Seleção de Heróis da Torre do Destino em 4 colunas grandes e muito mais legíveis (retratos até 126px, nomes completos e ficha ampliada) + Troféus Metálicos Bronze, Prata e Ouro nas 3 Torres e nos ícones dos heróis campeões!",
+    "Inclui Torre proporcional a qualquer monitor (v8.0.8), McMinnville calibrado (v8.0.7), marcador transparente da Tomoe (v8.0.6) e tela de Parabéns (v8.0.5)!"
   ],
   "files": {
     "index.html": {
@@ -91,8 +91,8 @@
     },
     "beta8/torre_survival.css": {
       "url": "files/beta8/torre_survival.css",
-      "sha256": "0462317d7ba928c88b9e4f0ab6d26fdf5ddcd56087e251610f79d7e12b8a10b8",
-      "size": 34067
+      "sha256": "f4c1de4cdac834b6156ab8fca2f803f29d382b274ffef7c4797ea9c030145975",
+      "size": 34080
     },
     "dados.js": {
       "url": "files/dados.js",
@@ -211,8 +211,8 @@
     },
     "beta8/torre_survival.js": {
       "url": "files/beta8/torre_survival.js",
-      "sha256": "b249ead3907089ffb23302edb39102b78bd36c7f9584e8852378a720115f6c9d",
-      "size": 43790
+      "sha256": "5b05fa1667a03242b06edb8ef5738b573741946f83111a5984dec8e47f7d1577",
+      "size": 43765
     },
     "online_multiplayer.js": {
       "url": "files/online_multiplayer.js",
