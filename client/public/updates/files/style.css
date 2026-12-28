@@ -1358,6 +1358,10 @@ body.graphics-no-motion *, body.graphics-no-motion *::before, body.graphics-no-m
   box-sizing: border-box;
   /* A borda faz parte dos 76px para alinhar ao círculo da arte. */
 }
+#arena-screen[data-battle-theme="castelo_azuchi"] #board-nodes-container .board-cell {
+  width: 86px;
+  height: 86px;
+}
 #arena-screen #board-nodes-container .cell-token {
   width: 62px;
   height: 62px;

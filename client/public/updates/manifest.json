@@ -1,12 +1,12 @@
 {
   "baseVersion": "7.0.0",
-  "patchVersion": "8.0.2",
-  "publishedAt": "2026-12-28T18:52:29.817Z",
+  "patchVersion": "8.0.3",
+  "publishedAt": "2026-12-28T19:53:06.706Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "LIVE PATCH v8.0.2 — Seletor de Heróis da Torre do Destino ampliado (grade 4 colunas com retratos grandes + nome de cada herói visível direto no cartão, painel até 720px e layout Tela Cheia / Ultrawide)!",
-    "Inclui toda a expansão Beta 8.0 — Tokyo Origin (Oda Nobunaga, Tomoe Gozen, Castelo de Azuchi), IA justa (Ruyi Jingu Bang) e Tutorial/Quiz 18/18!"
+    "LIVE PATCH v8.0.3 — Calibragem milimétrica das 31 casas do Castelo de Azuchi (alinhamento exato aos círculos da arte + anéis de 86px)!",
+    "Inclui Torre do Destino em Tela Cheia / Ultrawide com Seletor de Heróis ampliado (retratos grandes + nomes), Oda Nobunaga, Tomoe Gozen e IA justa!"
   ],
   "files": {
     "index.html": {
@@ -16,8 +16,8 @@
     },
     "style.css": {
       "url": "files/style.css",
-      "sha256": "e91ec8780fd8c1df2118a81a9ebd8f3e4ac663d2353641f7a4337e891ae1abf5",
-      "size": 212737
+      "sha256": "0243798751218b621d0426a25b0cf2e5abbcd5c15c4bd9110d10f23b336e8b2a",
+      "size": 212857
     },
     "interface_v62.css": {
       "url": "files/interface_v62.css",
@@ -96,7 +96,7 @@
     },
     "dados.js": {
       "url": "files/dados.js",
-      "sha256": "e68993487a619901b94b3577e339823004fe63b83798357febbb76360a569a4b",
+      "sha256": "78c1a662a6f743163cc39132632796694d6e313257135a1c085725a8b6c1f2df",
       "size": 190177
     },
     "beta5/regras_beta5.js": {
