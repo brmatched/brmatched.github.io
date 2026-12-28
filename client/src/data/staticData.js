@@ -74,13 +74,13 @@ export const STATIC_POSTS = [
 ];
 
 export const LIVE_PATCH_INFO = {
-  version: 'v8.0.6',
+  version: 'v8.0.7',
   baseVersion: 'v7.0.0+',
   publishedAt: '2026-12-28',
   highlights: [
-    'LIVE PATCH v8.0.6 EM 1 CLIQUE: Fundo preto removido do marcador de vida da Tomoe Gozen (recorte circular 100% transparente em HD, idêntico aos demais 43 marcadores)!',
-    'TELA DE PARABÉNS DA TORRE DO DESTINO (v8.0.5) + MARCADORES PADRONIZADOS (v8.0.4) + CALIBRAGEM DO CASTELO DE AZUCHI (v8.0.3) + SELETOR AMPLIADO (v8.0.2)!',
-    'ATUALIZAÇÃO DIRETA v7.0+ → v8.0.6 (SEM BAIXAR NOVO .EXE!): Quem já tem o Beta 7.0+ atualiza em 1 clique dentro do jogo!',
+    'LIVE PATCH v8.0.7 EM 1 CLIQUE: Calibragem milimétrica das 42 casas de McMinnville (alinhamento exato em 892×512 + nós de 66px e peças proporcionais)!',
+    'MARCADOR TRANSPARENTE DA TOMOE GOZEN (v8.0.6) + TELA DE PARABÉNS DA TORRE DO DESTINO (v8.0.5) + 37 MARCADORES PADRONIZADOS (v8.0.4) + CASTELO DE AZUCHI CALIBRADO (v8.0.3)!',
+    'ATUALIZAÇÃO DIRETA v7.0+ → v8.0.7 (SEM BAIXAR NOVO .EXE!): Quem já tem o Beta 7.0+ atualiza em 1 clique dentro do jogo!',
   ],
 };
 

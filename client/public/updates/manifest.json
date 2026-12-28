@@ -1,12 +1,12 @@
 {
   "baseVersion": "7.0.0",
-  "patchVersion": "8.0.6",
-  "publishedAt": "2026-12-28T20:18:24.189Z",
+  "patchVersion": "8.0.7",
+  "publishedAt": "2026-12-28T20:32:42.997Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "LIVE PATCH v8.0.6 — Fundo preto removido do marcador de vida da Tomoe Gozen (recorte circular 100% transparente em HD)!",
-    "Inclui tela de Parabéns da Torre do Destino com convite para a próxima torre (v8.0.5), 37 marcadores padronizados (v8.0.4) e calibragem milimétrica do Castelo de Azuchi (v8.0.3)!"
+    "LIVE PATCH v8.0.7 — Calibragem milimétrica das 42 casas de McMinnville (alinhamento exato em 892×512 + nós proporcionais de 66px e peças ajustadas ao círculo)!",
+    "Inclui marcador transparente da Tomoe Gozen (v8.0.6), tela de Parabéns da Torre do Destino (v8.0.5), 37 marcadores padronizados (v8.0.4) e Castelo de Azuchi calibrado (v8.0.3)!"
   ],
   "files": {
     "index.html": {
@@ -81,8 +81,8 @@
     },
     "brm_ui_theme_v4.css": {
       "url": "files/brm_ui_theme_v4.css",
-      "sha256": "bc428781742eef991c0dd6635b30d0cd4e67ac1811494b1439b002fc8967d0fe",
-      "size": 124139
+      "sha256": "7e4f5ce25d3322f880ebb1b8c64ec1db64077b6c0c2cd8b2f64ca33de72d07f3",
+      "size": 124657
     },
     "beta5/ui_hud_beta5.css": {
       "url": "files/beta5/ui_hud_beta5.css",
@@ -96,7 +96,7 @@
     },
     "dados.js": {
       "url": "files/dados.js",
-      "sha256": "78c1a662a6f743163cc39132632796694d6e313257135a1c085725a8b6c1f2df",
+      "sha256": "0a5761305aba9333ed7351217e72234142bdb689f4b26fd46f7f77d6abf18431",
       "size": 190177
     },
     "beta5/regras_beta5.js": {
