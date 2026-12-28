@@ -74,13 +74,13 @@ export const STATIC_POSTS = [
 ];
 
 export const LIVE_PATCH_INFO = {
-  version: 'v8.0.3',
+  version: 'v8.0.4',
   baseVersion: 'v7.0.0+',
   publishedAt: '2026-12-28',
   highlights: [
-    'LIVE PATCH v8.0.3 EM 1 CLIQUE: Calibragem milimétrica das 31 casas do Castelo de Azuchi (alinhamento exato aos círculos da arte + anéis de 86px)!',
-    'TORRE DO DESTINO EM TELA CHEIA / ULTRAWIDE: Seletor de Heróis ampliado (grade 4 colunas com retratos grandes + nomes) e pagodes aproveitando até 96% da tela!',
-    'ATUALIZAÇÃO DIRETA v7.0+ → v8.0.3 (SEM BAIXAR NOVO .EXE!): Quem já tem o Beta 7.0+ atualiza em 1 clique dentro do jogo com Oda Nobunaga, Tomoe Gozen, Castelo de Azuchi e Torre do Destino!',
+    'LIVE PATCH v8.0.4 EM 1 CLIQUE: Todos os 44 marcadores de vida padronizados exatamente no mesmo tamanho circular em HD (Medusa e todos os clássicos idênticos ao tamanho da Dra. Jill Trent)!',
+    'CALIBRAGEM MILIMÉTRICA DO CASTELO DE AZUCHI (v8.0.3) + TORRE DO DESTINO EM TELA CHEIA / ULTRAWIDE (v8.0.2): 31 casas alinhadas ao pixel com anéis de 86px e seletor de heróis ampliado com nomes!',
+    'ATUALIZAÇÃO DIRETA v7.0+ → v8.0.4 (SEM BAIXAR NOVO .EXE!): Quem já tem o Beta 7.0+ atualiza em 1 clique dentro do jogo!',
   ],
 };
 

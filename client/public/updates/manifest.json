@@ -1,12 +1,12 @@
 {
   "baseVersion": "7.0.0",
-  "patchVersion": "8.0.3",
-  "publishedAt": "2026-12-28T19:53:06.706Z",
+  "patchVersion": "8.0.4",
+  "publishedAt": "2026-12-28T20:00:37.455Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "LIVE PATCH v8.0.3 — Calibragem milimétrica das 31 casas do Castelo de Azuchi (alinhamento exato aos círculos da arte + anéis de 86px)!",
-    "Inclui Torre do Destino em Tela Cheia / Ultrawide com Seletor de Heróis ampliado (retratos grandes + nomes), Oda Nobunaga, Tomoe Gozen e IA justa!"
+    "LIVE PATCH v8.0.4 — Todos os 44 marcadores de vida padronizados no mesmo tamanho em HD (Medusa, Rei Arthur, Alice, Sinbad e todos os clássicos agora do mesmo tamanho da Dra. Jill Trent)!",
+    "Inclui calibragem milimétrica do Castelo de Azuchi (v8.0.3) e Torre do Destino em Tela Cheia com seletor de heróis ampliado (v8.0.2)!"
   ],
   "files": {
     "index.html": {
@@ -568,6 +568,171 @@
       "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_56_baralhos_sinbad_feint_png.png",
       "sha256": "de26d144100d75168364d5f3cb5f506447381144564b9cb0b6f4f1d3677c0182",
       "size": 3372872
+    },
+    "LAYOUT/MARCADORES/alice_marcador.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_m_01_alice_marcador.png",
+      "sha256": "0abd03ac11a89136a3edab1047dedfa1a2aedad1e50087314c430e34140ae326",
+      "size": 1826847
+    },
+    "LAYOUT/MARCADORES/annie christmas_marcador.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_m_02_annie_christmas_marcador.png",
+      "sha256": "006cf34137ce55bb8a71f4cd5c7a97f48ab8c2ca6f45f03290e02b0802f5c08f",
+      "size": 2202631
+    },
+    "LAYOUT/MARCADORES/aquiles_marcador.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_m_03_aquiles_marcador.png",
+      "sha256": "0ce927759ea319f4731dc26607029ff969a7aa4c9b5b8bed171621b520e3d0f3",
+      "size": 2113583
+    },
+    "LAYOUT/MARCADORES/beowulf_marcador.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_m_04_beowulf_marcador.png",
+      "sha256": "e0df6193b3f9710d6f1ecc520589891839cddb285d4a57307f49c3c91209961f",
+      "size": 2239662
+    },
+    "LAYOUT/MARCADORES/bess_marcador.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_m_05_bess_marcador.png",
+      "sha256": "f4b112d49db3cb1e57ddc924c1e1d34bc0cde40c1c0808337ba2faef69151977",
+      "size": 2112013
+    },
+    "LAYOUT/MARCADORES/bloodymary_marcador.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_m_06_bloodymary_marcador.png",
+      "sha256": "4386a2f7b241211bf2aedba80c75573c5a8918f5667ed3699c1e2df3d65ff66c",
+      "size": 2232836
+    },
+    "LAYOUT/MARCADORES/chapeuzinho_marcador.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_m_07_chapeuzinho_marcador.png",
+      "sha256": "af978c60c474b1d53da4962371cb8dcfb46d2d291ee82bca872b8dbd583bb3f4",
+      "size": 2195136
+    },
+    "LAYOUT/MARCADORES/charlie_marcador.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_m_08_charlie_marcador.png",
+      "sha256": "b0f7617ad06a0bfcdff705af793a2dddf56c548109413a0aa3dba524e74f3adb",
+      "size": 2211818
+    },
+    "LAYOUT/MARCADORES/coelho_marcador.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_m_09_coelho_marcador.png",
+      "sha256": "ef21ecb818d9cd036e452a6cc4791cd9dfb79d93af2b9d726875a995a78bff90",
+      "size": 1778537
+    },
+    "LAYOUT/MARCADORES/daisy_marcador.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_m_10_daisy_marcador.png",
+      "sha256": "940f67aa202bdba690bc7463fdb2e68672e4fa3ceedefd69dd1cf789187d2bc4",
+      "size": 2304008
+    },
+    "LAYOUT/MARCADORES/dra jill trent_marcador.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_m_11_dra_jill_trent_marcador.png",
+      "sha256": "c9bfd8ec3c48a95e92f1548aed2f7e1204c895751fdc2dd8c65aff88e83f70f7",
+      "size": 2300980
+    },
+    "LAYOUT/MARCADORES/dracula_marcador.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_m_12_dracula_marcador.png",
+      "sha256": "4a1a0ec005286a322efba2352f6075c73a24681412d014b4fb7b374c1ed4046a",
+      "size": 1910819
+    },
+    "LAYOUT/MARCADORES/fantomas_marcador.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_m_13_fantomas_marcador.png",
+      "sha256": "ea0ee1eaca8652439c6b62e00a3f60c03dff9c0c688791fe96a01409888561cf",
+      "size": 2090540
+    },
+    "LAYOUT/MARCADORES/genio_marcador.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_m_14_genio_marcador.png",
+      "sha256": "a482c4daedb58bc7969837c88672227206e7e89da2be02e89e5cf76999407513",
+      "size": 2299021
+    },
+    "LAYOUT/MARCADORES/homeminvisivel_marcador.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_m_17_homeminvisivel_marcador.png",
+      "sha256": "bce7c8c6c4164c81dd1157e304a3108950d9c40f08123e721902f7de380da9f2",
+      "size": 2012943
+    },
+    "LAYOUT/MARCADORES/houdini_marcador.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_m_18_houdini_marcador.png",
+      "sha256": "ea4c4999a44d9cb26419915628854d132de0813e3f0cea800e32570f24e60077",
+      "size": 2007436
+    },
+    "LAYOUT/MARCADORES/jekyll e hyde_marcador.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_m_19_jekyll_e_hyde_marcador.png",
+      "sha256": "e9e287993e910810853bc53305ab8db11019284f4231f94fd597e11fc758d6a4",
+      "size": 2053467
+    },
+    "LAYOUT/MARCADORES/leibrilope_marcador.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_m_20_leibrilope_marcador.png",
+      "sha256": "bc8eb759162e91c99d7a862993302ca728527e596c25b45d94299634b52cbaac",
+      "size": 2078958
+    },
+    "LAYOUT/MARCADORES/marujo_marcador.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_m_21_marujo_marcador.png",
+      "sha256": "e62b921ccbe72896cfc0d3c017c4329d6b3f8bc919bbdad77e0155fdded66cc8",
+      "size": 1970640
+    },
+    "LAYOUT/MARCADORES/medusa_marcador.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_m_22_medusa_marcador.png",
+      "sha256": "7b041da0fda73242e1a1f05ee2502232f3af872bf5b79706e4c612072b34b17a",
+      "size": 1937875
+    },
+    "LAYOUT/MARCADORES/merlin_marcador.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_m_23_merlin_marcador.png",
+      "sha256": "76283add53612bdb9529e8099a7ad365c2d5b48234163cd755e523976a553eea",
+      "size": 2011008
+    },
+    "LAYOUT/MARCADORES/patroclo_marcador.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_m_25_patroclo_marcador.png",
+      "sha256": "1eaf2f8e0356dd0963102b9b7732cd3e9ec6341eb10145f2b02c53f4f0f2527a",
+      "size": 2033805
+    },
+    "LAYOUT/MARCADORES/pegrande_marcador.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_m_26_pegrande_marcador.png",
+      "sha256": "99e17dbd0f35aa4e91687bf7e7f1bbc173988774d01b10e36f9e5f1033b431b6",
+      "size": 2088142
+    },
+    "LAYOUT/MARCADORES/reiarthur_marcador.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_m_27_reiarthur_marcador.png",
+      "sha256": "04c7f659dcdfbe98f33748e7b16866ac0c47b1c23de7a15d8364e3757107ff7d",
+      "size": 1842749
+    },
+    "LAYOUT/MARCADORES/robinhood_marcador.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_m_28_robinhood_marcador.png",
+      "sha256": "10e1ec9b777ab571fdc1381697dbcf297034f26898c7c105e29cf6b1b101e232",
+      "size": 1952302
+    },
+    "LAYOUT/MARCADORES/sherlockholmes_marcador.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_m_29_sherlockholmes_marcador.png",
+      "sha256": "89da26612db0a0e7749e5e571eb9346c2a81167134810caadc8d80a4e78b8f78",
+      "size": 2039734
+    },
+    "LAYOUT/MARCADORES/sinbad_marcador.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_m_30_sinbad_marcador.png",
+      "sha256": "5b9c67a726e096812f014a45a86c0b03ee97479e816eb3bedbd34da679734897",
+      "size": 2077724
+    },
+    "LAYOUT/MARCADORES/sunwukong_marcador.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_m_31_sunwukong_marcador.png",
+      "sha256": "3622794ef512d61e046ccfe2f20735a7e1282f9ec61abc192eb837f989385892",
+      "size": 2176545
+    },
+    "LAYOUT/MARCADORES/tesla_marcador.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_m_32_tesla_marcador.png",
+      "sha256": "7627497c190d70e73870e284b2b27f7ebbe063e181c742518e10d633f7defd70",
+      "size": 2153339
+    },
+    "LAYOUT/MARCADORES/watson_marcador.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_m_34_watson_marcador.png",
+      "sha256": "02c81db90b7ee46ba2a6b125682cc8f207d1c83b00900ddcf773e20ac529f69a",
+      "size": 2086894
+    },
+    "LAYOUT/MARCADORES/wiglaf_marcador.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_m_35_wiglaf_marcador.png",
+      "sha256": "a3518fed27c92c650b60020e4508af91ef5112a59b34d77a071eb2a1e04cafa0",
+      "size": 2077610
+    },
+    "LAYOUT/MARCADORES/yennenga_marcador.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_m_36_yennenga_marcador.png",
+      "sha256": "84de87cbc65880f11d246d4d12e39ae57330dfe08a715ecb9378981fe72c6bd1",
+      "size": 2123953
+    },
+    "LAYOUT/MARCADORES/caçador_marcador.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_m_cacador_marcador.png",
+      "sha256": "a28e4554f97409a97112a88cf72154e0d281f3fc86b4f60a60f1336f2d74f8e9",
+      "size": 2096323
     }
   }
 }
