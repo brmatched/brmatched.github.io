@@ -74,13 +74,13 @@ export const STATIC_POSTS = [
 ];
 
 export const LIVE_PATCH_INFO = {
-  version: 'v8.0.5',
+  version: 'v8.0.6',
   baseVersion: 'v7.0.0+',
   publishedAt: '2026-12-28',
   highlights: [
-    'LIVE PATCH v8.0.5 EM 1 CLIQUE: Tela de Parabéns personalizada ao zerar cada Torre do Destino — avisando que você já está pronto para a próxima torre (com botão 1-clique para encarar a Torre Média ou Torre Imortal)!',
-    'TODOS OS 37 MARCADORES DE VIDA PADRONIZADOS (v8.0.4) + CALIBRAGEM MILIMÉTRICA DO CASTELO DE AZUCHI (v8.0.3) + TORRE EM TELA CHEIA COM SELETOR DE HERÓIS AMPLIADO (v8.0.2)!',
-    'ATUALIZAÇÃO DIRETA v7.0+ → v8.0.5 (SEM BAIXAR NOVO .EXE!): Quem já tem o Beta 7.0+ atualiza em 1 clique dentro do jogo!',
+    'LIVE PATCH v8.0.6 EM 1 CLIQUE: Fundo preto removido do marcador de vida da Tomoe Gozen (recorte circular 100% transparente em HD, idêntico aos demais 43 marcadores)!',
+    'TELA DE PARABÉNS DA TORRE DO DESTINO (v8.0.5) + MARCADORES PADRONIZADOS (v8.0.4) + CALIBRAGEM DO CASTELO DE AZUCHI (v8.0.3) + SELETOR AMPLIADO (v8.0.2)!',
+    'ATUALIZAÇÃO DIRETA v7.0+ → v8.0.6 (SEM BAIXAR NOVO .EXE!): Quem já tem o Beta 7.0+ atualiza em 1 clique dentro do jogo!',
   ],
 };
 

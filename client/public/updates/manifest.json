@@ -1,12 +1,12 @@
 {
   "baseVersion": "7.0.0",
-  "patchVersion": "8.0.5",
-  "publishedAt": "2026-12-28T20:08:19.108Z",
+  "patchVersion": "8.0.6",
+  "publishedAt": "2026-12-28T20:18:24.189Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "LIVE PATCH v8.0.5 — Mensagem épica de Parabéns ao concluir cada Torre do Destino, avisando que você já está pronto para a próxima torre (com botão 1-clique para encarar a Torre Média ou Torre Imortal)!",
-    "Inclui todos os 37 marcadores de vida padronizados (v8.0.4), calibragem milimétrica do Castelo de Azuchi (v8.0.3) e Torre em Tela Cheia com seletor de heróis ampliado (v8.0.2)!"
+    "LIVE PATCH v8.0.6 — Fundo preto removido do marcador de vida da Tomoe Gozen (recorte circular 100% transparente em HD)!",
+    "Inclui tela de Parabéns da Torre do Destino com convite para a próxima torre (v8.0.5), 37 marcadores padronizados (v8.0.4) e calibragem milimétrica do Castelo de Azuchi (v8.0.3)!"
   ],
   "files": {
     "index.html": {
@@ -480,9 +480,9 @@
       "size": 2223437
     },
     "LAYOUT/MARCADORES/tomoe gozen_marcador.png": {
-      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_39_layout_marcadores_tomoe_gozen_marcador_png.png",
-      "sha256": "32a53b90aa239087f28864f765ef463dff69d7f7023662f6603902b70df7a257",
-      "size": 2281470
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_m_tomoe_gozen_marcador_clean.png",
+      "sha256": "bc56a5e56083d3683bb013761f72dc5345a426e2bbe95a707780d76cdf530c9e",
+      "size": 2129746
     },
     "LAYOUT/MARCADORES/guarda de honra 1_marcador.png": {
       "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_40_layout_marcadores_guarda_de_honra_1_marcador_png.png",
