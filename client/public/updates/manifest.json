@@ -1,11 +1,11 @@
 {
   "baseVersion": "7.0.0",
-  "patchVersion": "8.0.1",
-  "publishedAt": "2026-12-28T18:48:37.039Z",
+  "patchVersion": "8.0.2",
+  "publishedAt": "2026-12-28T18:52:29.817Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "LIVE PATCH v8.0.1 — Torre do Destino otimizada para Tela Cheia e Ultrawide (aproveita até 96% da tela, retratos maiores, texto da passiva completo sem cortes e mais andares visíveis nos 3 pagodes japoneses)!",
+    "LIVE PATCH v8.0.2 — Seletor de Heróis da Torre do Destino ampliado (grade 4 colunas com retratos grandes + nome de cada herói visível direto no cartão, painel até 720px e layout Tela Cheia / Ultrawide)!",
     "Inclui toda a expansão Beta 8.0 — Tokyo Origin (Oda Nobunaga, Tomoe Gozen, Castelo de Azuchi), IA justa (Ruyi Jingu Bang) e Tutorial/Quiz 18/18!"
   ],
   "files": {
@@ -91,8 +91,8 @@
     },
     "beta8/torre_survival.css": {
       "url": "files/beta8/torre_survival.css",
-      "sha256": "fbc63366f11899873d290f4165b65c6dbb9700521fb85ffa484f34dbc03514f8",
-      "size": 25975
+      "sha256": "7dd1dcee36bc8b11facf26d5862026aeb7e0d603ed145d4c10dbaf62a2fb1afc",
+      "size": 26973
     },
     "dados.js": {
       "url": "files/dados.js",
@@ -211,8 +211,8 @@
     },
     "beta8/torre_survival.js": {
       "url": "files/beta8/torre_survival.js",
-      "sha256": "c408576d2e6a6c119322f872e463c9815c8c4db888bd48ca0391b823f481d2b0",
-      "size": 34124
+      "sha256": "7082b9ef26ed86c210a0af05ad15a76af4716263f56054041011feef31ccb161",
+      "size": 34179
     },
     "online_multiplayer.js": {
       "url": "files/online_multiplayer.js",

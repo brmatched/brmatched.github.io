@@ -74,12 +74,12 @@ export const STATIC_POSTS = [
 ];
 
 export const LIVE_PATCH_INFO = {
-  version: 'v8.0.1',
+  version: 'v8.0.2',
   baseVersion: 'v7.0.0+',
   publishedAt: '2026-12-28',
   highlights: [
-    'LIVE PATCH v8.0.1 EM 1 CLIQUE: Torre do Destino otimizada para Tela Cheia e Ultrawide (aproveita até 96% da tela, retratos maiores, texto da passiva completo sem cortes e mais andares visíveis nos pagodes japoneses)!',
-    'ATUALIZAÇÃO DIRETA v7.0+ → v8.0.1 (SEM BAIXAR NOVO .EXE!): Quem já tem o Beta 7.0+ instalado atualiza direto para o Beta 8.0 dentro do próprio jogo em 1 clique!',
+    'LIVE PATCH v8.0.2 EM 1 CLIQUE: Seletor de Heróis da Torre do Destino muito maior e mais nítido (grade 4 colunas com retratos grandes + nome de cada herói visível direto no cartão, painel até 720px e layout Tela Cheia / Ultrawide)!',
+    'ATUALIZAÇÃO DIRETA v7.0+ → v8.0.2 (SEM BAIXAR NOVO .EXE!): Quem já tem o Beta 7.0+ instalado atualiza direto para o Beta 8.0 dentro do próprio jogo em 1 clique!',
     'Expansão Beta 8.0 — Tokyo Origin no ar! Oda Nobunaga (+2 Guardas de Honra), Tomoe Gozen, Castelo de Azuchi, Torre do Destino, IA justa (Ruyi Jingu Bang) e Tutorial/Quiz 18/18!',
   ],
 };

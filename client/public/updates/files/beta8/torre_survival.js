@@ -313,7 +313,7 @@
         data-hero-id="${h.id}"
         title="${h.name} (${h.hp} PV · ${h.range > 1 ? 'À Distância' : 'Corpo a Corpo'})${titleSuffix}"
         style="background-image:${bgUrl(h.iconImg)}"
-      >${crownHtml}</button>
+      >${crownHtml}<span class="brm-tower-hero-chip-name">${h.name}</span></button>
     `;
     }).join('');
 

@@ -136,12 +136,12 @@
 
 /* Main Setup Layout: Hero Picker + 3 Japanese Pagoda Towers */
 .brm-tower-setup {
-  max-width: min(96vw, 2240px);
+  max-width: min(96vw, 2280px);
   width: 100%;
   flex: 1;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: clamp(340px, 27vw, 540px) 1fr;
+  grid-template-columns: clamp(430px, 35vw, 720px) 1fr;
   gap: clamp(20px, 2.2vw, 38px);
   align-items: end;
 }
@@ -191,68 +191,107 @@
 }
 
 .brm-tower-selected-avatar {
-  width: clamp(64px, 4.4vw, 88px);
-  height: clamp(64px, 4.4vw, 88px);
+  width: clamp(74px, 5vw, 102px);
+  height: clamp(74px, 5vw, 102px);
   border-radius: 50%;
-  border: 2.5px solid #facc15;
+  border: 3px solid #facc15;
   background-size: cover;
   background-position: center;
   flex-shrink: 0;
-  box-shadow: 0 0 20px rgba(250, 204, 21, 0.38);
+  box-shadow: 0 0 22px rgba(250, 204, 21, 0.42);
 }
 
 .brm-tower-selected-meta h3 {
   margin: 0;
-  font-size: clamp(1.06rem, 1.25vw, 1.38rem);
+  font-size: clamp(1.15rem, 1.35vw, 1.52rem);
   font-weight: 900;
   color: #fff;
 }
 
 .brm-tower-selected-stats {
-  font-size: clamp(0.78rem, 0.88vw, 0.92rem);
+  font-size: clamp(0.82rem, 0.92vw, 0.98rem);
   color: #fde68a;
   margin-top: 4px;
   font-weight: 700;
 }
 
 .brm-tower-selected-passive {
-  font-size: clamp(0.74rem, 0.84vw, 0.88rem);
+  font-size: clamp(0.76rem, 0.86vw, 0.92rem);
   color: #e2e8f0;
   margin-top: 6px;
-  line-height: 1.4;
+  line-height: 1.42;
 }
 
 .brm-tower-hero-grid {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: clamp(6px, 0.65vw, 10px);
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(8px, 0.75vw, 12px);
   margin: auto 0;
+  padding: 4px 2px;
+  max-height: 54vh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(250, 204, 21, 0.5) rgba(15, 8, 16, 0.6);
+}
+
+@media (min-width: 1920px) {
+  .brm-tower-hero-grid {
+    grid-template-columns: repeat(4, 1fr);
+    max-height: 60vh;
+  }
 }
 
 .brm-tower-hero-chip {
-  aspect-ratio: 1;
-  border-radius: 8px;
-  border: 2px solid rgba(250, 204, 21, 0.24);
+  aspect-ratio: 1.06 / 1;
+  min-height: 82px;
+  border-radius: 11px;
+  border: 2px solid rgba(250, 204, 21, 0.3);
   background-color: #160c14;
   background-size: cover;
-  background-position: center;
+  background-position: center 20%;
   cursor: pointer;
   position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
   transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
   padding: 0;
 }
 
+.brm-tower-hero-chip-name {
+  width: 100%;
+  padding: 12px 5px 4px;
+  background: linear-gradient(180deg, rgba(10, 6, 14, 0) 0%, rgba(10, 6, 14, 0.84) 48%, rgba(8, 4, 12, 0.96) 100%);
+  color: #fffbeb;
+  font-size: clamp(0.68rem, 0.78vw, 0.84rem);
+  font-weight: 800;
+  line-height: 1.1;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
+  pointer-events: none;
+}
+
 .brm-tower-hero-chip:hover {
-  transform: scale(1.09);
+  transform: scale(1.05);
   border-color: #fde047;
+  box-shadow: 0 6px 18px rgba(250, 204, 21, 0.32);
   z-index: 2;
 }
 
 .brm-tower-hero-chip.selected {
   border-color: #facc15;
-  box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.55), 0 0 18px rgba(250, 204, 21, 0.75);
-  transform: scale(1.09);
+  border-width: 2.5px;
+  box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.65), 0 0 22px rgba(250, 204, 21, 0.82);
+  transform: scale(1.05);
   z-index: 3;
+}
+
+.brm-tower-hero-chip.selected .brm-tower-hero-chip-name {
+  color: #fde047;
 }
 
 .brm-tower-hero-chip.is-champion {
@@ -261,18 +300,18 @@
 
 .brm-tower-hero-crown {
   position: absolute;
-  top: -5px;
-  right: -5px;
-  width: 18px;
-  height: 18px;
+  top: 4px;
+  right: 4px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
   background: linear-gradient(180deg, #fde047, #d97706);
-  border: 1px solid #fffbeb;
+  border: 1.5px solid #fffbeb;
   display: grid;
   place-items: center;
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
   pointer-events: none;
 }
 
