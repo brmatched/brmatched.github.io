@@ -199,15 +199,15 @@ export default function Beta9PreviewSection() {
         >
           <div style={{ position: 'relative', aspectRatio: '16 / 7.5', minHeight: 250, maxHeight: 430, width: '100%' }}>
             <img
-              src={assetUrl('/images/beta9/banner-primal.jpg')}
-              alt="Prévia BRMatched Beta 9.0 — PRIMAL: T-Rex, Raptors, Chefe Neandertal e Mulher-Lagarto"
+              src={assetUrl('/images/beta9/banner-primal.jpg?v=902')}
+              alt="Prévia BRMatched Beta 9.0 — PRIMAL: T-Rex, Raptors, Chefe Neandertal e Mulher-Lagarto no Período Jurássico"
               style={{
                 width: '100%',
                 height: '100%',
                 objectFit: 'cover',
-                objectPosition: 'center 38%',
+                objectPosition: 'center 32%',
                 display: 'block',
-                filter: 'brightness(0.8) contrast(1.08)',
+                filter: 'brightness(0.84) contrast(1.06)',
               }}
             />
             <div
