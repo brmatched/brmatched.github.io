@@ -1202,6 +1202,14 @@
             </div>
             <p id="ol-create-series-hint" class="ol-vis-hint">Duelo Livre: partidas avulsas com placar cumulativo (ou escolha MD3 — quem vencer 2 leva a série!).</p>
           </div>
+          <div class="ol-field">
+            <label>🚫 MODO DE SELEÇÃO (BANIMENTOS)</label>
+            <div class="ol-vis-switch" id="ol-create-ban-switch" role="group" aria-label="Modo de seleção de heróis">
+              <button type="button" class="ol-vis-opt active" data-create-ban="free" onclick="BRMatchedOnline.setCreateBanMode('free')">⚔️ Modo Livre</button>
+              <button type="button" class="ol-vis-opt" data-create-ban="ban" onclick="BRMatchedOnline.setCreateBanMode('ban')">🚫 Modo Ban (3/jog.)</button>
+            </div>
+            <p id="ol-create-ban-hint" class="ol-vis-hint">Modo Livre: todos os heróis liberados (ou escolha Modo Ban — cada jogador bane até 3 heróis antes da escolha!).</p>
+          </div>
           <button type="button" id="ol-create-room-btn" class="ol-pill-btn ol-pill-gold" onclick="BRMatchedOnline.createRoom()">
             <span>🌐</span> CRIAR SALA PÚBLICA
           </button>
@@ -1295,6 +1303,7 @@
 
         <!-- SELEÇÃO ONLINE NO MESMO ESTILO ÉPICO DA SELEÇÃO CONTRA O BOT -->
         <div id="ol-selection-card" class="ol-select-stage" hidden>
+          <div id="ol-ban-bar" class="ol-ban-bar" hidden></div>
           <div class="select-layout">
             <!-- COLUNA JOGADOR 1 -->
             <div class="select-col">
@@ -1340,6 +1349,11 @@
                 <span class="ol-timer-label">🏆 SÉRIE:</span>
                 <button type="button" class="ol-timer-opt is-active" data-series="free" onclick="BRMatchedOnline.selectSeriesFormat('free')">⚔️ Livre</button>
                 <button type="button" class="ol-timer-opt" data-series="bo3" onclick="BRMatchedOnline.selectSeriesFormat('bo3')">🏆 MD3 (2 vit.)</button>
+              </div>
+              <div class="ol-timer-picker ol-ban-mode-picker" id="ol-ban-mode-picker" role="group" aria-label="Modo de seleção">
+                <span class="ol-timer-label">🚫 MODO:</span>
+                <button type="button" class="ol-timer-opt is-active" data-ban-mode="free" onclick="BRMatchedOnline.selectBanMode('free')">⚔️ Livre</button>
+                <button type="button" class="ol-timer-opt" data-ban-mode="ban" onclick="BRMatchedOnline.selectBanMode('ban')">🚫 Ban (3/jog.)</button>
               </div>
               <div class="selection-random-status" id="ol-random-status" role="status" aria-live="polite"></div>
               <button type="button" class="btn-start" id="ol-btn-start" onclick="BRMatchedOnline.startMatch()" hidden disabled>⚔️ INICIAR BATALHA!</button>

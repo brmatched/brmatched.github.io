@@ -1,15 +1,15 @@
 {
   "baseVersion": "7.0.0",
-  "patchVersion": "8.0.16",
-  "publishedAt": "2026-12-29T04:01:19.424Z",
+  "patchVersion": "8.0.17",
+  "publishedAt": "2026-12-29T05:28:16.829Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
-  "notes": "v8.0.16: Ajustada a metragem padrão 5:7 HD das cartas Pragmatismo (Oda Nobunaga) e O Caminho da Guerreira (Tomoe Gozen), removendo a faixa preta inferior.",
+  "notes": "v8.0.17: Novo Modo Ban no Online 24h (cada jogador pode banir até 3 heróis antes da escolha) ou Modo Livre!",
   "files": {
     "index.html": {
       "url": "files/index.html",
-      "sha256": "7f9d84a7ba46a9346384120a7df678175fb19368a666a6929909013a8630ad69",
-      "size": 106149
+      "sha256": "370e10d877f3f3e9d720775133cdb9cff086f2db1c67ec98ff1d3a0f5204551e",
+      "size": 107496
     },
     "style.css": {
       "url": "files/style.css",
@@ -68,8 +68,8 @@
     },
     "online_multiplayer.css": {
       "url": "files/online_multiplayer.css",
-      "sha256": "043ea81721edd80dd1c109d18216a7767d433604a162a636e05e3782f95bf645",
-      "size": 43845
+      "sha256": "a089c6fdae84fb59efc69b4eaab8d0ae6c93d45105ef12cadaa26c743cb8ce07",
+      "size": 49732
     },
     "audio_v96_12.css": {
       "url": "files/audio_v96_12.css",
@@ -213,8 +213,8 @@
     },
     "online_multiplayer.js": {
       "url": "files/online_multiplayer.js",
-      "sha256": "5c7da575e400845ea566e742a488877e2e55e53282076c31786560f537a1e568",
-      "size": 86715
+      "sha256": "f91584066228f92711eb00b6dcc722ebfb462081f7dbb9551c38502932ed985e",
+      "size": 98000
     },
     "atualizador_ui.js": {
       "url": "files/atualizador_ui.js",

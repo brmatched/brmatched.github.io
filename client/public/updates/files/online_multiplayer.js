@@ -573,13 +573,13 @@
     const hash = JSON.stringify({
       ap: exported.activePlayer, al: exported.actionsLeft, is: exported.interactionState,
       cd: exported.closedDoors || [],
-      f1: [exported.fighter1?.hp, exported.fighter1?.pos, exported.fighter1?.form, exported.fighter1?.rage, exported.fighter1?.size, !!exported.fighter1?.vanished, !!exported.fighter1?.patroclusFallen, Number(exported.fighter1?.actionsTakenThisTurn || 0), Number(exported.fighter1?.clonesInReserve || 0), exported.fighter1?.hand?.length, exported.fighter1?.deck?.length, exported.fighter1?.discard?.length, exported.fighter1?.discard?.slice(-1)?.[0]?.name || null, exported.fighter1?.fogNodes],
-      f2: [exported.fighter2?.hp, exported.fighter2?.pos, exported.fighter2?.form, exported.fighter2?.rage, exported.fighter2?.size, !!exported.fighter2?.vanished, !!exported.fighter2?.patroclusFallen, Number(exported.fighter2?.actionsTakenThisTurn || 0), Number(exported.fighter2?.clonesInReserve || 0), exported.fighter2?.hand?.length, exported.fighter2?.deck?.length, exported.fighter2?.discard?.length, exported.fighter2?.discard?.slice(-1)?.[0]?.name || null, exported.fighter2?.fogNodes],
+      f1: [exported.fighter1?.hp, exported.fighter1?.pos, exported.fighter1?.tailPos ?? -1, exported.fighter1?.form, exported.fighter1?.rage, exported.fighter1?.size, !!exported.fighter1?.vanished, !!exported.fighter1?.patroclusFallen, Number(exported.fighter1?.actionsTakenThisTurn || 0), Number(exported.fighter1?.clonesInReserve || 0), exported.fighter1?.hand?.length, exported.fighter1?.deck?.length, exported.fighter1?.discard?.length, exported.fighter1?.discard?.slice(-1)?.[0]?.name || null, exported.fighter1?.fogNodes, exported.fighter1?.b9TrapsPool ?? null, exported.fighter1?.b9TrapNodes || null, exported.fighter1?.b9InsightPool ?? null, exported.fighter1?.b9InsightNodes || null],
+      f2: [exported.fighter2?.hp, exported.fighter2?.pos, exported.fighter2?.tailPos ?? -1, exported.fighter2?.form, exported.fighter2?.rage, exported.fighter2?.size, !!exported.fighter2?.vanished, !!exported.fighter2?.patroclusFallen, Number(exported.fighter2?.actionsTakenThisTurn || 0), Number(exported.fighter2?.clonesInReserve || 0), exported.fighter2?.hand?.length, exported.fighter2?.deck?.length, exported.fighter2?.discard?.length, exported.fighter2?.discard?.slice(-1)?.[0]?.name || null, exported.fighter2?.fogNodes, exported.fighter2?.b9TrapsPool ?? null, exported.fighter2?.b9TrapNodes || null, exported.fighter2?.b9InsightPool ?? null, exported.fighter2?.b9InsightNodes || null],
       sk1: (exported.fighter1?.sidekicks || []).map(s => [s.hp, s.pos]),
       sk2: (exported.fighter2?.sidekicks || []).map(s => [s.hp, s.pos]),
       pa: exported.pendingAttackCard?.name || null,
       ab: exported.pendingArthurBoostCard?.name || null,
-      pd: exported.pendingDefenseCard ? [exported.pendingDefenseCard.name || null, exported.pendingDefenseCard.brm3ElementaryPrediction ?? null, exported.pendingDefenseCard.brm4WarKingSpent ?? null, exported.pendingDefenseCard.brm3DeduceChoice ?? null, !!exported.pendingDefenseCard.brm4EqualGrendelResolved] : null,
+      pd: exported.pendingDefenseCard ? [exported.pendingDefenseCard.name || null, exported.pendingDefenseCard.brm3ElementaryPrediction ?? null, exported.pendingDefenseCard.brm4WarKingSpent ?? null, exported.pendingDefenseCard.brm3DeduceChoice ?? null, !!exported.pendingDefenseCard.brm4EqualGrendelResolved, Number(exported.pendingDefenseCard._b9DefBoostVal || 0), !!exported.pendingDefenseCard._b9DecoyChecked] : null,
       pe: exported.pendingOnlineEffect ? [exported.pendingOnlineEffect.type || null, exported.pendingOnlineEffect.controllerPlayer || 0] : null,
       pm: exported.pendingOnlineAfterMover ? exported.pendingOnlineAfterMover.player : 0,
       cm: exported.pendingCombatMoveChoice ? [exported.pendingCombatMoveChoice.controllerPlayer || 0, exported.pendingCombatMoveChoice.dist || 0] : null,
@@ -693,6 +693,21 @@
     if (typeof playSoundEffect === 'function') playSoundEffect('click.mp3', 520, 'sine', 0.08);
   }
 
+  function setCreateBanMode(mode) {
+    const next = mode === 'ban' ? 'ban' : 'free';
+    state.createBanMode = next;
+    document.querySelectorAll('#ol-create-ban-switch [data-create-ban]').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.createBan === next);
+    });
+    const hint = $('ol-create-ban-hint');
+    if (hint) {
+      hint.textContent = next === 'ban'
+        ? '🚫 Modo Ban ativo: cada jogador bane até 3 heróis antes da escolha — ninguém poderá usar os banidos naquela partida!'
+        : 'Modo Livre: todos os heróis liberados (ou escolha Modo Ban — cada jogador bane até 3 heróis antes da escolha!).';
+    }
+    if (typeof playSoundEffect === 'function') playSoundEffect('click.mp3', 520, 'sine', 0.08);
+  }
+
   function setCreateVisibility(isPublic) {
     state.isPublicMode = !!isPublic;
     const pubBtn = $('ol-vis-public');
@@ -769,6 +784,9 @@
       const seriesBadge = r.seriesFormat === 'bo3'
         ? `<span class="ol-pub-tag ol-pub-tag-md3">🏆 MD3</span>`
         : '';
+      const banBadge = r.banMode === 'ban'
+        ? `<span class="ol-pub-tag ol-pub-tag-ban">🚫 MODO BAN</span>`
+        : '';
       const specBadge = Number(r.spectatorsCount) > 0 ? `<span class="ol-pub-tag">👁️ ${Number(r.spectatorsCount)}</span>` : '';
       const statusHtml = r.canJoin
         ? `<span class="ol-pub-status open">🟢 Aguardando Jogador 2</span>`
@@ -786,7 +804,7 @@
             `</div>` +
             `<div class="ol-pub-meta">` +
               `<span class="ol-pub-tag">🗺️ ${mapLabel}</span>` +
-              `${seriesBadge}${timerBadge}${specBadge}` +
+              `${seriesBadge}${banBadge}${timerBadge}${specBadge}` +
               `<span class="ol-pub-time">${ago}</span>` +
             `</div>` +
           `</div>` +
@@ -900,6 +918,7 @@
         isPublic,
         turnTimerSec: Number(state.createTurnTimerSec || 0),
         seriesFormat: state.createSeriesFormat === 'bo3' ? 'bo3' : 'free',
+        banMode: state.createBanMode === 'ban' ? 'ban' : 'free',
       });
       stopPublicRoomsPolling();
       state.roomCode = res.roomCode;
@@ -1032,8 +1051,57 @@
     }
   }
 
+  async function selectBanMode(mode) {
+    if (!state.roomCode || !state.token || state.seat !== 1) return;
+    const next = mode === 'ban' ? 'ban' : 'free';
+    if (typeof playSoundEffect === 'function') playSoundEffect('click.mp3', 520, 'sine', 0.08);
+    try {
+      const res = await api('POST', `/api/rooms/${encodeURIComponent(state.roomCode)}/lobby`, { banMode: next });
+      if (res?.room) onRoomUpdate(res.room, 'room');
+    } catch (err) {
+      setStatus(err.message, 'err');
+    }
+  }
+
+  async function toggleBanHero(heroId) {
+    if (!state.roomCode || !state.token || state.isSpectator || state.seat <= 0 || !hasBothPlayers()) return;
+    if (typeof playSoundEffect === 'function') playSoundEffect('click.mp3', 400, 'triangle', 0.09);
+    try {
+      const res = await api('POST', `/api/rooms/${encodeURIComponent(state.roomCode)}/lobby`, { toggleBanHeroId: heroId });
+      if (res?.room) onRoomUpdate(res.room, 'room');
+    } catch (err) {
+      setStatus(err.message, 'err');
+    }
+  }
+
+  async function setConfirmBans(flag) {
+    if (!state.roomCode || !state.token || state.isSpectator || state.seat <= 0 || !hasBothPlayers()) return;
+    if (typeof playSoundEffect === 'function') playSoundEffect(flag ? 'confirm.mp3' : 'click.mp3', 520, 'sine', 0.1);
+    try {
+      const res = await api('POST', `/api/rooms/${encodeURIComponent(state.roomCode)}/lobby`, { confirmBans: !!flag });
+      if (res?.room) onRoomUpdate(res.room, 'room');
+    } catch (err) {
+      setStatus(err.message, 'err');
+    }
+  }
+
+  function getBannedSetFromRoom(room = state.room) {
+    if (!room || room.banMode !== 'ban') return new Set();
+    const list = Array.isArray(room.bannedHeroes)
+      ? room.bannedHeroes
+      : [...(room.bans?.[1] || []), ...(room.bans?.[2] || [])];
+    return new Set(list);
+  }
+
+  function isBanPhaseActive(room = state.room) {
+    return Boolean(room && room.banMode === 'ban' && !room.bansComplete);
+  }
+
   function getHeroPoolWithRandom() {
-    const ids = typeof HEROES_DATA !== 'undefined' ? HEROES_DATA.map((h) => h.id) : [];
+    const banned = getBannedSetFromRoom();
+    const ids = typeof HEROES_DATA !== 'undefined'
+      ? HEROES_DATA.map((h) => h.id).filter((id) => !banned.has(id))
+      : [];
     return [...ids, 'random'];
   }
 
@@ -1046,6 +1114,10 @@
 
   function cycleHero(dir) {
     if (!state.roomCode || !state.token || state.isSpectator || state.seat <= 0 || !hasBothPlayers()) return;
+    if (state.room?.banMode === 'ban' && !state.room?.banConfirmed?.[state.seat]) {
+      setStatus('🚫 Conclua e confirme seus banimentos antes de escolher seu herói!', 'info');
+      return;
+    }
     const pool = getHeroPoolWithRandom();
     if (!pool.length) return;
     const me = state.room?.players?.[state.seat - 1];
@@ -1067,10 +1139,15 @@
 
   function toggleRandomHero() {
     if (!state.roomCode || !state.token || !hasBothPlayers()) return;
+    if (state.room?.banMode === 'ban' && !state.room?.banConfirmed?.[state.seat]) {
+      setStatus('🚫 Conclua seus banimentos antes de escolher herói!', 'info');
+      return;
+    }
     const me = state.room?.players?.[state.seat - 1];
     if (typeof playSoundEffect === 'function') playSoundEffect('confirm.mp3', 550, 'triangle', 0.12);
     if (me?.heroId === 'random') {
-      const ids = typeof HEROES_DATA !== 'undefined' ? HEROES_DATA.map((h) => h.id) : ['sherlock'];
+      const banned = getBannedSetFromRoom();
+      const ids = typeof HEROES_DATA !== 'undefined' ? HEROES_DATA.map((h) => h.id).filter((id) => !banned.has(id)) : ['sherlock'];
       selectHero(pickRandomItem(ids));
     } else {
       selectHero('random');
@@ -1122,7 +1199,10 @@
     }
     setStatus('Preparando partida online...', 'info');
     try {
-      const allHeroIds = typeof HEROES_DATA !== 'undefined' ? HEROES_DATA.map((h) => h.id) : ['sherlock', 'dracula'];
+      const bannedNow = getBannedSetFromRoom();
+      const allHeroIds = typeof HEROES_DATA !== 'undefined'
+        ? HEROES_DATA.map((h) => h.id).filter((id) => !bannedNow.has(id))
+        : ['sherlock', 'dracula'];
       const allMapIds = typeof ARENAS_DATA !== 'undefined'
         ? Object.values(ARENAS_DATA).filter((m) => m && m.ready !== false).map((m) => m.id)
         : ['soho'];
@@ -1466,20 +1546,117 @@
     return HEROES_DATA.find((h) => h.id === id)?.name || id || '—';
   }
 
+  function renderOnlineBanBar() {
+    const bar = $('ol-ban-bar');
+    if (!bar) return;
+    const isBanMode = state.room?.banMode === 'ban';
+    if (!isBanMode || !hasBothPlayers()) {
+      bar.hidden = true;
+      bar.innerHTML = '';
+      return;
+    }
+    bar.hidden = false;
+    const bans1 = Array.isArray(state.room?.bans?.[1]) ? state.room.bans[1] : [];
+    const bans2 = Array.isArray(state.room?.bans?.[2]) ? state.room.bans[2] : [];
+    const conf1 = !!state.room?.banConfirmed?.[1];
+    const conf2 = !!state.room?.banConfirmed?.[2];
+    const bothConf = conf1 && conf2;
+    const mySeat = state.isSpectator ? 0 : state.seat;
+    const myBans = mySeat === 1 ? bans1 : (mySeat === 2 ? bans2 : []);
+    const myConf = mySeat === 1 ? conf1 : (mySeat === 2 ? conf2 : true);
+
+    const buildSlots = (seatNum, list, confirmed) => {
+      const canEdit = seatNum === mySeat && !confirmed;
+      let html = `<div class="ol-ban-side ${seatNum === 1 ? 'p1' : 'p2'} ${confirmed ? 'is-confirmed' : ''}">` +
+        `<div class="ol-ban-side-lbl">${seatNum === 1 ? '🔴' : '🔵'} BANS J${seatNum} (${list.length}/3) ${confirmed ? '✓' : ''}</div>` +
+        `<div class="ol-ban-slots">`;
+      for (let i = 0; i < 3; i++) {
+        const hid = list[i];
+        if (hid) {
+          const hero = typeof HEROES_DATA !== 'undefined' ? HEROES_DATA.find((h) => h.id === hid) : null;
+          const bg = hero?.iconImg
+            ? `background-image:${typeof buildSafeBgImage === 'function' ? buildSafeBgImage(hero.iconImg) : `url('${encodeURI(hero.iconImg)}')`}`
+            : '';
+          const nm = escapeHtml(hero?.name || hid);
+          html += `<button type="button" class="ol-ban-slot is-filled ${canEdit ? 'is-removable' : ''}" style="${bg}" ` +
+            `${canEdit ? `onclick="BRMatchedOnline.toggleBanHero('${hid}')"` : 'disabled'} ` +
+            `title="${canEdit ? `Clique para desbanir ${nm}` : `Banido: ${nm}`}">` +
+            `<span class="ol-ban-slash" aria-hidden="true">🚫</span>` +
+            `</button>`;
+        } else {
+          html += `<div class="ol-ban-slot is-empty" title="Espaço de banimento livre (${i + 1}/3)">—</div>`;
+        }
+      }
+      html += `</div></div>`;
+      return html;
+    };
+
+    let centerHtml = '';
+    if (bothConf) {
+      const total = bans1.length + bans2.length;
+      centerHtml =
+        `<div class="ol-ban-center is-done">` +
+          `<div class="ol-ban-title">✅ BANIMENTOS CONCLUÍDOS (${total} BLOQUEADO${total === 1 ? '' : 'S'})</div>` +
+          `<div class="ol-ban-sub">Os heróis banidos estão bloqueados para ambos. Escolham seus lutadores!</div>` +
+        `</div>`;
+    } else if (mySeat > 0 && !myConf) {
+      centerHtml =
+        `<div class="ol-ban-center is-picking">` +
+          `<div class="ol-ban-title">🚫 FASE DE BANIMENTO — SEUS BANS (${myBans.length}/3)</div>` +
+          `<div class="ol-ban-sub">Clique nos retratos abaixo para banir até 3 heróis (ninguém poderá escolhê-los!).</div>` +
+          `<button type="button" class="ol-ban-confirm-btn" onclick="BRMatchedOnline.setConfirmBans(true)">✓ CONFIRMAR BANS (${myBans.length}/3)</button>` +
+        `</div>`;
+    } else if (mySeat > 0 && myConf) {
+      centerHtml =
+        `<div class="ol-ban-center is-waiting">` +
+          `<div class="ol-ban-title">⏳ SEUS BANS CONFIRMADOS (${myBans.length}/3)</div>` +
+          `<div class="ol-ban-sub">Aguardando o adversário confirmar os banimentos dele...</div>` +
+          `<button type="button" class="ol-ban-edit-btn" onclick="BRMatchedOnline.setConfirmBans(false)">↩️ Editar meus bans</button>` +
+        `</div>`;
+    } else {
+      centerHtml =
+        `<div class="ol-ban-center is-waiting">` +
+          `<div class="ol-ban-title">🚫 MODO BAN EM ANDAMENTO</div>` +
+          `<div class="ol-ban-sub">Os jogadores estão escolhendo até 3 banimentos cada...</div>` +
+        `</div>`;
+    }
+
+    bar.classList.toggle('is-complete', bothConf);
+    bar.innerHTML = buildSlots(1, bans1, conf1) + centerHtml + buildSlots(2, bans2, conf2);
+  }
+
   function renderOnlineQuickHeroRoster(seatNum, activeHeroId, otherHeroId) {
     const container = $(seatNum === 1 ? 'ol-p1-quick-roster' : 'ol-p2-quick-roster');
     if (!container || typeof HEROES_DATA === 'undefined' || !Array.isArray(HEROES_DATA)) return;
     const isMe = seatNum === state.seat && !state.isSpectator && state.seat > 0;
-    const beta7Ids = new Set(['nikola_tesla', 'jill_trent', 'annie_christmas', 'fantomas', 'oda_nobunaga', 'tomoe_gozen']);
+    const isBanMode = state.room?.banMode === 'ban';
+    const myBanConfirmed = !isBanMode || !!state.room?.banConfirmed?.[seatNum];
+    const isBanPicking = isMe && isBanMode && !myBanConfirmed;
+    const myBans = new Set(Array.isArray(state.room?.bans?.[seatNum]) ? state.room.bans[seatNum] : []);
+    const otherSeat = seatNum === 1 ? 2 : 1;
+    const oppBans = new Set(Array.isArray(state.room?.bans?.[otherSeat]) ? state.room.bans[otherSeat] : []);
+    const allBanned = getBannedSetFromRoom();
+    const beta7Ids = new Set(['nikola_tesla', 'jill_trent', 'annie_christmas', 'fantomas', 'oda_nobunaga', 'tomoe_gozen', 't_rex', 'raptors', 'chefe_neandertal', 'mulher_lagarto', 'shakespeare', 'hamlet', 'titania', 'irmas_perdidas']);
     container.innerHTML = '';
     container.classList.toggle('is-readonly', !isMe);
+    container.classList.toggle('is-ban-picking', isBanPicking);
 
     HEROES_DATA.forEach((h) => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'brm-qr-btn';
-      if (h.id === activeHeroId) btn.classList.add(seatNum === 1 ? 'is-selected-p1' : 'is-selected-p2');
-      else if (h.id === otherHeroId) btn.classList.add('is-other-picked');
+      const isBanned = allBanned.has(h.id);
+      const bannedByMe = myBans.has(h.id);
+      const bannedByOpp = oppBans.has(h.id);
+      if (isBanned) {
+        btn.classList.add('is-banned');
+        if (bannedByMe) btn.classList.add('is-banned-me');
+        if (bannedByOpp) btn.classList.add('is-banned-opp');
+      } else if (h.id === activeHeroId) {
+        btn.classList.add(seatNum === 1 ? 'is-selected-p1' : 'is-selected-p2');
+      } else if (h.id === otherHeroId) {
+        btn.classList.add('is-other-picked');
+      }
       if (beta7Ids.has(h.id)) btn.classList.add('is-beta7');
       if (h.iconImg) {
         btn.style.backgroundImage = typeof buildSafeBgImage === 'function'
@@ -1489,15 +1666,32 @@
         btn.textContent = h.iconFallback || h.name.slice(0, 2);
       }
       const rangeTxt = (h.range || 1) > 1 ? 'À Distância' : 'Corpo a Corpo';
-      btn.title = `${h.name} (${h.hp} PV · Mov ${h.move} · ${rangeTxt})`;
-      btn.setAttribute('aria-label', `Selecionar ${h.name}`);
-      btn.setAttribute('aria-pressed', String(h.id === activeHeroId));
-      btn.disabled = !isMe;
-      if (isMe) {
-        btn.onclick = () => {
-          if (typeof playSoundEffect === 'function') playSoundEffect('click.mp3', 500, 'triangle', 0.08);
-          selectHero(h.id);
-        };
+      if (isBanPicking) {
+        if (bannedByOpp) {
+          btn.title = `🚫 ${h.name} — Já banido pelo adversário`;
+          btn.disabled = true;
+        } else if (bannedByMe) {
+          btn.title = `🚫 ${h.name} — BANIDO por você (clique para remover ban)`;
+          btn.disabled = false;
+          btn.onclick = () => toggleBanHero(h.id);
+        } else {
+          btn.title = `🚫 Clique para BANIR ${h.name} (${myBans.size}/3)`;
+          btn.disabled = myBans.size >= 3;
+          btn.onclick = () => toggleBanHero(h.id);
+        }
+      } else {
+        btn.title = isBanned
+          ? `🚫 ${h.name} — BANIDO nesta seleção`
+          : `${h.name} (${h.hp} PV · Mov ${h.move} · ${rangeTxt})`;
+        btn.setAttribute('aria-label', isBanned ? `${h.name} (banido)` : `Selecionar ${h.name}`);
+        btn.setAttribute('aria-pressed', String(!isBanned && h.id === activeHeroId));
+        btn.disabled = !isMe || isBanned;
+        if (isMe && !isBanned) {
+          btn.onclick = () => {
+            if (typeof playSoundEffect === 'function') playSoundEffect('click.mp3', 500, 'triangle', 0.08);
+            selectHero(h.id);
+          };
+        }
       }
       container.appendChild(btn);
     });
@@ -1506,11 +1700,11 @@
     randTile.type = 'button';
     randTile.className = 'brm-qr-btn is-random-tile' + (activeHeroId === 'random' ? (seatNum === 1 ? ' is-selected-p1' : ' is-selected-p2') : '');
     randTile.textContent = '🎲';
-    randTile.title = 'Herói Aleatório (sorteado ao iniciar)';
+    randTile.title = isBanPicking ? 'Conclua seus banimentos antes de escolher Aleatório' : 'Herói Aleatório (nunca sorteia banidos)';
     randTile.setAttribute('aria-label', 'Herói Aleatório');
     randTile.setAttribute('aria-pressed', String(activeHeroId === 'random'));
-    randTile.disabled = !isMe;
-    if (isMe) {
+    randTile.disabled = !isMe || isBanPicking;
+    if (isMe && !isBanPicking) {
       randTile.onclick = () => {
         if (typeof playSoundEffect === 'function') playSoundEffect('click.mp3', 550, 'triangle', 0.09);
         selectHero('random');
@@ -1523,13 +1717,15 @@
     const strip = $('ol-arena-quick-strip');
     if (!strip || typeof ARENAS_DATA === 'undefined') return;
     const isHost = state.seat === 1 && !state.isSpectator;
-    const beta7Maps = new Set(['point_pleasant', 'mcminnville', 'castelo_azuchi']);
+    const beta7Maps = new Set(['point_pleasant', 'mcminnville', 'castelo_azuchi', 'recinto_trex', 'recinto_raptores', 'vale_primitivo', 'teatro_globe']);
     const shortNames = {
       marmoreal: 'Marmoreal', sarpedon: 'Sarpedon', floresta_sherwood: 'Sherwood', yukon: 'Yukon',
       soho: 'Soho', mansao_baskerville: 'Baskerville', heorot: 'Heorot',
       jardins_suspensos: 'Jardins +1', mina_rei_salomao: 'Mina Salomão',
       point_pleasant: '⚡ Point Pleasant', mcminnville: '⚡ McMinnville',
-      castelo_azuchi: '🏯 Castelo Azuchi'
+      castelo_azuchi: '🏯 Castelo Azuchi',
+      recinto_trex: '🦖 Recinto T-Rex', recinto_raptores: '🦎 Raptores', vale_primitivo: '🌋 Vale Primitivo',
+      teatro_globe: '🎭 Teatro Globe'
     };
     strip.innerHTML = '';
     strip.classList.toggle('is-readonly', !isHost);
@@ -1618,10 +1814,14 @@
     }
 
     if (confirmBtn) {
-      confirmBtn.disabled = !isMe;
-      confirmBtn.classList.toggle('confirmed', !!p?.ready);
-      confirmBtn.classList.toggle('ol-waiting-opp', !isMe && !p?.ready);
-      if (isMe) {
+      const waitingBans = isBanPhaseActive();
+      confirmBtn.disabled = !isMe || waitingBans;
+      confirmBtn.classList.toggle('confirmed', !!p?.ready && !waitingBans);
+      confirmBtn.classList.toggle('ol-waiting-opp', (!isMe && !p?.ready) || waitingBans);
+      if (waitingBans) {
+        const seatBanOk = !!state.room?.banConfirmed?.[seatNum];
+        confirmBtn.textContent = seatBanOk ? `✓ BANS J${seatNum} OK · AGUARDANDO` : `🚫 BANINDO HERÓIS...`;
+      } else if (isMe) {
         confirmBtn.textContent = p?.ready ? `✓ JOGADOR ${seatNum} PRONTO!` : 'CONFIRMAR HERÓI';
       } else {
         confirmBtn.textContent = p?.ready ? `✓ JOGADOR ${seatNum} PRONTO!` : `⏳ JOGADOR ${seatNum} ESCOLHENDO...`;
@@ -1761,6 +1961,14 @@
         btn.disabled = state.seat !== 1;
       });
     }
+    const banModePicker = $('ol-ban-mode-picker');
+    if (banModePicker) {
+      const activeBan = state.room.banMode === 'ban' ? 'ban' : 'free';
+      banModePicker.querySelectorAll('.ol-timer-opt').forEach((btn) => {
+        btn.classList.toggle('is-active', btn.dataset.banMode === activeBan);
+        btn.disabled = state.seat !== 1;
+      });
+    }
 
     const [p1, p2] = state.room.players || [null, null];
     const bothJoined = !!(p1 && p2);
@@ -1803,10 +2011,12 @@
     }
 
     // Ambos os jogadores na sala: renderiza o palco VS estilo seleção contra o Bot!
+    renderOnlineBanBar();
     const modeBadge = $('ol-mode-badge');
     if (modeBadge) {
       const bo3Tag = state.room.seriesFormat === 'bo3' ? ' · 🏆 MD3' : '';
-      modeBadge.textContent = `🌐 SALA ${state.room.code} · ONLINE${bo3Tag}`;
+      const banTag = state.room.banMode === 'ban' ? ' · 🚫 BAN' : '';
+      modeBadge.textContent = `🌐 SALA ${state.room.code} · ONLINE${bo3Tag}${banTag}`;
     }
 
     renderOnlineHeroColumn(1, p1, p2?.heroId);
@@ -1839,7 +2049,8 @@
     }
 
     const startBtn = $('ol-btn-start');
-    const bothReady = !!(p1?.ready && p2?.ready);
+    const bansDone = !isBanPhaseActive();
+    const bothReady = !!(p1?.ready && p2?.ready && bansDone);
     if (startBtn) {
       const canStart = state.seat === 1 && bothReady;
       startBtn.hidden = state.seat !== 1;
@@ -1847,7 +2058,9 @@
     }
     const readyHint = $('ol-ready-hint');
     if (readyHint) {
-      if (bothReady) {
+      if (!bansDone) {
+        readyHint.textContent = '🚫 Conclua a fase de banimentos (até 3 heróis por jogador) para liberar a escolha.';
+      } else if (bothReady) {
         readyHint.textContent = state.seat === 1
           ? '✓ Ambos prontos! Clique em INICIAR BATALHA!'
           : '✓ Ambos prontos! Aguardando o anfitrião iniciar a batalha...';
@@ -2008,6 +2221,7 @@
     setCreateVisibility,
     setCreateTurnTimer,
     setCreateSeriesFormat,
+    setCreateBanMode,
     refreshPublicRooms,
     joinPublicRoom,
     toggleRoomVisibility,
@@ -2017,6 +2231,9 @@
     selectMap,
     selectTurnTimer,
     selectSeriesFormat,
+    selectBanMode,
+    toggleBanHero,
+    setConfirmBans,
     cycleHero,
     cycleMap,
     toggleRandomHero,

@@ -26,13 +26,13 @@ export const STATIC_POSTS = [
 ];
 
 export const LIVE_PATCH_INFO = {
-  version: 'v8.0.16',
+  version: 'v8.0.17',
   baseVersion: 'v7.0.0+',
   publishedAt: '2026-12-28',
   highlights: [
-    'LIVE PATCH v8.0.16 EM 1 CLIQUE: Padronizadas na metragem oficial 5:7 HD as cartas "Pragmatismo" (Oda Nobunaga) e "O Caminho da Guerreira" (Tomoe Gozen), removendo a faixa preta inferior!',
-    'CALIBRAÇÃO PIXEL-A-PIXEL DE POINT PLEASANT (v8.0.15) + TELA DE SELEÇÃO 100VH CORRIGIDA (v8.0.14) + MOVIMENTO INTERATIVO DA TOMOE GOZEN (v8.0.13) + TROFÉUS NA TORRE DO DESTINO (v8.0.10)!',
-    'ATUALIZAÇÃO DIRETA v7.0+ → v8.0.16 (SEM BAIXAR NOVO .EXE!): Quem já tem o Beta 7.0+ atualiza em 1 clique dentro do jogo!',
+    'NOVO NO ONLINE 24H (v8.0.17): Modo Ban (até 3 heróis banidos por jogador antes da escolha!) ou Modo Livre — configurável ao criar a sala ou no lobby, com selo 🚫 MODO BAN nas Salas Públicas e bloqueio automático no Aleatório!',
+    'PADRONIZAÇÃO 5:7 HD DE PRAGMATISMO & O CAMINHO DA GUERREIRA (v8.0.16) + CALIBRAÇÃO PIXEL-A-PIXEL DE POINT PLEASANT (v8.0.15) + TELA DE SELEÇÃO 100VH CORRIGIDA (v8.0.14)!',
+    'ATUALIZAÇÃO DIRETA v7.0+ → v8.0.17 (SEM BAIXAR NOVO .EXE!): Quem já tem o Beta 7.0+ atualiza em 1 clique dentro do jogo!',
   ],
 };
 
