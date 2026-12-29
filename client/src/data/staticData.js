@@ -26,13 +26,13 @@ export const STATIC_POSTS = [
 ];
 
 export const LIVE_PATCH_INFO = {
-  version: 'v8.0.15',
+  version: 'v8.0.16',
   baseVersion: 'v7.0.0+',
   publishedAt: '2026-12-28',
   highlights: [
-    'LIVE PATCH v8.0.15 EM 1 CLIQUE: Calibração pixel-a-pixel dos 42 espaços da arena Point Pleasant (anéis e peças 64px/56px/48px perfeitamente centralizados dentro das bordas douradas)!',
-    'TELA DE SELEÇÃO 100VH CORRIGIDA (v8.0.14) + MOVIMENTO INTERATIVO DA TOMOE GOZEN (v8.0.13) + 3 MARCADORES DO ODA NOBUNAGA (v8.0.12) + TROFÉUS BRONZE/PRATA/OURO NA TORRE DO DESTINO (v8.0.10)!',
-    'ATUALIZAÇÃO DIRETA v7.0+ → v8.0.15 (SEM BAIXAR NOVO .EXE!): Quem já tem o Beta 7.0+ atualiza em 1 clique dentro do jogo!',
+    'LIVE PATCH v8.0.16 EM 1 CLIQUE: Padronizadas na metragem oficial 5:7 HD as cartas "Pragmatismo" (Oda Nobunaga) e "O Caminho da Guerreira" (Tomoe Gozen), removendo a faixa preta inferior!',
+    'CALIBRAÇÃO PIXEL-A-PIXEL DE POINT PLEASANT (v8.0.15) + TELA DE SELEÇÃO 100VH CORRIGIDA (v8.0.14) + MOVIMENTO INTERATIVO DA TOMOE GOZEN (v8.0.13) + TROFÉUS NA TORRE DO DESTINO (v8.0.10)!',
+    'ATUALIZAÇÃO DIRETA v7.0+ → v8.0.16 (SEM BAIXAR NOVO .EXE!): Quem já tem o Beta 7.0+ atualiza em 1 clique dentro do jogo!',
   ],
 };
 

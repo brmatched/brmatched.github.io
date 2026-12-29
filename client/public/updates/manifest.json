@@ -1,10 +1,10 @@
 {
   "baseVersion": "7.0.0",
-  "patchVersion": "8.0.15",
-  "publishedAt": "2026-12-29T03:33:02.785Z",
+  "patchVersion": "8.0.16",
+  "publishedAt": "2026-12-29T04:01:19.424Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
-  "notes": "v8.0.15: Calibração pixel-a-pixel dos 42 espaços da arena Point Pleasant (anéis e peças proporcionais 64px/56px/48px centralizados).",
+  "notes": "v8.0.16: Ajustada a metragem padrão 5:7 HD das cartas Pragmatismo (Oda Nobunaga) e O Caminho da Guerreira (Tomoe Gozen), removendo a faixa preta inferior.",
   "files": {
     "index.html": {
       "url": "files/index.html",
@@ -317,9 +317,9 @@
       "size": 2378928
     },
     "BARALHOS/oda nobunaga/pragmatism.png": {
-      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_07_baralhos_oda_nobunaga_pragmatism_png.png",
-      "sha256": "f26958475c34416aabb03b40b9d6e25cd50f1aad0bd75ce34d6628ae3f4be706",
-      "size": 3468824
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_16_oda_pragmatism.png",
+      "sha256": "224ec0ed42afe3b2f930870c05e7b6b7042d0fc39dbd95be818c20aa4d8e4902",
+      "size": 3558251
     },
     "BARALHOS/oda nobunaga/reinforce.png": {
       "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_08_baralhos_oda_nobunaga_reinforce_png.png",
@@ -342,9 +342,9 @@
       "size": 2470715
     },
     "BARALHOS/tomoe gozen/a warrior's way.png": {
-      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_12_baralhos_tomoe_gozen_a_warrior_s_way_png.png",
-      "sha256": "77c8a3ab9e677f0a23e83aba3bd7a4637c5eb0a291f603f8e4628840819dac72",
-      "size": 4091677
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_16_tomoe_warriors_way.png",
+      "sha256": "1e2be0a3b7df08d2bdffeef6be92f1928cef3645ea6028ae8794101f0aaaeb97",
+      "size": 4211152
     },
     "BARALHOS/tomoe gozen/a worthy opponent.png": {
       "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_13_baralhos_tomoe_gozen_a_worthy_opponent_png.png",
