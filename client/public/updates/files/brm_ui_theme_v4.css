@@ -4055,3 +4055,36 @@ body.brm-has-pre-reveal #v59-choice-modal .v59-choice-panel {
 #arena-screen .hero-side-card .life-dials:has(.life-dial-group:nth-child(3)) .life-dial span {
   font-size: clamp(19px, 1.9vw, 31px) !important;
 }
+
+/* v8.0.18 — Título maior no Menu Inicial + remoção do logo central na Tela de Seleção */
+#main-menu .menu-box {
+  max-width: min(94vw, 760px) !important;
+  gap: clamp(4px, 0.7vh, 8px) !important;
+}
+#main-menu .menu-logo-img {
+  width: auto !important;
+  max-width: min(740px, 88vw) !important;
+  height: clamp(190px, 28vh, 290px) !important;
+  max-height: clamp(190px, 28vh, 290px) !important;
+  margin-bottom: 4px !important;
+  filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.92)) !important;
+}
+body[data-brm-res="sm"] #main-menu .menu-logo-img {
+  height: clamp(140px, 24vh, 210px) !important;
+  max-height: clamp(140px, 24vh, 210px) !important;
+}
+body[data-brm-res="xs"] #main-menu .menu-logo-img {
+  height: clamp(110px, 20vh, 165px) !important;
+  max-height: clamp(110px, 20vh, 165px) !important;
+}
+#hero-select-screen .select-center-logo {
+  display: none !important;
+}
+#hero-select-screen .select-top-bar {
+  height: 52px !important;
+  min-height: 48px !important;
+}
+#hero-select-screen .select-layout {
+  height: calc(100vh - 54px) !important;
+  max-height: calc(100vh - 54px) !important;
+}

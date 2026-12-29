@@ -1,10 +1,10 @@
 {
   "baseVersion": "7.0.0",
-  "patchVersion": "8.0.17",
-  "publishedAt": "2026-12-29T05:28:16.829Z",
+  "patchVersion": "8.0.18",
+  "publishedAt": "2026-12-29T06:20:23.590Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
-  "notes": "v8.0.17: Novo Modo Ban no Online 24h (cada jogador pode banir até 3 heróis antes da escolha) ou Modo Livre!",
+  "notes": "v8.0.18: Título maior no Menu Inicial e remoção do logo central na Tela de Seleção para deixar o painel de mapas 100% limpo!",
   "files": {
     "index.html": {
       "url": "files/index.html",
@@ -78,8 +78,8 @@
     },
     "brm_ui_theme_v4.css": {
       "url": "files/brm_ui_theme_v4.css",
-      "sha256": "fc018c89db8b897da17218c351a395d240c91551035d413bcf283353e661f846",
-      "size": 129940
+      "sha256": "0069fb9360193903b470b8feff7eb49e2c3ed32701e4e2e40a9fad4c609202ec",
+      "size": 131048
     },
     "beta5/ui_hud_beta5.css": {
       "url": "files/beta5/ui_hud_beta5.css",
