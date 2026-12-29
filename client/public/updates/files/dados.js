@@ -2522,7 +2522,7 @@ ARENAS_DATA.point_pleasant = {
   handArenaImage: 'LAYOUT/MAPAS/handarena/point pleasant_handarena.png',
   width: 900,
   height: 520,
-  calibrationVersion: 2,
+  calibrationVersion: 3,
   calibrated: true,
   ready: true,
   nodes: [
@@ -2579,7 +2579,7 @@ ARENAS_DATA.point_pleasant = {
     [17, 18], [17, 23], [17, 24], [18, 19], [18, 24],
     [19, 25], [19, 26], [20, 26],
     [21, 22], [21, 29], [22, 27],
-    [23, 24], [23, 27], [23, 31], [24, 25],
+    [23, 24], [23, 31], [24, 25],
     [25, 28], [25, 32], [25, 41], [26, 41], [27, 31],
     [28, 32], [28, 37], [28, 38], [28, 41],
     [29, 30], [30, 31], [30, 34], [31, 35],

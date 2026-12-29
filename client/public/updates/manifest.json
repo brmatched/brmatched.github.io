@@ -1,10 +1,10 @@
 {
   "baseVersion": "7.0.0",
-  "patchVersion": "8.0.20",
-  "publishedAt": "2026-12-29T17:31:13.527Z",
+  "patchVersion": "8.0.21",
+  "publishedAt": "2026-12-29T18:23:55.940Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
-  "notes": "v8.0.20: Recalibração pixel-perfect da Floresta de Sherwood (30 casas centralizadas + anéis 85px e peças 74px/64px proporcionais à arte)!",
+  "notes": "v8.0.21: Correção de caminho em Point Pleasant (removida a ligação inexistente entre Casa #24 e Casa #28, totalizando 71 linhas válidas).",
   "files": {
     "index.html": {
       "url": "files/index.html",
@@ -93,8 +93,8 @@
     },
     "dados.js": {
       "url": "files/dados.js",
-      "sha256": "8ca53f25483bd5726f786d51ec161f5d56157bf26242d187578e9ba98049e5d3",
-      "size": 190300
+      "sha256": "a465e43201d82558560876ff78a34824d3a3864459b9afb95728b0a06aed87f7",
+      "size": 190290
     },
     "beta5/regras_beta5.js": {
       "url": "files/beta5/regras_beta5.js",
