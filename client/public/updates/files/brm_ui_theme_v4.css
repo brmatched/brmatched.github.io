@@ -2123,18 +2123,21 @@ body.gfx-board-filter-active #board-nodes-container {
   backface-visibility: visible !important;
   transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease, filter 0.16s ease;
 }
-/* McMinnville (42 casas menores): anéis e peças proporcionais aos círculos da arte (66px) */
-#arena-screen[data-battle-theme="mcminnville"] #board-nodes-container .board-cell {
-  width: 66px !important;
-  height: 66px !important;
+/* McMinnville & Point Pleasant (42 casas menores): anéis e peças proporcionais aos círculos da arte */
+#arena-screen[data-battle-theme="mcminnville"] #board-nodes-container .board-cell,
+#arena-screen[data-battle-theme="point_pleasant"] #board-nodes-container .board-cell {
+  width: 64px !important;
+  height: 64px !important;
 }
-#arena-screen[data-battle-theme="mcminnville"] #board-nodes-container .cell-token {
-  width: 58px !important;
-  height: 58px !important;
+#arena-screen[data-battle-theme="mcminnville"] #board-nodes-container .cell-token,
+#arena-screen[data-battle-theme="point_pleasant"] #board-nodes-container .cell-token {
+  width: 56px !important;
+  height: 56px !important;
 }
-#arena-screen[data-battle-theme="mcminnville"] #board-nodes-container .sidekick-token {
-  width: 50px !important;
-  height: 50px !important;
+#arena-screen[data-battle-theme="mcminnville"] #board-nodes-container .sidekick-token,
+#arena-screen[data-battle-theme="point_pleasant"] #board-nodes-container .sidekick-token {
+  width: 48px !important;
+  height: 48px !important;
 }
 #arena-screen #board-nodes-container .token-art-img {
   width: 100%;
