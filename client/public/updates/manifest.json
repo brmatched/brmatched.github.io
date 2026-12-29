@@ -1,10 +1,10 @@
 {
   "baseVersion": "7.0.0",
-  "patchVersion": "8.0.19",
-  "publishedAt": "2026-12-29T16:32:36.654Z",
+  "patchVersion": "8.0.20",
+  "publishedAt": "2026-12-29T17:31:13.527Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
-  "notes": "v8.0.19: Novo Cartão de Resumo MVP na Tela de Vitória com Maior Golpe Único, Dano Total, Turnos Jogados, Selo/Troféu do Duelo e botão 1-clique para copiar pro Discord!",
+  "notes": "v8.0.20: Recalibração pixel-perfect da Floresta de Sherwood (30 casas centralizadas + anéis 85px e peças 74px/64px proporcionais à arte)!",
   "files": {
     "index.html": {
       "url": "files/index.html",
@@ -78,8 +78,8 @@
     },
     "brm_ui_theme_v4.css": {
       "url": "files/brm_ui_theme_v4.css",
-      "sha256": "5201a5fb562faf72093c32ec2bd0756772e3dca56fbeac1adeec845e3c75f6bf",
-      "size": 136843
+      "sha256": "768b7ff5392312b0f5cd0764392fcc226ee8f7bbadfde1331fdca3eabe45fc84",
+      "size": 137385
     },
     "beta5/ui_hud_beta5.css": {
       "url": "files/beta5/ui_hud_beta5.css",
@@ -93,8 +93,8 @@
     },
     "dados.js": {
       "url": "files/dados.js",
-      "sha256": "9c05ba79d12240e74f458734c826a6c70e2be484f60c6f3dc29a20de1df0e076",
-      "size": 190177
+      "sha256": "8ca53f25483bd5726f786d51ec161f5d56157bf26242d187578e9ba98049e5d3",
+      "size": 190300
     },
     "beta5/regras_beta5.js": {
       "url": "files/beta5/regras_beta5.js",

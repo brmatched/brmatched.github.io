@@ -4151,3 +4151,8 @@ body[data-brm-res="xs"] #main-menu .menu-logo-img {
 .brm-mvp-copy-btn:hover { filter: brightness(1.16); transform: translateY(-1px); }
 .brm-mvp-copy-btn.is-copied { border-color: #4ade80; background: linear-gradient(180deg, #16a34a 0%, #166534 100%); }
 @media (max-width: 680px) { .brm-mvp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .brm-mvp-card { padding: 11px 12px 10px; } }
+
+/* v8.0.20 — Floresta de Sherwood (30 casas ~85px): anéis e peças 100% proporcionais aos círculos da arte */
+#arena-screen[data-battle-theme="floresta_sherwood"] #board-nodes-container .board-cell { width: 85px !important; height: 85px !important; }
+#arena-screen[data-battle-theme="floresta_sherwood"] #board-nodes-container .cell-token { width: 74px !important; height: 74px !important; }
+#arena-screen[data-battle-theme="floresta_sherwood"] #board-nodes-container .sidekick-token { width: 64px !important; height: 64px !important; }
