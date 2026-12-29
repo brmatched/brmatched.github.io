@@ -1,13 +1,10 @@
 {
   "baseVersion": "7.0.0",
-  "patchVersion": "8.0.13",
-  "publishedAt": "2026-12-28T22:12:11.619Z",
+  "patchVersion": "8.0.14",
+  "publishedAt": "2026-12-29T02:44:20.160Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
-  "notes": [
-    "LIVE PATCH v8.0.13 — Corrigido o movimento interativo das cartas da Tomoe Gozen (\"Última Resistência do Lorde Kiso\" e \"O Caminho da Guerreira\") — agora você clica no espaço verde do tabuleiro para escolher exatamente onde mover (ou na própria peça para ficar parado)!",
-    "Inclui alinhamento dos 3 marcadores do Oda Nobunaga (v8.0.12), Tela de Seleção 100vh (v8.0.11) e Torre do Destino 4 colunas + Troféus Bronze/Prata/Ouro (v8.0.10)!"
-  ],
+  "notes": "v8.0.14: Corrigido o layout da Tela de Seleção (cartas dos heróis e prévia do mapa expandem normalmente em tela cheia/ultrawide com o botão INICIAR BATALHA sempre visível).",
   "files": {
     "index.html": {
       "url": "files/index.html",
@@ -81,8 +78,8 @@
     },
     "brm_ui_theme_v4.css": {
       "url": "files/brm_ui_theme_v4.css",
-      "sha256": "f80eb37e1569d3de0cae8f9bb0ac88e5201df5d05deebbbe56d913e4f74dd3fe",
-      "size": 129269
+      "sha256": "605e196e88594b59238830e11dab8c122a023b1157568db2247e69c7103533f5",
+      "size": 129668
     },
     "beta5/ui_hud_beta5.css": {
       "url": "files/beta5/ui_hud_beta5.css",
