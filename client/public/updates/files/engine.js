@@ -903,7 +903,8 @@ function v59ApplyDamage(target, damage, label, dealerPlayer = 0) {
   }
   const pTag = sourcePlayer === 1 ? 'p1' : (sourcePlayer === 2 ? 'p2' : 'sys');
   if (sourcePlayer && targetPlayer && sourcePlayer !== targetPlayer && typeof brmRecordDamageDealt === 'function') {
-    brmRecordDamageDealt(sourcePlayer, actualDamage);
+    const dealerF = sourcePlayer === 1 ? fighter1 : fighter2;
+    brmRecordDamageDealt(sourcePlayer, actualDamage, label || 'Efeito', dealerF?.name || '');
   }
   addBattleLog(`💥 DANO CAUSADO [${label}]: ${actualDamage} de dano em ${target.name} (${hpBefore} → ${target.hp} PV).`, pTag);
   if (typeof brm4OnUnitDamaged === 'function') brm4OnUnitDamaged(target, actualDamage);
@@ -1807,6 +1808,7 @@ function closeDiscardModal() { playSoundEffect('click.mp3', 300, 'sine', 0.08); 
 // V97.6: histórico estruturado e limitado; registra apenas eventos já públicos.
 const brmBattleHistory = [];
 const brmDamageStats = { p1: 0, p2: 0 };
+const brmMvpStats = { bestHit: { dmg: 0, player: 0, attacker: '', card: '' }, combats: 0 };
 let brmBattleRound = 1;
 function brmGetUnitPlayerNum(unit) {
   if (!unit) return 0;
@@ -1834,11 +1836,20 @@ function brmRenderDamageSummary() {
     el2.title = `Dano total causado por ${n2} (Jogador 2): ${brmDamageStats.p2} PV`;
   }
 }
-function brmRecordDamageDealt(dealerPlayer, amount) {
+function brmRecordDamageDealt(dealerPlayer, amount, sourceLabel = '', attackerName = '') {
   const val = Math.max(0, Number(amount) || 0);
   if (val <= 0) return;
   if (dealerPlayer === 1) brmDamageStats.p1 += val;
   else if (dealerPlayer === 2) brmDamageStats.p2 += val;
+  if (val >= (brmMvpStats.bestHit.dmg || 0)) {
+    const fallbackOwner = dealerPlayer === 1 ? (typeof fighter1 !== 'undefined' ? fighter1 : null) : (typeof fighter2 !== 'undefined' ? fighter2 : null);
+    brmMvpStats.bestHit = {
+      dmg: val,
+      player: dealerPlayer === 1 || dealerPlayer === 2 ? dealerPlayer : 0,
+      attacker: String(attackerName || fallbackOwner?.name || (dealerPlayer === 1 ? 'Jogador 1' : 'Jogador 2')).slice(0, 40),
+      card: String(sourceLabel || 'Ataque').slice(0, 48)
+    };
+  }
   brmRenderDamageSummary();
 }
 function brmIsDamageLogText(text) {
@@ -1892,6 +1903,10 @@ function brmHistorySnapshot() {
   return {
     round: brmBattleRound,
     damageStats: { p1: brmDamageStats.p1, p2: brmDamageStats.p2 },
+    mvpStats: {
+      combats: Math.max(0, Number(brmMvpStats.combats) || 0),
+      bestHit: Object.assign({ dmg: 0, player: 0, attacker: '', card: '' }, brmMvpStats.bestHit || {})
+    },
     events: brmBattleHistory.slice(-600).map(e => ({
       time: String(e.time || '').slice(0, 20), round: Math.max(1, Number(e.round) || 1),
       player: ['p1','p2'].includes(e.player) ? e.player : 'sys',
@@ -1915,6 +1930,17 @@ function brmHistoryRestore(saved) {
     brmDamageStats.p1 = Math.max(0, Number(saved.damageStats.p1) || 0);
     brmDamageStats.p2 = Math.max(0, Number(saved.damageStats.p2) || 0);
   }
+  if (saved && saved.mvpStats && typeof saved.mvpStats === 'object') {
+    brmMvpStats.combats = Math.max(0, Number(saved.mvpStats.combats) || 0);
+    if (saved.mvpStats.bestHit && typeof saved.mvpStats.bestHit === 'object') {
+      brmMvpStats.bestHit = {
+        dmg: Math.max(0, Number(saved.mvpStats.bestHit.dmg) || 0),
+        player: Number(saved.mvpStats.bestHit.player) || 0,
+        attacker: String(saved.mvpStats.bestHit.attacker || '').slice(0, 40),
+        card: String(saved.mvpStats.bestHit.card || '').slice(0, 48)
+      };
+    }
+  }
   brmBattleRound = Math.max(1, Number(saved?.round) || 1);
   brmRenderHistory();
 }
@@ -1923,6 +1949,8 @@ function brmResetHistory() {
   brmBattleRound = 1;
   brmDamageStats.p1 = 0;
   brmDamageStats.p2 = 0;
+  brmMvpStats.combats = 0;
+  brmMvpStats.bestHit = { dmg: 0, player: 0, attacker: '', card: '' };
   _brmMatchHistorySavedThisMatch = false;
   brmRenderHistory();
 }
@@ -2569,8 +2597,9 @@ function brmCombatDamageLog(state, actual, hpBefore) {
     ? (typeof brmCardDisplayName === 'function' ? brmCardDisplayName(state.defCardUsed) : state.defCardUsed.name)
     : '';
   const detail = state.defCardUsed ? ` contra [${defCardLabel}]` : ' sem carta de defesa';
+  brmMvpStats.combats = (brmMvpStats.combats || 0) + 1;
   if (actual > 0) {
-    if (typeof brmRecordDamageDealt === 'function') brmRecordDamageDealt(state.tempAttacker.player, actual);
+    if (typeof brmRecordDamageDealt === 'function') brmRecordDamageDealt(state.tempAttacker.player, actual, atkCardLabel, state.tempAttacker?.obj?.name || '');
     addBattleLog(`💥 DANO CAUSADO (Combate): [${atkCardLabel}]${detail} causou ${actual} de dano em ${state.tempTarget.obj.name} (${hpBefore} → ${state.tempTarget.obj.hp} PV). Ataque ${state.atkPower} × Defesa ${state.defPower}.`, atkTag);
   } else {
     addBattleLog(`🛡️ COMBATE DEFENDIDO: [${atkCardLabel}]${detail} causou 0 de dano em ${state.tempTarget.obj.name} (${state.tempTarget.obj.hp} PV). Ataque ${state.atkPower} × Defesa ${state.defPower}.`, state.tempTarget.player === 1 ? 'p1' : 'p2');
@@ -9486,6 +9515,163 @@ function performAiManeuvers(moversIndex, myFighters, enemyFighters) {
   } else { performAiManeuvers(moversIndex + 1, myFighters, enemyFighters); }
 }
 
+function brmComputeDuelBadge(title, isVictory, winnerObj, winnerDmg, loserDmg) {
+  const isDraw = /EMPATE/i.test(String(title || ''));
+  if (isDraw) return { icon: '⚖️', label: 'DUPLO NOCAUTE', tier: 'silver', sub: 'Combate até o último fôlego' };
+  if (lastDefeatByExhaustion) return { icon: '⏳', label: 'VITÓRIA POR EXAUSTÃO', tier: 'purple', sub: 'Baralho adversário esgotado' };
+  const maxHp = Math.max(1, Number(winnerObj?.maxHp) || 15);
+  const curHp = Math.max(0, Number(winnerObj?.hp) || 0);
+  const bestDmg = Math.max(0, Number(brmMvpStats.bestHit?.dmg) || 0);
+  const rounds = Math.max(1, Number(brmBattleRound) || 1);
+  const combats = Math.max(0, Number(brmMvpStats.combats) || 0);
+  if (!isVictory && currentGameMode === 'solo') return { icon: '🛡️', label: 'LUTA HONROSA', tier: 'silver', sub: 'A revanche espera na arena' };
+  if (curHp / maxHp >= 0.8 && loserDmg <= 3) return { icon: '👑', label: 'VITÓRIA IMPECÁVEL', tier: 'gold', sub: 'Domínio absoluto do tabuleiro' };
+  if (bestDmg >= 6) return { icon: '💥', label: 'GOLPE DEVASTADOR', tier: 'crimson', sub: `Impacto máximo de ${bestDmg} PV!` };
+  if (curHp <= 2 && loserDmg >= Math.max(6, Math.floor(winnerDmg * 0.65))) return { icon: '🔥', label: 'VIRADA ÉPICA', tier: 'gold', sub: 'Sobreviveu por um fio!' };
+  if (rounds >= 10 || combats >= 12) return { icon: '⚔️', label: 'DUELO LENDÁRIO', tier: 'cyan', sub: 'Batalha estratégica intensa' };
+  if (currentGameMode === 'online') return { icon: '🌐', label: 'TRIUNFO ONLINE 24H', tier: 'cyan', sub: 'Vitória registrada no ranking' };
+  return { icon: '🏆', label: 'CAMPEÃO DA ARENA', tier: 'gold', sub: 'Vitória conquistada em batalha' };
+}
+
+function brmRenderGameOverMvpCard(title, desc, isVictory) {
+  const card = document.getElementById('game-over-mvp-card');
+  if (!card) return;
+  if (typeof fighter1 === 'undefined' || !fighter1 || typeof fighter2 === 'undefined' || !fighter2) {
+    card.hidden = true;
+    card.innerHTML = '';
+    return;
+  }
+  const isDraw = /EMPATE/i.test(String(title || ''));
+  const f1Dead = typeof brm9IsFighterDefeated === 'function' ? brm9IsFighterDefeated(fighter1) : (fighter1.hp <= 0);
+  const f2Dead = typeof brm9IsFighterDefeated === 'function' ? brm9IsFighterDefeated(fighter2) : (fighter2.hp <= 0);
+  let winnerObj = fighter1;
+  let loserObj = fighter2;
+  let winnerNum = 1;
+  if (f1Dead && !f2Dead) { winnerObj = fighter2; loserObj = fighter1; winnerNum = 2; }
+  else if (!f1Dead && f2Dead) { winnerObj = fighter1; loserObj = fighter2; winnerNum = 1; }
+  else if (!isVictory && currentGameMode === 'solo') { winnerObj = fighter2; loserObj = fighter1; winnerNum = 2; }
+
+  const p1Dmg = Math.max(0, Number(brmDamageStats.p1) || 0);
+  const p2Dmg = Math.max(0, Number(brmDamageStats.p2) || 0);
+  const winnerDmg = winnerNum === 1 ? p1Dmg : p2Dmg;
+  const loserDmg = winnerNum === 1 ? p2Dmg : p1Dmg;
+  const rounds = Math.max(1, Number(brmBattleRound) || 1);
+  const combats = Math.max(0, Number(brmMvpStats.combats) || 0);
+  const best = brmMvpStats.bestHit || { dmg: 0, attacker: '', card: '' };
+  const arenaName = (typeof ARENAS_DATA !== 'undefined' && ARENAS_DATA[activeArenaId]?.name) ? ARENAS_DATA[activeArenaId].name : 'Marmoreal';
+  const modeLabel = currentGameMode === 'online' ? 'Online 24h' : (currentGameMode === 'multi' ? '2 Jogadores' : 'Solo vs IA');
+  const badge = brmComputeDuelBadge(title, isVictory, winnerObj, winnerDmg, loserDmg);
+
+  const calcTotalAliveHp = (f) => {
+    if (!f) return { cur: 0, max: 0 };
+    if (f.id === 'raptors' || f.id === 'irmas_perdidas' || f.multiHero) {
+      const units = [f, ...(f.sidekicks || [])];
+      return {
+        cur: units.reduce((s, u) => s + Math.max(0, Number(u?.hp) || 0), 0),
+        max: units.reduce((s, u) => s + Math.max(0, Number(u?.maxHp) || 0), 0)
+      };
+    }
+    return { cur: Math.max(0, Number(f.hp) || 0), max: Math.max(1, Number(f.maxHp) || 1) };
+  };
+  const winHp = calcTotalAliveHp(winnerObj);
+  const esc = (s) => String(s || '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+  const portraitStyle = winnerObj?.iconImg ? `style="background-image:${safeBgImg(winnerObj.iconImg)}"` : '';
+  const portraitFallback = winnerObj?.iconImg ? '' : esc(winnerObj?.iconFallback || '⚔️');
+  const bestHitMain = best.dmg > 0 ? `${best.dmg} PV` : '—';
+  const bestHitSub = best.dmg > 0
+    ? `${esc(best.card || 'Ataque')}${best.attacker ? ` · ${esc(best.attacker)}` : ''}`
+    : 'Sem dano direto';
+  const headTitle = isDraw
+    ? `EMPATE — ${esc(fighter1.name)} × ${esc(fighter2.name)}`
+    : `MVP: ${esc(winnerObj.name.toUpperCase())}`;
+  const headSub = isDraw
+    ? `Arena ${esc(arenaName)} · ${esc(modeLabel)}`
+    : `Venceu ${esc(loserObj.name)} · Arena ${esc(arenaName)} · ${esc(modeLabel)}`;
+
+  const discordShareText = [
+    `${badge.icon} BRMATCHED — ${badge.label}!`,
+    isDraw
+      ? `⚖️ ${fighter1.name} × ${fighter2.name} empataram em ${arenaName} (${modeLabel})`
+      : `🏆 ${winnerObj.name} venceu ${loserObj.name} em ${arenaName} (${modeLabel})`,
+    `💥 Maior Golpe Único: ${best.dmg > 0 ? `${best.dmg} PV (${best.card || 'Ataque'} — ${best.attacker || winnerObj.name})` : '0 PV'}`,
+    `🩸 Dano Total: ${fighter1.name} ${p1Dmg} × ${p2Dmg} ${fighter2.name}`,
+    `⏱️ Turnos Jogados: ${rounds} rodada(s) · ${combats} combate(s) · ❤️ Vida Restante: ${winHp.cur}/${winHp.max} PV`
+  ].join('\n');
+
+  card.dataset.tier = badge.tier;
+  card.innerHTML = `
+    <div class="brm-mvp-head">
+      <div class="brm-mvp-hero">
+        <div class="brm-mvp-avatar" ${portraitStyle}>${portraitFallback}</div>
+        <div class="brm-mvp-identity">
+          <div class="brm-mvp-title">${headTitle}</div>
+          <div class="brm-mvp-sub">${headSub}</div>
+        </div>
+      </div>
+      <div class="brm-mvp-badge is-${esc(badge.tier)}" title="${esc(badge.sub)}">
+        <span class="brm-mvp-badge-ico" aria-hidden="true">${badge.icon}</span>
+        <span class="brm-mvp-badge-txt">
+          <strong>${esc(badge.label)}</strong>
+          <small>${esc(badge.sub)}</small>
+        </span>
+      </div>
+    </div>
+    <div class="brm-mvp-grid">
+      <div class="brm-mvp-stat is-hit">
+        <span class="brm-mvp-stat-lbl">💥 MAIOR GOLPE ÚNICO</span>
+        <strong class="brm-mvp-stat-val">${bestHitMain}</strong>
+        <span class="brm-mvp-stat-sub">${bestHitSub}</span>
+      </div>
+      <div class="brm-mvp-stat is-dmg">
+        <span class="brm-mvp-stat-lbl">🩸 DANO TOTAL CAUSADO</span>
+        <strong class="brm-mvp-stat-val">${p1Dmg} × ${p2Dmg} PV</strong>
+        <span class="brm-mvp-stat-sub">${esc(fighter1.name)} × ${esc(fighter2.name)}</span>
+      </div>
+      <div class="brm-mvp-stat is-turns">
+        <span class="brm-mvp-stat-lbl">⏱️ TURNOS JOGADOS</span>
+        <strong class="brm-mvp-stat-val">${rounds} ${rounds === 1 ? 'rodada' : 'rodadas'}</strong>
+        <span class="brm-mvp-stat-sub">${combats} ${combats === 1 ? 'combate travado' : 'combates travados'}</span>
+      </div>
+      <div class="brm-mvp-stat is-hp">
+        <span class="brm-mvp-stat-lbl">❤️ VIDA RESTANTE</span>
+        <strong class="brm-mvp-stat-val">${winHp.cur}/${winHp.max} PV</strong>
+        <span class="brm-mvp-stat-sub">${isDraw ? 'Duplo nocaute' : esc(winnerObj.name)}</span>
+      </div>
+    </div>
+    <div class="brm-mvp-foot">
+      <span class="brm-mvp-watermark">⚔️ BRMATCHED · PRONTO PARA PRINT NO DISCORD</span>
+      <button type="button" class="brm-mvp-copy-btn" id="btn-mvp-copy-discord">📋 COPIAR RESUMO DISCORD</button>
+    </div>
+  `;
+  const copyBtn = card.querySelector('#btn-mvp-copy-discord');
+  if (copyBtn) {
+    copyBtn.onclick = () => {
+      const doneCopy = () => {
+        copyBtn.textContent = '✅ COPIADO PARA O DISCORD!';
+        copyBtn.classList.add('is-copied');
+        setTimeout(() => {
+          copyBtn.textContent = '📋 COPIAR RESUMO DISCORD';
+          copyBtn.classList.remove('is-copied');
+        }, 2200);
+      };
+      if (typeof navigator !== 'undefined' && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(discordShareText).then(doneCopy).catch(() => {
+          try {
+            const ta = document.createElement('textarea');
+            ta.value = discordShareText;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+            doneCopy();
+          } catch (_) {}
+        });
+      }
+    };
+  }
+  card.hidden = false;
+}
+
 // Mantém a arte original da tela final; se o arquivo não existir, exibe
 // título, descrição e botões reais, em vez de um fundo preto sem comandos.
 let gameOverImageRequest = 0;
@@ -9537,6 +9723,9 @@ function showGameOverScreen(title, desc, isVictory) {
   }
   if (currentGameMode === 'online' && typeof window !== 'undefined' && window.BRMatchedOnline?.syncGameOverUI) {
     window.BRMatchedOnline.syncGameOverUI();
+  }
+  if (typeof brmRenderGameOverMvpCard === 'function') {
+    brmRenderGameOverMvpCard(title, desc, isVictory);
   }
   overlay.style.display = 'flex';
   window.BRMatchedAudio?.sync?.();
@@ -11063,6 +11252,12 @@ function onlineExportLocalState() {
     damageStats: typeof brmDamageStats !== 'undefined'
       ? { p1: Math.max(0, Number(brmDamageStats.p1) || 0), p2: Math.max(0, Number(brmDamageStats.p2) || 0) }
       : { p1: 0, p2: 0 },
+    mvpStats: typeof brmMvpStats !== 'undefined'
+      ? {
+          combats: Math.max(0, Number(brmMvpStats.combats) || 0),
+          bestHit: Object.assign({ dmg: 0, player: 0, attacker: '', card: '' }, brmMvpStats.bestHit || {})
+        }
+      : { combats: 0, bestHit: { dmg: 0, player: 0, attacker: '', card: '' } },
     battleHistory: Array.isArray(brmBattleHistory)
       ? brmBattleHistory.slice(-60).map(e => ({
           time: String(e.time || '').slice(0, 20),
@@ -11205,10 +11400,14 @@ function onlineApplyServerState(remote, mySeat, forceInitNodes = false) {
     brmOnlineReplayCombatReveal(remote.lastCombatReveal);
   }
   if (Array.isArray(remote.battleHistory) && remote.battleHistory.length) {
-    brmHistoryRestore({ round: remote.brmBattleRound || brmBattleRound, events: remote.battleHistory, damageStats: remote.damageStats });
+    brmHistoryRestore({ round: remote.brmBattleRound || brmBattleRound, events: remote.battleHistory, damageStats: remote.damageStats, mvpStats: remote.mvpStats });
   } else if (remote.damageStats && typeof brmDamageStats !== 'undefined') {
     brmDamageStats.p1 = Math.max(0, Number(remote.damageStats.p1) || 0);
     brmDamageStats.p2 = Math.max(0, Number(remote.damageStats.p2) || 0);
+    if (remote.mvpStats && typeof brmMvpStats !== 'undefined') {
+      brmMvpStats.combats = Math.max(0, Number(remote.mvpStats.combats) || 0);
+      if (remote.mvpStats.bestHit) brmMvpStats.bestHit = Object.assign({ dmg: 0, player: 0, attacker: '', card: '' }, remote.mvpStats.bestHit);
+    }
     brmRenderDamageSummary();
   }
   brmOnlineNotifyTurnIfNeeded();

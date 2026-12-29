@@ -1,15 +1,15 @@
 {
   "baseVersion": "7.0.0",
-  "patchVersion": "8.0.18",
-  "publishedAt": "2026-12-29T06:20:23.590Z",
+  "patchVersion": "8.0.19",
+  "publishedAt": "2026-12-29T16:32:36.654Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
-  "notes": "v8.0.18: Título maior no Menu Inicial e remoção do logo central na Tela de Seleção para deixar o painel de mapas 100% limpo!",
+  "notes": "v8.0.19: Novo Cartão de Resumo MVP na Tela de Vitória com Maior Golpe Único, Dano Total, Turnos Jogados, Selo/Troféu do Duelo e botão 1-clique para copiar pro Discord!",
   "files": {
     "index.html": {
       "url": "files/index.html",
-      "sha256": "370e10d877f3f3e9d720775133cdb9cff086f2db1c67ec98ff1d3a0f5204551e",
-      "size": 107496
+      "sha256": "777279ad79f5f576870aee16f5b0625b850bcdd9a72740c0d214fd12bd506d7e",
+      "size": 107597
     },
     "style.css": {
       "url": "files/style.css",
@@ -78,8 +78,8 @@
     },
     "brm_ui_theme_v4.css": {
       "url": "files/brm_ui_theme_v4.css",
-      "sha256": "0069fb9360193903b470b8feff7eb49e2c3ed32701e4e2e40a9fad4c609202ec",
-      "size": 131048
+      "sha256": "5201a5fb562faf72093c32ec2bd0756772e3dca56fbeac1adeec845e3c75f6bf",
+      "size": 136843
     },
     "beta5/ui_hud_beta5.css": {
       "url": "files/beta5/ui_hud_beta5.css",
@@ -163,8 +163,8 @@
     },
     "engine.js": {
       "url": "files/engine.js",
-      "sha256": "4cdeb678f156f17ffaebfdf53ef5898c2e08e786b369c580747db4c54fe70af8",
-      "size": 693634
+      "sha256": "1541650a188a956b39baabf26664e3a4bdd25182e3b71d69a44418175f619680",
+      "size": 704723
     },
     "beta5/audio_beta5_sfx.js": {
       "url": "files/beta5/audio_beta5_sfx.js",
