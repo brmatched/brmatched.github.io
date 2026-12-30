@@ -1,14 +1,10 @@
 {
   "baseVersion": "7.0.0",
-  "patchVersion": "8.0.22",
-  "publishedAt": "2026-12-30T01:29:52.533Z",
+  "patchVersion": "8.0.23",
+  "publishedAt": "2026-12-30T02:25:40.378Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
-  "notes": [
-    "v8.0.22 — Pacote Completo de Áudio (Beta 8.0): 2 músicas exclusivas de arena (Point Pleasant e McMinnville).",
-    "Novos sons de ataque próprios para Nikola Tesla, Dra. Jill Trent, Annie Christmas e Fantomas (+ correção do som de sobrecarga das bobinas).",
-    "11 novos efeitos sonoros dedicados de combate e interface (início de batalha, vitória, derrota, nocaute, esquema, reforço, habilidade especial, finta, mira, exaustão e carta)."
-  ],
+  "notes": [],
   "files": {
     "index.html": {
       "url": "files/index.html",
@@ -82,8 +78,8 @@
     },
     "brm_ui_theme_v4.css": {
       "url": "files/brm_ui_theme_v4.css",
-      "sha256": "768b7ff5392312b0f5cd0764392fcc226ee8f7bbadfde1331fdca3eabe45fc84",
-      "size": 137385
+      "sha256": "4c41b9c1666fbe04c4c5adf0063363f7281b6262b8a3ee95a3457dc28c52eb85",
+      "size": 137548
     },
     "beta5/ui_hud_beta5.css": {
       "url": "files/beta5/ui_hud_beta5.css",
