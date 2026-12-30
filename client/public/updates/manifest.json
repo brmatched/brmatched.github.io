@@ -1,10 +1,14 @@
 {
   "baseVersion": "7.0.0",
-  "patchVersion": "8.0.21",
-  "publishedAt": "2026-12-29T18:23:55.940Z",
+  "patchVersion": "8.0.22",
+  "publishedAt": "2026-12-30T01:29:52.533Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
-  "notes": "v8.0.21: Correção de caminho em Point Pleasant (removida a ligação inexistente entre Casa #24 e Casa #28, totalizando 71 linhas válidas).",
+  "notes": [
+    "v8.0.22 — Pacote Completo de Áudio (Beta 8.0): 2 músicas exclusivas de arena (Point Pleasant e McMinnville).",
+    "Novos sons de ataque próprios para Nikola Tesla, Dra. Jill Trent, Annie Christmas e Fantomas (+ correção do som de sobrecarga das bobinas).",
+    "11 novos efeitos sonoros dedicados de combate e interface (início de batalha, vitória, derrota, nocaute, esquema, reforço, habilidade especial, finta, mira, exaustão e carta)."
+  ],
   "files": {
     "index.html": {
       "url": "files/index.html",
@@ -143,8 +147,8 @@
     },
     "audio_catalogo_v96_12.js": {
       "url": "files/audio_catalogo_v96_12.js",
-      "sha256": "07b0718cd472fcec36c04600702b3d69c6eb772179540e269fd8843ea7e5b9b9",
-      "size": 4947
+      "sha256": "31d6d4e5a9fa0cc6a4dead947b829d780e67d07fddb9997d7c22e12f0dae1df9",
+      "size": 5391
     },
     "audio_v96_12.js": {
       "url": "files/audio_v96_12.js",
@@ -193,7 +197,7 @@
     },
     "beta7/engine_beta7_bridge.js": {
       "url": "files/beta7/engine_beta7_bridge.js",
-      "sha256": "783ba1d27a3bc67d112dd135367bcb6f36f5c62daeb5eb30ad68bb459f65b456",
+      "sha256": "b89779af1bc15ae5a0b9e3316bd269c9ad59c7175025d092dde6d91f3df4e5d8",
       "size": 114716
     },
     "beta8/audio_beta8_sfx.js": {
@@ -750,6 +754,96 @@
       "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_ico_irma3_clean.png",
       "sha256": "ec749961065494b9ea58789aac297eaa3cb78d03eaef5b4d5e94554324e45dda",
       "size": 3295057
+    },
+    "SONS/BGM/point pleasant_theme.mp3": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_22_bgm_point_pleasant_theme.mp3",
+      "sha256": "f09ba8bff00baca85fcdcde3b7f5d6b34a09c2c0b44b007a9123ee42f7d1bcf2",
+      "size": 6532455
+    },
+    "SONS/BGM/mcminnville_theme.mp3": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_22_bgm_mcminnville_theme.mp3",
+      "sha256": "351ef091fddb6e96a7c7b0f707ae508d4177c4fa4b63fd0dedecd2b9288ec268",
+      "size": 5006916
+    },
+    "SONS/SFX/tesla_atack.wav": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_22_sfx_tesla_atack.wav",
+      "sha256": "caa954e9e891e3f949570c46abcceabcf27ab5991f3ea61d4391f929ac49c7b7",
+      "size": 605228
+    },
+    "SONS/SFX/jill_trent_atack.wav": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_22_sfx_jill_trent_atack.wav",
+      "sha256": "9d8ed2044a2abec050d52a8d954076e11a8f8a53fce2090a4782bf552aeba71e",
+      "size": 605228
+    },
+    "SONS/SFX/annie_christmas_atack.ogg": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_22_sfx_annie_christmas_atack.ogg",
+      "sha256": "61b8b2a790e2c8dcf315886933aaefc89a8e4053d81c6869c264e40aa80f8233",
+      "size": 7903
+    },
+    "SONS/SFX/fantomas_atack.wav": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_22_sfx_fantomas_atack.wav",
+      "sha256": "89855b81d30d59463d546f9aef7e75a3f73861f2d21c747a7a01db15caeb71f9",
+      "size": 907308
+    },
+    "SONS/SFX/thunder_hit.ogg": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_22_sfx_thunder_hit.ogg",
+      "sha256": "8a4f1dee999546b363f989eff92174375eeae7c241dc9beaa0892fb131ef12a9",
+      "size": 51493
+    },
+    "SONS/SFX/battle_start.wav": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_22_sfx_battle_start.wav",
+      "sha256": "04b1361252fa41ae2aa1a47bac6fc29d426be4b9bdfa7c34e37fd8d6188c830f",
+      "size": 605228
+    },
+    "SONS/SFX/victory.wav": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_22_sfx_victory.wav",
+      "sha256": "376a052a9563e0a336ce1dbd6d7f14ebc472279b0998b82a4e38b908a4e10216",
+      "size": 605228
+    },
+    "SONS/SFX/defeat.wav": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_22_sfx_defeat.wav",
+      "sha256": "4046bc8c2c4890efe954886c683cf2061ddc73521ed32c298c28cabd743874b2",
+      "size": 605228
+    },
+    "SONS/SFX/game_over.wav": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_22_sfx_game_over.wav",
+      "sha256": "42e5e80b4263028817912917a705a71434f1f077efff4989c2071a9c2b084c24",
+      "size": 605228
+    },
+    "SONS/SFX/scheme.ogg": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_22_sfx_scheme.ogg",
+      "sha256": "09821a53c418c5eeeac4fa25bada9d245e822fed302eeeae9ae4151522a45ae5",
+      "size": 29121
+    },
+    "SONS/SFX/boost.wav": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_22_sfx_boost.wav",
+      "sha256": "854361414e7bf18eb7cc5d886a146d8a15959f0da11ca42318e9129826f8edaa",
+      "size": 907308
+    },
+    "SONS/SFX/power_up.wav": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_22_sfx_power_up.wav",
+      "sha256": "1413d0071eadf14ef562b6b235c59c265cb9e32d9015ed4ce51d7bf11597d756",
+      "size": 605228
+    },
+    "SONS/SFX/feint.wav": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_22_sfx_feint.wav",
+      "sha256": "849377667c99b6d8ec42b95fbaee466705791e6a6b788ebcde1bafcc13edd0a1",
+      "size": 1210412
+    },
+    "SONS/SFX/target.ogg": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_22_sfx_target.ogg",
+      "sha256": "fa2c8ebd6361394762e9964698a0be2e31ae62dc91510f81c716c0ef8cf5741d",
+      "size": 7740
+    },
+    "SONS/SFX/exhaustion.wav": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_22_sfx_exhaustion.wav",
+      "sha256": "95ce05299ce6b54610dc0988dd86c3ce27dfa97cb0fdb17ed2a0656f40e8303b",
+      "size": 1210412
+    },
+    "SONS/SFX/card_open.ogg": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_22_sfx_card_open.ogg",
+      "sha256": "39b2d652dc8de9d4100ae8a1d23364077fff39bf1c90009b0c0d72af8c47d0d4",
+      "size": 34237
     }
   }
 }

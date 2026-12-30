@@ -232,7 +232,7 @@ function brm7RunTurnStartAbility(nextFighter, finishedFighter, playerNum, finish
     if (adjEnemies.length > 0) {
       window.BRMatchedFX?.teslaCoilFX?.(nextFighter.pos, '⚡ SOBRECARGA ELÉTRICA! (-1 PV + Empurrão)', 'overload');
       window.BRMatchedFX?.areaBurst?.(nextFighter.pos, 'spectral');
-      if (typeof playSoundEffect === 'function') playSoundEffect('tesla_atack.mp3', 620, 'sawtooth', 0.16);
+      if (typeof playSoundEffect === 'function') playSoundEffect('tesla_atack.wav', 620, 'sawtooth', 0.16);
       addBattleLog(`⚡ SOBRECARGA ELÉTRICA: Ambas as bobinas de Tesla estão carregadas! ${adjEnemies.length} inimigo(s) adjacente(s) sofrem 1 de dano!`, pTag);
       adjEnemies.forEach(e => {
         if (e.hp > 0) v59ApplyDamage(e, 1, 'Sobrecarga Elétrica (Tesla)', playerNum);
