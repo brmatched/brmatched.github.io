@@ -1,11 +1,11 @@
 {
   "baseVersion": "7.0.0",
-  "patchVersion": "8.0.24",
-  "publishedAt": "2026-12-30T05:15:57.458Z",
+  "patchVersion": "8.0.25",
+  "publishedAt": "2026-12-30T05:51:52.592Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "Todos os marcadores de vida padronizados no mesmo tamanho da Alice (incluindo heróis com 3 marcadores como Oda Nobunaga)."
+    "Correção de sigilo de combate: a carta de ataque (IA ou Jogador) agora só entra na pilha de descarte após a escolha da defesa e revelação do combate — não é mais possível espiar o ataque no descarte."
   ],
   "files": {
     "index.html": {
@@ -165,8 +165,8 @@
     },
     "engine.js": {
       "url": "files/engine.js",
-      "sha256": "1541650a188a956b39baabf26664e3a4bdd25182e3b71d69a44418175f619680",
-      "size": 704723
+      "sha256": "77f3ef66ce0adc170cdf33cb66e62e3a16fdd96631c1d1ee4234be7c9eed9735",
+      "size": 705342
     },
     "beta5/audio_beta5_sfx.js": {
       "url": "files/beta5/audio_beta5_sfx.js",

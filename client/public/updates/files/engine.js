@@ -6481,7 +6481,7 @@ function processCombatLogic() {
     updateArenaUI();
     return;
   }
-  pendingAttackCard = owner.hand.splice(tempAttackCardIdx, 1)[0]; tempAttackCardIdx = -1; pendingDefenseCard = null; actionsLeft--; if (typeof brm5RecordActionTaken === 'function') brm5RecordActionTaken(owner); owner.discard.push(pendingAttackCard);
+  pendingAttackCard = owner.hand.splice(tempAttackCardIdx, 1)[0]; if (pendingAttackCard) delete pendingAttackCard._brmCommittedToDiscard; tempAttackCardIdx = -1; pendingDefenseCard = null; actionsLeft--; if (typeof brm5RecordActionTaken === 'function') brm5RecordActionTaken(owner);
   addBattleLog(`[AÇÃO] ${tempAttacker.obj.name} DECLARA ATAQUE contra ${tempTarget.obj.name}!`, activePlayer === 1 ? 'p1' : 'p2'); playSoundEffect('target.mp3', 480, 'triangle', 0.1);
 
   let validDefCards = enemyOwner.hand.filter(c => isCardValidForDefense(c, tempTarget));
@@ -6896,6 +6896,12 @@ function checkAttackBoostPhase(card, defCardUsed, duringBoostRevealed = false, b
     brm3ResolveElementaryDefense(defCardUsed,owner,defender,()=>checkAttackBoostPhase(card,defCardUsed,duringBoostRevealed,biddingResolved,powerDiscardResolved));
     return;
   }
+  // Regra oficial (Unmatched): a carta de ataque fica oculta na mesa até o defensor escolher (e Elementary prever);
+  // só entra na pilha de descarte ao ser revelada no combate (impede espiar o ataque pelo descarte!).
+  if (card && !card.isBonusAttack && !card.hidden && !card._brmCommittedToDiscard) {
+    card._brmCommittedToDiscard = true;
+    if (!owner.discard.includes(card)) owner.discard.push(card);
+  }
   const cancelsBidding=!!card?.isFeint && !(owner.id==='sherlock' && card.who!=='ANY');
   if(!biddingResolved && defCardUsed?.name==='Do My Bidding' && defender.id==='dracula' && !cancelsBidding) {
     if (defCardUsed._onlineBiddingPick) {
@@ -6907,7 +6913,7 @@ function checkAttackBoostPhase(card, defCardUsed, duringBoostRevealed = false, b
           ? owner.hand[pick.handIdx]
           : owner.hand.find(c => c && c.name === pick.cardName && (c.type === 'ATAQUE' || c.type === 'VERSATIL'));
         if (replacement) {
-          delete card.brm3DeduceChoice; delete card.brm3DiscardBonus;
+          delete card.brm3DeduceChoice; delete card.brm3DiscardBonus; delete card._brmCommittedToDiscard;
           if (typeof brm4CleanCardFlags === 'function') brm4CleanCardFlags(card);
           if (typeof brm6CleanCardFlags === 'function') brm6CleanCardFlags(card);
           if (typeof brm7CleanCardFlags === 'function') brm7CleanCardFlags(card);
@@ -6917,6 +6923,7 @@ function checkAttackBoostPhase(card, defCardUsed, duringBoostRevealed = false, b
             : owner.discard.indexOf(card);
           if (oldIndex !== -1) owner.discard.splice(oldIndex, 1);
           selected = owner.hand.splice(owner.hand.indexOf(replacement), 1)[0];
+          selected._brmCommittedToDiscard = true;
           owner.discard.push(selected);
         }
       }
@@ -6961,7 +6968,7 @@ function checkAttackBoostPhase(card, defCardUsed, duringBoostRevealed = false, b
     })),defPlayer,'Drácula — Cumpra Minhas Ordens: escolha o ataque',picked=>{
       let selected=card;
       if(picked && !picked.existing && owner.hand.includes(picked.choice)) {
-        delete card.brm3DeduceChoice; delete card.brm3DiscardBonus;
+        delete card.brm3DeduceChoice; delete card.brm3DiscardBonus; delete card._brmCommittedToDiscard;
         if (typeof brm4CleanCardFlags === 'function') brm4CleanCardFlags(card);
         if (typeof brm6CleanCardFlags === 'function') brm6CleanCardFlags(card);
         if (typeof brm7CleanCardFlags === 'function') brm7CleanCardFlags(card);
@@ -6971,6 +6978,7 @@ function checkAttackBoostPhase(card, defCardUsed, duringBoostRevealed = false, b
           : owner.discard.indexOf(card);
         if (oldIndex !== -1) owner.discard.splice(oldIndex, 1);
         selected=owner.hand.splice(owner.hand.indexOf(picked.choice),1)[0];
+        selected._brmCommittedToDiscard = true;
         owner.discard.push(selected);
       }
       pendingAttackCard=selected;
