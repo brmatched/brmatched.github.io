@@ -1,10 +1,12 @@
 {
   "baseVersion": "7.0.0",
-  "patchVersion": "8.0.23",
-  "publishedAt": "2026-12-30T02:25:40.378Z",
+  "patchVersion": "8.0.24",
+  "publishedAt": "2026-12-30T05:15:57.458Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
-  "notes": [],
+  "notes": [
+    "Todos os marcadores de vida padronizados no mesmo tamanho da Alice (incluindo heróis com 3 marcadores como Oda Nobunaga)."
+  ],
   "files": {
     "index.html": {
       "url": "files/index.html",
@@ -78,8 +80,8 @@
     },
     "brm_ui_theme_v4.css": {
       "url": "files/brm_ui_theme_v4.css",
-      "sha256": "4c41b9c1666fbe04c4c5adf0063363f7281b6262b8a3ee95a3457dc28c52eb85",
-      "size": 137548
+      "sha256": "be39ceb6d6834ac7b184b1e88ee4b2946d83b95edc4ef911a5f649feaf195f05",
+      "size": 137672
     },
     "beta5/ui_hud_beta5.css": {
       "url": "files/beta5/ui_hud_beta5.css",
