@@ -1,13 +1,12 @@
 {
   "baseVersion": "7.0.0",
-  "patchVersion": "9.0.0",
-  "publishedAt": "2026-12-31T04:47:16.921Z",
+  "patchVersion": "9.0.1",
+  "publishedAt": "2026-12-31T14:51:54.544Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "🦖 BETA 9.0 — PRIMAL NO AR! 4 novos heróis (T-Rex Lutadora Grande de 2 espaços, Matilha de 3 Heróis Raptors, Chefe Neandertal com 8 Armadilhas e Mulher-Lagarto com 5 Fichas de Percepção).",
-    "🗺️ 3 novas arenas pré-históricas com trilhas exclusivas: Recinto do T-Rex, Recinto dos Raptors e Vale Primitivo (28 Heróis · 15 Arenas · 840 Cartas!).",
-    "🎮 Novo Menu Principal (Modo Offline com 4 opções + Modo Online 24h com Modo Ban & Reconexão Automática) + Tutorial & Quiz 20/20!"
+    "🦖 v9.0.1 — Nova Arte Oficial do Menu Principal do Beta 9.0 (PRIMAL)!",
+    "🗺️ Expansão PRIMAL completa: 28 Heróis, 15 Arenas, 840 Cartas PT-BR, Novo Menu Offline/Online e Reconexão Automática."
   ],
   "files": {
     "index.html": {
@@ -17,8 +16,8 @@
     },
     "style.css": {
       "url": "files/style.css",
-      "sha256": "a8379880329ba887de5baf75ed0b44df26750a8246960674ef57620bd114e718",
-      "size": 218113
+      "sha256": "c104c437174868c19dc6454838dbfe9a7123b19a796180fd46ce2e688ba83f2c",
+      "size": 218112
     },
     "interface_v62.css": {
       "url": "files/interface_v62.css",
@@ -461,9 +460,9 @@
       "size": 2045425
     },
     "LAYOUT/fundo_menu.png": {
-      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_35_layout_fundo_menu_png.png",
-      "sha256": "316008e9a9a83377f94b6b79dfcf3c9a9a845b81faaf5eb9f81c1795be03d88d",
-      "size": 2777602
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_094_layout_fundo_menu_png.png",
+      "sha256": "8354f51e29589d7add3b65d507e1fec1908b1e0ca3ff81c428133e8d53971cf8",
+      "size": 2753473
     },
     "LAYOUT/fundo_seleção8.png": {
       "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_36_layout_fundo_selecao8_png.png",
@@ -1259,11 +1258,6 @@
       "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_083_layout_verso_do_baralho_t_rex_verso_png.png",
       "sha256": "439be7b310f341b51ad50d7e58d22176d0bc307158c9be2eb939201276007adf",
       "size": 4489499
-    },
-    "LAYOUT/fundo_menu9.png": {
-      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_084_layout_fundo_menu9_png.png",
-      "sha256": "3fe911d2568f1df52defd7b89dde0bbf4b8ddeac2063daef8bf685450c66997c",
-      "size": 2292729
     },
     "LAYOUT/fundo_seleção9.png": {
       "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_085_layout_fundo_selecao9_png.png",
