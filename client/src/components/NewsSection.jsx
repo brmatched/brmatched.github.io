@@ -11,6 +11,19 @@ import { formatDateBR } from '../services/api';
 
 const ROADMAP_UPDATES = [
   {
+    version: 'BETA 10.0 • EM BREVE',
+    status: 'PRÓXIMA EXPANSÃO',
+    statusColor: '#a855f7',
+    statusText: '#ffffff',
+    title: 'Riso & Ruína — Shakespeare, Hamlet, Titânia, As Irmãs Perdidas & Teatro Globe (32 Heróis!)',
+    icon: Sparkles,
+    items: [
+      '🎭 EM BREVE — SHAKESPEARE & 3× ATORES (Pentâmetro Iâmbico de 10 Sílabas!) + 💀 HAMLET & ROSENCRANTZ/GUILDENSTERN (A Questão: Ser ou Não Ser)!',
+      '🧚‍♀️ TITÂNIA & OBERON (Magia Feérica com Baralho de 6 Encantos!) + 🧙‍♀️ AS IRMÃS PERDIDAS (3× Bruxas Heroínas, Caldeirão de Ingredientes & 3 Feitiços)!',
+      '🏛️ 16ª ARENA TEATRO GLOBE (32 espaços · 10 zonas no palco elizabetano de Londres), alcançando a marca histórica de 32 Heróis e 960 Cartas PT-BR!',
+    ],
+  },
+  {
     version: 'BETA 9.0 • NO AR',
     status: 'DISPONÍVEL AGORA',
     statusColor: '#10b981',
@@ -23,32 +36,19 @@ const ROADMAP_UPDATES = [
       '🌋 3 NOVAS ARENAS PRÉ-HISTÓRICAS (15 no total · 840 cartas PT-BR): Recinto do T-Rex, Recinto dos Raptores (Setas de Sentido Único!) e Vale Primitivo + Reconexão Automática Online 24h!',
     ],
   },
-  {
-    version: 'BETA 8.0 • INCLUSO',
-    status: 'COMPLETO',
-    statusColor: '#ef4444',
-    statusText: '#ffffff',
-    title: 'Tokyo Origin & Torre do Destino (Oda Nobunaga, Tomoe Gozen & Castelo de Azuchi!)',
-    icon: Sparkles,
-    items: [
-      '⚔️ JÁ JOGÁVEL — ODA NOBUNAGA & 2× GUARDA DE HONRA (13/6 PV • Mestre Estrategista +1 na zona & Flanqueamento com selo 🔥 FLANQUEADO)!',
-      '🏹 TOMOE GOZEN (14 PV • Solo À Distância • Ataque de Oportunidade & Testemunhe Minha Última Batalha) + 12ª Arena CASTELO DE AZUCHI!',
-      '🏰 MODO OFFLINE TORRE DO DESTINO (10, 15 e 20 lutas aleatórias com Troféus Bronze/Prata/Ouro), IA 100% justa e Live Patch em 1 clique!',
-    ],
-  },
 ];
 
 const NEWS_FILTERS = [
   { key: 'ALL', label: 'Todas' },
+  { key: 'BETA 10.0', label: 'Beta 10.0 (Prévia)' },
   { key: 'BETA 9.0', label: 'Beta 9.0 (No Ar)' },
-  { key: 'BETA 8.0', label: 'Beta 8.0' },
 ];
 
 function matchesFilter(post, filterKey) {
   if (filterKey === 'ALL') return true;
   const tag = String(post.tag || '').toUpperCase();
-  if (filterKey === 'BETA 9.0') return tag.includes('9.0') || tag.includes('EM BREVE') || tag.includes('PRÉVIA');
-  if (filterKey === 'BETA 8.0') return tag.includes('8.0');
+  if (filterKey === 'BETA 10.0') return tag.includes('10.0') || tag.includes('EM BREVE') || tag.includes('PRÉVIA');
+  if (filterKey === 'BETA 9.0') return tag.includes('9.0');
   return tag.includes(filterKey);
 }
 
@@ -174,8 +174,8 @@ export default function NewsSection({ posts = [], onOpenPost }) {
         >
           {filteredPosts.map((post) => {
             const tagUp = String(post.tag || '').toUpperCase();
-            const isBeta9 = tagUp.includes('9.0') || tagUp.includes('EM BREVE') || tagUp.includes('PRÉVIA');
-            const isBeta8 = tagUp.includes('8.0');
+            const isBeta10 = tagUp.includes('10.0') || tagUp.includes('EM BREVE') || tagUp.includes('PRÉVIA');
+            const isBeta9 = tagUp.includes('9.0');
             return (
               <article
                 key={post.id}
@@ -185,10 +185,10 @@ export default function NewsSection({ posts = [], onOpenPost }) {
                   display: 'flex',
                   flexDirection: 'column',
                   gap: '0.85rem',
-                  borderColor: isBeta9
-                    ? 'rgba(16, 185, 129, 0.78)'
-                    : isBeta8
-                      ? 'rgba(239, 68, 68, 0.72)'
+                  borderColor: isBeta10
+                    ? 'rgba(192, 132, 252, 0.8)'
+                    : isBeta9
+                      ? 'rgba(16, 185, 129, 0.78)'
                       : 'rgba(245, 197, 66, 0.35)',
                 }}
               >
@@ -196,12 +196,12 @@ export default function NewsSection({ posts = [], onOpenPost }) {
                   <span
                     className="comic-tag"
                     style={{
-                      background: isBeta9
-                        ? 'linear-gradient(135deg, #059669, #dc2626)'
-                        : isBeta8
-                          ? 'linear-gradient(135deg, #ef4444, #f59e0b)'
+                      background: isBeta10
+                        ? 'linear-gradient(135deg, #9333ea, #d97706)'
+                        : isBeta9
+                          ? 'linear-gradient(135deg, #059669, #dc2626)'
                           : '#f5c542',
-                      color: isBeta9 || isBeta8 ? '#ffffff' : '#060a11',
+                      color: isBeta10 || isBeta9 ? '#ffffff' : '#060a11',
                     }}
                   >
                     {post.tag}

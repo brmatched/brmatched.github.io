@@ -27,7 +27,7 @@ import {
   ZoomIn,
 } from 'lucide-react';
 import ArenasSection from '../components/ArenasSection';
-import Beta8PreviewSection from '../components/Beta8PreviewSection';
+import Beta10PreviewSection from '../components/Beta10PreviewSection';
 import Beta9PreviewSection from '../components/Beta9PreviewSection';
 import DonateSection, { PIX_KEY } from '../components/DonateSection';
 import LeaderboardSection from '../components/LeaderboardSection';
@@ -791,10 +791,10 @@ export default function Home() {
         </div>
       </div>
 
-      {/* ---------- BETA 9.0 PRIMAL NO AR + BETA 8.0 TOKYO ORIGIN + NOTÍCIAS ---------- */}
+      {/* ---------- BETA 9.0 PRIMAL NO AR + PRÉVIA BETA 10.0 RISO & RUÍNA + NOTÍCIAS ---------- */}
       <Beta9PreviewSection />
 
-      <Beta8PreviewSection />
+      <Beta10PreviewSection />
 
       <NewsSection posts={posts} onOpenPost={setActivePost} />
 
