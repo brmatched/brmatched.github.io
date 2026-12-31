@@ -5804,6 +5804,904 @@ const CARD_SPECS_BY_HERO = {
       "tomoegozen-witness-my-last-battle": { "title": "Testemunhe Minha Última Batalha", "type": "ATAQUE", "val": 7, "boost": 4, "who": "Tomoe Gozen", "count": 2, "desc": "Só pode ter como alvo um lutador adjacente. Jogue com a face para cima. APÓS O COMBATE: Encerre o turno." },
       "testemunhe-minha-ultima-batalha": { "title": "Testemunhe Minha Última Batalha", "type": "ATAQUE", "val": 7, "boost": 4, "who": "Tomoe Gozen", "count": 2, "desc": "Só pode ter como alvo um lutador adjacente. Jogue com a face para cima. APÓS O COMBATE: Encerre o turno." }
     }
+  },
+  "t_rex": {
+    "ability": {
+      "title": "T-Rex",
+      "type": "HABILIDADE",
+      "hp": 27,
+      "move": 1,
+      "range": "Corpo a Corpo (Alcance 2)",
+      "sidekick": "Solo · Lutadora Grande (2 Espaços)",
+      "desc": "LUTADORA GRANDE: Ocupa até 2 espaços conectados (cabeça + cauda), ataca a até 2 espaços mesmo sobre lutadores, ignora setas de sentido único, não usa passagens secretas e compra 1 carta no fim do turno."
+    },
+    "cards": {
+      "t_rex-15000-pounds-of-muscle": {
+        "title": "Força Colossal",
+        "type": "ATAQUE",
+        "val": 3,
+        "boost": 3,
+        "who": "T-Rex",
+        "count": 2,
+        "desc": "DURANTE O COMBATE: Ignore o valor da carta do oponente. APÓS O COMBATE: Sofra 2 de dano."
+      },
+      "forca-colossal": {
+        "title": "Força Colossal",
+        "type": "ATAQUE",
+        "val": 3,
+        "boost": 3,
+        "who": "T-Rex",
+        "count": 2,
+        "desc": "DURANTE O COMBATE: Ignore o valor da carta do oponente. APÓS O COMBATE: Sofra 2 de dano."
+      },
+      "t_rex-65-million-years-of-gut-instinct": {
+        "title": "Instinto Milenar",
+        "type": "ESQUEMA",
+        "val": 0,
+        "boost": 3,
+        "who": "T-Rex",
+        "count": 2,
+        "desc": "Escolha uma carta da sua pilha de descarte, exceto INSTINTO MILENAR, e adicione-a à sua mão."
+      },
+      "instinto-milenar": {
+        "title": "Instinto Milenar",
+        "type": "ESQUEMA",
+        "val": 0,
+        "boost": 3,
+        "who": "T-Rex",
+        "count": 2,
+        "desc": "Escolha uma carta da sua pilha de descarte, exceto INSTINTO MILENAR, e adicione-a à sua mão."
+      },
+      "t_rex-closer-than-seh-appears": {
+        "title": "Ameaça Iminente",
+        "type": "ESQUEMA",
+        "val": 0,
+        "boost": 2,
+        "who": "T-Rex",
+        "count": 3,
+        "desc": "Mova o T-Rex até 1 espaço. Compre 1 carta. Ganhe 1 ação."
+      },
+      "ameaca-iminente": {
+        "title": "Ameaça Iminente",
+        "type": "ESQUEMA",
+        "val": 0,
+        "boost": 2,
+        "who": "T-Rex",
+        "count": 3,
+        "desc": "Mova o T-Rex até 1 espaço. Compre 1 carta. Ganhe 1 ação."
+      },
+      "t_rex-commmanding-impact": {
+        "title": "Impacto Avassalador",
+        "type": "ATAQUE",
+        "val": 5,
+        "boost": 2,
+        "who": "T-Rex",
+        "count": 3,
+        "desc": "APÓS O COMBATE: Compre 1 carta."
+      },
+      "impacto-avassalador": {
+        "title": "Impacto Avassalador",
+        "type": "ATAQUE",
+        "val": 5,
+        "boost": 2,
+        "who": "T-Rex",
+        "count": 3,
+        "desc": "APÓS O COMBATE: Compre 1 carta."
+      },
+      "t_rex-momentous-shift": {
+        "title": "Avanço Decisivo",
+        "type": "VERSATIL",
+        "val": 3,
+        "boost": 2,
+        "who": "T-Rex",
+        "count": 3,
+        "desc": "DURANTE O COMBATE: Se seu lutador iniciou este turno em um espaço diferente, o valor desta carta passa a ser 5."
+      },
+      "avanco-decisivo": {
+        "title": "Avanço Decisivo",
+        "type": "VERSATIL",
+        "val": 3,
+        "boost": 2,
+        "who": "T-Rex",
+        "count": 3,
+        "desc": "DURANTE O COMBATE: Se seu lutador iniciou este turno em um espaço diferente, o valor desta carta passa a ser 5."
+      },
+      "t_rex-reckless-lunge": {
+        "title": "Investida Temerária",
+        "type": "ATAQUE",
+        "val": 3,
+        "boost": 4,
+        "who": "T-Rex",
+        "count": 3,
+        "desc": "APÓS O COMBATE: Cause 3 de dano ao lutador oponente. Sofra 3 de dano."
+      },
+      "investida-temeraria": {
+        "title": "Investida Temerária",
+        "type": "ATAQUE",
+        "val": 3,
+        "boost": 4,
+        "who": "T-Rex",
+        "count": 3,
+        "desc": "APÓS O COMBATE: Cause 3 de dano ao lutador oponente. Sofra 3 de dano."
+      },
+      "t_rex-ripples-in-the-water": {
+        "title": "Tremor Primitivo",
+        "type": "ESQUEMA",
+        "val": 0,
+        "boost": 2,
+        "who": "T-Rex",
+        "count": 3,
+        "desc": "Coloque o T-Rex em qualquer espaço da sua zona. Em seguida, cada oponente com um lutador adjacente ao T-Rex descarta 1 carta aleatória."
+      },
+      "tremor-primitivo": {
+        "title": "Tremor Primitivo",
+        "type": "ESQUEMA",
+        "val": 0,
+        "boost": 2,
+        "who": "T-Rex",
+        "count": 3,
+        "desc": "Coloque o T-Rex em qualquer espaço da sua zona. Em seguida, cada oponente com um lutador adjacente ao T-Rex descarta 1 carta aleatória."
+      },
+      "t_rex-terrifying-roar": {
+        "title": "Rugido Aterrorizante",
+        "type": "VERSATIL",
+        "val": 3,
+        "boost": 3,
+        "who": "T-Rex",
+        "count": 2,
+        "desc": "INSTANTÂNEO: Até o final do turno, os lutadores não podem sair de seus espaços."
+      },
+      "rugido-aterrorizante": {
+        "title": "Rugido Aterrorizante",
+        "type": "VERSATIL",
+        "val": 3,
+        "boost": 3,
+        "who": "T-Rex",
+        "count": 2,
+        "desc": "INSTANTÂNEO: Até o final do turno, os lutadores não podem sair de seus espaços."
+      },
+      "t_rex-thrash": {
+        "title": "Devastação",
+        "type": "VERSATIL",
+        "val": 2,
+        "boost": 2,
+        "who": "T-Rex",
+        "count": 3,
+        "desc": "DURANTE O COMBATE: Você pode REFORÇAR esta carta. APÓS O COMBATE: Se você venceu o combate, cause 1 de dano a cada lutador adversário na zona do T-Rex."
+      },
+      "devastacao": {
+        "title": "Devastação",
+        "type": "VERSATIL",
+        "val": 2,
+        "boost": 2,
+        "who": "T-Rex",
+        "count": 3,
+        "desc": "DURANTE O COMBATE: Você pode REFORÇAR esta carta. APÓS O COMBATE: Se você venceu o combate, cause 1 de dano a cada lutador adversário na zona do T-Rex."
+      },
+      "t_rex-when-dinosaurs-ruled": {
+        "title": "Domínio Primordial",
+        "type": "ATAQUE",
+        "val": 2,
+        "boost": 3,
+        "who": "T-Rex",
+        "count": 4,
+        "desc": "DURANTE O COMBATE: Você pode REFORÇAR esta carta. APÓS O COMBATE: Se você venceu o combate, compre 1 carta, ganhe 1 ação e receba 2 de dano."
+      },
+      "dominio-primordial": {
+        "title": "Domínio Primordial",
+        "type": "ATAQUE",
+        "val": 2,
+        "boost": 3,
+        "who": "T-Rex",
+        "count": 4,
+        "desc": "DURANTE O COMBATE: Você pode REFORÇAR esta carta. APÓS O COMBATE: Se você venceu o combate, compre 1 carta, ganhe 1 ação e receba 2 de dano."
+      },
+      "t_rex-you-re-just-making-her-angry": {
+        "title": "Fúria Crescente",
+        "type": "DEFESA",
+        "val": 1,
+        "boost": 1,
+        "who": "T-Rex",
+        "count": 2,
+        "desc": "DURANTE O COMBATE: Você pode REFORÇAR esta carta. APÓS O COMBATE: Se você venceu o combate, devolva esta carta à sua mão."
+      },
+      "furia-crescente": {
+        "title": "Fúria Crescente",
+        "type": "DEFESA",
+        "val": 1,
+        "boost": 1,
+        "who": "T-Rex",
+        "count": 2,
+        "desc": "DURANTE O COMBATE: Você pode REFORÇAR esta carta. APÓS O COMBATE: Se você venceu o combate, devolva esta carta à sua mão."
+      }
+    }
+  },
+  "raptors": {
+    "ability": {
+      "title": "Raptors",
+      "type": "HABILIDADE",
+      "hp": "3× 7",
+      "move": 3,
+      "range": "Corpo a Corpo",
+      "sidekick": "3× Heróis Raptors (7 PV cada)",
+      "desc": "CAÇA EM GRUPO (3 HERÓIS): Todos os 3 Raptors (7 PV cada) são Heróis. Quando um Raptor atacar, some +1 ao valor da carta de ataque para cada outro Raptor adjacente ao defensor."
+    },
+    "cards": {
+      "raptors-ambuch": {
+        "title": "Emboscada",
+        "type": "ATAQUE",
+        "val": 2,
+        "boost": 3,
+        "who": "Qualquer Raptor",
+        "count": 3,
+        "desc": "DURANTE O COMBATE: Seu adversário descarta 1 carta aleatória. Some o valor de reforço dela ao valor desta carta."
+      },
+      "emboscada": {
+        "title": "Emboscada",
+        "type": "ATAQUE",
+        "val": 2,
+        "boost": 3,
+        "who": "Qualquer Raptor",
+        "count": 3,
+        "desc": "DURANTE O COMBATE: Seu adversário descarta 1 carta aleatória. Some o valor de reforço dela ao valor desta carta."
+      },
+      "raptors-clever-girl": {
+        "title": "Espertinha",
+        "type": "ATAQUE",
+        "val": 3,
+        "boost": 3,
+        "who": "Qualquer Raptor",
+        "count": 3,
+        "desc": "APÓS O COMBATE: Se pelo menos um dos seus Raptors estiver adjacente ao lutador adversário, ganhe 1 ação."
+      },
+      "espertinha": {
+        "title": "Espertinha",
+        "type": "ATAQUE",
+        "val": 3,
+        "boost": 3,
+        "who": "Qualquer Raptor",
+        "count": 3,
+        "desc": "APÓS O COMBATE: Se pelo menos um dos seus Raptors estiver adjacente ao lutador adversário, ganhe 1 ação."
+      },
+      "raptors-coordinated-attack-pattern": {
+        "title": "Ataque Coordenado",
+        "type": "ESQUEMA",
+        "val": 0,
+        "boost": 2,
+        "who": "Qualquer Raptor",
+        "count": 2,
+        "desc": "Escolha um dos seus Raptors. Você pode colocar cada um dos seus outros Raptors em qualquer espaço na zona do Raptor escolhido."
+      },
+      "ataque-coordenado": {
+        "title": "Ataque Coordenado",
+        "type": "ESQUEMA",
+        "val": 0,
+        "boost": 2,
+        "who": "Qualquer Raptor",
+        "count": 2,
+        "desc": "Escolha um dos seus Raptors. Você pode colocar cada um dos seus outros Raptors em qualquer espaço na zona do Raptor escolhido."
+      },
+      "raptors-decoy": {
+        "title": "Isca",
+        "type": "DEFESA",
+        "val": 3,
+        "boost": 1,
+        "who": "Qualquer Raptor",
+        "count": 4,
+        "desc": "INSTANTÂNEO: Escolha outro dos seus Raptors que ainda não foi derrotado. Você pode colocá-lo adjacente ao lutador adversário."
+      },
+      "isca": {
+        "title": "Isca",
+        "type": "DEFESA",
+        "val": 3,
+        "boost": 1,
+        "who": "Qualquer Raptor",
+        "count": 4,
+        "desc": "INSTANTÂNEO: Escolha outro dos seus Raptors que ainda não foi derrotado. Você pode colocá-lo adjacente ao lutador adversário."
+      },
+      "raptors-disengage": {
+        "title": "Recuar",
+        "type": "ATAQUE",
+        "val": 4,
+        "boost": 2,
+        "who": "Qualquer Raptor",
+        "count": 2,
+        "desc": "APÓS O COMBATE: Mova seu Raptor para qualquer outro espaço na zona dele."
+      },
+      "recuar": {
+        "title": "Recuar",
+        "type": "ATAQUE",
+        "val": 4,
+        "boost": 2,
+        "who": "Qualquer Raptor",
+        "count": 2,
+        "desc": "APÓS O COMBATE: Mova seu Raptor para qualquer outro espaço na zona dele."
+      },
+      "raptors-eaten-alive": {
+        "title": "Devorado Vivo",
+        "type": "VERSATIL",
+        "val": 4,
+        "boost": 2,
+        "who": "Qualquer Raptor",
+        "count": 3,
+        "desc": "APÓS O COMBATE: Se você venceu o combate, cause 1 de dano a um lutador adversário adjacente."
+      },
+      "devorado-vivo": {
+        "title": "Devorado Vivo",
+        "type": "VERSATIL",
+        "val": 4,
+        "boost": 2,
+        "who": "Qualquer Raptor",
+        "count": 3,
+        "desc": "APÓS O COMBATE: Se você venceu o combate, cause 1 de dano a um lutador adversário adjacente."
+      },
+      "raptors-eviscerate": {
+        "title": "Eviscerar",
+        "type": "ATAQUE",
+        "val": 5,
+        "boost": 3,
+        "who": "Qualquer Raptor",
+        "count": 2,
+        "desc": "Ataque brutal de valor 5."
+      },
+      "eviscerar": {
+        "title": "Eviscerar",
+        "type": "ATAQUE",
+        "val": 5,
+        "boost": 3,
+        "who": "Qualquer Raptor",
+        "count": 2,
+        "desc": "Ataque brutal de valor 5."
+      },
+      "raptors-feint": {
+        "title": "Finta",
+        "type": "VERSATIL",
+        "val": 2,
+        "boost": 1,
+        "who": "Qualquer Raptor",
+        "count": 3,
+        "desc": "INSTANTÂNEO: Cancele todos os efeitos da carta do seu adversário."
+      },
+      "finta": {
+        "title": "Finta",
+        "type": "VERSATIL",
+        "val": 2,
+        "boost": 1,
+        "who": "Qualquer Raptor",
+        "count": 3,
+        "desc": "INSTANTÂNEO: Cancele todos os efeitos da carta do seu adversário."
+      },
+      "raptors-pack-hunters": {
+        "title": "Caçadores em Grupo",
+        "type": "ATAQUE",
+        "val": 4,
+        "boost": 2,
+        "who": "Qualquer Raptor",
+        "count": 2,
+        "desc": "APÓS O COMBATE: Se você venceu o combate, cause 1 de dano ao lutador adversário para cada um dos seus Raptors adjacente a ele."
+      },
+      "cacadores-em-grupo": {
+        "title": "Caçadores em Grupo",
+        "type": "ATAQUE",
+        "val": 4,
+        "boost": 2,
+        "who": "Qualquer Raptor",
+        "count": 2,
+        "desc": "APÓS O COMBATE: Se você venceu o combate, cause 1 de dano ao lutador adversário para cada um dos seus Raptors adjacente a ele."
+      },
+      "raptors-they-remember": {
+        "title": "Eles se Lembram",
+        "type": "ATAQUE",
+        "val": 2,
+        "boost": 2,
+        "who": "Qualquer Raptor",
+        "count": 4,
+        "desc": "APÓS O COMBATE: Ganhe 1 ação."
+      },
+      "eles-se-lembram": {
+        "title": "Eles se Lembram",
+        "type": "ATAQUE",
+        "val": 2,
+        "boost": 2,
+        "who": "Qualquer Raptor",
+        "count": 4,
+        "desc": "APÓS O COMBATE: Ganhe 1 ação."
+      },
+      "raptors-working-things-out": {
+        "title": "Encontrando uma Saída",
+        "type": "ESQUEMA",
+        "val": 0,
+        "boost": 2,
+        "who": "Qualquer Raptor",
+        "count": 2,
+        "desc": "Mova cada um dos seus Raptors em até 3 espaços. Você pode movê-los através de espaços ocupados por lutadores adversários. Ganhe 1 ação."
+      },
+      "encontrando-uma-saida": {
+        "title": "Encontrando uma Saída",
+        "type": "ESQUEMA",
+        "val": 0,
+        "boost": 2,
+        "who": "Qualquer Raptor",
+        "count": 2,
+        "desc": "Mova cada um dos seus Raptors em até 3 espaços. Você pode movê-los através de espaços ocupados por lutadores adversários. Ganhe 1 ação."
+      }
+    }
+  },
+  "chefe_neandertal": {
+    "ability": {
+      "title": "Chefe Neandertal",
+      "type": "HABILIDADE",
+      "hp": 14,
+      "move": 3,
+      "range": "À Distância",
+      "sidekick": "3× Guerreiro Neandertal (1 PV cada) + 8 Armadilhas",
+      "desc": "MESTRE DAS ARMADILHAS: Começa com 8 armadilhas. No início do seu turno, pode colocar 1 armadilha em espaço vazio na zona do Chefe. Quando inimigo pisa numa armadilha, para o movimento, sofre 1 de dano e você compra 1 carta."
+    },
+    "cards": {
+      "chefe_neandertal-call-for-backup": {
+        "title": "Chamado da Tribo",
+        "type": "ESQUEMA",
+        "val": 0,
+        "boost": 3,
+        "who": "Chefe Neandertal",
+        "count": 2,
+        "desc": "Escolha 2 opções diferentes: ► Coloque até 3 armadilhas ► Traga todos os seus Guerreiros Neandertais derrotados de volta à zona do Chefe Neandertal ► Compre 2 cartas."
+      },
+      "chamado-da-tribo": {
+        "title": "Chamado da Tribo",
+        "type": "ESQUEMA",
+        "val": 0,
+        "boost": 3,
+        "who": "Chefe Neandertal",
+        "count": 2,
+        "desc": "Escolha 2 opções diferentes: ► Coloque até 3 armadilhas ► Traga todos os seus Guerreiros Neandertais derrotados de volta à zona do Chefe Neandertal ► Compre 2 cartas."
+      },
+      "chefe_neandertal-feint": {
+        "title": "Finta",
+        "type": "VERSATIL",
+        "val": 2,
+        "boost": 1,
+        "who": "Qualquer",
+        "count": 3,
+        "desc": "INSTANTÂNEO: Anule todos os efeitos da carta adversária."
+      },
+      "finta": {
+        "title": "Finta",
+        "type": "VERSATIL",
+        "val": 2,
+        "boost": 1,
+        "who": "Qualquer",
+        "count": 3,
+        "desc": "INSTANTÂNEO: Anule todos os efeitos da carta adversária."
+      },
+      "chefe_neandertal-i-ve-hunted-most-things-that-can-hunt-you": {
+        "title": "Instinto de Caçador",
+        "type": "DEFESA",
+        "val": 4,
+        "boost": 1,
+        "who": "Chefe Neandertal",
+        "count": 2,
+        "desc": "APÓS O COMBATE: Mova cada um dos seus lutadores em até 5 espaços. Eles podem atravessar espaços ocupados por lutadores adversários."
+      },
+      "instinto-de-cacador": {
+        "title": "Instinto de Caçador",
+        "type": "DEFESA",
+        "val": 4,
+        "boost": 1,
+        "who": "Chefe Neandertal",
+        "count": 2,
+        "desc": "APÓS O COMBATE: Mova cada um dos seus lutadores em até 5 espaços. Eles podem atravessar espaços ocupados por lutadores adversários."
+      },
+      "chefe_neandertal-leap-away": {
+        "title": "Salto Evasivo",
+        "type": "VERSATIL",
+        "val": 4,
+        "boost": 2,
+        "who": "Qualquer",
+        "count": 3,
+        "desc": "APÓS O COMBATE: Se vencer, escolha um dos lutadores envolvidos e mova-o em até 4 espaços."
+      },
+      "salto-evasivo": {
+        "title": "Salto Evasivo",
+        "type": "VERSATIL",
+        "val": 4,
+        "boost": 2,
+        "who": "Qualquer",
+        "count": 3,
+        "desc": "APÓS O COMBATE: Se vencer, escolha um dos lutadores envolvidos e mova-o em até 4 espaços."
+      },
+      "chefe_neandertal-regroup": {
+        "title": "Reunir a Tribo",
+        "type": "VERSATIL",
+        "val": 1,
+        "boost": 1,
+        "who": "Qualquer",
+        "count": 3,
+        "desc": "APÓS O COMBATE: Compre 1 carta. Se vencer o combate, compre 2 cartas em vez de 1."
+      },
+      "reunir-a-tribo": {
+        "title": "Reunir a Tribo",
+        "type": "VERSATIL",
+        "val": 1,
+        "boost": 1,
+        "who": "Qualquer",
+        "count": 3,
+        "desc": "APÓS O COMBATE: Compre 1 carta. Se vencer o combate, compre 2 cartas em vez de 1."
+      },
+      "chefe_neandertal-remote-detonation": {
+        "title": "Armadilha Ancestral",
+        "type": "ESQUEMA",
+        "val": 0,
+        "boost": 2,
+        "who": "Qualquer",
+        "count": 3,
+        "desc": "Escolha uma armadilha na mesma zona que um dos seus Guerreiros Neandertais. Cause 1 de dano a cada lutador adversário adjacente à armadilha. Devolva-a à caixa."
+      },
+      "armadilha-ancestral": {
+        "title": "Armadilha Ancestral",
+        "type": "ESQUEMA",
+        "val": 0,
+        "boost": 2,
+        "who": "Qualquer",
+        "count": 3,
+        "desc": "Escolha uma armadilha na mesma zona que um dos seus Guerreiros Neandertais. Cause 1 de dano a cada lutador adversário adjacente à armadilha. Devolva-a à caixa."
+      },
+      "chefe_neandertal-rending-shot": {
+        "title": "Golpe Repulsor",
+        "type": "ATAQUE",
+        "val": 3,
+        "boost": 1,
+        "who": "Qualquer",
+        "count": 4,
+        "desc": "APÓS O COMBATE: Mova o lutador adversário em até 3 espaços."
+      },
+      "golpe-repulsor": {
+        "title": "Golpe Repulsor",
+        "type": "ATAQUE",
+        "val": 3,
+        "boost": 1,
+        "who": "Qualquer",
+        "count": 4,
+        "desc": "APÓS O COMBATE: Mova o lutador adversário em até 3 espaços."
+      },
+      "chefe_neandertal-second-shot": {
+        "title": "Segundo Golpe",
+        "type": "ATAQUE",
+        "val": 2,
+        "boost": 3,
+        "who": "Qualquer",
+        "count": 2,
+        "desc": "DURANTE O COMBATE: Você pode REFORÇAR este ataque."
+      },
+      "segundo-golpe": {
+        "title": "Segundo Golpe",
+        "type": "ATAQUE",
+        "val": 2,
+        "boost": 3,
+        "who": "Qualquer",
+        "count": 2,
+        "desc": "DURANTE O COMBATE: Você pode REFORÇAR este ataque."
+      },
+      "chefe_neandertal-shoot-her": {
+        "title": "Flecha de Abertura",
+        "type": "ATAQUE",
+        "val": 3,
+        "boost": 1,
+        "who": "Chefe Neandertal",
+        "count": 2,
+        "desc": "DURANTE O COMBATE: Se esta for sua primeira ação do turno, o valor desta carta passa a ser 5."
+      },
+      "flecha-de-abertura": {
+        "title": "Flecha de Abertura",
+        "type": "ATAQUE",
+        "val": 3,
+        "boost": 1,
+        "who": "Chefe Neandertal",
+        "count": 2,
+        "desc": "DURANTE O COMBATE: Se esta for sua primeira ação do turno, o valor desta carta passa a ser 5."
+      },
+      "chefe_neandertal-tactical-advance": {
+        "title": "Avanço da Tribo",
+        "type": "VERSATIL",
+        "val": 3,
+        "boost": 3,
+        "who": "Guerreiro Neandertal",
+        "count": 3,
+        "desc": "APÓS O COMBATE: Mova cada um dos seus Guerreiros Neandertais em até 2 espaços."
+      },
+      "avanco-da-tribo": {
+        "title": "Avanço da Tribo",
+        "type": "VERSATIL",
+        "val": 3,
+        "boost": 3,
+        "who": "Guerreiro Neandertal",
+        "count": 3,
+        "desc": "APÓS O COMBATE: Mova cada um dos seus Guerreiros Neandertais em até 2 espaços."
+      },
+      "chefe_neandertal-they-should-all-be-destroyed": {
+        "title": "Caçada Implacável",
+        "type": "ATAQUE",
+        "val": 4,
+        "boost": 3,
+        "who": "Chefe Neandertal",
+        "count": 3,
+        "desc": "DURANTE O COMBATE: Some +1 ao valor deste ataque para cada marcador de armadilha adjacente ao lutador adversário."
+      },
+      "cacada-implacavel": {
+        "title": "Caçada Implacável",
+        "type": "ATAQUE",
+        "val": 4,
+        "boost": 3,
+        "who": "Chefe Neandertal",
+        "count": 3,
+        "desc": "DURANTE O COMBATE: Some +1 ao valor deste ataque para cada marcador de armadilha adjacente ao lutador adversário."
+      }
+    }
+  },
+  "mulher_lagarto": {
+    "ability": {
+      "title": "Mulher-Lagarto",
+      "type": "HABILIDADE",
+      "hp": 13,
+      "move": 2,
+      "range": "Corpo a Corpo",
+      "sidekick": "Homem-Lagarto (7 PV) + 5 Fichas de Percepção",
+      "desc": "INSTINTO REPTILIANO: Começa com 5 fichas de percepção. Sempre que a Mulher-Lagarto ou o Homem-Lagarto se mover para um novo espaço, coloque 1 ficha de percepção nesse espaço (acumuláveis). Suas cartas consomem ou ativam essas fichas!"
+    },
+    "cards": {
+      "mulher_lagarto-chaotician": {
+        "title": "Mestre dos Instintos",
+        "type": "VERSATIL",
+        "val": 2,
+        "boost": 3,
+        "who": "Homem-Lagarto",
+        "count": 1,
+        "desc": "APÓS O COMBATE: Coloque uma ficha de percepção em qualquer espaço."
+      },
+      "mestre-dos-instintos": {
+        "title": "Mestre dos Instintos",
+        "type": "VERSATIL",
+        "val": 2,
+        "boost": 3,
+        "who": "Homem-Lagarto",
+        "count": 1,
+        "desc": "APÓS O COMBATE: Coloque uma ficha de percepção em qualquer espaço."
+      },
+      "mulher_lagarto-feint": {
+        "title": "Finta",
+        "type": "VERSATIL",
+        "val": 2,
+        "boost": 1,
+        "who": "Qualquer",
+        "count": 3,
+        "desc": "INSTANTÂNEO: Cancele todos os efeitos da carta do seu oponente."
+      },
+      "finta": {
+        "title": "Finta",
+        "type": "VERSATIL",
+        "val": 2,
+        "boost": 1,
+        "who": "Qualquer",
+        "count": 3,
+        "desc": "INSTANTÂNEO: Cancele todos os efeitos da carta do seu oponente."
+      },
+      "mulher_lagarto-hey-hey-hey": {
+        "title": "Chamado da Tribo",
+        "type": "VERSATIL",
+        "val": 3,
+        "boost": 3,
+        "who": "Qualquer",
+        "count": 1,
+        "desc": "APÓS O COMBATE: Mova seu outro lutador até 4 espaços."
+      },
+      "chamado-da-tribo": {
+        "title": "Chamado da Tribo",
+        "type": "VERSATIL",
+        "val": 3,
+        "boost": 3,
+        "who": "Qualquer",
+        "count": 1,
+        "desc": "APÓS O COMBATE: Mova seu outro lutador até 4 espaços."
+      },
+      "mulher_lagarto-i-think-we-re-back-in-business": {
+        "title": "Poder da Sabedoria",
+        "type": "VERSATIL",
+        "val": 0,
+        "boost": 3,
+        "who": "Mulher-Lagarto",
+        "count": 3,
+        "desc": "DURANTE O COMBATE: O valor desta carta é igual à quantidade de cartas na sua mão."
+      },
+      "poder-da-sabedoria": {
+        "title": "Poder da Sabedoria",
+        "type": "VERSATIL",
+        "val": 0,
+        "boost": 3,
+        "who": "Mulher-Lagarto",
+        "count": 3,
+        "desc": "DURANTE O COMBATE: O valor desta carta é igual à quantidade de cartas na sua mão."
+      },
+      "mulher_lagarto-life-finds-a-way": {
+        "title": "Renovação Ancestral",
+        "type": "VERSATIL",
+        "val": 2,
+        "boost": 3,
+        "who": "Homem-Lagarto",
+        "count": 2,
+        "desc": "APÓS O COMBATE: Seu oponente descarta a carta do topo do próprio baralho. O Homem-Lagarto e a Mulher-Lagarto recuperam vida igual ao valor de reforço da carta descartada."
+      },
+      "renovacao-ancestral": {
+        "title": "Renovação Ancestral",
+        "type": "VERSATIL",
+        "val": 2,
+        "boost": 3,
+        "who": "Homem-Lagarto",
+        "count": 2,
+        "desc": "APÓS O COMBATE: Seu oponente descarta a carta do topo do próprio baralho. O Homem-Lagarto e a Mulher-Lagarto recuperam vida igual ao valor de reforço da carta descartada."
+      },
+      "mulher_lagarto-lock-the-doors": {
+        "title": "Barreira Tribal",
+        "type": "DEFESA",
+        "val": 2,
+        "boost": 2,
+        "who": "Qualquer",
+        "count": 2,
+        "desc": "APÓS O COMBATE: Cause 2 de dano ao lutador adversário. Mova seu lutador até 2 espaços."
+      },
+      "barreira-tribal": {
+        "title": "Barreira Tribal",
+        "type": "DEFESA",
+        "val": 2,
+        "boost": 2,
+        "who": "Qualquer",
+        "count": 2,
+        "desc": "APÓS O COMBATE: Cause 2 de dano ao lutador adversário. Mova seu lutador até 2 espaços."
+      },
+      "mulher_lagarto-must-go-faster": {
+        "title": "Fuga Selvagem",
+        "type": "VERSATIL",
+        "val": 3,
+        "boost": 2,
+        "who": "Qualquer",
+        "count": 1,
+        "desc": "APÓS O COMBATE: Se você venceu o combate, pode posicionar o Homem-Lagarto e a Mulher-Lagarto em quaisquer espaços."
+      },
+      "fuga-selvagem": {
+        "title": "Fuga Selvagem",
+        "type": "VERSATIL",
+        "val": 3,
+        "boost": 2,
+        "who": "Qualquer",
+        "count": 1,
+        "desc": "APÓS O COMBATE: Se você venceu o combate, pode posicionar o Homem-Lagarto e a Mulher-Lagarto em quaisquer espaços."
+      },
+      "mulher_lagarto-regroup": {
+        "title": "Reagrupar",
+        "type": "VERSATIL",
+        "val": 1,
+        "boost": 1,
+        "who": "Qualquer",
+        "count": 2,
+        "desc": "APÓS O COMBATE: Compre 1 carta. Se você venceu o combate, compre 2 cartas em vez de 1."
+      },
+      "reagrupar": {
+        "title": "Reagrupar",
+        "type": "VERSATIL",
+        "val": 1,
+        "boost": 1,
+        "who": "Qualquer",
+        "count": 2,
+        "desc": "APÓS O COMBATE: Compre 1 carta. Se você venceu o combate, compre 2 cartas em vez de 1."
+      },
+      "mulher_lagarto-sexism-in-survival-situations": {
+        "title": "Desafio da Matriarca",
+        "type": "VERSATIL",
+        "val": 1,
+        "boost": 2,
+        "who": "Mulher-Lagarto",
+        "count": 2,
+        "desc": "DURANTE O COMBATE: Se o lutador adversário for um herói, o valor desta carta passa a ser 4. APÓS O COMBATE: Você pode mover a Mulher-Lagarto 1 espaço."
+      },
+      "desafio-da-matriarca": {
+        "title": "Desafio da Matriarca",
+        "type": "VERSATIL",
+        "val": 1,
+        "boost": 2,
+        "who": "Mulher-Lagarto",
+        "count": 2,
+        "desc": "DURANTE O COMBATE: Se o lutador adversário for um herói, o valor desta carta passa a ser 4. APÓS O COMBATE: Você pode mover a Mulher-Lagarto 1 espaço."
+      },
+      "mulher_lagarto-the-concept-of-attraction": {
+        "title": "Elo Ancestral",
+        "type": "DEFESA",
+        "val": 2,
+        "boost": 2,
+        "who": "Qualquer",
+        "count": 3,
+        "desc": "APÓS O COMBATE: Você pode colocar seu lutador em qualquer espaço que contenha uma ficha de percepção."
+      },
+      "elo-ancestral": {
+        "title": "Elo Ancestral",
+        "type": "DEFESA",
+        "val": 2,
+        "boost": 2,
+        "who": "Qualquer",
+        "count": 3,
+        "desc": "APÓS O COMBATE: Você pode colocar seu lutador em qualquer espaço que contenha uma ficha de percepção."
+      },
+      "mulher_lagarto-the-future-ex-mrs-malcolm": {
+        "title": "Astúcia Reptiliana",
+        "type": "ESQUEMA",
+        "val": 0,
+        "boost": 2,
+        "who": "Homem-Lagarto",
+        "count": 1,
+        "desc": "Compre 2 cartas. Coloque uma ficha de percepção no espaço do Homem-Lagarto. Ganhe 1 ação."
+      },
+      "astucia-reptiliana": {
+        "title": "Astúcia Reptiliana",
+        "type": "ESQUEMA",
+        "val": 0,
+        "boost": 2,
+        "who": "Homem-Lagarto",
+        "count": 1,
+        "desc": "Compre 2 cartas. Coloque uma ficha de percepção no espaço do Homem-Lagarto. Ganhe 1 ação."
+      },
+      "mulher_lagarto-violently-if-necessary": {
+        "title": "Fúria Territorial",
+        "type": "VERSATIL",
+        "val": 3,
+        "boost": 3,
+        "who": "Mulher-Lagarto",
+        "count": 3,
+        "desc": "APÓS O COMBATE: Cause 2 de dano a cada lutador adversário que esteja em um espaço com uma ficha de percepção ou adjacente a esse espaço."
+      },
+      "furia-territorial": {
+        "title": "Fúria Territorial",
+        "type": "VERSATIL",
+        "val": 3,
+        "boost": 3,
+        "who": "Mulher-Lagarto",
+        "count": 3,
+        "desc": "APÓS O COMBATE: Cause 2 de dano a cada lutador adversário que esteja em um espaço com uma ficha de percepção ou adjacente a esse espaço."
+      },
+      "mulher_lagarto-woman-inherits-the-earth": {
+        "title": "Herdeira da Terra",
+        "type": "VERSATIL",
+        "val": 2,
+        "boost": 3,
+        "who": "Mulher-Lagarto",
+        "count": 3,
+        "desc": "INSTANTÂNEO: Compre 1 carta. A Mulher-Lagarto recupera 1 ponto de vida por ficha de percepção no tabuleiro. Retire todas as fichas de percepção do tabuleiro."
+      },
+      "herdeira-da-terra": {
+        "title": "Herdeira da Terra",
+        "type": "VERSATIL",
+        "val": 2,
+        "boost": 3,
+        "who": "Mulher-Lagarto",
+        "count": 3,
+        "desc": "INSTANTÂNEO: Compre 1 carta. A Mulher-Lagarto recupera 1 ponto de vida por ficha de percepção no tabuleiro. Retire todas as fichas de percepção do tabuleiro."
+      },
+      "mulher_lagarto-you-never-had-control-tha-t-the-illusion": {
+        "title": "Instinto Predador",
+        "type": "ATAQUE",
+        "val": 2,
+        "boost": 2,
+        "who": "Mulher-Lagarto",
+        "count": 3,
+        "desc": "DURANTE O COMBATE: Some ao valor desta carta a quantidade de fichas de percepção no tabuleiro. Em seguida, retire todas essas fichas do tabuleiro."
+      },
+      "instinto-predador": {
+        "title": "Instinto Predador",
+        "type": "ATAQUE",
+        "val": 2,
+        "boost": 2,
+        "who": "Mulher-Lagarto",
+        "count": 3,
+        "desc": "DURANTE O COMBATE: Some ao valor desta carta a quantidade de fichas de percepção no tabuleiro. Em seguida, retire todas essas fichas do tabuleiro."
+      }
+    }
   }
 };
 

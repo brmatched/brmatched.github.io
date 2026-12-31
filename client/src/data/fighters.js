@@ -618,9 +618,9 @@ const RAW_FIGHTERS = [
     name: 'T-REX',
     subtitle: '1ª Lutadora Grande (2 Espaços) • Predadora Suprema',
     collection: 'Beta 9.0 • PRIMAL',
-    image: '/images/beta9/trex-habilidade.jpg',
-    cardPosition: '50% 20%',
-    dossierPosition: '50% 20%',
+    image: '/images/fighter-trex.jpg?v=901',
+    cardPosition: '50% 24%',
+    dossierPosition: '50% 24%',
     color: '#EF4444',
     accentSoft: 'rgba(239, 68, 68, 0.24)',
     accentGlow: 'rgba(239, 68, 68, 0.56)',
@@ -636,7 +636,7 @@ const RAW_FIGHTERS = [
     cards: [
       { name: 'FORÇA COLOSSAL', image: '/images/beta9/card-trex-forca.jpg' },
       { name: 'DOMÍNIO PRIMORDIAL', image: '/images/beta9/card-trex-dominio.jpg' },
-      { name: 'FICHA T-REX', image: '/images/beta9/trex-habilidade.jpg' },
+      { name: 'RUGIDO ATERRORIZANTE', image: '/images/decks/t_rex/terrifying-roar.jpg' },
     ],
   },
   {
@@ -644,9 +644,9 @@ const RAW_FIGHTERS = [
     name: 'RAPTORS',
     subtitle: 'Matilha Veloz • 3 Heróis Coordenados',
     collection: 'Beta 9.0 • PRIMAL',
-    image: '/images/beta9/raptors-habilidade.jpg',
-    cardPosition: '50% 20%',
-    dossierPosition: '50% 20%',
+    image: '/images/fighter-raptors.jpg?v=901',
+    cardPosition: '50% 24%',
+    dossierPosition: '50% 24%',
     color: '#F59E0B',
     accentSoft: 'rgba(245, 158, 11, 0.24)',
     accentGlow: 'rgba(245, 158, 11, 0.56)',
@@ -662,7 +662,7 @@ const RAW_FIGHTERS = [
     cards: [
       { name: 'ATAQUE COORDENADO', image: '/images/beta9/card-raptors-coordenado.jpg' },
       { name: 'CAÇADORES EM GRUPO', image: '/images/beta9/card-raptors-cacadores.jpg' },
-      { name: 'FICHA RAPTORS', image: '/images/beta9/raptors-habilidade.jpg' },
+      { name: 'ESPERTINHA', image: '/images/decks/raptors/clever-girl.jpg' },
     ],
   },
   {
@@ -670,7 +670,7 @@ const RAW_FIGHTERS = [
     name: 'CHEFE NEANDERTAL',
     subtitle: 'Mestre das Armadilhas • Tribo Ancestral',
     collection: 'Beta 9.0 • PRIMAL',
-    image: '/images/beta9/neandertal-habilidade.jpg',
+    image: '/images/fighter-neandertal.jpg?v=901',
     cardPosition: '50% 20%',
     dossierPosition: '50% 20%',
     color: '#FB923C',
@@ -688,7 +688,7 @@ const RAW_FIGHTERS = [
     cards: [
       { name: 'CAÇADA IMPLACÁVEL', image: '/images/beta9/card-neandertal-cacada.jpg' },
       { name: 'CHAMADO DA TRIBO', image: '/images/beta9/card-neandertal-tribo.jpg' },
-      { name: 'FICHA NEANDERTAL', image: '/images/beta9/neandertal-habilidade.jpg' },
+      { name: 'ARMADILHA ANCESTRAL', image: '/images/decks/chefe_neandertal/remote-detonation.jpg' },
     ],
   },
   {
@@ -696,9 +696,9 @@ const RAW_FIGHTERS = [
     name: 'MULHER-LAGARTO',
     subtitle: 'Instinto Reptiliano • Fichas de Percepção',
     collection: 'Beta 9.0 • PRIMAL',
-    image: '/images/beta9/mulher-lagarto-habilidade.jpg',
-    cardPosition: '50% 20%',
-    dossierPosition: '50% 20%',
+    image: '/images/fighter-mulherlagarto.jpg?v=901',
+    cardPosition: '50% 18%',
+    dossierPosition: '50% 18%',
     color: '#10B981',
     accentSoft: 'rgba(16, 185, 129, 0.24)',
     accentGlow: 'rgba(16, 185, 129, 0.56)',
@@ -714,7 +714,7 @@ const RAW_FIGHTERS = [
     cards: [
       { name: 'INSTINTO PREDADOR', image: '/images/beta9/card-lagarto-predador.jpg' },
       { name: 'HERDEIRA DA TERRA', image: '/images/beta9/card-lagarto-herdeira.jpg' },
-      { name: 'FICHA MULHER-LAGARTO', image: '/images/beta9/mulher-lagarto-habilidade.jpg' },
+      { name: 'FÚRIA TERRITORIAL', image: '/images/decks/mulher_lagarto/violently-if-necessary.jpg' },
     ],
   },
 ];

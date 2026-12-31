@@ -198,7 +198,7 @@ export default function Home() {
       }).catch(() => {});
     }
   }
-  const [selectedFighter, setSelectedFighter] = useState(FIGHTERS[22] || FIGHTERS[0]);
+  const [selectedFighter, setSelectedFighter] = useState(FIGHTERS[24] || FIGHTERS[0]);
   const [showFullDeck, setShowFullDeck] = useState(false);
   const [activePost, setActivePost] = useState(null);
   const [lightboxState, setLightboxState] = useState(null);

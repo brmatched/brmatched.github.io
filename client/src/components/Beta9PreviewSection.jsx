@@ -14,9 +14,10 @@ const PRIMAL_HEROES = [
     passive:
       'Ocupa até 2 espaços conectados no tabuleiro, ataca alvos a até 2 espaços (mesmo por cima de outros lutadores!), ignora setas de sentido único, não usa passagens secretas e compra 1 carta grátis ao final do turno!',
     icon: assetUrl('/images/beta9/trex-icon.jpg'),
+    promoImg: assetUrl('/images/fighter-trex.jpg?v=901'),
+    promoPos: '50% 24%',
     isWideIcon: true,
     extraIcons: [],
-    abilityImg: assetUrl('/images/beta9/trex-habilidade.jpg'),
     cards: [
       {
         title: 'Força Colossal',
@@ -27,6 +28,11 @@ const PRIMAL_HEROES = [
         title: 'Domínio Primordial',
         meta: 'Ataque 2 • Reforçável +1 Ação',
         img: assetUrl('/images/beta9/card-trex-dominio.jpg'),
+      },
+      {
+        title: 'Rugido Aterrorizante',
+        meta: 'Versátil 3 • Trava movimento no turno',
+        img: assetUrl('/images/decks/t_rex/terrifying-roar.jpg'),
       },
     ],
   },
@@ -41,11 +47,12 @@ const PRIMAL_HEROES = [
     passive:
       'Os 3 Velociraptors lutam como um bando de Heróis velozes (Mov. 3)! Sempre que um Raptor atacar, soma +1 ao valor do ataque para cada outro Raptor adjacente ao defensor!',
     icon: assetUrl('/images/beta9/raptor1-icon.jpg'),
+    promoImg: assetUrl('/images/fighter-raptors.jpg?v=901'),
+    promoPos: '50% 24%',
     extraIcons: [
       { img: assetUrl('/images/beta9/raptor2-icon.jpg'), label: 'Raptor 2' },
       { img: assetUrl('/images/beta9/raptor3-icon.jpg'), label: 'Raptor 3' },
     ],
-    abilityImg: assetUrl('/images/beta9/raptors-habilidade.jpg'),
     cards: [
       {
         title: 'Ataque Coordenado',
@@ -56,6 +63,11 @@ const PRIMAL_HEROES = [
         title: 'Caçadores em Grupo',
         meta: 'Ataque 4 • Dano bônus por cerco',
         img: assetUrl('/images/beta9/card-raptors-cacadores.jpg'),
+      },
+      {
+        title: 'Espertinha',
+        meta: 'Ataque 3 • +1 Ação com Raptor adjacente',
+        img: assetUrl('/images/decks/raptors/clever-girl.jpg'),
       },
     ],
   },
@@ -70,10 +82,11 @@ const PRIMAL_HEROES = [
     passive:
       'Começa com 8 armadilhas e pode posicionar 1 armadilha em sua zona no início de cada turno! Inimigos que pisarem em uma armadilha param o movimento, sofrem 1 de dano e fazem você comprar 1 carta!',
     icon: assetUrl('/images/beta9/neandertal-icon.jpg'),
+    promoImg: assetUrl('/images/fighter-neandertal.jpg?v=901'),
+    promoPos: '50% 20%',
     extraIcons: [
       { img: assetUrl('/images/beta9/guerreiro1-icon.jpg'), label: '3× Guerreiros' },
     ],
-    abilityImg: assetUrl('/images/beta9/neandertal-habilidade.jpg'),
     cards: [
       {
         title: 'Caçada Implacável',
@@ -84,6 +97,11 @@ const PRIMAL_HEROES = [
         title: 'Chamado da Tribo',
         meta: 'Esquema • Armadilhas + Revive Tribo',
         img: assetUrl('/images/beta9/card-neandertal-tribo.jpg'),
+      },
+      {
+        title: 'Armadilha Ancestral',
+        meta: 'Esquema • Detona armadilha à distância',
+        img: assetUrl('/images/decks/chefe_neandertal/remote-detonation.jpg'),
       },
     ],
   },
@@ -98,10 +116,11 @@ const PRIMAL_HEROES = [
     passive:
       'Começa com 5 Fichas de Percepção e marca espaços ao se mover! Suas cartas consomem as fichas acumuladas no tabuleiro para curar vida, teleportar ou explodir ataques devastadores!',
     icon: assetUrl('/images/beta9/mulher-lagarto-icon.jpg'),
+    promoImg: assetUrl('/images/fighter-mulherlagarto.jpg?v=901'),
+    promoPos: '50% 18%',
     extraIcons: [
       { img: assetUrl('/images/beta9/homem-lagarto-icon.jpg'), label: 'Homem-Lagarto' },
     ],
-    abilityImg: assetUrl('/images/beta9/mulher-lagarto-habilidade.jpg'),
     cards: [
       {
         title: 'Instinto Predador',
@@ -112,6 +131,11 @@ const PRIMAL_HEROES = [
         title: 'Herdeira da Terra',
         meta: 'Versátil 2 • Cura por Ficha + Compra 1',
         img: assetUrl('/images/beta9/card-lagarto-herdeira.jpg'),
+      },
+      {
+        title: 'Fúria Territorial',
+        meta: 'Versátil 3 • 2 de dano em fichas de percepção',
+        img: assetUrl('/images/decks/mulher_lagarto/violently-if-necessary.jpg'),
       },
     ],
   },
@@ -447,52 +471,61 @@ export default function Beta9PreviewSection() {
                   </p>
                 </div>
 
-                {/* Habilidade + 2 Cartas Exclusivas clicáveis */}
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8 }}>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setZoomItem({
-                        img: hero.abilityImg,
-                        title: `Carta de Habilidade — ${hero.name}`,
-                        meta: `${hero.badge} · ${hero.sidekicks}`,
-                      })
-                    }
+                {/* Arte Promocional Limpa do Herói (clicável para Zoom HD) */}
+                <button
+                  type="button"
+                  onClick={() =>
+                    setZoomItem({
+                      img: hero.promoImg,
+                      title: `${hero.name} — Arte Oficial PRIMAL`,
+                      meta: `${hero.badge} · ${hero.sidekicks}`,
+                    })
+                  }
+                  style={{
+                    padding: 0,
+                    border: `1.5px solid ${hero.accent}88`,
+                    borderRadius: 12,
+                    overflow: 'hidden',
+                    background: '#050810',
+                    cursor: 'zoom-in',
+                    position: 'relative',
+                    width: '100%',
+                    aspectRatio: '16 / 10',
+                  }}
+                  title={`Ampliar arte de ${hero.name}`}
+                >
+                  <img
+                    src={hero.promoImg}
+                    alt={`Arte oficial ${hero.name}`}
+                    loading="lazy"
                     style={{
-                      padding: 0,
-                      border: `1.5px solid ${hero.accent}77`,
-                      borderRadius: 10,
-                      overflow: 'hidden',
-                      background: '#050810',
-                      cursor: 'zoom-in',
-                      position: 'relative',
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover',
+                      objectPosition: hero.promoPos || '50% 22%',
+                      display: 'block',
                     }}
-                    title={`Ampliar habilidade de ${hero.name}`}
+                  />
+                  <span
+                    style={{
+                      position: 'absolute',
+                      bottom: 6,
+                      right: 6,
+                      width: 24,
+                      height: 24,
+                      borderRadius: '50%',
+                      background: 'rgba(2,6,23,0.85)',
+                      color: '#fde047',
+                      display: 'grid',
+                      placeItems: 'center',
+                    }}
                   >
-                    <img
-                      src={hero.abilityImg}
-                      alt={`Habilidade ${hero.name}`}
-                      style={{ width: '100%', aspectRatio: '5 / 7', objectFit: 'cover', display: 'block' }}
-                    />
-                    <span
-                      style={{
-                        position: 'absolute',
-                        bottom: 4,
-                        left: 4,
-                        right: 4,
-                        background: 'rgba(2,6,23,0.86)',
-                        color: '#fde047',
-                        fontSize: '0.62rem',
-                        fontWeight: 900,
-                        padding: '2px 4px',
-                        borderRadius: 5,
-                        textAlign: 'center',
-                      }}
-                    >
-                      HABILIDADE
-                    </span>
-                  </button>
+                    <ZoomIn size={13} />
+                  </span>
+                </button>
 
+                {/* 3 Cartas Exclusivas do Baralho clicáveis */}
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8 }}>
                   {hero.cards.map((card) => (
                     <button
                       key={card.title}

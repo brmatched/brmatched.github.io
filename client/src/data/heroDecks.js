@@ -1,6 +1,6 @@
 ﻿import { assetUrl } from '../utils/assets';
 
-// Baralhos oficiais do BRMatched (Beta 8.0 — 24 Heróis) com rótulos em PT-BR
+// Baralhos oficiais do BRMatched (Beta 9.0 — 28 Heróis) com rótulos em PT-BR
 const RAW_HERO_DECKS = {
   arthur: [
     { label: 'Auxílio ao Escolhido', id: 'arthur-aid-the-chosen-one', image: '/images/decks/arthur/aid-the-chosen-one.jpg' },
@@ -352,6 +352,61 @@ const RAW_HERO_DECKS = {
     { label: "Escaramuça", id: "tomoegozen-skirmish", image: "/images/decks/tomoegozen/skirmish.jpg" },
     { label: "Testemunhe Minha Última Batalha", id: "tomoegozen-witness-my-last-battle", image: "/images/decks/tomoegozen/witness-my-last-battle.jpg" },
   ],
+  t_rex: [
+    { label: "Força Colossal", id: "t_rex-15000-pounds-of-muscle", image: "/images/decks/t_rex/15000-pounds-of-muscle.jpg" },
+    { label: "Instinto Milenar", id: "t_rex-65-million-years-of-gut-instinct", image: "/images/decks/t_rex/65-million-years-of-gut-instinct.jpg" },
+    { label: "Ameaça Iminente", id: "t_rex-closer-than-seh-appears", image: "/images/decks/t_rex/closer-than-seh-appears.jpg" },
+    { label: "Impacto Avassalador", id: "t_rex-commmanding-impact", image: "/images/decks/t_rex/commmanding-impact.jpg" },
+    { label: "Avanço Decisivo", id: "t_rex-momentous-shift", image: "/images/decks/t_rex/momentous-shift.jpg" },
+    { label: "Investida Temerária", id: "t_rex-reckless-lunge", image: "/images/decks/t_rex/reckless-lunge.jpg" },
+    { label: "Tremor Primitivo", id: "t_rex-ripples-in-the-water", image: "/images/decks/t_rex/ripples-in-the-water.jpg" },
+    { label: "Rugido Aterrorizante", id: "t_rex-terrifying-roar", image: "/images/decks/t_rex/terrifying-roar.jpg" },
+    { label: "Devastação", id: "t_rex-thrash", image: "/images/decks/t_rex/thrash.jpg" },
+    { label: "Domínio Primordial", id: "t_rex-when-dinosaurs-ruled", image: "/images/decks/t_rex/when-dinosaurs-ruled.jpg" },
+    { label: "Fúria Crescente", id: "t_rex-you-re-just-making-her-angry", image: "/images/decks/t_rex/you-re-just-making-her-angry.jpg" },
+  ],
+  raptors: [
+    { label: "Emboscada", id: "raptors-ambuch", image: "/images/decks/raptors/ambuch.jpg" },
+    { label: "Espertinha", id: "raptors-clever-girl", image: "/images/decks/raptors/clever-girl.jpg" },
+    { label: "Ataque Coordenado", id: "raptors-coordinated-attack-pattern", image: "/images/decks/raptors/coordinated-attack-pattern.jpg" },
+    { label: "Isca", id: "raptors-decoy", image: "/images/decks/raptors/decoy.jpg" },
+    { label: "Recuar", id: "raptors-disengage", image: "/images/decks/raptors/disengage.jpg" },
+    { label: "Devorado Vivo", id: "raptors-eaten-alive", image: "/images/decks/raptors/eaten-alive.jpg" },
+    { label: "Eviscerar", id: "raptors-eviscerate", image: "/images/decks/raptors/eviscerate.jpg" },
+    { label: "Finta", id: "raptors-feint", image: "/images/decks/raptors/feint.jpg" },
+    { label: "Caçadores em Grupo", id: "raptors-pack-hunters", image: "/images/decks/raptors/pack-hunters.jpg" },
+    { label: "Eles se Lembram", id: "raptors-they-remember", image: "/images/decks/raptors/they-remember.jpg" },
+    { label: "Encontrando uma Saída", id: "raptors-working-things-out", image: "/images/decks/raptors/working-things-out.jpg" },
+  ],
+  chefe_neandertal: [
+    { label: "Chamado da Tribo", id: "chefe_neandertal-call-for-backup", image: "/images/decks/chefe_neandertal/call-for-backup.jpg" },
+    { label: "Finta", id: "chefe_neandertal-feint", image: "/images/decks/chefe_neandertal/feint.jpg" },
+    { label: "Instinto de Caçador", id: "chefe_neandertal-i-ve-hunted-most-things-that-can-hunt-you", image: "/images/decks/chefe_neandertal/i-ve-hunted-most-things-that-can-hunt-you.jpg" },
+    { label: "Salto Evasivo", id: "chefe_neandertal-leap-away", image: "/images/decks/chefe_neandertal/leap-away.jpg" },
+    { label: "Reunir a Tribo", id: "chefe_neandertal-regroup", image: "/images/decks/chefe_neandertal/regroup.jpg" },
+    { label: "Armadilha Ancestral", id: "chefe_neandertal-remote-detonation", image: "/images/decks/chefe_neandertal/remote-detonation.jpg" },
+    { label: "Golpe Repulsor", id: "chefe_neandertal-rending-shot", image: "/images/decks/chefe_neandertal/rending-shot.jpg" },
+    { label: "Segundo Golpe", id: "chefe_neandertal-second-shot", image: "/images/decks/chefe_neandertal/second-shot.jpg" },
+    { label: "Flecha de Abertura", id: "chefe_neandertal-shoot-her", image: "/images/decks/chefe_neandertal/shoot-her.jpg" },
+    { label: "Avanço da Tribo", id: "chefe_neandertal-tactical-advance", image: "/images/decks/chefe_neandertal/tactical-advance.jpg" },
+    { label: "Caçada Implacável", id: "chefe_neandertal-they-should-all-be-destroyed", image: "/images/decks/chefe_neandertal/they-should-all-be-destroyed.jpg" },
+  ],
+  mulher_lagarto: [
+    { label: "Mestre dos Instintos", id: "mulher_lagarto-chaotician", image: "/images/decks/mulher_lagarto/chaotician.jpg" },
+    { label: "Finta", id: "mulher_lagarto-feint", image: "/images/decks/mulher_lagarto/feint.jpg" },
+    { label: "Chamado da Tribo", id: "mulher_lagarto-hey-hey-hey", image: "/images/decks/mulher_lagarto/hey-hey-hey.jpg" },
+    { label: "Poder da Sabedoria", id: "mulher_lagarto-i-think-we-re-back-in-business", image: "/images/decks/mulher_lagarto/i-think-we-re-back-in-business.jpg" },
+    { label: "Renovação Ancestral", id: "mulher_lagarto-life-finds-a-way", image: "/images/decks/mulher_lagarto/life-finds-a-way.jpg" },
+    { label: "Barreira Tribal", id: "mulher_lagarto-lock-the-doors", image: "/images/decks/mulher_lagarto/lock-the-doors.jpg" },
+    { label: "Fuga Selvagem", id: "mulher_lagarto-must-go-faster", image: "/images/decks/mulher_lagarto/must-go-faster.jpg" },
+    { label: "Reagrupar", id: "mulher_lagarto-regroup", image: "/images/decks/mulher_lagarto/regroup.jpg" },
+    { label: "Desafio da Matriarca", id: "mulher_lagarto-sexism-in-survival-situations", image: "/images/decks/mulher_lagarto/sexism-in-survival-situations.jpg" },
+    { label: "Elo Ancestral", id: "mulher_lagarto-the-concept-of-attraction", image: "/images/decks/mulher_lagarto/the-concept-of-attraction.jpg" },
+    { label: "Astúcia Reptiliana", id: "mulher_lagarto-the-future-ex-mrs-malcolm", image: "/images/decks/mulher_lagarto/the-future-ex-mrs-malcolm.jpg" },
+    { label: "Fúria Territorial", id: "mulher_lagarto-violently-if-necessary", image: "/images/decks/mulher_lagarto/violently-if-necessary.jpg" },
+    { label: "Herdeira da Terra", id: "mulher_lagarto-woman-inherits-the-earth", image: "/images/decks/mulher_lagarto/woman-inherits-the-earth.jpg" },
+    { label: "Instinto Predador", id: "mulher_lagarto-you-never-had-control-tha-t-the-illusion", image: "/images/decks/mulher_lagarto/you-never-had-control-tha-t-the-illusion.jpg" },
+  ],
 };
 
 const HERO_ABILITY_LABELS = {
@@ -379,6 +434,10 @@ const HERO_ABILITY_LABELS = {
   fantomas: "Carta de Habilidade — Fantomas (O Primeiro Super-Herói)",
   odanobunaga: "Carta de Habilidade — Oda Nobunaga (Mestre Estrategista)",
   tomoegozen: "Carta de Habilidade — Tomoe Gozen (Ataque de Oportunidade)",
+  t_rex: "Carta de Habilidade — T-Rex (Lutadora Grande · 2 Espaços)",
+  raptors: "Carta de Habilidade — Raptors (Caça em Grupo · 3 Heróis)",
+  chefe_neandertal: "Carta de Habilidade — Chefe Neandertal (Mestre das Armadilhas)",
+  mulher_lagarto: "Carta de Habilidade — Mulher-Lagarto (Instinto Reptiliano)",
 };
 
 export const HERO_DECKS = Object.fromEntries(
