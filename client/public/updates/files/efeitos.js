@@ -258,7 +258,11 @@ function showValueTag(nodeId, before, after) {
     annie_christmas: { label:'⚓', defLabel:'💎', css:'annie_christmas', proj:'pearl',   slash:true,  name:'Golpe Poderoso de Annie Christmas' },
     fantomas:        { label:'💀', defLabel:'🦇', css:'fantomas',        proj:'goldray', slash:true,  name:'Poder Dourado de Fantomas' },
     oda_nobunaga:    { label:'⚔️', defLabel:'🛡️', css:'oda_nobunaga',    proj:'flame',   slash:true,  name:'Katana Imperial de Oda Nobunaga' },
-    tomoe_gozen:     { label:'🏹', defLabel:'🌸', css:'tomoe_gozen',     proj:'sakura',  slash:true,  name:'Flecha e Naginata de Tomoe Gozen' }
+    tomoe_gozen:     { label:'🏹', defLabel:'🌸', css:'tomoe_gozen',     proj:'sakura',  slash:true,  name:'Flecha e Naginata de Tomoe Gozen' },
+    t_rex:           { label:'🦖', defLabel:'🦴', css:'t_rex',           proj:'flame',   slash:true,  name:'Mordida Colossal da T-Rex' },
+    raptors:         { label:'🦎', defLabel:'🌿', css:'raptors',         proj:'wild',    slash:true,  name:'Garras da Matilha de Raptors' },
+    chefe_neandertal:{ label:'🦴', defLabel:'🛡️', css:'chefe_neandertal',proj:'arrow',   slash:false, name:'Flecha Primitiva do Chefe Neandertal' },
+    mulher_lagarto:  { label:'🦎', defLabel:'🌿', css:'mulher_lagarto',  proj:'emerald', slash:true,  name:'Golpe Reptiliano da Mulher-Lagarto' }
   });
   function resolveHeroTheme(owner, piece) {
     const id = owner?.id || '';
@@ -447,7 +451,11 @@ function showValueTag(nodeId, before, after) {
     annie_christmas: { cls: 'brm-hero-annie_christmas', icon: '⚓', description: 'Colar de Pérolas de Annie' },
     fantomas:        { cls: 'brm-hero-fantomas',        icon: '💀', description: 'O Primeiro Super-Herói' },
     oda_nobunaga:    { cls: 'brm-hero-oda_nobunaga',    icon: '⚔️', description: 'Mestre Estrategista — Oda Nobunaga' },
-    tomoe_gozen:     { cls: 'brm-hero-tomoe_gozen',     icon: '🏹', description: 'Ataque de Oportunidade — Tomoe Gozen' }
+    tomoe_gozen:     { cls: 'brm-hero-tomoe_gozen',     icon: '🏹', description: 'Ataque de Oportunidade — Tomoe Gozen' },
+    t_rex:           { cls: 'brm-hero-t_rex',           icon: '🦖', description: 'Lutadora Grande — T-Rex' },
+    raptors:         { cls: 'brm-hero-raptors',         icon: '🦎', description: 'Caça em Grupo — Raptors' },
+    chefe_neandertal:{ cls: 'brm-hero-chefe_neandertal',icon: '🦴', description: 'Mestre das Armadilhas — Chefe Neandertal' },
+    mulher_lagarto:  { cls: 'brm-hero-mulher_lagarto',  icon: '🦎', description: 'Instinto Reptiliano — Mulher-Lagarto' }
   });
   function heroAbility(hero, nodeId, abilityKind = '') {
     if (!allowed() || !Number.isInteger(nodeId)) return false;
@@ -1637,5 +1645,206 @@ function showValueTag(nodeId, before, after) {
     return true;
   }
 
-  window.BRMatchedFX = { draw, syncDiscard, combatStart, combatResult, power, moveUnit, heroAbility, openHelp, closeHelp, turnChange, choicePrompt, cancel, heal, forcedDiscard, exhaust, combatValue, reinforce, simultaneousKO, bloodDrain, fogDrift, vanishFX, transformFX, deduceFX, secretPassage, areaBurst, rageFX, basketFX, doorFX, highGroundFX, bonusAttackFX, goldenReflectFX, helmSwapFX, achillesFuryFX, mirrorShatterFX, wukongCloneFX, yennengaVolleyFX, yennengaShieldFX, houdiniEscapeFX, houdiniReviveFX, houdiniBoostFX, genioWishFX, genioFreedFX, teslaCoilFX, jillGadgetFX, anniePearlsFX, fantomasGoldFX, odaCommandFX, odaDemonKingFX, odaTrapSwapFX, tomoeOpportunityFX, tomoeSakuraBladeFX };
+  // Beta 9.0 — Efeitos cinematográficos exclusivos Primal (T-Rex, Raptors, Chefe Neandertal & Mulher-Lagarto)
+  function spawnPrimalDebris(pt, count = 8, kindClass = '', glyphs = ['◆', '✦', '▲', '•'], radius = 72) {
+    if (!pt || !allowed() || document.hidden) return;
+    for (let i = 0; i < count; i++) {
+      const el = document.createElement('div');
+      el.className = 'brm9-fx-debris' + (kindClass ? ' ' + kindClass : '');
+      el.setAttribute('aria-hidden', 'true');
+      el.textContent = glyphs[i % glyphs.length];
+      const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+      const dist = radius * (0.55 + Math.random() * 0.65);
+      el.style.left = `${pt.x}px`;
+      el.style.top = `${pt.y}px`;
+      el.style.setProperty('--dx', `${Math.round(Math.cos(ang) * dist)}px`);
+      el.style.setProperty('--dy', `${Math.round(Math.sin(ang) * dist)}px`);
+      el.style.setProperty('--rot', `${Math.round((Math.random() - 0.5) * 220)}deg`);
+      document.body.appendChild(el);
+      window.setTimeout(() => el.remove(), 820);
+    }
+  }
+
+  function triggerBoardQuake(ms = 490) {
+    const bw = document.querySelector('#arena-screen .board-wrapper');
+    if (!bw || !allowed()) return;
+    bw.classList.remove('brm9-board-quake');
+    void bw.offsetWidth;
+    bw.classList.add('brm9-board-quake');
+    window.setTimeout(() => bw.classList.remove('brm9-board-quake'), ms);
+  }
+
+  function spawnPrimalBeam(fromPt, toPt, isLeap = false) {
+    if (!fromPt || !toPt || !allowed() || document.hidden) return;
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('class', 'brm9-fx-pack-beam' + (isLeap ? ' is-leap' : ''));
+    svg.setAttribute('viewBox', `0 0 ${window.innerWidth} ${window.innerHeight}`);
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    line.setAttribute('x1', fromPt.x); line.setAttribute('y1', fromPt.y);
+    line.setAttribute('x2', toPt.x);   line.setAttribute('y2', toPt.y);
+    svg.appendChild(line);
+    document.body.appendChild(svg);
+    window.setTimeout(() => svg.remove(), 720);
+  }
+
+  function brm9TrexFX(nodeId, variant = 'roar', message = '') {
+    if (!allowed() || document.hidden) return false;
+    heroAbility('t_rex', nodeId, variant);
+    const c = Number.isInteger(nodeId) && nodeId >= 0 ? cellCenter(nodeId) : null;
+    if (c) {
+      if (c.cell) effectPulseElement(c.cell, 'brm9-cell-trex', 1120);
+      if (variant === 'bite') {
+        const jaw = document.createElement('div');
+        jaw.className = 'brm9-fx-trex-jaw';
+        jaw.setAttribute('aria-hidden', 'true');
+        jaw.style.left = `${c.x}px`;
+        jaw.style.top = `${c.y}px`;
+        document.body.appendChild(jaw);
+        window.setTimeout(() => jaw.remove(), 680);
+        spawnPrimalDebris(c, 9, '', ['🔥', '◆', '▲', '✦'], 82);
+        areaBurst(nodeId, 'red');
+        triggerBoardQuake(500);
+        window.BRMatchedCineFX?.impact?.();
+      } else if (variant === 'stomp') {
+        const ring = document.createElement('div');
+        ring.className = 'brm9-fx-seismic-ring is-stomp';
+        ring.setAttribute('aria-hidden', 'true');
+        ring.style.left = `${c.x}px`;
+        ring.style.top = `${c.y}px`;
+        document.body.appendChild(ring);
+        window.setTimeout(() => ring.remove(), 620);
+        spawnPrimalDebris(c, 5, '', ['◆', '•'], 48);
+      } else {
+        // Rugido Colossal / Tremor Sísmico
+        ['', ' is-outer'].forEach(extra => {
+          const ring = document.createElement('div');
+          ring.className = 'brm9-fx-seismic-ring' + extra;
+          ring.setAttribute('aria-hidden', 'true');
+          ring.style.left = `${c.x}px`;
+          ring.style.top = `${c.y}px`;
+          document.body.appendChild(ring);
+          window.setTimeout(() => ring.remove(), 1100);
+        });
+        spawnPrimalDebris(c, 10, '', ['◆', '▲', '✦', '🔥'], 92);
+        areaBurst(nodeId, 'red');
+        triggerBoardQuake(520);
+        window.BRMatchedCineFX?.impact?.();
+      }
+    }
+    if (message) toast(message, variant === 'stomp' ? 'brm-toast-turn' : 'brm-toast-choice', 1600);
+    return true;
+  }
+
+  function brm9RaptorFX(nodeId, variant = 'pack', message = '', helperNodes = []) {
+    if (!allowed() || document.hidden) return false;
+    heroAbility('raptors', nodeId, variant);
+    const c = Number.isInteger(nodeId) && nodeId >= 0 ? cellCenter(nodeId) : null;
+    if (c) {
+      if (c.cell) effectPulseElement(c.cell, 'brm9-cell-raptor', 960);
+      const claw = document.createElement('div');
+      claw.className = 'brm9-fx-raptor-claw';
+      claw.setAttribute('aria-hidden', 'true');
+      claw.innerHTML = '<span></span><span></span><span></span>';
+      claw.style.left = `${c.x}px`;
+      claw.style.top = `${c.y}px`;
+      document.body.appendChild(claw);
+      window.setTimeout(() => claw.remove(), 640);
+      spawnPrimalDebris(c, variant === 'leap' ? 6 : 8, 'is-raptor', ['✦', '╱', '◆', '•'], 66);
+      if (Array.isArray(helperNodes) && helperNodes.length) {
+        helperNodes.forEach(hid => {
+          if (!Number.isInteger(hid) || hid < 0 || hid === nodeId) return;
+          const fromPt = cellCenter(hid);
+          if (fromPt) {
+            spawnPrimalBeam(fromPt, c, variant === 'leap');
+            if (fromPt.cell) effectPulseElement(fromPt.cell, 'brm9-cell-raptor', 820);
+          }
+        });
+      }
+    }
+    if (message) toast(message, 'brm-toast-choice', 1500);
+    return true;
+  }
+
+  function brm9TrapFX(nodeId, kind = 'set', message = '') {
+    if (!allowed() || document.hidden) return false;
+    const c = Number.isInteger(nodeId) && nodeId >= 0 ? cellCenter(nodeId) : null;
+    if (c) {
+      if (c.cell) effectPulseElement(c.cell, 'brm9-cell-trap', 1020);
+      if (kind === 'snap') {
+        const snap = document.createElement('div');
+        snap.className = 'brm9-fx-trap-snap';
+        snap.setAttribute('aria-hidden', 'true');
+        snap.style.left = `${c.x}px`;
+        snap.style.top = `${c.y}px`;
+        document.body.appendChild(snap);
+        window.setTimeout(() => snap.remove(), 700);
+        spawnPrimalDebris(c, 10, 'is-trap', ['💥', '▲', '◆', '✦'], 78);
+        areaBurst(nodeId, 'gold');
+        triggerBoardQuake(380);
+        window.BRMatchedCineFX?.impact?.();
+      } else if (kind === 'horn') {
+        ['', ' is-second'].forEach(extra => {
+          const wave = document.createElement('div');
+          wave.className = 'brm9-fx-horn-wave' + extra;
+          wave.setAttribute('aria-hidden', 'true');
+          wave.style.left = `${c.x}px`;
+          wave.style.top = `${c.y}px`;
+          document.body.appendChild(wave);
+          window.setTimeout(() => wave.remove(), 1120);
+        });
+        spawnPrimalDebris(c, 7, 'is-trap', ['✦', '◆', '•'], 74);
+      } else {
+        const ring = document.createElement('div');
+        ring.className = 'brm9-fx-trap-ring';
+        ring.setAttribute('aria-hidden', 'true');
+        ring.style.left = `${c.x}px`;
+        ring.style.top = `${c.y}px`;
+        document.body.appendChild(ring);
+        window.setTimeout(() => ring.remove(), 740);
+        spawnPrimalDebris(c, 5, 'is-trap', ['◆', '•'], 46);
+      }
+    }
+    if (message) toast(message, kind === 'snap' ? 'brm-toast-choice' : 'brm-toast-turn', 1550);
+    return true;
+  }
+
+  function brm9InsightFX(nodeId, kind = 'place', message = '', extraNodes = []) {
+    if (!allowed() || document.hidden) return false;
+    const targets = [];
+    if (Number.isInteger(nodeId) && nodeId >= 0) targets.push(nodeId);
+    if (Array.isArray(extraNodes)) {
+      extraNodes.forEach(nid => { if (Number.isInteger(nid) && nid >= 0 && !targets.includes(nid)) targets.push(nid); });
+    }
+    targets.forEach((nid, idx) => {
+      const c = cellCenter(nid);
+      if (!c) return;
+      if (c.cell) effectPulseElement(c.cell, 'brm9-cell-lizard', 980);
+      if (kind === 'burst') {
+        const burst = document.createElement('div');
+        burst.className = 'brm9-fx-insight-burst';
+        burst.setAttribute('aria-hidden', 'true');
+        burst.style.left = `${c.x}px`;
+        burst.style.top = `${c.y}px`;
+        document.body.appendChild(burst);
+        window.setTimeout(() => burst.remove(), 880);
+        if (idx === 0) {
+          spawnPrimalDebris(c, 10, 'is-lizard', ['✦', '◆', '🌿', '•'], 82);
+          areaBurst(nid, 'green');
+        }
+      } else {
+        const ring = document.createElement('div');
+        ring.className = 'brm9-fx-insight-ring';
+        ring.setAttribute('aria-hidden', 'true');
+        ring.style.left = `${c.x}px`;
+        ring.style.top = `${c.y}px`;
+        document.body.appendChild(ring);
+        window.setTimeout(() => ring.remove(), 800);
+        spawnPrimalDebris(c, kind === 'heal' ? 7 : 5, 'is-lizard', kind === 'heal' ? ['💚', '✦', '•'] : ['✦', '•'], 54);
+      }
+    });
+    if (message) toast(message, kind === 'burst' ? 'brm-toast-choice' : 'brm-toast-turn', 1550);
+    return true;
+  }
+
+  window.BRMatchedFX = { draw, syncDiscard, combatStart, combatResult, power, moveUnit, heroAbility, openHelp, closeHelp, turnChange, choicePrompt, cancel, heal, forcedDiscard, exhaust, combatValue, reinforce, simultaneousKO, bloodDrain, fogDrift, vanishFX, transformFX, deduceFX, secretPassage, areaBurst, rageFX, basketFX, doorFX, highGroundFX, bonusAttackFX, goldenReflectFX, helmSwapFX, achillesFuryFX, mirrorShatterFX, wukongCloneFX, yennengaVolleyFX, yennengaShieldFX, houdiniEscapeFX, houdiniReviveFX, houdiniBoostFX, genioWishFX, genioFreedFX, teslaCoilFX, jillGadgetFX, anniePearlsFX, fantomasGoldFX, odaCommandFX, odaDemonKingFX, odaTrapSwapFX, tomoeOpportunityFX, tomoeSakuraBladeFX, brm9TrexFX, brm9RaptorFX, brm9TrapFX, brm9InsightFX };
 })();

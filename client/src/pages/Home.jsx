@@ -118,6 +118,9 @@ const ACTION_STEPS = [
 const HERO_SLICE_GROUP_SIZE = 6;
 
 const DUEL_ARENAS = [
+  { id: 'recinto_trex', name: 'Recinto do T-Rex', tag: 'Beta 9.0 · 26 espaços', image: assetUrl('/images/beta9/recinto-trex.jpg') },
+  { id: 'recinto_raptores', name: 'Recinto dos Raptores', tag: 'Beta 9.0 · Sentido Único', image: assetUrl('/images/beta9/recinto-raptores.jpg') },
+  { id: 'vale_primitivo', name: 'Vale Primitivo', tag: 'Beta 9.0 · 31 espaços', image: assetUrl('/images/beta9/vale-primitivo.jpg') },
   { id: 'castelo_azuchi', name: 'Castelo de Azuchi', tag: 'Beta 8.0 · 31 espaços', image: assetUrl('/images/arenas/castelo-azuchi.jpg') },
   { id: 'point_pleasant', name: 'Point Pleasant', tag: 'Beta 7.0 · 42 espaços', image: assetUrl('/images/arenas/point-pleasant.jpg') },
   { id: 'mcminnville', name: 'McMinnville', tag: 'Beta 7.0 · 10 zonas', image: assetUrl('/images/arenas/mcminnville.jpg') },
@@ -166,7 +169,7 @@ export default function Home() {
   const location = useLocation();
   const [stats, setStats] = useState(null);
   const [posts, setPosts] = useState([]);
-  const [heroActiveIdx, setHeroActiveIdx] = useState(22); // Oda Nobunaga (Beta 8.0) spotlight by default
+  const [heroActiveIdx, setHeroActiveIdx] = useState(24); // T-Rex (Beta 9.0 PRIMAL) spotlight by default
   const [heroPaused, setHeroPaused] = useState(false);
   const [rosterEdition, setRosterEdition] = useState('all');
   const [rosterSearch, setRosterSearch] = useState('');
@@ -464,8 +467,8 @@ export default function Home() {
                 <strong style={{ color: '#10d876' }}>100% gratuito para PC Windows</strong> de{' '}
                 <strong>Deck-Building com Tabuleiro (Sistema DBT)</strong>, com artes em estilo{' '}
                 <em>graphic novel</em> e baralhos assimétricos em português. Jogue agora o{' '}
-                <strong>Beta 8.0 — Tokyo Origin &amp; Torre do Destino</strong> com{' '}
-                <strong style={{ color: '#38bdf8' }}>Salas Online 24h</strong>, 24 heróis e 12 arenas!
+                <strong>Beta 9.0 — PRIMAL &amp; Torre do Destino</strong> com{' '}
+                <strong style={{ color: '#38bdf8' }}>Salas Online 24h</strong>, 28 heróis e 15 arenas!
               </p>
 
               <div className="hero-cta-row">
@@ -514,11 +517,11 @@ export default function Home() {
                   <div className="hero-stat-label">Downloads PC</div>
                 </div>
                 <div className="hero-stat-card" style={{ '--stat-color': '#24d1ff' }}>
-                  <div className="hero-stat-value">24 HERÓIS</div>
-                  <div className="hero-stat-label">No Beta 8.0</div>
+                  <div className="hero-stat-value">28 HERÓIS</div>
+                  <div className="hero-stat-label">No Beta 9.0</div>
                 </div>
                 <div className="hero-stat-card" style={{ '--stat-color': '#10d876' }}>
-                  <div className="hero-stat-value">720</div>
+                  <div className="hero-stat-value">840</div>
                   <div className="hero-stat-label">Cartas PT-BR</div>
                 </div>
               </div>
@@ -580,7 +583,7 @@ export default function Home() {
               }}
             >
               <div className="sfx-badge hero-float-badge">
-                <Sparkles size={14} /> 24 HERÓIS • BETA 8.0 NO AR!
+                <Sparkles size={14} /> 28 HERÓIS • BETA 9.0 NO AR!
               </div>
 
               <div className="hero-slash-frame" style={{ '--active-color': heroSpotlight.color }}>
@@ -708,7 +711,7 @@ export default function Home() {
                 </div>
 
                 {/* 16-HERO QUICK-SELECT PORTRAIT STRIP */}
-                <div className="hero-slash-roster" role="tablist" aria-label="Selecionar qualquer um dos 24 heróis">
+                <div className="hero-slash-roster" role="tablist" aria-label="Selecionar qualquer um dos 28 heróis">
                   {FIGHTERS.map((f, idx) => {
                     const isActive = idx === heroActiveIdx;
                     return (
@@ -770,9 +773,9 @@ export default function Home() {
       {/* ---------- EDITORIAL MARQUEE RIBBON ---------- */}
       <div className="marquee-wrap" aria-hidden="true">
         <div className="marquee-track">
-          <span style={{ color: '#ef4444' }}>🔥 BETA 8.0 NO AR • ⚔️ ODA NOBUNAGA • 🏹 TOMOE GOZEN • 🏯 CASTELO DE AZUCHI • 🏰 TORRE DO DESTINO</span>
+          <span style={{ color: '#10b981' }}>🦖 BETA 9.0 PRIMAL NO AR • T-REX (2 ESPAÇOS!) • 3× RAPTORS • CHEFE NEANDERTAL • MULHER-LAGARTO</span>
           <span className="marquee-sep" />
-          <span style={{ color: '#f5c542' }}>24 HERÓIS JOGÁVEIS • 12 ARENAS ILUSTRADAS • 720 CARTAS PT-BR • ONLINE 24H</span>
+          <span style={{ color: '#f5c542' }}>28 HERÓIS JOGÁVEIS • 15 ARENAS ILUSTRADAS • 840 CARTAS PT-BR • ONLINE 24H</span>
           <span className="marquee-sep" />
           <span>EM BATALHA, NÃO HÁ IGUAIS</span>
           <span className="marquee-sep" />
@@ -780,18 +783,18 @@ export default function Home() {
           <span className="marquee-sep" />
           <span>ARTES OFICIAIS ESTILO GRAPHIC NOVEL</span>
           <span className="marquee-sep" />
-          <span style={{ color: '#ef4444' }}>🔥 BETA 8.0 NO AR • ⚔️ ODA NOBUNAGA • 🏹 TOMOE GOZEN • 🏯 CASTELO DE AZUCHI • 🏰 TORRE DO DESTINO</span>
+          <span style={{ color: '#10b981' }}>🦖 BETA 9.0 PRIMAL NO AR • T-REX (2 ESPAÇOS!) • 3× RAPTORS • CHEFE NEANDERTAL • MULHER-LAGARTO</span>
           <span className="marquee-sep" />
-          <span style={{ color: '#f5c542' }}>24 HERÓIS JOGÁVEIS • 12 ARENAS ILUSTRADAS • 720 CARTAS PT-BR • ONLINE 24H</span>
+          <span style={{ color: '#f5c542' }}>28 HERÓIS JOGÁVEIS • 15 ARENAS ILUSTRADAS • 840 CARTAS PT-BR • ONLINE 24H</span>
           <span className="marquee-sep" />
           <span>EM BATALHA, NÃO HÁ IGUAIS</span>
         </div>
       </div>
 
-      {/* ---------- BETA 8.0 NO AR + PRÉVIA BETA 9.0 PRIMAL + NOTÍCIAS ---------- */}
-      <Beta8PreviewSection />
-
+      {/* ---------- BETA 9.0 PRIMAL NO AR + BETA 8.0 TOKYO ORIGIN + NOTÍCIAS ---------- */}
       <Beta9PreviewSection />
+
+      <Beta8PreviewSection />
 
       <NewsSection posts={posts} onOpenPost={setActivePost} />
 
@@ -800,16 +803,16 @@ export default function Home() {
         <div className="container">
           <div className="section-header" data-reveal="">
             <div>
-              <span className="eyebrow" style={{ color: '#e63946' }}>
-                Catálogo Oficial • Beta 8.0 (24 Heróis Jogáveis)
+              <span className="eyebrow" style={{ color: '#10b981' }}>
+                Catálogo Oficial • Beta 9.0 (28 Heróis Jogáveis)
               </span>
-              <h2 className="comic-title section-heading">OS 24 LUTADORES DO BETA 8.0</h2>
+              <h2 className="comic-title section-heading">OS 28 LUTADORES DO BETA 9.0</h2>
             </div>
             <p className="section-subtitle">
               De <strong style={{ color: 'var(--text-main)' }}>Lendas Vol. 1</strong> e{' '}
-              <strong style={{ color: '#c084fc' }}>Histórias Americanas</strong> até{' '}
-              <strong style={{ color: '#ef4444' }}>Tokyo Origin (Beta 8.0)</strong>: cada um
-              dos 24 heróis traz estilo próprio, ajudantes e um baralho completo de{' '}
+              <strong style={{ color: '#ef4444' }}>Tokyo Origin</strong> até{' '}
+              <strong style={{ color: '#10b981' }}>PRIMAL (Beta 9.0)</strong>: cada um
+              dos 28 heróis traz estilo próprio, ajudantes e um baralho completo de{' '}
               <strong style={{ color: 'var(--text-main)' }}>30 cartas oficiais em PT-BR</strong>.
               Selecione qualquer cartão para abrir a ficha tática e o baralho completo.
             </p>
@@ -863,7 +866,7 @@ export default function Home() {
               type="button"
               onClick={rollRandomDuel}
               className="comic-btn comic-btn-yellow duel-roller-trigger"
-              title="Sortear confronto aleatório entre os 24 Heróis e 12 Arenas"
+              title="Sortear confronto aleatório entre os 28 Heróis e 15 Arenas"
             >
               <Dices size={18} />
               SORTEAR DUELO
@@ -874,7 +877,7 @@ export default function Home() {
             <div className="duel-roller-card" role="region" aria-label="Duelo sorteado">
               <div className="duel-roller-head">
                 <span className="mono" style={{ fontSize: '0.74rem', fontWeight: 800, color: '#facc15', letterSpacing: '0.09em' }}>
-                  🎲 DUELO SORTEADO • 24 HERÓIS × 12 ARENAS
+                  🎲 DUELO SORTEADO • 28 HERÓIS × 15 ARENAS
                 </span>
                 <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap', alignItems: 'center' }}>
                   <button
@@ -990,7 +993,7 @@ export default function Home() {
                 className="comic-btn comic-btn-sm comic-btn-yellow"
                 style={{ marginLeft: '0.6rem' }}
               >
-                Mostrar todos os 24 heróis
+                Mostrar todos os 28 heróis
               </button>
             </div>
           ) : (
@@ -1305,13 +1308,13 @@ export default function Home() {
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', flexWrap: 'wrap' }}>
               <span className="comic-tag" style={{ background: '#10d876', color: '#05150e' }}>
-                BETA 8.0 NO AR • JÁ DISPONÍVEL!
+                BETA 9.0 NO AR • JÁ DISPONÍVEL!
               </span>
               <span style={{ color: 'var(--text-soft)', fontSize: '0.95rem' }}>
-                <strong style={{ color: 'var(--text-main)' }}>Novo no Beta 8.0 — Tokyo Origin &amp; Torre do Destino:</strong>{' '}
-                Oda Nobunaga &amp; 2× Guarda de Honra (Mestre Estrategista &amp; Flanqueamento), Tomoe Gozen (Ataque de Oportunidade &amp; Testemunhe Minha Última Batalha), arena Castelo de Azuchi e o novo Modo Offline Torre do Destino (10/15/20 lutas)!{' '}
+                <strong style={{ color: 'var(--text-main)' }}>Novo no Beta 9.0 — PRIMAL:</strong>{' '}
+                T-Rex (1ª Lutadora Grande de 2 espaços · 27 PV · Alcance 2), Matilha de 3 Heróis Raptors, Chefe Neandertal (8 Armadilhas), Mulher-Lagarto (5 Fichas de Percepção) e 3 arenas pré-históricas inéditas!{' '}
                 <Link to="/downloads" style={{ color: '#f5c542', fontWeight: 700, textDecoration: 'underline' }}>
-                  Baixar Beta 8.0 agora →
+                  Baixar Beta 9.0 agora →
                 </Link>
               </span>
             </div>
@@ -1440,8 +1443,8 @@ export default function Home() {
                 PRONTO PARA TESTAR ESSAS ESTRATÉGIAS NA ARENA?
               </div>
               <p style={{ margin: 0, color: 'var(--text-soft)', fontSize: '0.94rem' }}>
-                Baixe o <strong style={{ color: '#f5c542' }}>BRMatched Beta 8.0</strong> grátis para
-                Windows PC e jogue com os 24 heróis, 12 arenas oficiais (incl. Castelo de Azuchi, Point Pleasant e McMinnville), Modo Torre do Destino e Salas Online 24h!
+                Baixe o <strong style={{ color: '#f5c542' }}>BRMatched Beta 9.0 — PRIMAL</strong> grátis para
+                Windows PC e jogue com os 28 heróis, 15 arenas oficiais (incl. Recinto do T-Rex, Recinto dos Raptores e Vale Primitivo), Modo Torre do Destino e Salas Online 24h!
               </p>
             </div>
             {latest ? (
@@ -1484,7 +1487,7 @@ export default function Home() {
                 </h2>
                 <p style={{ fontSize: '1.03rem', lineHeight: 1.65, color: 'var(--text-soft)', margin: '0 0 1.6rem' }}>
                   {latest
-                    ? `Versão atual: ${latest.version} — "${latest.title}". Todos os 24 heróis jogáveis (incluindo Oda Nobunaga, Tomoe Gozen, Nikola Tesla, Dra. Jill Trent, Annie Christmas e Fantomas), 12 arenas, Torre do Destino e Salas Online 24h prontos para Windows 10 e 11.`
+                    ? `Versão atual: ${latest.version} — "${latest.title}". Todos os 28 heróis jogáveis (incluindo T-Rex, Raptors, Chefe Neandertal, Mulher-Lagarto, Oda Nobunaga e Tomoe Gozen), 15 arenas, Torre do Destino e Salas Online 24h prontos para Windows 10 e 11.`
                     : 'Baixe a build mais recente do BRMatched para Windows PC com atualizações diretas pelo portal.'}
                 </p>
 

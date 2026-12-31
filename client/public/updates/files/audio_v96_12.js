@@ -5,7 +5,7 @@
 const $=id=>document.getElementById(id);
 const cat=()=>window.BRMatchedAudioCatalog||{tracks:{},sfx:{}};
 const KEY='brmatched_v96_12_audio_tracks';
-const ARENA_TRACK_KEYS=['marmoreal','sarpedon','floresta_sherwood','yukon','soho','mansao_baskerville','heorot','jardins_suspensos','mina_rei_salomao','point_pleasant','mcminnville','castelo_azuchi'];
+const ARENA_TRACK_KEYS=['marmoreal','sarpedon','floresta_sherwood','yukon','soho','mansao_baskerville','heorot','jardins_suspensos','mina_rei_salomao','point_pleasant','mcminnville','castelo_azuchi','recinto_trex','recinto_raptores','vale_primitivo'];
 const TRACK_KEYS=['menu','selection',...ARENA_TRACK_KEYS,'victory','defeat','danger'];
 // Procura primeiro a estrutura oficial; aceita também pastas herdadas do projeto.
 // Nunca presume que um arquivo existe: o erro do elemento Audio tenta a próxima opção.
@@ -152,7 +152,7 @@ function saveTracks(){
  try{localStorage.setItem(KEY,JSON.stringify(trackOverrides));}catch{}
  currentKey='';stop(music);music=null;stop(ambience);ambience=null;sync();return true;
 }
-function updateLabel(){const status=$('cfg-audio-status');if(!status)return;const names={menu:'Menu',selection:'Seleção de heróis',marmoreal:'Marmoreal',sarpedon:'Sarpedon',floresta_sherwood:'Floresta de Sherwood',yukon:'Yukon',soho:'Soho',mansao_baskerville:'Mansão Baskerville',heorot:'Heorot',jardins_suspensos:'Jardins Suspensos',mina_rei_salomao:'Mina do Rei Salomão',point_pleasant:'Point Pleasant',mcminnville:'McMinnville',castelo_azuchi:'Castelo de Azuchi',victory:'Vitória',defeat:'Derrota',danger:'Perigo'};status.textContent='Trilha selecionada: '+(names[destination()]||'Jogo')+' · arquivos em SONS/BGM e SONS/SFX';}
+function updateLabel(){const status=$('cfg-audio-status');if(!status)return;const names={menu:'Menu',selection:'Seleção de heróis',marmoreal:'Marmoreal',sarpedon:'Sarpedon',floresta_sherwood:'Floresta de Sherwood',yukon:'Yukon',soho:'Soho',mansao_baskerville:'Mansão Baskerville',heorot:'Heorot',jardins_suspensos:'Jardins Suspensos',mina_rei_salomao:'Mina do Rei Salomão',point_pleasant:'Point Pleasant',mcminnville:'McMinnville',castelo_azuchi:'Castelo de Azuchi',recinto_trex:'Recinto do T-Rex',recinto_raptores:'Recinto dos Raptores',vale_primitivo:'Vale Primitivo',victory:'Vitória',defeat:'Derrota',danger:'Perigo'};status.textContent='Trilha selecionada: '+(names[destination()]||'Jogo')+' · arquivos em SONS/BGM e SONS/SFX';}
 // V96.17 — diagnóstico local dos 23 MP3, sem acessar a internet.
 // Apenas identifica arquivos acessíveis; não toca áudio e não expõe cartas.
 async function checkLocalAudioAssets(){

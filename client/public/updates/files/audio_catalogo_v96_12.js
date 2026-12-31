@@ -17,6 +17,9 @@ window.BRMatchedAudioCatalog = Object.freeze({
     point_pleasant: 'point pleasant_theme.mp3',
     mcminnville: 'mcminnville_theme.mp3',
     castelo_azuchi: 'marmoreal_theme.mp3',
+    recinto_trex: 'recinto_trex_theme.mp3',
+    recinto_raptores: 'recinto_raptores_theme.mp3',
+    vale_primitivo: 'vale_primitivo_theme.mp3',
     victory: 'victory_theme.mp3',
     defeat: 'defeat_theme.mp3',
     danger: 'damage_theme.mp3'
@@ -75,6 +78,11 @@ window.BRMatchedAudioCatalog = Object.freeze({
     'jill_trent_atack.wav': 'jill_trent_atack.wav',
     'annie_christmas_atack.ogg': 'annie_christmas_atack.ogg',
     'fantomas_atack.wav': 'fantomas_atack.wav',
+    't_rex_atack.ogg': 't_rex_atack.ogg',
+    'raptors_atack.ogg': 'raptors_atack.ogg',
+    'neandertal_atack.ogg': 'neandertal_atack.ogg',
+    'mulher_lagarto_atack.ogg': 'mulher_lagarto_atack.ogg',
+    'trap_snap.ogg': 'trap_snap.ogg',
     'thunder_hit.ogg': 'thunder_hit.ogg'
   }),
   attacks: Object.freeze({
@@ -102,6 +110,10 @@ window.BRMatchedAudioCatalog = Object.freeze({
     fantomas:'fantomas_atack.wav',
     oda_nobunaga:'reiarthur_atack.mp3', oda:'reiarthur_atack.mp3',
     'guarda de honra':'reiarthur_atack.mp3', 'guarda de honra 1':'reiarthur_atack.mp3', 'guarda de honra 2':'reiarthur_atack.mp3',
-    tomoe_gozen:'medusa_atack.mp3', tomoe:'medusa_atack.mp3'
+    tomoe_gozen:'medusa_atack.mp3', tomoe:'medusa_atack.mp3',
+    t_rex:'t_rex_atack.ogg', 't-rex':'t_rex_atack.ogg',
+    raptors:'raptors_atack.ogg', raptor:'raptors_atack.ogg', 'raptor 2':'raptors_atack.ogg', 'raptor 3':'raptors_atack.ogg',
+    chefe_neandertal:'neandertal_atack.ogg', 'chefe neandertal':'neandertal_atack.ogg', 'guerreiro neandertal':'neandertal_atack.ogg',
+    mulher_lagarto:'mulher_lagarto_atack.ogg', 'mulher-lagarto':'mulher_lagarto_atack.ogg', 'homem-lagarto':'mulher_lagarto_atack.ogg'
   })
 });

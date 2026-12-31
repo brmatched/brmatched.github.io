@@ -2,14 +2,14 @@ export const STATIC_POSTS = [
   {
     id: 12,
     issue_number: 12,
-    title: 'PRÉVIA OFICIAL DO BETA 9.0 — PRIMAL: T-REX, RAPTORS, CHEFE NEANDERTAL, MULHER-LAGARTO & 3 NOVAS ARENAS!',
-    tag: 'BETA 9.0 • EM BREVE',
+    title: 'BETA 9.0 NO AR — PRIMAL: T-REX (2 ESPAÇOS!), 3× RAPTORS, CHEFE NEANDERTAL, MULHER-LAGARTO & 3 NOVAS ARENAS!',
+    tag: 'BETA 9.0 • NO AR',
     summary:
-      'Confira em primeira mão a próxima grande expansão gratuita do BRMatched! 28 Heróis, 15 Arenas e 840 Cartas PT-BR — estreando a 1ª Lutadora Grande de 2 espaços (T-Rex), bando de 3 Heróis Raptors, 8 Armadilhas Neandertais, Fichas de Percepção e 3 mapas pré-históricos!',
+      'A era jurássica chegou grátis ao BRMatched! 28 Heróis, 15 Arenas e 840 Cartas PT-BR — estreando a 1ª Lutadora Grande de 2 espaços (T-Rex), bando de 3 Heróis Raptors, 8 Armadilhas Neandertais, Fichas de Percepção, 3 mapas pré-históricos, novo Menu Offline/Online e Reconexão Automática!',
     content:
-      'Enquanto a comunidade duela no **Beta 8.0 — Tokyo Origin & Torre do Destino**, a próxima expansão gratuita **BRMatched Beta 9.0 — PRIMAL** já está em fase final de testes (saltando para **28 Heróis · 15 Arenas · 840 Cartas PT-BR em HD!**):\n\n🦖 **T-REX (27 PV • Solo • Lutadora Grande de 2 Espaços • Alcance 2 • Mov. 1):** A primeira Lutadora Grande do BRMatched! Ocupa **2 espaços conectados** no tabuleiro (cabeça + cauda), ataca alvos a até **2 espaços mesmo sobre outros lutadores**, ignora setas de sentido único e compra 1 carta grátis ao final do turno!\n\n🦎 **RAPTORS (3× Heróis • 7 PV cada • Corpo a Corpo • Mov. 3 — Caça em Grupo):** Todos os 3 Velociraptors são Heróis! Sempre que um Raptor ataca, soma **+1** ao ataque para cada outro Raptor adjacente ao defensor — com combos relâmpago como *Ataque Coordenado* e *Caçadores em Grupo*!\n\n🦴 **CHEFE NEANDERTAL & 3× GUERREIRO NEANDERTAL (14 PV / 3× 1 PV • À Distância • Mov. 3 — Mestre das Armadilhas):** Começa com **8 Armadilhas**! Coloca 1 armadilha na zona no início do turno — inimigos que pisarem param o movimento, sofrem 1 de dano e fazem você comprar 1 carta!\n\n🐊 **MULHER-LAGARTO & HOMEM-LAGARTO (13 PV / 7 PV • Corpo a Corpo • Mov. 2 — Instinto Reptiliano):** Começa com **5 Fichas de Percepção** e marca espaços ao se mover! Consome as fichas acumuladas no tabuleiro para curar, teleportar e explodir golpes como *Instinto Predador* e *Herdeira da Terra*!\n\n🌋 **3 NOVAS ARENAS PRÉ-HISTÓRICAS (13ª, 14ª e 15ª ARENAS):**\n• **Recinto do T-Rex** (26 espaços · 6 zonas sob tempestade)\n• **Recinto dos Raptores** (28 espaços · 6 zonas + **6 Setas de Sentido Único** inéditas!)\n• **Vale Primitivo** (31 espaços · 6 zonas — caverna e rio jurássico)\n\n🔥 Tudo com **efeitos visuais cinematográficos** (tremores sísmicos, garras triplas, estalos de armadilhas e runas brilhantes) e **12 sons WebAudio exclusivos** — chegando em breve grátis para todos!',
+      'O **BRMatched Beta 9.0 — PRIMAL** já está oficialmente **NO AR** para download gratuito no PC Windows (instalador completo `v9.0.0-beta` ou atualização direta em **1 clique via Live Patch** para quem já tem o jogo!) e no servidor **Online 24h v9.0.0** (**28 Heróis · 15 Arenas · 840 Cartas PT-BR em HD!**):\n\n🦖 **T-REX (27 PV • Solo • Lutadora Grande de 2 Espaços • Alcance 2 • Mov. 1):** A primeira Lutadora Grande do BRMatched! Ocupa **2 espaços conectados** no tabuleiro (cabeça + cauda), ataca alvos a até **2 espaços mesmo sobre outros lutadores**, ignora setas de sentido único e compra 1 carta grátis ao final do turno!\n\n🦎 **RAPTORS (3× Heróis • 7 PV cada • Corpo a Corpo • Mov. 3 — Caça em Grupo):** Todos os 3 Velociraptors são Heróis (você só perde quando os 3 caem)! Sempre que um Raptor ataca, soma **+1** ao ataque para cada outro Raptor adjacente ao defensor — com combos relâmpago como *Ataque Coordenado* e *Caçadores em Grupo*!\n\n🦴 **CHEFE NEANDERTAL & 3× GUERREIRO NEANDERTAL (14 PV / 3× 1 PV • À Distância • Mov. 3 — Mestre das Armadilhas):** Começa com **8 Armadilhas**! Coloca 1 armadilha na zona no início do turno — inimigos que pisarem param o movimento, sofrem 1 de dano e fazem você comprar 1 carta!\n\n🐊 **MULHER-LAGARTO & HOMEM-LAGARTO (13 PV / 7 PV • Corpo a Corpo • Mov. 2 — Instinto Reptiliano):** Começa com **5 Fichas de Percepção** e marca espaços ao se mover! Consome as fichas acumuladas no tabuleiro para curar, teleportar e explodir golpes como *Instinto Predador* e *Herdeira da Terra*!\n\n🌋 **3 NOVAS ARENAS PRÉ-HISTÓRICAS COM TRILHAS EXCLUSIVAS (13ª, 14ª e 15ª ARENAS):**\n• **Recinto do T-Rex** (26 espaços · 6 zonas sob tempestade)\n• **Recinto dos Raptores** (28 espaços · 6 zonas + **6 Setas de Sentido Único** inéditas!)\n• **Vale Primitivo** (31 espaços · 6 zonas — caverna e rio jurássico)\n\n🎮 **NOVO MENU PRINCIPAL, RECONEXÃO AUTOMÁTICA ONLINE 24H & PACOTE DE ÁUDIO COMPLETO:**\n• Novo Menu Inicial com arte PRIMAL exclusiva separado em **Modo Offline** (Modo Solo, Torre do Destino, 2 Jogadores e Continuar Partida) e **Modo Online**!\n• **Reconexão Automática +2 min** contra derrotas por queda de internet, **Modo Ban (até 3 banimentos)**, blindagem anti-spoiler em combate, **Cartão MVP de Vitória** e **Tutorial Visual & Quiz 20/20**!',
     author: 'DevBRMatched',
-    created_at: '2026-12-28 15:05:00',
+    created_at: '2026-12-31 01:30:00',
   },
   {
     id: 11,
@@ -26,17 +26,38 @@ export const STATIC_POSTS = [
 ];
 
 export const LIVE_PATCH_INFO = {
-  version: 'v8.0.21',
+  version: 'v9.0.0',
   baseVersion: 'v7.0.0+',
-  publishedAt: '2026-12-29',
+  publishedAt: '2026-12-31',
   highlights: [
-    'NOVO INSTALADOR COMPLETO v8.0.21 DISPONÍVEL + LIVE PATCH 1-CLIQUE: Cartão de Resumo MVP na Tela de Vitória (Maior Golpe, Dano Total, Turnos, Selo do Duelo e cópia 1-clique para o Discord!), Modo Ban Online 24h (até 3 banimentos) e título ampliado no Menu Inicial!',
-    'CALIBRAÇÃO PIXEL-PERFECT DE FLORESTA DE SHERWOOD (v8.0.20) & POINT PLEASANT (71 linhas oficiais — v8.0.21) + TELA DE SELEÇÃO 100VH LIMPA (v8.0.18)!',
-    'ATUALIZAÇÃO DIRETA v7.0+ → v8.0.21 (SEM BAIXAR NOVO .EXE!): Quem já tem o Beta 7.0+ ou 8.0.0 atualiza em 1 clique dentro do jogo!',
+    '🦖 EXPANSÃO BETA 9.0 — PRIMAL NO AR (28 HERÓIS · 15 ARENAS · 840 CARTAS!): T-Rex (Lutadora Grande de 2 espaços), 3 Heróis Raptors, Chefe Neandertal (8 Armadilhas), Mulher-Lagarto (5 Fichas de Percepção) e 3 novas arenas pré-históricas com trilhas exclusivas!',
+    '🎮 NOVO MENU OFFLINE/ONLINE + RECONEXÃO AUTOMÁTICA +2 MIN: Menu principal reorganizado, Reconexão Automática com botão 1-clique contra quedas de rede, Modo Ban Online e blindagem total anti-spoiler em combate!',
+    '⚡ ATUALIZAÇÃO DIRETA v7.0+ / v8.0+ → v9.0.0 EM 1 CLIQUE: Quem já tem o Beta 7.0 ou Beta 8.0 instalado atualiza direto dentro do jogo sem precisar baixar o instalador inteiro!',
   ],
 };
 
 export const FALLBACK_RELEASES = [
+  {
+    id: 'beta-9.0.0',
+    version: 'v9.0.0-beta',
+    title: 'Beta 9.0.0 — PRIMAL, Torre do Destino, Modo Ban & Reconexão Online (28 Heróis, 15 Arenas)',
+    channel: 'beta',
+    platform: 'Windows 10/11 (x64)',
+    file_name: 'BRMATCHED-Beta-9.0.0-Setup-Windows-x64.exe',
+    file_size: 2052196738,
+    sha256: '3a58a0af691a424fd42718d980c7c360840c0497141486d8ce55e394cadcedde',
+    changelog: [
+      'EXPANSÃO BETA 9.0 — PRIMAL (28 HERÓIS & 840 CARTAS PT-BR): 🦖 T-Rex (1ª Lutadora Grande de 2 espaços · 27 PV · Alcance 2), 🦎 Raptors (Matilha de 3 Heróis · 7 PV cada), 🦴 Chefe Neandertal & 3× Guerreiros (8 Armadilhas) e 🐊 Mulher-Lagarto & Homem-Lagarto (5 Fichas de Percepção)!',
+      '3 NOVAS ARENAS PRÉ-HISTÓRICAS COM TRILHAS EXCLUSIVAS (15 ARENAS NO TOTAL): Recinto do T-Rex (26 espaços), Recinto dos Raptores (28 espaços + 6 Setas de Sentido Único!) e Vale Primitivo (31 espaços)!',
+      'NOVO MENU PRINCIPAL & PACOTE COMPLETO DE ÁUDIO/VFX: Menu separado em Modo Offline (Modo Solo, Torre do Destino, 2 Jogadores e Continuar Partida) e Modo Online, novos fundos PRIMAL, 20 músicas de arena, 55 efeitos sonoros e Tutorial Visual 28 passos / Quiz 20 perguntas!',
+      'ONLINE 24H v9.0.0 BLINDADO: Reconexão Automática com botão 1-clique e +2 min de proteção anti-W.O., Modo Ban (até 3 heróis banidos por jogador), Melhor de 3 (MD3), Cartão MVP de Vitória e sigilo total de cartas em combate!',
+      'INCLUI TODAS AS EXPANSÕES ANTERIORES GRÁTIS: Tokyo Origin & Torre do Destino (Beta 8.0), Histórias Americanas (Beta 7.0), Houdini × O Gênio (Beta 6.0), Lendas Vol. 2, Heorot, Londres e Clássicos com Live Patch SHA-256.',
+    ].join('\n'),
+    download_count: 0,
+    is_latest: 1,
+    external_url: 'https://github.com/brmatched/brmatched.github.io/releases/download/v9.0.0-beta/BRMATCHED-Beta-9.0.0-Setup-Windows-x64.exe',
+    created_at: '2026-12-31 01:45:00',
+  },
   {
     id: 'beta-8.0.21',
     version: 'v8.0.21-beta',
@@ -54,7 +75,7 @@ export const FALLBACK_RELEASES = [
       'ONLINE 24H, IA JUSTA & LIVE PATCH SHA-256: Modo Melhor de 3 (MD3), Seletor 1-Clique, IA de defesa 100% justa (sem espiar cartas viradas), Tutorial Visual 27 passos / Quiz 18 perguntas e atualizações futuras em 1 clique dentro do jogo.',
     ].join('\n'),
     download_count: 0,
-    is_latest: 1,
+    is_latest: 0,
     external_url: 'https://github.com/brmatched/brmatched.github.io/releases/download/v8.0.21-beta/BRMATCHED-Beta-8.0.21-Setup-Windows-x64.exe',
     created_at: '2026-12-29 15:45:00',
   },

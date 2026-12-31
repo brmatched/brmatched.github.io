@@ -4,6 +4,42 @@ import { assetUrl } from '../utils/assets';
 
 const ARENAS = [
   {
+    id: 'recinto_trex',
+    name: 'RECINTO DO T-REX',
+    collection: 'Beta 9.0 • PRIMAL',
+    image: assetUrl('/images/beta9/recinto-trex.jpg'),
+    color: '#EF4444',
+    zones: '6 Zonas • 26 Espaços',
+    players: '2 Jogadores',
+    style: 'Tempestade Jurássica & Corredores Largos',
+    description:
+      'A 13ª arena oficial coloca o duelo sob tempestade e relâmpagos! Seus 26 espaços em 6 zonas amplas foram calibrados para a movimentação em 2 espaços da T-Rex e confrontos selvagens de alta pressão.',
+  },
+  {
+    id: 'recinto_raptores',
+    name: 'RECINTO DOS RAPTORES',
+    collection: 'Beta 9.0 • PRIMAL',
+    image: assetUrl('/images/beta9/recinto-raptores.jpg'),
+    color: '#F59E0B',
+    zones: '6 Zonas • 28 Espaços + 6 Setas de Sentido Único',
+    players: '2 Jogadores',
+    style: 'Fosso Central & Setas de Sentido Único',
+    description:
+      'A 14ª arena oficial estreia as SETAS DE SENTIDO ÚNICO! Salte rapidamente para dentro do fosso central para cercar o oponente com os Raptors — apenas a Lutadora Grande T-Rex consegue ignorar as setas!',
+  },
+  {
+    id: 'vale_primitivo',
+    name: 'VALE PRIMITIVO',
+    collection: 'Beta 9.0 • PRIMAL',
+    image: assetUrl('/images/beta9/vale-primitivo.jpg'),
+    color: '#10B981',
+    zones: '6 Zonas • 31 Espaços',
+    players: '2 Jogadores',
+    style: 'Caverna Ancestral, Rio Jurássico & Gargalos de Armadilha',
+    description:
+      'A 15ª arena oficial leva a batalha às margens de um rio jurássico e cavernas ancestrais! Seus 31 espaços criam gargalos naturais perfeitos para as 8 Armadilhas do Chefe Neandertal e as Fichas de Percepção.',
+  },
+  {
     id: 'castelo_azuchi',
     name: 'CASTELO DE AZUCHI',
     collection: 'Beta 8.0 • Tokyo Origin',

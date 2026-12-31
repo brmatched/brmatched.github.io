@@ -1,4 +1,4 @@
-/* BRMATCHED Beta 8.0 — Tutorial Visual & Interativo (24 Heróis, 12 Arenas, Tokyo Origin, Torre do Destino, quiz 18/18 e treino 1-clique). */
+/* BRMATCHED Beta 9.0 — Tutorial Visual & Interativo (28 Heróis, 15 Arenas, PRIMAL, Tokyo Origin, Torre do Destino, quiz 20/20 e treino 1-clique). */
 (() => {
   'use strict';
 
@@ -6,8 +6,8 @@
     { key: 'basic',  start: 0,  end: 6 },
     { key: 'combat', start: 7,  end: 13 },
     { key: 'arenas', start: 14, end: 16 },
-    { key: 'heroes', start: 17, end: 23 },
-    { key: 'online', start: 24, end: 26 },
+    { key: 'heroes', start: 17, end: 24 },
+    { key: 'online', start: 25, end: 27 },
   ];
 
   const COMBAT_SIM_PHASES = [
@@ -51,17 +51,17 @@
     },
     {
       chapter: 'basic',
-      title: 'ESCOLHA SEU PERSONAGEM (24 HERÓIS)',
-      body: 'O BRMATCHED reúne 24 heróis de 7 expansões — incluindo Oda Nobunaga e Tomoe Gozen no Beta 8.0 (Tokyo Origin)! Use a grade rápida de 24 retratos na Seleção para escolher qualquer herói ou uma das 12 arenas em 1 clique.',
+      title: 'ESCOLHA SEU PERSONAGEM (28 HERÓIS)',
+      body: 'O BRMATCHED reúne 28 heróis de 8 expansões — estreando T-Rex, Raptors, Chefe Neandertal e Mulher-Lagarto no Beta 9.0 (PRIMAL)! Use a grade rápida de 28 retratos na Seleção para escolher qualquer herói ou uma das 15 arenas em 1 clique.',
       example: '🃏 Na Coleção de Baralhos você consulta todas as 30 cartas, a habilidade e os Acessórios Exclusivos de cada herói.',
       visual: {
         kind: 'cards',
-        caption: 'DESTAQUES DO BETA 7.0 & BETA 8.0 — TOKYO ORIGIN',
+        caption: 'DESTAQUES DO BETA 9.0 — PRIMAL (clique para ampliar)',
         items: [
-          { img: 'LAYOUT/HABILIDADES/oda nobunaga_habilidade.png', tag: '⚔️ Oda Nobunaga' },
-          { img: 'LAYOUT/HABILIDADES/tomoe gozen_habilidade.png', tag: '🏹 Tomoe Gozen' },
-          { img: 'LAYOUT/HABILIDADES/tesla_habilidade.png', tag: '⚡ Tesla' },
-          { img: 'LAYOUT/HABILIDADES/fantomas_habilidade.png', tag: '💀 Fantomas' },
+          { img: 'LAYOUT/HABILIDADES/t rex_habilidade.png', tag: '🦖 T-Rex (27 PV)' },
+          { img: 'LAYOUT/HABILIDADES/raptors_habilidade.png', tag: '🦖 Raptors (3×7 PV)' },
+          { img: 'LAYOUT/HABILIDADES/neandertal_habilidade.png', tag: '🪓 Chefe Neandertal' },
+          { img: 'LAYOUT/HABILIDADES/mulher largato_habilidade.png', tag: '🦎 Mulher-Lagarto' },
         ],
       },
     },
@@ -155,13 +155,13 @@
     },
     {
       chapter: 'arenas',
-      title: 'MECÂNICAS ESPECIAIS DAS 12 ARENAS',
-      body: 'Em HEOROT, portas fechadas bloqueiam movimento e ataques até serem abertas. Na MANSÃO BASKERVILLE e na MINA DO REI SALOMÃO (Beta 6.0), Passagens Secretas conectam salas distantes em 1 passo de movimento. Nos JARDINS SUSPENSOS (Beta 5.0), atacar seguindo uma seta amarela +1 de Terreno Elevado soma +1 ATK incancelável! Já POINT PLEASANT e MCMINNVILLE (Beta 7.0) trazem 42 espaços amplos, e o CASTELO DE AZUCHI (Beta 8.0 — Tokyo Origin) oferece 31 casas com 8 zonas táticas perfeitas para cercos e flanqueamentos!',
+      title: 'MECÂNICAS ESPECIAIS DAS 15 ARENAS',
+      body: 'Em HEOROT, portas fechadas bloqueiam movimento e ataques até serem abertas. Na MANSÃO BASKERVILLE e na MINA DO REI SALOMÃO, Passagens Secretas conectam salas distantes em 1 passo. Nos JARDINS SUSPENSOS, atacar seguindo uma seta amarela +1 de Terreno Elevado soma +1 ATK incancelável! Além de POINT PLEASANT, MCMINNVILLE e CASTELO DE AZUCHI, o Beta 9.0 (PRIMAL) estreia 3 arenas selvagens: RECINTO DO T-REX, RECINTO DOS RAPTORS e VALE PRIMITIVO!',
       example: '🔑 Passagens Secretas valem para movimento (1 passo), nunca para ataques corpo a corpo.',
       visual: {
         kind: 'arenas',
-        caption: 'ARENAS EM DESTAQUE (clique para ampliar)',
-        ids: ['castelo_azuchi', 'point_pleasant', 'mcminnville', 'mina_rei_salomao'],
+        caption: 'NOVAS ARENAS PRIMAL & TOKYO ORIGIN (clique para ampliar)',
+        ids: ['recinto_trex', 'recinto_raptores', 'vale_primitivo', 'castelo_azuchi'],
       },
     },
     {
@@ -292,6 +292,22 @@
       },
     },
     {
+      chapter: 'heroes',
+      title: 'T-REX, RAPTORS, NEANDERTAL & MULHER-LAGARTO (BETA 9.0 — PRIMAL)',
+      body: 'T-Rex (27 PV, Mov. 1) é a 1ª LUTADORA GRANDE: ocupa 2 espaços adjacentes ao mesmo tempo (cabeça + cauda), ataca corpo a corpo a até 2 espaços de distância e compra 1 carta obrigatória ao fim do turno! Raptors são 3 HERÓIS (7 PV cada — você só perde quando os 3 caem!) e somam +1 ATK para cada outro Raptor adjacente ao defensor. Chefe Neandertal (14 PV, à distância + 3 Guerreiros) espalha até 8 Armadilhas (inimigo que pisa sofre 1 dano e para!). Mulher-Lagarto & Homem-Lagarto (14/6 PV) colocam até 5 Fichas de Percepção para curas, compras e explosões táticas!',
+      example: '🦖 T-Rex: pressione com 27 PV mas cuide da exaustão! 🦖 Raptors: cerque em matilha (+2 ATK). 🪓 Neandertal: feche gargalos com Armadilhas. 🦎 Mulher-Lagarto: acumule Percepção!',
+      visual: {
+        kind: 'cards',
+        caption: 'BETA 9.0 — PRIMAL: FICHAS & ACESSÓRIOS (clique para ampliar)',
+        items: [
+          { img: 'LAYOUT/HABILIDADES/t rex_habilidade.png', tag: '🦖 T-Rex (2 Casas)' },
+          { img: 'LAYOUT/HABILIDADES/raptors_habilidade.png', tag: '🦖 Raptors (3 Heróis)' },
+          { img: 'LAYOUT/ACESSÓRIOS/neandertal_acessorio.png', tag: '🪤 Armadilha' },
+          { img: 'LAYOUT/ACESSÓRIOS/mulher largato_acessorio.png', tag: '🌿 Percepção' },
+        ],
+      },
+    },
+    {
       chapter: 'online',
       title: 'FIM DO TURNO, EXAUSTÃO & ORGANIZAR MÃO',
       body: 'Ao encerrar seu turno com mais de 7 cartas na mão, você deve descartar o excesso até ficar com 7. Se precisar comprar uma carta com o baralho vazio, todos os seus combatentes vivos sofrem 2 pontos de dano por exaustão. Use a barra dourada ⇅ ORGANIZAR (ou a tecla O) acima da sua mão para ordenar por Tipo, Valor ou Reforço a qualquer momento!',
@@ -318,8 +334,8 @@
     {
       chapter: 'online',
       title: 'MODO TORRE DO DESTINO (OFFLINE SURVIVAL)',
-      body: 'No Menu Inicial, clique em 🏰 TORRE DO DESTINO para escolher 1 dos 24 heróis e encarar 3 Torres Pagode com adversários e mapas sorteados aleatoriamente após cada luta! Torre Pequena (Guerreiro): 10 heróis e 3 Continues. Torre Média (Mestre): 15 heróis e 1 Continue. Torre Grande (Imortal): 20 heróis únicos e 0 Continues (perdeu = Game Over!). A dificuldade da IA escala (Fácil → Média → Difícil) até o Chefe Final, com Auto-Save entre andares e troféus por herói!',
-      example: '🏯 Dica: cada vitória restaura vida/baralho e sorteia uma nova arena — conquiste todas as 3 Torres para ganhar a coroa 🏆 no seu herói!',
+      body: 'Em 🎮 MODO OFFLINE → 🏰 TORRE DO DESTINO, escolha 1 dos 28 heróis e encare 3 Torres Pagode com adversários e mapas sorteados aleatoriamente após cada luta! Torre Pequena (Guerreiro): 10 heróis e 3 Continues. Torre Média (Mestre): 15 heróis e 1 Continue. Torre Grande (Imortal): 20 heróis únicos e 0 Continues (perdeu = Game Over!). A dificuldade da IA escala (Fácil → Média → Difícil) até o Chefe Final, com Auto-Save entre andares e troféus Bronze/Prata/Ouro por herói!',
+      example: '🏯 Dica: cada vitória restaura vida/baralho e sorteia uma nova arena — conquiste todas as 3 Torres para ganhar o troféu máximo 🏆 no seu herói!',
     },
   ];
 
@@ -339,9 +355,11 @@
     { at: 22, q: 'Como Nikola Tesla ativa a Sobrecarga Elétrica no início do turno?', choices: ['Começando o turno com ambas as 2 Bobinas carregadas', 'Descartando 3 cartas'], correct: 0, why: 'Com 2/2 Bobinas carregadas no início do turno, Tesla causa 1 de dano e empurra inimigos adjacentes!' },
     { at: 22, q: 'Como Fantomas ativa o bônus +2 de ataque de sua habilidade especial?', choices: ['Atacando antes de fazer uma Manobra neste turno', 'Depois de manobrar duas vezes'], correct: 0, why: 'Fantomas recebe +2 no valor de seus ataques enquanto ainda não tiver realizado uma Manobra no turno atual.' },
     { at: 23, q: 'Quando um lutador inimigo é considerado FLANQUEADO por Oda Nobunaga?', choices: ['Quando está adjacente a 2 ou mais lutadores aliados do Oda', 'Quando está em qualquer casa da mesma zona'], correct: 0, why: 'Um lutador está Flanqueado quando tem 2 ou mais lutadores adversários adjacentes a ele (destacado por 🔥 FLANQUEADO no mapa)!' },
-    { at: 24, q: 'Você terminou o turno com 9 cartas. O que deve fazer?', choices: ['Descartar até ficar com 7', 'Manter todas', 'Comprar mais uma'], correct: 0, why: 'Ao fim do turno, o limite máximo da mão é 7 cartas.' },
-    { at: 25, q: 'No Modo Melhor de 3 (MD3) Online, quantas vitórias coroam o Campeão da Série?', choices: ['2 vitórias', '3 vitórias seguidas'], correct: 0, why: 'Na Melhor de 3 (MD3), quem alcançar 2 vitórias primeiro conquista a série!' },
-    { at: 26, q: 'O que acontece se você perder uma luta na Torre Grande (Imortal — 20 heróis) da Torre do Destino?', choices: ['Game Over imediato — precisa recomeçar do 1º andar', 'Você ganha 3 Continues grátis'], correct: 0, why: 'Na Torre Grande não há Continues (0 Continues): 1 derrota encerra a escalada!' },
+    { at: 15, q: 'Qual é a característica única da T-Rex (Lutadora Grande do Beta 9.0 — PRIMAL)?', choices: ['Ocupa 2 espaços adjacentes ao mesmo tempo e ataca a até 2 espaços', 'Ocupa apenas 1 espaço e não pode mover'], correct: 0, why: 'Como Lutadora Grande, a T-Rex ocupa até 2 casas conectadas, ataca a até 2 espaços e compra 1 carta no fim do turno!' },
+    { at: 24, q: 'Como você derrota o jogador dos Raptors (Matilha de 3 Heróis com 7 PV cada)?', choices: ['Derrotando todos os 3 Raptors, pois os três são Heróis', 'Derrotando apenas 1 Raptor qualquer'], correct: 0, why: 'Todos os 3 Raptors contam como Heróis — o jogador só é derrotado quando os 3 Raptors chegam a 0 PV!' },
+    { at: 25, q: 'Você terminou o turno com 9 cartas. O que deve fazer?', choices: ['Descartar até ficar com 7', 'Manter todas', 'Comprar mais uma'], correct: 0, why: 'Ao fim do turno, o limite máximo da mão é 7 cartas.' },
+    { at: 26, q: 'No Modo Melhor de 3 (MD3) Online, quantas vitórias coroam o Campeão da Série?', choices: ['2 vitórias', '3 vitórias seguidas'], correct: 0, why: 'Na Melhor de 3 (MD3), quem alcançar 2 vitórias primeiro conquista a série!' },
+    { at: 27, q: 'O que acontece se você perder uma luta na Torre Grande (Imortal — 20 heróis) da Torre do Destino?', choices: ['Game Over imediato — precisa recomeçar do 1º andar', 'Você ganha 3 Continues grátis'], correct: 0, why: 'Na Torre Grande não há Continues (0 Continues): 1 derrota encerra a escalada!' },
   ];
 
   // Garante 1 exercício único por passo para renderização limpa (move o 2º do passo 22 para o passo 16)
@@ -566,7 +584,7 @@
 
   function open(topic = 'start') {
     lastFocus = document.activeElement;
-    const named = { start: 0, rules: 0, combat: 7, immediate: 9, during: 10, after: 11, arenas: 14, maps: 14, bonus: 15, abilities: 17, beta5: 20, beta6: 21, beta7: 22, beta8: 23, online: 25, tower: 26 };
+    const named = { start: 0, rules: 0, combat: 7, immediate: 9, during: 10, after: 11, arenas: 14, maps: 14, bonus: 15, abilities: 17, beta5: 20, beta6: 21, beta7: 22, beta8: 23, beta9: 24, online: 26, tower: 27 };
     index = typeof topic === 'number' ? Math.max(0, Math.min(steps.length - 1, topic)) : (named[topic] ?? 0);
     render();
     $('brm-tutorial').hidden = false;

@@ -215,7 +215,9 @@ function brm7DischargeTeslaCoils(tesla, count, sourceLabel, pTag) {
 function brm7HasTurnStartAbility(nextFighter) {
   if (!nextFighter || nextFighter.hp <= 0) return false;
   if (nextFighter.id === 'nikola_tesla' && Number(nextFighter.teslaCoils || 0) >= 2) {
-    const adj = brm7AliveEnemiesOf(nextFighter).filter(e => calcDistance(nextFighter.pos, e.pos) === 1);
+    const adj = brm7AliveEnemiesOf(nextFighter).filter(e =>
+      (typeof brm9DistanceBetweenUnits === 'function' ? brm9DistanceBetweenUnits(nextFighter, e) : calcDistance(nextFighter.pos, e.pos)) === 1
+    );
     if (adj.length > 0) return true;
   }
   if (nextFighter.id === 'jill_trent') return true;
@@ -228,7 +230,9 @@ function brm7RunTurnStartAbility(nextFighter, finishedFighter, playerNum, finish
 
   // NIKOLA TESLA — Sobrecarga Elétrica (início do turno com 2 bobinas carregadas)
   if (nextFighter.id === 'nikola_tesla' && Number(nextFighter.teslaCoils || 0) >= 2) {
-    const adjEnemies = brm7AliveEnemiesOf(nextFighter).filter(e => calcDistance(nextFighter.pos, e.pos) === 1);
+    const adjEnemies = brm7AliveEnemiesOf(nextFighter).filter(e =>
+      (typeof brm9DistanceBetweenUnits === 'function' ? brm9DistanceBetweenUnits(nextFighter, e) : calcDistance(nextFighter.pos, e.pos)) === 1
+    );
     if (adjEnemies.length > 0) {
       window.BRMatchedFX?.teslaCoilFX?.(nextFighter.pos, '⚡ SOBRECARGA ELÉTRICA! (-1 PV + Empurrão)', 'overload');
       window.BRMatchedFX?.areaBurst?.(nextFighter.pos, 'spectral');

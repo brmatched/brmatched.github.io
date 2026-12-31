@@ -613,6 +613,110 @@ const RAW_FIGHTERS = [
       { name: 'ÚLTIMA RESISTÊNCIA DO LORDE KISO', image: '/images/decks/tomoegozen/lord-kiso-s-final-stand.jpg' },
     ],
   },
+  {
+    id: 't_rex',
+    name: 'T-REX',
+    subtitle: '1ª Lutadora Grande (2 Espaços) • Predadora Suprema',
+    collection: 'Beta 9.0 • PRIMAL',
+    image: '/images/beta9/trex-habilidade.jpg',
+    cardPosition: '50% 20%',
+    dossierPosition: '50% 20%',
+    color: '#EF4444',
+    accentSoft: 'rgba(239, 68, 68, 0.24)',
+    accentGlow: 'rgba(239, 68, 68, 0.56)',
+    textColor: '#ffffff',
+    hp: 27,
+    move: 1,
+    range: 'Corpo a Corpo (Alcance 2)',
+    sidekick: 'Lutadora Grande Solo (Ocupa 2 Espaços Conectados)',
+    abilityTitle: 'LUTADORA GRANDE & TERROR PRÉ-HISTÓRICO',
+    abilityText:
+      'Ocupa até 2 espaços conectados (cabeça + cauda), ataca alvos a até 2 espaços mesmo por cima de outros lutadores, ignora setas de sentido único e compra 1 carta obrigatória ao final de cada turno!',
+    quote: '"O chão treme duas casas antes — quando o rugido ecoa, não há onde se esconder!"',
+    cards: [
+      { name: 'FORÇA COLOSSAL', image: '/images/beta9/card-trex-forca.jpg' },
+      { name: 'DOMÍNIO PRIMORDIAL', image: '/images/beta9/card-trex-dominio.jpg' },
+      { name: 'FICHA T-REX', image: '/images/beta9/trex-habilidade.jpg' },
+    ],
+  },
+  {
+    id: 'raptors',
+    name: 'RAPTORS',
+    subtitle: 'Matilha Veloz • 3 Heróis Coordenados',
+    collection: 'Beta 9.0 • PRIMAL',
+    image: '/images/beta9/raptors-habilidade.jpg',
+    cardPosition: '50% 20%',
+    dossierPosition: '50% 20%',
+    color: '#F59E0B',
+    accentSoft: 'rgba(245, 158, 11, 0.24)',
+    accentGlow: 'rgba(245, 158, 11, 0.56)',
+    textColor: '#1a1002',
+    hp: 21,
+    move: 3,
+    range: 'Corpo a Corpo',
+    sidekick: '3× Heróis Raptors (7 de Vida cada • Só perde quando os 3 caem!)',
+    abilityTitle: 'CAÇA EM GRUPO (+1 ATK POR RAPTOR ADJACENTE)',
+    abilityText:
+      'Todos os 3 Velociraptors são Heróis! Sempre que um Raptor atacar, adicione +1 ao valor do ataque para cada outro Raptor aliado adjacente ao defensor!',
+    quote: '"O ataque nunca vem pela frente — vem pelos dois lados ao mesmo tempo!"',
+    cards: [
+      { name: 'ATAQUE COORDENADO', image: '/images/beta9/card-raptors-coordenado.jpg' },
+      { name: 'CAÇADORES EM GRUPO', image: '/images/beta9/card-raptors-cacadores.jpg' },
+      { name: 'FICHA RAPTORS', image: '/images/beta9/raptors-habilidade.jpg' },
+    ],
+  },
+  {
+    id: 'chefe_neandertal',
+    name: 'CHEFE NEANDERTAL',
+    subtitle: 'Mestre das Armadilhas • Tribo Ancestral',
+    collection: 'Beta 9.0 • PRIMAL',
+    image: '/images/beta9/neandertal-habilidade.jpg',
+    cardPosition: '50% 20%',
+    dossierPosition: '50% 20%',
+    color: '#FB923C',
+    accentSoft: 'rgba(251, 146, 60, 0.24)',
+    accentGlow: 'rgba(251, 146, 60, 0.56)',
+    textColor: '#1a0c02',
+    hp: 14,
+    move: 3,
+    range: 'À Distância',
+    sidekick: '3× Guerreiro Neandertal (1 PV cada • À Distância) + 8 Armadilhas',
+    abilityTitle: 'MESTRE DAS ARMADILHAS (8 FICHAS NO MAPA)',
+    abilityText:
+      'Começa com 8 Armadilhas e posiciona 1 em sua zona no início do turno! Inimigos que entram em uma armadilha encerram o movimento na hora, sofrem 1 de dano e fazem você comprar 1 carta!',
+    quote: '"Cada trilha do vale já foi preparada — dê mais um passo se tiver coragem."',
+    cards: [
+      { name: 'CAÇADA IMPLACÁVEL', image: '/images/beta9/card-neandertal-cacada.jpg' },
+      { name: 'CHAMADO DA TRIBO', image: '/images/beta9/card-neandertal-tribo.jpg' },
+      { name: 'FICHA NEANDERTAL', image: '/images/beta9/neandertal-habilidade.jpg' },
+    ],
+  },
+  {
+    id: 'mulher_lagarto',
+    name: 'MULHER-LAGARTO',
+    subtitle: 'Instinto Reptiliano • Fichas de Percepção',
+    collection: 'Beta 9.0 • PRIMAL',
+    image: '/images/beta9/mulher-lagarto-habilidade.jpg',
+    cardPosition: '50% 20%',
+    dossierPosition: '50% 20%',
+    color: '#10B981',
+    accentSoft: 'rgba(16, 185, 129, 0.24)',
+    accentGlow: 'rgba(16, 185, 129, 0.56)',
+    textColor: '#041a12',
+    hp: 13,
+    move: 2,
+    range: 'Corpo a Corpo',
+    sidekick: 'Homem-Lagarto (7 de Vida • Corpo a Corpo) + 5 Fichas de Percepção',
+    abilityTitle: 'INSTINTO REPTILIANO (5 FICHAS DE PERCEPÇÃO)',
+    abilityText:
+      'Começa com 5 Fichas de Percepção e marca espaços ao se mover! Consuma as fichas espalhadas pelo mapa para curar vida, comprar cartas, teleportar e explodir ataques devastadores!',
+    quote: '"A vida sempre encontra um caminho — e a selva inteira responde ao meu sinal."',
+    cards: [
+      { name: 'INSTINTO PREDADOR', image: '/images/beta9/card-lagarto-predador.jpg' },
+      { name: 'HERDEIRA DA TERRA', image: '/images/beta9/card-lagarto-herdeira.jpg' },
+      { name: 'FICHA MULHER-LAGARTO', image: '/images/beta9/mulher-lagarto-habilidade.jpg' },
+    ],
+  },
 ];
 
 export const FIGHTERS = RAW_FIGHTERS.map((f) => {
@@ -624,8 +728,13 @@ export const FIGHTERS = RAW_FIGHTERS.map((f) => {
   let isNewBeta6 = false;
   let isNewBeta7 = false;
   let isNewBeta8 = false;
+  let isNewBeta9 = false;
 
-  if (f.collection.includes('Beta 8.0')) {
+  if (f.collection.includes('Beta 9.0')) {
+    editionKey = 'beta-9-0';
+    editionShort = 'Beta 9.0';
+    isNewBeta9 = true;
+  } else if (f.collection.includes('Beta 8.0')) {
     editionKey = 'beta-8-0';
     editionShort = 'Beta 8.0';
     isNewBeta8 = true;
@@ -664,6 +773,7 @@ export const FIGHTERS = RAW_FIGHTERS.map((f) => {
     isNewBeta6,
     isNewBeta7,
     isNewBeta8,
+    isNewBeta9,
     image: assetUrl(f.image),
     cards: f.cards.map((c) => ({ ...c, image: assetUrl(c.image) })),
   };
@@ -672,10 +782,15 @@ export const FIGHTERS = RAW_FIGHTERS.map((f) => {
 export const FIGHTER_EDITIONS = [
   { id: 'all', label: 'Todos os Heróis', count: FIGHTERS.length },
   {
+    id: 'beta-9-0',
+    label: 'PRIMAL • Beta 9.0',
+    count: FIGHTERS.filter((f) => f.editionKey === 'beta-9-0').length,
+    highlight: true,
+  },
+  {
     id: 'beta-8-0',
     label: 'Tokyo Origin • Beta 8.0',
     count: FIGHTERS.filter((f) => f.editionKey === 'beta-8-0').length,
-    highlight: true,
   },
   {
     id: 'beta-7-0',

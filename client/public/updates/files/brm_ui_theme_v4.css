@@ -4101,6 +4101,25 @@ body[data-brm-res="xs"] #main-menu .menu-logo-img {
   max-height: calc(100vh - 54px) !important;
 }
 
+/* Beta 9.0 — Arenas PRIMAL (anéis proporcionais às casas) + Grade 2 fileiras perfeitas para 28/32 heróis */
+#arena-screen[data-battle-theme="recinto_trex"] #board-nodes-container .board-cell { width: 76px !important; height: 76px !important; }
+#arena-screen[data-battle-theme="recinto_trex"] #board-nodes-container .cell-token { width: 66px !important; height: 66px !important; }
+#arena-screen[data-battle-theme="recinto_trex"] #board-nodes-container .sidekick-token { width: 56px !important; height: 56px !important; }
+#arena-screen[data-battle-theme="recinto_raptores"] #board-nodes-container .board-cell { width: 74px !important; height: 74px !important; }
+#arena-screen[data-battle-theme="recinto_raptores"] #board-nodes-container .cell-token { width: 64px !important; height: 64px !important; }
+#arena-screen[data-battle-theme="recinto_raptores"] #board-nodes-container .sidekick-token { width: 54px !important; height: 54px !important; }
+#arena-screen[data-battle-theme="vale_primitivo"] #board-nodes-container .board-cell { width: 68px !important; height: 68px !important; }
+#arena-screen[data-battle-theme="vale_primitivo"] #board-nodes-container .cell-token { width: 60px !important; height: 60px !important; }
+#arena-screen[data-battle-theme="vale_primitivo"] #board-nodes-container .sidekick-token { width: 50px !important; height: 50px !important; }
+.brm-quick-roster:has(.brm-qr-btn:nth-child(25)) {
+  grid-template-columns: repeat(14, minmax(0, 1fr)) !important;
+  gap: 2.5px !important;
+}
+.brm-quick-roster:has(.brm-qr-btn:nth-child(29)) {
+  grid-template-columns: repeat(16, minmax(0, 1fr)) !important;
+  gap: 2px !important;
+}
+
 /* v8.0.19 — Cartão de Resumo MVP na Tela de Vitória (pronto para print no Discord!) */
 #game-over-overlay:has(.brm-mvp-card:not([hidden])) {
   gap: clamp(8px, 1.4vh, 14px) !important;
@@ -4168,3 +4187,65 @@ body[data-brm-res="xs"] #main-menu .menu-logo-img {
 #arena-screen[data-battle-theme="floresta_sherwood"] #board-nodes-container .board-cell { width: 85px !important; height: 85px !important; }
 #arena-screen[data-battle-theme="floresta_sherwood"] #board-nodes-container .cell-token { width: 74px !important; height: 74px !important; }
 #arena-screen[data-battle-theme="floresta_sherwood"] #board-nodes-container .sidekick-token { width: 64px !important; height: 64px !important; }
+
+/* Beta 9.0+ — Menu Principal dividido em MODO OFFLINE (submenu com 4 opções) e MODO ONLINE */
+#menu-main-list[hidden],
+#menu-offline-list[hidden],
+.menu-save-pill[hidden] {
+  display: none !important;
+}
+.menu-offline-panel {
+  animation: brmOfflineMenuIn 0.18s ease-out;
+}
+@keyframes brmOfflineMenuIn {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.menu-offline-header {
+  width: 100%;
+  text-align: center;
+  padding: 5px 14px 4px;
+  margin-bottom: 2px;
+  border-radius: 999px;
+  border: 2px solid #facc15;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.92) 0%, rgba(2, 6, 23, 0.96) 100%);
+  color: #fde047;
+  font-family: 'Bangers', system-ui, sans-serif;
+  font-style: italic;
+  font-size: clamp(20px, 2.2vh, 26px);
+  letter-spacing: 2px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65), 0 0 14px rgba(250, 204, 21, 0.22);
+}
+.menu-save-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1.5px solid #86efac;
+  background: linear-gradient(180deg, #16a34a 0%, #14532d 100%);
+  color: #ffffff;
+  font-family: system-ui, sans-serif;
+  font-style: normal;
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 0.6px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+#menu-offline-list #btn-resume-game.is-no-save {
+  opacity: 0.52;
+  filter: grayscale(0.55);
+  cursor: not-allowed;
+  transform: none !important;
+}
+.btn-menu.btn-menu-back {
+  background: linear-gradient(180deg, #475569 0%, #1e293b 55%, #0f172a 100%) !important;
+  color: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+  margin-top: 4px;
+}
+.btn-menu.btn-menu-back:hover {
+  filter: brightness(1.14);
+}

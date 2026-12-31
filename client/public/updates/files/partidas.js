@@ -69,9 +69,20 @@
     } catch(e) {console.warn('[BRMATCHED] Checkpoint inválido:', e);return null;}
   }
   function updateMenu() {
-    const s=read(), b=$('btn-resume-game'), meta=$('save-menu-meta');
-    if (b) b.hidden=!s;
-    if (meta) meta.textContent=s ? `${s.mode==='solo'?'VS BOT':'1V1 LOCAL'} · ${s.f1.name} × ${s.f2.name} · Jogador ${s.player} · ${s.actions} ação(ões) disponível(is)` : '';
+    const s=read(), b=$('btn-resume-game'), meta=$('save-menu-meta'), badge=$('menu-offline-save-badge');
+    const inOfflinePanel = !!(b && b.closest && b.closest('#menu-offline-list'));
+    if (b) {
+      if (inOfflinePanel) {
+        b.hidden = false;
+        b.disabled = !s;
+        b.classList.toggle('is-no-save', !s);
+        b.title = s ? 'Retomar a partida salva' : 'Nenhuma partida salva no momento';
+      } else {
+        b.hidden = !s;
+      }
+    }
+    if (badge) badge.hidden = !s;
+    if (meta) meta.textContent=s ? `${s.mode==='solo'?'VS BOT':'1V1 LOCAL'} · ${s.f1.name} × ${s.f2.name} · Jogador ${s.player} · ${s.actions} ação(ões) disponível(is)` : (inOfflinePanel ? 'Nenhuma partida salva no momento.' : '');
     const saveButton=$('btn-save-game');
     if (saveButton) {saveButton.disabled=!safeToSave(); saveButton.title=saveButton.disabled?'Aguarde o fim da ação para salvar.':'Salvar partida neste navegador';}
   }
@@ -116,7 +127,7 @@
       cardBack:hero.cardBack,abilityCard:hero.abilityCard,isHero:true
     });
     f.owner=f;
-    f.sidekicks=(f.sidekicks||[]).map(s=>({...s,isHero:false,owner:f}));
+    f.sidekicks=(f.sidekicks||[]).map(s=>({...s,isHero:Boolean(hero.id==='raptors' || s.isHero),owner:f}));
     return f;
   }
   function resume() {
@@ -131,9 +142,18 @@
       : (state.arena === 'sarpedon' ? 'sarpedon' : 'marmoreal');
     const savedMap = (typeof ARENAS_DATA !== 'undefined') ? ARENAS_DATA[savedMapId] : null;
     const limit = savedMap?.nodes?.length || (typeof getTotalNodes === 'function' ? getTotalNodes() : 31);
-    if (!h1||!h2 || ![state.f1,state.f2].every(f=>Number.isInteger(f.pos)&&((f.pos>=0&&f.pos<limit)||(f.id==='invisible'&&f.vanished&&f.pos===-1))&&
-         Number.isFinite(f.hp)&&f.hp>0&&f.hp<=f.maxHp&&
-         f.sidekicks.every(k=>Number.isInteger(k.pos)&&k.pos>=-1&&k.pos<limit))) {
+    const isValidSavedFighter = f => {
+      if (!f || !Number.isInteger(f.pos) || !Number.isFinite(f.hp) || f.hp < 0 || f.hp > f.maxHp) return false;
+      const isRaptorsAlive = f.id === 'raptors' && (f.hp > 0 || (f.sidekicks || []).some(k => k && k.hp > 0));
+      const posOk = (f.pos >= 0 && f.pos < limit) ||
+        (f.id === 'invisible' && f.vanished && f.pos === -1) ||
+        (f.id === 'raptors' && f.hp === 0 && f.pos === -1 && isRaptorsAlive);
+      const hpOk = f.hp > 0 || isRaptorsAlive;
+      const tailOk = f.id !== 't_rex' || !Number.isInteger(f.tailPos) || f.tailPos === -1 || (f.tailPos >= 0 && f.tailPos < limit);
+      const skOk = (f.sidekicks || []).every(k => Number.isInteger(k.pos) && k.pos >= -1 && k.pos < limit);
+      return posOk && hpOk && tailOk && skOk;
+    };
+    if (!h1||!h2 || ![state.f1,state.f2].every(isValidSavedFighter)) {
       message('Os dados salvos estão incompletos ou incompatíveis.',true); return false;
     }
     try {

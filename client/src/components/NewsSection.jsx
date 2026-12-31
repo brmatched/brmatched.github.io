@@ -11,25 +11,25 @@ import { formatDateBR } from '../services/api';
 
 const ROADMAP_UPDATES = [
   {
-    version: 'BETA 9.0 • EM BREVE',
-    status: 'PRÓXIMA EXPANSÃO',
+    version: 'BETA 9.0 • NO AR',
+    status: 'DISPONÍVEL AGORA',
     statusColor: '#10b981',
     statusText: '#041a12',
-    title: 'PRIMAL — T-Rex, Raptors, Neandertal, Mulher-Lagarto & 3 Arenas!',
-    icon: Sparkles,
+    title: 'PRIMAL — T-Rex, Raptors, Neandertal, Mulher-Lagarto & 3 Arenas (28 Heróis & 15 Arenas!)',
+    icon: Flame,
     items: [
-      '🦖 T-REX (27 PV • 1ª Lutadora Grande de 2 espaços • Alcance 2) + 🦎 RAPTORS (3× Heróis • 7 PV cada • Caça em Grupo +1 por adjacente)!',
+      '🦖 JÁ JOGÁVEL — T-REX (27 PV • 1ª Lutadora Grande de 2 espaços • Alcance 2) + 🦎 RAPTORS (3× Heróis • 7 PV cada • Caça em Grupo +1 por adjacente)!',
       '🦴 CHEFE NEANDERTAL & 3× GUERREIROS (8 Armadilhas táticas no mapa) + 🐊 MULHER-LAGARTO & HOMEM-LAGARTO (5 Fichas de Percepção)!',
-      '🌋 3 NOVAS ARENAS PRÉ-HISTÓRICAS (15 no total · 840 cartas PT-BR): Recinto do T-Rex, Recinto dos Raptores (Setas de Sentido Único!) e Vale Primitivo!',
+      '🌋 3 NOVAS ARENAS PRÉ-HISTÓRICAS (15 no total · 840 cartas PT-BR): Recinto do T-Rex, Recinto dos Raptores (Setas de Sentido Único!) e Vale Primitivo + Reconexão Automática Online 24h!',
     ],
   },
   {
-    version: 'BETA 8.0 • NO AR',
-    status: 'DISPONÍVEL AGORA',
+    version: 'BETA 8.0 • INCLUSO',
+    status: 'COMPLETO',
     statusColor: '#ef4444',
     statusText: '#ffffff',
-    title: 'Tokyo Origin & Torre do Destino (24 Heróis & 12 Arenas!)',
-    icon: Flame,
+    title: 'Tokyo Origin & Torre do Destino (Oda Nobunaga, Tomoe Gozen & Castelo de Azuchi!)',
+    icon: Sparkles,
     items: [
       '⚔️ JÁ JOGÁVEL — ODA NOBUNAGA & 2× GUARDA DE HONRA (13/6 PV • Mestre Estrategista +1 na zona & Flanqueamento com selo 🔥 FLANQUEADO)!',
       '🏹 TOMOE GOZEN (14 PV • Solo À Distância • Ataque de Oportunidade & Testemunhe Minha Última Batalha) + 12ª Arena CASTELO DE AZUCHI!',
@@ -40,7 +40,7 @@ const ROADMAP_UPDATES = [
 
 const NEWS_FILTERS = [
   { key: 'ALL', label: 'Todas' },
-  { key: 'BETA 9.0', label: 'Beta 9.0 (Em Breve)' },
+  { key: 'BETA 9.0', label: 'Beta 9.0 (No Ar)' },
   { key: 'BETA 8.0', label: 'Beta 8.0' },
 ];
 

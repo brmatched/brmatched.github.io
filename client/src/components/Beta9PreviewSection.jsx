@@ -246,7 +246,7 @@ export default function Beta9PreviewSection() {
                     boxShadow: '0 4px 18px rgba(16, 185, 129, 0.45)',
                   }}
                 >
-                  <Sparkles size={14} /> PRÉVIA EXCLUSIVA · PRÓXIMA EXPANSÃO
+                  <Sparkles size={14} /> 🔥 BETA 9.0 NO AR · JÁ DISPONÍVEL GRÁTIS!
                 </span>
                 <span
                   style={{
@@ -291,10 +291,10 @@ export default function Beta9PreviewSection() {
                     lineHeight: 1.5,
                   }}
                 >
-                  A era jurássica e selvagem está chegando ao BRMatched! A expansão{' '}
-                  <strong>Beta 9.0 — PRIMAL</strong> trará a <strong>1ª Lutadora Grande de 2 espaços (T-Rex)</strong>,
-                  o bando de <strong>3 Heróis Raptors</strong>, <strong>8 Armadilhas Neandertais</strong>,{' '}
-                  <strong>Fichas de Percepção</strong> e <strong>3 novas arenas pré-históricas</strong> — já em fase final de polimento!
+                  A era jurássica e selvagem chegou ao BRMatched! A expansão{' '}
+                  <strong>Beta 9.0 — PRIMAL</strong> já está disponível grátis (instalador completo ou atualização em 1 clique via Live Patch!) estreando a{' '}
+                  <strong>1ª Lutadora Grande de 2 espaços (T-Rex)</strong>, o bando de <strong>3 Heróis Raptors</strong>,{' '}
+                  <strong>8 Armadilhas Neandertais</strong>, <strong>Fichas de Percepção</strong> e <strong>3 novas arenas pré-históricas</strong>!
                 </p>
               </div>
             </div>

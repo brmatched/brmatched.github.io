@@ -1,23 +1,24 @@
 {
   "baseVersion": "7.0.0",
-  "patchVersion": "8.0.26",
-  "publishedAt": "2026-12-31T03:54:39.243Z",
+  "patchVersion": "9.0.0",
+  "publishedAt": "2026-12-31T04:47:16.921Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "Online 24h: Reconexão automática com botão \"🔄 RECONECTAR AGORA\", reenvio seguro de jogadas pendentes, selo de sala ativa no menu e +2 min de proteção anti-W.O. durante queda de rede.",
-    "Blindagem anti-spoiler em combate (Offline & Online): cartas homônimas já no descarte não somem ao atacar, e log/banner/MVP online filtram qualquer carta secreta antes da defesa."
+    "🦖 BETA 9.0 — PRIMAL NO AR! 4 novos heróis (T-Rex Lutadora Grande de 2 espaços, Matilha de 3 Heróis Raptors, Chefe Neandertal com 8 Armadilhas e Mulher-Lagarto com 5 Fichas de Percepção).",
+    "🗺️ 3 novas arenas pré-históricas com trilhas exclusivas: Recinto do T-Rex, Recinto dos Raptors e Vale Primitivo (28 Heróis · 15 Arenas · 840 Cartas!).",
+    "🎮 Novo Menu Principal (Modo Offline com 4 opções + Modo Online 24h com Modo Ban & Reconexão Automática) + Tutorial & Quiz 20/20!"
   ],
   "files": {
     "index.html": {
       "url": "files/index.html",
-      "sha256": "777279ad79f5f576870aee16f5b0625b850bcdd9a72740c0d214fd12bd506d7e",
-      "size": 107597
+      "sha256": "a3c5a84d1a96f21432bb0b42ea6df9d9e5ed7dc8b16922fd806ca2b08bb87145",
+      "size": 109716
     },
     "style.css": {
       "url": "files/style.css",
-      "sha256": "0243798751218b621d0426a25b0cf2e5abbcd5c15c4bd9110d10f23b336e8b2a",
-      "size": 212857
+      "sha256": "a8379880329ba887de5baf75ed0b44df26750a8246960674ef57620bd114e718",
+      "size": 218113
     },
     "interface_v62.css": {
       "url": "files/interface_v62.css",
@@ -66,8 +67,8 @@
     },
     "animacoes_beta3.css": {
       "url": "files/animacoes_beta3.css",
-      "sha256": "bc973e6dfc792bd6fd88126de551eda362d63b652387cfb5392698b38e8127ae",
-      "size": 64195
+      "sha256": "668625e1a6caeeb378cdb65ec56a43ab627b2b49ef0ec6d5afaf7b503e70303a",
+      "size": 80012
     },
     "online_multiplayer.css": {
       "url": "files/online_multiplayer.css",
@@ -81,13 +82,13 @@
     },
     "brm_ui_theme_v4.css": {
       "url": "files/brm_ui_theme_v4.css",
-      "sha256": "be39ceb6d6834ac7b184b1e88ee4b2946d83b95edc4ef911a5f649feaf195f05",
-      "size": 137672
+      "sha256": "cddb944ae0abe62e2357a76c19cb6506d435d224270125ca03b78d1d07568fdd",
+      "size": 141124
     },
     "beta5/ui_hud_beta5.css": {
       "url": "files/beta5/ui_hud_beta5.css",
-      "sha256": "a4769a5b811a03feccd3196c4d04ec7d381e524e79779af0a642d3b0bcb5a0b0",
-      "size": 7542
+      "sha256": "96ecedfd87311ae29b789be820e097db2ddccfe98978dc3c6e47a53f37b895d3",
+      "size": 7881
     },
     "beta8/torre_survival.css": {
       "url": "files/beta8/torre_survival.css",
@@ -96,38 +97,38 @@
     },
     "dados.js": {
       "url": "files/dados.js",
-      "sha256": "a465e43201d82558560876ff78a34824d3a3864459b9afb95728b0a06aed87f7",
-      "size": 190290
+      "sha256": "5e8f11bfc44c3571387fa1768c660d486bd7e741d645607c540e5c80ba38d86a",
+      "size": 223252
     },
     "beta5/regras_beta5.js": {
       "url": "files/beta5/regras_beta5.js",
-      "sha256": "176fb25a5aebe31c38ac89eec4aa275be4b78a1060be9b530da81b17051bdd78",
-      "size": 53559
+      "sha256": "f436b30496553e14ce21dc06f74e0377157f8892c5ff73187d77fba59d8972b4",
+      "size": 55006
     },
     "beta5/ia_beta5.js": {
       "url": "files/beta5/ia_beta5.js",
-      "sha256": "5bdd106cb60ee09e69870afabfe17657a7a4aadc8451e2793846a3a2a876c2cf",
-      "size": 21500
+      "sha256": "3f2c8fd6194c224270ee8eb30a2d6d06239503086e2ab44b78b0ed980b8e39d6",
+      "size": 22020
     },
     "beta5/online_sync_beta5.js": {
       "url": "files/beta5/online_sync_beta5.js",
-      "sha256": "88a62d4a87e197f8f9a6be4fa5ad9c449afe9ff856993b3a23aa1a76f82506b2",
-      "size": 11833
+      "sha256": "590d06df4ddb7bd59b8096f16b4761a819c0100529fb0cd8626f8cf53cbfe29f",
+      "size": 12083
     },
     "beta5/online_client_beta5.js": {
       "url": "files/beta5/online_client_beta5.js",
-      "sha256": "b6bf7c20315c9c8e42263fe05073b17fb66b26b7e62234258c96841ce4c7f89e",
-      "size": 10064
+      "sha256": "4dd4333a3cc88298fc308f78a9f288886eb65600ce13e3c9c572e62661e59c8f",
+      "size": 10294
     },
     "beta5/ui_hud_beta5.js": {
       "url": "files/beta5/ui_hud_beta5.js",
-      "sha256": "43c420c3e7c1419195695efc4f599ac3b77fb6476e266d860ab6b6a28f4cbeeb",
-      "size": 7072
+      "sha256": "e21d09bcb38193a19b7fcc6aa104630cb522b257a64da598f909df5c1512517f",
+      "size": 7255
     },
     "beta5/modais_beta5.js": {
       "url": "files/beta5/modais_beta5.js",
-      "sha256": "3912902c53945ea23b19e1d894b07f6167d7f7e8ef32bb348675b64bd99a5ddf",
-      "size": 10672
+      "sha256": "17c12193bdb68aab509ccd58c1d1acf17280248e29d26f1390efe9e9c19533f2",
+      "size": 10881
     },
     "assets_v98_4_5.js": {
       "url": "files/assets_v98_4_5.js",
@@ -146,13 +147,13 @@
     },
     "audio_catalogo_v96_12.js": {
       "url": "files/audio_catalogo_v96_12.js",
-      "sha256": "31d6d4e5a9fa0cc6a4dead947b829d780e67d07fddb9997d7c22e12f0dae1df9",
-      "size": 5391
+      "sha256": "a4c98d697fe879d6a332779f0707c99735189db90373c5b008d5d6665c0988ec",
+      "size": 6237
     },
     "audio_v96_12.js": {
       "url": "files/audio_v96_12.js",
-      "sha256": "67dabea7f433bbf2e1603e120bc1bad332f24c6dd78738b44120c5969a8f8c74",
-      "size": 14878
+      "sha256": "eb3da16a2077e7f97b11c8c1f2fa519e003baef18d3c539c2391ab6f1211c10d",
+      "size": 15033
     },
     "resources_v98_4_5.js": {
       "url": "files/resources_v98_4_5.js",
@@ -166,28 +167,28 @@
     },
     "engine.js": {
       "url": "files/engine.js",
-      "sha256": "9749ca4a6cebcc12f5fed299ae6300edfe407c6b8eefcd2ae80ce8f5586c35b6",
-      "size": 705431
+      "sha256": "e8e856f07f53d963284b76c44f43fd2a22d9979ce926b43dfbf7a1440c4240ad",
+      "size": 721704
     },
     "beta5/audio_beta5_sfx.js": {
       "url": "files/beta5/audio_beta5_sfx.js",
-      "sha256": "d8f49bc8a2c193df5c84ea6bf382dfec709a3268ab51a49109c629db0df69098",
-      "size": 9864
+      "sha256": "f1a337f35bdf6f180107f1c88cbe204a78411eba68b152e951ecb8d539da28bc",
+      "size": 10103
     },
     "beta5/engine_beta5_bridge.js": {
       "url": "files/beta5/engine_beta5_bridge.js",
-      "sha256": "38e21bc4f3966572acc2f270bc7c69585a70004a1cd33ea83c22c53edbe9cbcb",
-      "size": 103584
+      "sha256": "3fb69d9c6dcb56b26df699f8213a7677fe4a240a1cef8000b45aae9dabc23116",
+      "size": 105737
     },
     "beta6/audio_beta6_sfx.js": {
       "url": "files/beta6/audio_beta6_sfx.js",
-      "sha256": "70fce2b2612115176e014442c1abc404be8a64189fe9d39b8823e08b6c95b642",
-      "size": 5000
+      "sha256": "fa58c126a5f2085e47a1309ecf780e8624baf0f0df2336464984f0ba639c30b8",
+      "size": 5117
     },
     "beta6/engine_beta6_bridge.js": {
       "url": "files/beta6/engine_beta6_bridge.js",
-      "sha256": "24513793ffc0316c7400eaa6d113fd44bf42a0a86b118dff45a98fc4907d0924",
-      "size": 68146
+      "sha256": "5f8d2f841917cbff7f69e695ee3c2ed3acf9149eb99b7cd6db690e50ae99b590",
+      "size": 69568
     },
     "beta7/audio_beta7_sfx.js": {
       "url": "files/beta7/audio_beta7_sfx.js",
@@ -196,8 +197,8 @@
     },
     "beta7/engine_beta7_bridge.js": {
       "url": "files/beta7/engine_beta7_bridge.js",
-      "sha256": "b89779af1bc15ae5a0b9e3316bd269c9ad59c7175025d092dde6d91f3df4e5d8",
-      "size": 114716
+      "sha256": "847c83d5b7ca16fe1342c27d99f0f8cc09722b708efb64575ea3dcfaa1dcabe3",
+      "size": 114926
     },
     "beta8/audio_beta8_sfx.js": {
       "url": "files/beta8/audio_beta8_sfx.js",
@@ -236,13 +237,13 @@
     },
     "efeitos.js": {
       "url": "files/efeitos.js",
-      "sha256": "6c0704ecbb4ddc65358de5aec75266ea4ca08fe4c0491f3311838cd650d2b323",
-      "size": 81972
+      "sha256": "6671fff5b63be4da242f3a2e52ddb518b3786a8a113f6e1a4550c9144bd43927",
+      "size": 93989
     },
     "partidas.js": {
       "url": "files/partidas.js",
-      "sha256": "fed66dd735448d503f9179c119a7534b99a9f686974171c14bc443b06da1b446",
-      "size": 13922
+      "sha256": "635aa4ee69962ce5e451e9a47480f8b1ff2cf2e6cd9d21764df91b6492ed7058",
+      "size": 14998
     },
     "desfecho.js": {
       "url": "files/desfecho.js",
@@ -256,8 +257,8 @@
     },
     "tutorial.js": {
       "url": "files/tutorial.js",
-      "sha256": "1637687418bfb735bcddf576e800793a3bbddc2c27ac0f899c3f3179a1fb1dc6",
-      "size": 40267
+      "sha256": "a5781230e2b1a09e64800c5973bbdcec11ba72ab5b49dd6d51cbea741963c6ac",
+      "size": 42464
     },
     "interface_v94.js": {
       "url": "files/interface_v94.js",
@@ -281,8 +282,8 @@
     },
     "animacoes_v96_10.js": {
       "url": "files/animacoes_v96_10.js",
-      "sha256": "0d311cfdcc0cf11fe42b3fbf57ba0e476bdc8a74ea1897bc817d8011c11bfb08",
-      "size": 6226
+      "sha256": "1c9a3d6e3cfdc162c2ec8b453fa00df78bf581613a33d31bd25d32dce397b622",
+      "size": 6368
     },
     "animacoes_v96_11.js": {
       "url": "files/animacoes_v96_11.js",
@@ -843,6 +844,486 @@
       "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v8.0.0/b8_22_sfx_card_open.ogg",
       "sha256": "39b2d652dc8de9d4100ae8a1d23364077fff39bf1c90009b0c0d72af8c47d0d4",
       "size": 34237
+    },
+    "BARALHOS/homem de neandertal/call for backup.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_001_baralhos_homem_de_neandertal_call_for_backup_png.png",
+      "sha256": "3317cf43e79b1f860a5393188972ea176f3e2f518170307e83901a5d4f4c245e",
+      "size": 3428976
+    },
+    "BARALHOS/homem de neandertal/feint.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_002_baralhos_homem_de_neandertal_feint_png.png",
+      "sha256": "d7d16e5c831be2cbe48e5d55a2bdb76d007b6cc62039415c206fd419ce742eeb",
+      "size": 3243176
+    },
+    "BARALHOS/homem de neandertal/i've hunted most things that can hunt you.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_003__de_neandertal_i_ve_hunted_most_things_that_can_hunt_you_png.png",
+      "sha256": "4065e647f456b2f37a16d7bafa0d4def041a53ef470166b458018f04aaefab91",
+      "size": 2958843
+    },
+    "BARALHOS/homem de neandertal/leap away.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_004_baralhos_homem_de_neandertal_leap_away_png.png",
+      "sha256": "42d4fab65c22573754b85b05f16d0840d058a491d401801f02f93f19d157a665",
+      "size": 2902079
+    },
+    "BARALHOS/homem de neandertal/regroup.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_005_baralhos_homem_de_neandertal_regroup_png.png",
+      "sha256": "354f2389f3fbe38f76b8f2bcb9d879b990d9a4df22dfe01b7155c0371abb9e13",
+      "size": 4432420
+    },
+    "BARALHOS/homem de neandertal/remote detonation.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_006_baralhos_homem_de_neandertal_remote_detonation_png.png",
+      "sha256": "7c9638fb3370b174ead92ae761ecf7212c6e2aeed1e7a5c7b2b606d2b62fd9d3",
+      "size": 4486158
+    },
+    "BARALHOS/homem de neandertal/rending shot.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_007_baralhos_homem_de_neandertal_rending_shot_png.png",
+      "sha256": "591ba9f8bb7fb1b24846f12bcae9dd068f4d5348475a94fd9b4c622f09292e42",
+      "size": 2981105
+    },
+    "BARALHOS/homem de neandertal/second shot.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_008_baralhos_homem_de_neandertal_second_shot_png.png",
+      "sha256": "244a9b4335493d7196cdedeacedd2c3c6b4be82b64b2d3b34fce23eaeee5a1ff",
+      "size": 2782802
+    },
+    "BARALHOS/homem de neandertal/shoot her.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_009_baralhos_homem_de_neandertal_shoot_her_png.png",
+      "sha256": "00c6e8e0e2a597901e6763227e363ae34dd1513cbb265f8cb931a61cb948a11e",
+      "size": 2756630
+    },
+    "BARALHOS/homem de neandertal/tactical advance.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_010_baralhos_homem_de_neandertal_tactical_advance_png.png",
+      "sha256": "78691900e932f88ba45c2d28c2fd88a568b113da0349ca15795798e3a88310bb",
+      "size": 2989773
+    },
+    "BARALHOS/homem de neandertal/they should all be destroyed.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_011_aralhos_homem_de_neandertal_they_should_all_be_destroyed_png.png",
+      "sha256": "c8f99c1101a99c84aab9d5a754f476ac8f88bff1ad7ee3c1e44fc21d0f888f28",
+      "size": 2765116
+    },
+    "BARALHOS/mulher largato/chaotician.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_012_baralhos_mulher_largato_chaotician_png.png",
+      "sha256": "6904cb3991814afe22995314ed8503811f01d1733ea991b8bbd9198f10923f55",
+      "size": 4283561
+    },
+    "BARALHOS/mulher largato/feint.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_013_baralhos_mulher_largato_feint_png.png",
+      "sha256": "833a323a63106d4ee4bfc03424e63a64f4bd002c65a4a285dcad6ce8b59caab1",
+      "size": 2959606
+    },
+    "BARALHOS/mulher largato/hey hey hey.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_014_baralhos_mulher_largato_hey_hey_hey_png.png",
+      "sha256": "1e4b09c10085d88f0bb3c2b46ab60d10b3dab3d63d5d7a3cc2986a61f26f7352",
+      "size": 3017010
+    },
+    "BARALHOS/mulher largato/i think we're back in business.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_015_baralhos_mulher_largato_i_think_we_re_back_in_business_png.png",
+      "sha256": "ae38974fb494d053e4d854599c3d653b675a59bceee29882f9c3f9eaa894be7f",
+      "size": 3018785
+    },
+    "BARALHOS/mulher largato/life finds a way.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_016_baralhos_mulher_largato_life_finds_a_way_png.png",
+      "sha256": "4111a19443a04b9c48ac3cac3db3d965b167183b0adbca8bb5b24456debc129c",
+      "size": 3097512
+    },
+    "BARALHOS/mulher largato/lock the doors.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_017_baralhos_mulher_largato_lock_the_doors_png.png",
+      "sha256": "4fc440ddfc329f2b61c39310fe4a278849b051dd43681b63d716e4f111f87428",
+      "size": 4346454
+    },
+    "BARALHOS/mulher largato/must go faster.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_018_baralhos_mulher_largato_must_go_faster_png.png",
+      "sha256": "60bf111fb242b46a3b49d1762df0fa012f99b1b4d8bc8619cef171c21bddc23e",
+      "size": 3003198
+    },
+    "BARALHOS/mulher largato/regroup.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_019_baralhos_mulher_largato_regroup_png.png",
+      "sha256": "b34e3dafaf776783d317b9f900d5053bf11e7a97d8f5a87a2d15e7215b90ee17",
+      "size": 3087105
+    },
+    "BARALHOS/mulher largato/sexism in survival situations.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_020_baralhos_mulher_largato_sexism_in_survival_situations_png.png",
+      "sha256": "18bbb6f633753369db6f097659111ef9079fdcac79500e8ec406eb330e18e101",
+      "size": 4454822
+    },
+    "BARALHOS/mulher largato/the concept of attraction.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_021_baralhos_mulher_largato_the_concept_of_attraction_png.png",
+      "sha256": "19e2498976af85a359719525c4550041408d5915aac40b3990c772466416bc64",
+      "size": 4387886
+    },
+    "BARALHOS/mulher largato/the future ex'mrs malcolm.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_022_baralhos_mulher_largato_the_future_ex_mrs_malcolm_png.png",
+      "sha256": "626dbc853fdf948ff6545ebd8de188f3e7719d5f6abb2e38812ed379d91edef5",
+      "size": 3099199
+    },
+    "BARALHOS/mulher largato/violently if necessary.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_023_baralhos_mulher_largato_violently_if_necessary_png.png",
+      "sha256": "b7e3ec95ec5100fead4a315ffd12bba6b6947126629b4274604303973226fab1",
+      "size": 3140585
+    },
+    "BARALHOS/mulher largato/woman inherits the earth.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_024_baralhos_mulher_largato_woman_inherits_the_earth_png.png",
+      "sha256": "a06c1d735b35da987d521aef0135ec3a94b1b81683c81099e14418a55f49ed63",
+      "size": 3000993
+    },
+    "BARALHOS/mulher largato/you never had control tha't the illusion.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_025__mulher_largato_you_never_had_control_tha_t_the_illusion_png.png",
+      "sha256": "f707391efaaf2411c705a9cbb9f36e53abf75bf017bf5041c9683467adfbc93c",
+      "size": 3296114
+    },
+    "BARALHOS/raptors/ambuch.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_026_baralhos_raptors_ambuch_png.png",
+      "sha256": "bb709e817a993ea165e3ff1d35f8f514983f21df5c2f3f7887cfe9e121cf1442",
+      "size": 3296451
+    },
+    "BARALHOS/raptors/clever girl.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_027_baralhos_raptors_clever_girl_png.png",
+      "sha256": "5ec4437dce999d36cea4651ec485b5a985f61120a801b46ae732810dccbb74ec",
+      "size": 3150975
+    },
+    "BARALHOS/raptors/coordinated attack pattern.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_028_baralhos_raptors_coordinated_attack_pattern_png.png",
+      "sha256": "a2e2b5b3924e7a5e8c7065a846c2c4f949c1758517dd3850f9705d63f3201845",
+      "size": 3304326
+    },
+    "BARALHOS/raptors/decoy.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_029_baralhos_raptors_decoy_png.png",
+      "sha256": "79bb1b412583f4453785af5be852d6262a719e710ca12cf9644c938130f36ad8",
+      "size": 3158062
+    },
+    "BARALHOS/raptors/disengage.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_030_baralhos_raptors_disengage_png.png",
+      "sha256": "0e2481f6e360376435cd22b115a8be73d83682bab738e3884b50860f284d8063",
+      "size": 3076982
+    },
+    "BARALHOS/raptors/eaten alive.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_031_baralhos_raptors_eaten_alive_png.png",
+      "sha256": "a6bae6156fa53a72cfce5d0cfb838ad480ed1b106fef43cdf564e3c2747c8085",
+      "size": 3113441
+    },
+    "BARALHOS/raptors/eviscerate.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_032_baralhos_raptors_eviscerate_png.png",
+      "sha256": "616a0449652940a291047ae2ec3330a30dffc238af981f30f97ab0139ff94905",
+      "size": 3160484
+    },
+    "BARALHOS/raptors/feint.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_033_baralhos_raptors_feint_png.png",
+      "sha256": "cf2bfbe806cec46d5704b7ac75f7e7f15b33eef713472a4493855492e437a3ff",
+      "size": 3125484
+    },
+    "BARALHOS/raptors/pack hunters.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_034_baralhos_raptors_pack_hunters_png.png",
+      "sha256": "6e1610eb7c60c295eedd5924187c733a2b01113fc3bb1158274e267bae0b3177",
+      "size": 3115302
+    },
+    "BARALHOS/raptors/they remember.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_035_baralhos_raptors_they_remember_png.png",
+      "sha256": "1e75a30fbe57d16044cebefbab2557f91d7fc2ad8a9852e5a8e2e11cdaa571d4",
+      "size": 3038481
+    },
+    "BARALHOS/raptors/working things out.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_036_baralhos_raptors_working_things_out_png.png",
+      "sha256": "6f68d93717fe0b8e5f6d240ee3e43e13ee1ae4c6694f5de218267a99e829c3a8",
+      "size": 3272126
+    },
+    "BARALHOS/t rex/15000 pounds of muscle.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_037_baralhos_t_rex_15000_pounds_of_muscle_png.png",
+      "sha256": "d3636da18f96c0ed26ef5afbad53b910eae0f501a5136e0c3d7c17f73ad6bc88",
+      "size": 3087449
+    },
+    "BARALHOS/t rex/65 million years of gut instinct.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_038_baralhos_t_rex_65_million_years_of_gut_instinct_png.png",
+      "sha256": "798e8af5406acd58d97947cdfd500e8a8990843653ed534c22f1a8a1ec16473d",
+      "size": 2966183
+    },
+    "BARALHOS/t rex/closer than seh appears.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_039_baralhos_t_rex_closer_than_seh_appears_png.png",
+      "sha256": "5f0e15c56db6571602928ec3484ce317f3660c21e17e3303b89f72e241c3bc4a",
+      "size": 4197897
+    },
+    "BARALHOS/t rex/commmanding impact.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_040_baralhos_t_rex_commmanding_impact_png.png",
+      "sha256": "b4527b7eaeec4994b8c7696007c6bbec864f2c7d461ee1fa77cd8739aa5a44b8",
+      "size": 4125138
+    },
+    "BARALHOS/t rex/momentous shift.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_041_baralhos_t_rex_momentous_shift_png.png",
+      "sha256": "1b212ae4eb2ea58614e86175d58684d39151295858758318a16d1fce6e970374",
+      "size": 3150563
+    },
+    "BARALHOS/t rex/reckless lunge.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_042_baralhos_t_rex_reckless_lunge_png.png",
+      "sha256": "f2a14105af65de9d8774f08ac0a4afb98c1fbf8faca432695718510c581ab335",
+      "size": 3105758
+    },
+    "BARALHOS/t rex/ripples in the water.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_043_baralhos_t_rex_ripples_in_the_water_png.png",
+      "sha256": "3cba9c50174b020a055e4e8780ad630b8cf5909d6fb396dcf5de3462fc69103e",
+      "size": 2975893
+    },
+    "BARALHOS/t rex/terrifying roar.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_044_baralhos_t_rex_terrifying_roar_png.png",
+      "sha256": "aad7f08df06b52427a909be2c792c9f530d9b6ccfa251af1fcaa824ffaaecc37",
+      "size": 3228757
+    },
+    "BARALHOS/t rex/thrash.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_045_baralhos_t_rex_thrash_png.png",
+      "sha256": "ce73171a1a179edd646b1adf70de665b759acb942e2d2a1fe2f799073303d328",
+      "size": 3291339
+    },
+    "BARALHOS/t rex/when dinosaurs ruled.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_046_baralhos_t_rex_when_dinosaurs_ruled_png.png",
+      "sha256": "daa6b59dc3e9356c0f40479a5fd15a0ef7cca2db61b1f716ee1e1e3a1c63144b",
+      "size": 3196786
+    },
+    "BARALHOS/t rex/you're just making her angry.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_047_baralhos_t_rex_you_re_just_making_her_angry_png.png",
+      "sha256": "64de4479659ca84fbb40f91c5c34b3eef3919eac5cf20e81478c3ad9a5172eda",
+      "size": 3161233
+    },
+    "LAYOUT/ACESSÓRIOS/mulher largato_acessorio.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_048_layout_acessorios_mulher_largato_acessorio_png.png",
+      "sha256": "b89acfd61f2f1faf1f33b037976061abf04af626c6fea3527d94853dd49474bb",
+      "size": 551898
+    },
+    "LAYOUT/ACESSÓRIOS/neandertal_acessorio.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_049_layout_acessorios_neandertal_acessorio_png.png",
+      "sha256": "87097853957e3e2b8cb50aeb1c25f778ba5bf8236609a8e658b14cea94bbac01",
+      "size": 601593
+    },
+    "LAYOUT/HABILIDADES/mulher largato_habilidade.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_050_layout_habilidades_mulher_largato_habilidade_png.png",
+      "sha256": "49f28f0cffbc86737734a9bda7b4936ed90277797fb169caf6a6103f74d646de",
+      "size": 3519646
+    },
+    "LAYOUT/HABILIDADES/neandertal_habilidade.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_051_layout_habilidades_neandertal_habilidade_png.png",
+      "sha256": "a794daf387eb1d0b3e1c1ceb1426e7d3daaa5a69fc7845bf8b833b2b4c50be37",
+      "size": 3304756
+    },
+    "LAYOUT/HABILIDADES/raptors_habilidade.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_052_layout_habilidades_raptors_habilidade_png.png",
+      "sha256": "d11f5aa1688a0369295a23c5e5f360dde323b35d33cc80597da90c5b2d122df0",
+      "size": 3454344
+    },
+    "LAYOUT/HABILIDADES/t rex_habilidade.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_053_layout_habilidades_t_rex_habilidade_png.png",
+      "sha256": "5385b70c2e73eefb5977d244b6c820241300834aa21d4455aaf26844d412412a",
+      "size": 3829384
+    },
+    "LAYOUT/ICONES DOS HEROIS/guerreiro1.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_054_layout_icones_dos_herois_guerreiro1_png.png",
+      "sha256": "8f54ef61b7482aed304fec3ec02f37ae3451049d99bc5dc89536dc8800441641",
+      "size": 3138087
+    },
+    "LAYOUT/ICONES DOS HEROIS/guerreiro2.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_055_layout_icones_dos_herois_guerreiro2_png.png",
+      "sha256": "d4353cb3a5c37d521a72f1b92a8f5c08a808cad0aa8b2d78e7c841c664418993",
+      "size": 2939279
+    },
+    "LAYOUT/ICONES DOS HEROIS/guerreiro3.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_056_layout_icones_dos_herois_guerreiro3_png.png",
+      "sha256": "db12240342dfc93490b4c7fd5bb3c776c98f84f0f1503f72d6d76428ba7fc2bb",
+      "size": 3146180
+    },
+    "LAYOUT/ICONES DOS HEROIS/homem largato.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_057_layout_icones_dos_herois_homem_largato_png.png",
+      "sha256": "c963d4ddb8561dd7c1ee9c4ac96846bbcf037520b5618f77a6dfb6fa3d72948b",
+      "size": 3011071
+    },
+    "LAYOUT/ICONES DOS HEROIS/mulher largato.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_058_layout_icones_dos_herois_mulher_largato_png.png",
+      "sha256": "898f6efe7bc0361620bfd039958a32981aebe4072c28d2bdaac3ee36f64bdd5e",
+      "size": 3024364
+    },
+    "LAYOUT/ICONES DOS HEROIS/neandertal chefe.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_059_layout_icones_dos_herois_neandertal_chefe_png.png",
+      "sha256": "5140c7a8a757bdb376560782245df0dc2c85f9b0372f1ae1658df945f101ba8a",
+      "size": 2989621
+    },
+    "LAYOUT/ICONES DOS HEROIS/raptor1.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_060_layout_icones_dos_herois_raptor1_png.png",
+      "sha256": "a2f916930fa8a77a9b488ce408855085a7549cd6057410f8bba274d9295e8a35",
+      "size": 3206196
+    },
+    "LAYOUT/ICONES DOS HEROIS/raptor2.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_061_layout_icones_dos_herois_raptor2_png.png",
+      "sha256": "e4fe588a12a1be70e65622a9b5088a75a5249257ade6b3ab8f7b1d1d90140637",
+      "size": 3048283
+    },
+    "LAYOUT/ICONES DOS HEROIS/raptor3.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_062_layout_icones_dos_herois_raptor3_png.png",
+      "sha256": "8803686cb4d1fbdbc2fda62fc3860d6335ce2ee33bc9f9ff2a9b9490fd17570d",
+      "size": 3073897
+    },
+    "LAYOUT/ICONES DOS HEROIS/t rex.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_063_layout_icones_dos_herois_t_rex_png.png",
+      "sha256": "95f0c1420443856db22fac7eb19a4b8eba966bb6f98be0d8eef216ffcebd27ac",
+      "size": 3170101
+    },
+    "LAYOUT/MAPAS/handarena/recinto do t rex_handarena.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_064_layout_mapas_handarena_recinto_do_t_rex_handarena_png.png",
+      "sha256": "e44679be68e629b271dca4417e99551eb40c6a022aade61bc70ad98786a61843",
+      "size": 2817826
+    },
+    "LAYOUT/MAPAS/handarena/recinto dos raptores_handarena.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_065_layout_mapas_handarena_recinto_dos_raptores_handarena_png.png",
+      "sha256": "c6481b4ef06021bd0b3151126d2e0a4a1e20272f36304809943df28fa69de4ec",
+      "size": 3139204
+    },
+    "LAYOUT/MAPAS/handarena/vale primitivo_handarena.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_066_layout_mapas_handarena_vale_primitivo_handarena_png.png",
+      "sha256": "70733eab07d35827ce11dc7016ea93d63344b2db418aad2f684f23d1b215ea89",
+      "size": 3331680
+    },
+    "LAYOUT/MAPAS/recinto do t rex.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_067_layout_mapas_recinto_do_t_rex_png.png",
+      "sha256": "c6435189cc2dc2c9aac60622ca3285deef3e2ac6857acf46b35d5ceeb94218e6",
+      "size": 5609860
+    },
+    "LAYOUT/MAPAS/recinto do t rex_fundo.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_068_layout_mapas_recinto_do_t_rex_fundo_png.png",
+      "sha256": "08c1bfe11bfa95709cdd18f2d9be5647c79d080a97ae1172df155693a0e7930b",
+      "size": 2857487
+    },
+    "LAYOUT/MAPAS/recinto dos raptores.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_069_layout_mapas_recinto_dos_raptores_png.png",
+      "sha256": "789a438f7804be20c7656db600c1f33e8dd683906a2f9f8a25e1fcef57184407",
+      "size": 6844060
+    },
+    "LAYOUT/MAPAS/recinto dos raptores_fundo.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_070_layout_mapas_recinto_dos_raptores_fundo_png.png",
+      "sha256": "1cd03b68743d5e94a64c976fc28adad3ec344df38079b2059602bc12b7ef1bf8",
+      "size": 3367538
+    },
+    "LAYOUT/MAPAS/vale primitivo.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_071_layout_mapas_vale_primitivo_png.png",
+      "sha256": "642c5512997f50ead752e0233a8cb6feed79879ae56ad4a2e2a232430f488854",
+      "size": 6123555
+    },
+    "LAYOUT/MAPAS/vale primitivo_fundo.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_072_layout_mapas_vale_primitivo_fundo_png.png",
+      "sha256": "c2058af62c30c3a0f994c86f6e423b3d411466baf27424d0e97a0a7192cf9053",
+      "size": 3831854
+    },
+    "LAYOUT/MARCADORES/homem largato_marcador.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_073_layout_marcadores_homem_largato_marcador_png.png",
+      "sha256": "e880b4f7a206a398137622e6cde763588db4e2e88c5ae968b980310fc661ca64",
+      "size": 2268889
+    },
+    "LAYOUT/MARCADORES/mulher largato_marcador.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_074_layout_marcadores_mulher_largato_marcador_png.png",
+      "sha256": "0d404671c39be6af693bb9f1f62c7b7935c16a5d50431efb93abcdcfd931b3db",
+      "size": 2282374
+    },
+    "LAYOUT/MARCADORES/neandertal_marcador.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_075_layout_marcadores_neandertal_marcador_png.png",
+      "sha256": "02004068caead6fc39c1a5ccfad544d4c058fdde1b511406930873fc8e92a332",
+      "size": 2206703
+    },
+    "LAYOUT/MARCADORES/raptor1_marcador.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_076_layout_marcadores_raptor1_marcador_png.png",
+      "sha256": "2a7f39070ebf9900fa943e7d4e62b32106f86788628d4842ded70bc9c888a09f",
+      "size": 2436551
+    },
+    "LAYOUT/MARCADORES/raptor2_marcador.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_077_layout_marcadores_raptor2_marcador_png.png",
+      "sha256": "4e55cd13a1cb5a916ff5a7eacd802e9db00f9e3d2b0366fc799fc6071dfd09c8",
+      "size": 2411739
+    },
+    "LAYOUT/MARCADORES/raptor3_marcador.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_078_layout_marcadores_raptor3_marcador_png.png",
+      "sha256": "6b0860557b5165ced639cdd4fdda233d8de8c5215880dd3eca93078e3992eba6",
+      "size": 2428938
+    },
+    "LAYOUT/MARCADORES/t rex_marcador.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_079_layout_marcadores_t_rex_marcador_png.png",
+      "sha256": "dce994eaf4b6f56bbe2294770fe0509c1259f5d6593b9dd7b009d70614dd82f5",
+      "size": 2321447
+    },
+    "LAYOUT/VERSO DO BARALHO/mulher largato_verso.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_080_layout_verso_do_baralho_mulher_largato_verso_png.png",
+      "sha256": "07dae0b63865944774852d2ca086448895e8838c635d0fca5e48c43256d5e798",
+      "size": 3052590
+    },
+    "LAYOUT/VERSO DO BARALHO/neandertal_verso.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_081_layout_verso_do_baralho_neandertal_verso_png.png",
+      "sha256": "ed16263b462a36306d1d94174215f66e053d2882716210e1fdaeba5019cc0d7d",
+      "size": 3580233
+    },
+    "LAYOUT/VERSO DO BARALHO/raptors_verso.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_082_layout_verso_do_baralho_raptors_verso_png.png",
+      "sha256": "1ff44ed0432a40e2bc8a4e9da067a0f2ec5b040b8a7b746ae2cd6de9dd86d511",
+      "size": 3690411
+    },
+    "LAYOUT/VERSO DO BARALHO/t rex_verso.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_083_layout_verso_do_baralho_t_rex_verso_png.png",
+      "sha256": "439be7b310f341b51ad50d7e58d22176d0bc307158c9be2eb939201276007adf",
+      "size": 4489499
+    },
+    "LAYOUT/fundo_menu9.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_084_layout_fundo_menu9_png.png",
+      "sha256": "3fe911d2568f1df52defd7b89dde0bbf4b8ddeac2063daef8bf685450c66997c",
+      "size": 2292729
+    },
+    "LAYOUT/fundo_seleção9.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_085_layout_fundo_selecao9_png.png",
+      "sha256": "eb10ab8debecdfa2e4eda067946969b4ada8624f711895b1eb9b8bf4bbf9bb79",
+      "size": 2302716
+    },
+    "SONS/BGM/recinto_raptores_theme.mp3": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_086_sons_bgm_recinto_raptores_theme_mp3.mp3",
+      "sha256": "d928a60154f447528ed7412ee7b5d099cb85afa49cf1fcf33efecc9b18828dca",
+      "size": 6866290
+    },
+    "SONS/BGM/recinto_trex_theme.mp3": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_087_sons_bgm_recinto_trex_theme_mp3.mp3",
+      "sha256": "359ca30db87472752e6567274904fd0a80c5189034495beeea1e97731a20501d",
+      "size": 9476906
+    },
+    "SONS/BGM/vale_primitivo_theme.mp3": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_088_sons_bgm_vale_primitivo_theme_mp3.mp3",
+      "sha256": "ced1148df201a6c69062a96b7ef49c49924572ca5023c2ac5a2d6c5828ecb218",
+      "size": 5293585
+    },
+    "SONS/SFX/mulher_lagarto_atack.ogg": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_089_sons_sfx_mulher_lagarto_atack_ogg.ogg",
+      "sha256": "2892a32ddfc8d0fc3896f6487adf5a2eb6f3f5766fa02151bddd55e18f218f2f",
+      "size": 16920
+    },
+    "SONS/SFX/neandertal_atack.ogg": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_090_sons_sfx_neandertal_atack_ogg.ogg",
+      "sha256": "84abc80d93011d86f29bc55c10a023265ece0851d0784d1bf07c5990f08daeab",
+      "size": 7629
+    },
+    "SONS/SFX/raptors_atack.ogg": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_091_sons_sfx_raptors_atack_ogg.ogg",
+      "sha256": "3571f6372012fdebb2a38ef89e18a6137b3f17d519f1259aafeb166dbdd94195",
+      "size": 23375
+    },
+    "SONS/SFX/t_rex_atack.ogg": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_092_sons_sfx_t_rex_atack_ogg.ogg",
+      "sha256": "ca1b9198490f29037e6e6487dd6db6165ca8b2583a445c0edd6b9f474d2d1f5f",
+      "size": 15061
+    },
+    "SONS/SFX/trap_snap.ogg": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_093_sons_sfx_trap_snap_ogg.ogg",
+      "sha256": "e183464a4e28c1764c70e980465faaf6ea8c33c8ea4a2b636a3ae2c58e8740f5",
+      "size": 15553
+    },
+    "efeitos_cartas_b9_b10.js": {
+      "url": "files/efeitos_cartas_b9_b10.js",
+      "sha256": "d662a29847cf36b20460d97214d3f8aecad5bc36d02dce80b6240d3cd4a97816",
+      "size": 6684
+    },
+    "beta9/audio_beta9_sfx.js": {
+      "url": "files/beta9/audio_beta9_sfx.js",
+      "sha256": "0dae69e4fc917367095d5a10c0ed6bfeb83a35883fd15d6080daa66ba6692e96",
+      "size": 7107
+    },
+    "beta9/engine_beta9_bridge.js": {
+      "url": "files/beta9/engine_beta9_bridge.js",
+      "sha256": "94d62febe6f2b126ae94a63703a8dbedd4330c3e86c2b0635fe37ea3e43c91d3",
+      "size": 81092
     }
   }
 }
