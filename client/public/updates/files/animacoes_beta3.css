@@ -1258,35 +1258,58 @@
 /* Tokens no Tabuleiro Beta 9.0: Armadilhas, Fichas de Percepção e Cauda da T-Rex */
 .brm9-board-token {
   position: absolute;
-  inset: 14%;
   border-radius: 50%;
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
   pointer-events: none;
-  z-index: 6;
-  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.85));
-}
-.brm9-trap-token {
-  inset: 10%;
-  border: 2px solid rgba(245, 158, 11, 0.9);
-  box-shadow: 0 0 14px rgba(217, 119, 6, 0.72);
+  z-index: 29;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.9));
 }
 .board-cell.brm9-has-token {
   overflow: visible !important;
 }
-.brm9-insight-token {
-  inset: 14%;
-  border: 2px solid rgba(52, 211, 153, 0.92);
-  box-shadow: 0 0 14px rgba(16, 185, 129, 0.78);
+.board-cell.brm9-has-trap {
+  outline: 2.5px dashed rgba(251, 191, 36, 0.92);
+  outline-offset: 2px;
 }
-.brm9-insight-token.on-occupied {
+.board-cell.brm9-has-insight:not(.brm9-has-trap) {
+  outline: 2px dashed rgba(52, 211, 153, 0.85);
+  outline-offset: 2px;
+}
+.brm9-trap-token {
   inset: auto;
-  right: -6px;
-  bottom: -6px;
+  left: -7px;
+  bottom: -7px;
+  width: 32px;
+  height: 32px;
+  border: 2px solid #fbbf24;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.92), 0 0 12px rgba(245, 158, 11, 0.82);
+}
+.brm9-trap-token.on-occupied {
+  left: -8px;
+  bottom: -8px;
   width: 28px;
   height: 28px;
+  z-index: 31;
+}
+.brm9-insight-token {
+  inset: auto;
+  right: -7px;
+  top: -7px;
+  width: 31px;
+  height: 31px;
   z-index: 28;
+  border: 2px solid rgba(52, 211, 153, 0.95);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.9), 0 0 12px rgba(16, 185, 129, 0.8);
+}
+.brm9-insight-token.on-occupied {
+  right: -8px;
+  top: -8px;
+  bottom: auto;
+  width: 28px;
+  height: 28px;
+  z-index: 30;
 }
 .brm9-insight-token[data-count]::after {
   content: attr(data-count);

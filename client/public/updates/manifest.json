@@ -1,12 +1,12 @@
 {
   "baseVersion": "7.0.0",
-  "patchVersion": "9.0.2",
-  "publishedAt": "2026-12-31T15:30:24.716Z",
+  "patchVersion": "9.0.3",
+  "publishedAt": "2026-12-31T16:04:52.870Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "🦖 v9.0.2 — Novo medalhão circular 1:1 em HD do T-Rex (Cabeça) + medalhão dedicado da Cauda no tabuleiro!",
-    "🎨 Inclui a nova arte oficial do Menu Principal do Beta 9.0 (PRIMAL)."
+    "🪤 v9.0.3 — Indicador compacto das Armadilhas do Chefe Neandertal nos nós do tabuleiro (mantém o ícone do herói e as cores da zona 100% visíveis)!",
+    "🦖 Inclui os novos medalhões circulares 1:1 da T-Rex (Cabeça + Cauda) e a nova arte do Menu Principal PRIMAL."
   ],
   "files": {
     "index.html": {
@@ -66,8 +66,8 @@
     },
     "animacoes_beta3.css": {
       "url": "files/animacoes_beta3.css",
-      "sha256": "668625e1a6caeeb378cdb65ec56a43ab627b2b49ef0ec6d5afaf7b503e70303a",
-      "size": 80012
+      "sha256": "2204de4eeff560885305584d765c0d6a3c92972dce7aa359ddb26dd0eb746a22",
+      "size": 80537
     },
     "online_multiplayer.css": {
       "url": "files/online_multiplayer.css",
@@ -166,8 +166,8 @@
     },
     "engine.js": {
       "url": "files/engine.js",
-      "sha256": "9577672552cde93a62f3c9a95d4bb8edb6c965db62ac7bfd1ef2152fa314225a",
-      "size": 721838
+      "sha256": "3a21503ab5bb827a662f5a829aa500f90da4bf37d6f7d140120ab3ecfe2731e6",
+      "size": 722139
     },
     "beta5/audio_beta5_sfx.js": {
       "url": "files/beta5/audio_beta5_sfx.js",

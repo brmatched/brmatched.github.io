@@ -10985,16 +10985,21 @@ function updateArenaUI(forceInitNodes = false) {
     if (piece && div.classList.contains('brm3-fog-cell')) div.classList.add('brm3-fog-occupied');
     // Beta 9.0 — Tokens de Tabuleiro: Armadilhas (Chefe Neandertal) & Fichas de Percepção (Mulher-Lagarto)
     let brm9TokensHtml = '';
+    let brm9HasTrap = false;
+    let brm9HasInsight = false;
     if (!isMapEditorActive) {
       const trapOwner = [fighter1, fighter2].find(f => f && f.id === 'chefe_neandertal' && Array.isArray(f.b9TrapNodes) && f.b9TrapNodes.includes(n.id));
       if (trapOwner) {
+        brm9HasTrap = true;
         const trapUrl = encodeURI('LAYOUT/ACESSÓRIOS/neandertal_acessorio.png');
-        brm9TokensHtml += `<div class="brm9-board-token brm9-trap-token" title="🪤 Armadilha do Chefe Neandertal (para movimento, 1 dano e +1 carta)" style="background-image:url('${trapUrl}')"></div>`;
+        const occCls = piece ? ' on-occupied' : '';
+        brm9TokensHtml += `<div class="brm9-board-token brm9-trap-token${occCls}" title="🪤 Armadilha do Chefe Neandertal (para movimento, 1 dano e +1 carta)" style="background-image:url('${trapUrl}')"></div>`;
       }
       const lizardOwner = [fighter1, fighter2].find(f => f && f.id === 'mulher_lagarto' && Array.isArray(f.b9InsightNodes));
       if (lizardOwner) {
         const insightCount = lizardOwner.b9InsightNodes.filter(id => id === n.id).length;
         if (insightCount > 0) {
+          brm9HasInsight = true;
           const insUrl = encodeURI('LAYOUT/ACESSÓRIOS/mulher largato_acessorio.png');
           const countAttr = insightCount > 1 ? ` data-count="×${insightCount}"` : '';
           const occCls = piece ? ' on-occupied' : '';
@@ -11003,6 +11008,8 @@ function updateArenaUI(forceInitNodes = false) {
       }
     }
     div.classList.toggle('brm9-has-token', Boolean(brm9TokensHtml));
+    div.classList.toggle('brm9-has-trap', brm9HasTrap);
+    div.classList.toggle('brm9-has-insight', brm9HasInsight);
     if (piece && piece.isTailSpace) div.classList.add('brm9-trex-tail-cell');
     else div.classList.remove('brm9-trex-tail-cell');
     // Beta 8.0 — Selo visual discreto 🔥 FLANQUEADO quando Oda Nobunaga está em campo
