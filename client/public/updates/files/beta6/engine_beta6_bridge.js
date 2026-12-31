@@ -1119,7 +1119,9 @@ function brm6AfterCombatCard(card, state, cardOwner, player, isAttacking, choice
         });
       };
       if (fighters.length === 1) { chooseDest(fighters[0].unit); return; }
+      fighters.push({ label: '🛑 Não mover nenhum lutador', unit: null, skip: true, score: 0 });
       v59Choose(fighters, player, '🎩 Ato de Desaparecimento: qual lutador do combate mover?', pick => {
+        if (pick?.skip) { done(); return; }
         chooseDest((pick || fighters[0]).unit);
       });
     });

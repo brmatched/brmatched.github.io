@@ -1,12 +1,12 @@
 {
   "baseVersion": "7.0.0",
-  "patchVersion": "9.0.3",
-  "publishedAt": "2026-12-31T16:04:52.870Z",
+  "patchVersion": "9.0.4",
+  "publishedAt": "2026-12-31T16:46:05.397Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "🪤 v9.0.3 — Indicador compacto das Armadilhas do Chefe Neandertal nos nós do tabuleiro (mantém o ícone do herói e as cores da zona 100% visíveis)!",
-    "🦖 Inclui os novos medalhões circulares 1:1 da T-Rex (Cabeça + Cauda) e a nova arte do Menu Principal PRIMAL."
+    "🦴 v9.0.4 — Adicionada opção \"🛑 Não mover nenhum lutador\" em Salto Evasivo (Chefe Neandertal) e escolhas equivalentes de movimento opcional!",
+    "🪤 Inclui indicador compacto das Armadilhas, novos medalhões circulares 1:1 da T-Rex e nova arte do Menu Principal PRIMAL."
   ],
   "files": {
     "index.html": {
@@ -186,8 +186,8 @@
     },
     "beta6/engine_beta6_bridge.js": {
       "url": "files/beta6/engine_beta6_bridge.js",
-      "sha256": "5f8d2f841917cbff7f69e695ee3c2ed3acf9149eb99b7cd6db690e50ae99b590",
-      "size": 69568
+      "sha256": "0659037a33425ad889193e270c1b1b8833a9c911211a9623ce3e9b62186bdf0b",
+      "size": 69714
     },
     "beta7/audio_beta7_sfx.js": {
       "url": "files/beta7/audio_beta7_sfx.js",
@@ -1316,8 +1316,8 @@
     },
     "beta9/engine_beta9_bridge.js": {
       "url": "files/beta9/engine_beta9_bridge.js",
-      "sha256": "94d62febe6f2b126ae94a63703a8dbedd4330c3e86c2b0635fe37ea3e43c91d3",
-      "size": 81092
+      "sha256": "2beeea934e544d2f023b26300a5d65b663ab60fd589e3ad89ee4e855c33a9c8b",
+      "size": 81381
     },
     "LAYOUT/ICONES DOS HEROIS/t rex cauda.png": {
       "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_096_layout_icones_t_rex_cauda_png.png",

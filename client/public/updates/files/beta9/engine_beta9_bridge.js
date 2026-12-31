@@ -1372,8 +1372,14 @@ function brm9AfterCombatCard(card, state, myOwner, actorPlayer, isAttacker, queu
       if (myUnit && myUnit.hp > 0) candidates.push({ label: `👣 Mover ${myUnit.name} (até 4 espaços)`, piece: myPiece, score: 65 });
       if (oppUnit && oppUnit.hp > 0) candidates.push({ label: `👣 Mover ${oppUnit.name} (até 4 espaços)`, piece: oppPiece, score: 80 });
       if (candidates.length) {
+        candidates.push({ label: '🛑 Não mover nenhum lutador', piece: null, skip: true, score: 5 });
         queueChoices.push(done => {
           v59Choose(candidates, actorPlayer, '🦴 SALTO EVASIVO — Qual lutador do combate mover até 4 espaços?', pick => {
+            if (pick?.skip) {
+              addBattleLog('🦴 [Salto Evasivo]: Optou por não mover nenhum lutador.', pTag);
+              done();
+              return;
+            }
             const target = pick?.piece || candidates[0].piece;
             if (target?.obj && target.obj.hp > 0) {
               postCombatQueue.push({ unit: target, dist: 4, controllerPlayer: actorPlayer });
