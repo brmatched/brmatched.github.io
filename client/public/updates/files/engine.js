@@ -6481,7 +6481,7 @@ function processCombatLogic() {
     updateArenaUI();
     return;
   }
-  pendingAttackCard = owner.hand.splice(tempAttackCardIdx, 1)[0]; if (pendingAttackCard) delete pendingAttackCard._brmCommittedToDiscard; tempAttackCardIdx = -1; pendingDefenseCard = null; actionsLeft--; if (typeof brm5RecordActionTaken === 'function') brm5RecordActionTaken(owner);
+  pendingAttackCard = owner.hand.splice(tempAttackCardIdx, 1)[0]; if (pendingAttackCard) { delete pendingAttackCard._brmCommittedToDiscard; pendingAttackCard._brmHeldOutOfDiscard = true; } tempAttackCardIdx = -1; pendingDefenseCard = null; actionsLeft--; if (typeof brm5RecordActionTaken === 'function') brm5RecordActionTaken(owner);
   addBattleLog(`[AÇÃO] ${tempAttacker.obj.name} DECLARA ATAQUE contra ${tempTarget.obj.name}!`, activePlayer === 1 ? 'p1' : 'p2'); playSoundEffect('target.mp3', 480, 'triangle', 0.1);
 
   let validDefCards = enemyOwner.hand.filter(c => isCardValidForDefense(c, tempTarget));
@@ -6900,6 +6900,7 @@ function checkAttackBoostPhase(card, defCardUsed, duringBoostRevealed = false, b
   // só entra na pilha de descarte ao ser revelada no combate (impede espiar o ataque pelo descarte!).
   if (card && !card.isBonusAttack && !card.hidden && !card._brmCommittedToDiscard) {
     card._brmCommittedToDiscard = true;
+    delete card._brmHeldOutOfDiscard;
     if (!owner.discard.includes(card)) owner.discard.push(card);
   }
   const cancelsBidding=!!card?.isFeint && !(owner.id==='sherlock' && card.who!=='ANY');

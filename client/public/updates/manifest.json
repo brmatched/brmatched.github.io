@@ -1,11 +1,12 @@
 {
   "baseVersion": "7.0.0",
-  "patchVersion": "8.0.25",
-  "publishedAt": "2026-12-30T05:51:52.592Z",
+  "patchVersion": "8.0.26",
+  "publishedAt": "2026-12-31T03:54:39.243Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "Correção de sigilo de combate: a carta de ataque (IA ou Jogador) agora só entra na pilha de descarte após a escolha da defesa e revelação do combate — não é mais possível espiar o ataque no descarte."
+    "Online 24h: Reconexão automática com botão \"🔄 RECONECTAR AGORA\", reenvio seguro de jogadas pendentes, selo de sala ativa no menu e +2 min de proteção anti-W.O. durante queda de rede.",
+    "Blindagem anti-spoiler em combate (Offline & Online): cartas homônimas já no descarte não somem ao atacar, e log/banner/MVP online filtram qualquer carta secreta antes da defesa."
   ],
   "files": {
     "index.html": {
@@ -70,8 +71,8 @@
     },
     "online_multiplayer.css": {
       "url": "files/online_multiplayer.css",
-      "sha256": "a089c6fdae84fb59efc69b4eaab8d0ae6c93d45105ef12cadaa26c743cb8ce07",
-      "size": 49732
+      "sha256": "4116796fb84d759727c967894cfe0fa32339c551c44fd97e4c30e7dfb429dc07",
+      "size": 51541
     },
     "audio_v96_12.css": {
       "url": "files/audio_v96_12.css",
@@ -165,8 +166,8 @@
     },
     "engine.js": {
       "url": "files/engine.js",
-      "sha256": "77f3ef66ce0adc170cdf33cb66e62e3a16fdd96631c1d1ee4234be7c9eed9735",
-      "size": 705342
+      "sha256": "9749ca4a6cebcc12f5fed299ae6300edfe407c6b8eefcd2ae80ce8f5586c35b6",
+      "size": 705431
     },
     "beta5/audio_beta5_sfx.js": {
       "url": "files/beta5/audio_beta5_sfx.js",
@@ -215,8 +216,8 @@
     },
     "online_multiplayer.js": {
       "url": "files/online_multiplayer.js",
-      "sha256": "f91584066228f92711eb00b6dcc722ebfb462081f7dbb9551c38502932ed985e",
-      "size": 98000
+      "sha256": "b8cffa463fe0556654684b354258a0343bede8516ba2183151e510207e37015f",
+      "size": 105537
     },
     "atualizador_ui.js": {
       "url": "files/atualizador_ui.js",

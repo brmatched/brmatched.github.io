@@ -117,11 +117,21 @@
     const headers = {};
     if (state.token) headers.Authorization = `Bearer ${state.token}`;
     if (body !== null) headers['Content-Type'] = 'application/json';
-    const res = await fetch(url, {
-      method,
-      headers,
-      body: body !== null ? JSON.stringify(body) : undefined,
-    });
+    let res;
+    try {
+      res = await fetch(url, {
+        method,
+        headers,
+        body: body !== null ? JSON.stringify(body) : undefined,
+      });
+    } catch (netErr) {
+      const err = new Error('Sem conexão com o servidor.');
+      err.network = true;
+      connFail();
+      throw err;
+    }
+    if (res.status < 500) connOk();
+    else if (res.status >= 502 && res.status <= 504) connFail();
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
       const err = new Error(data.error || `Erro HTTP ${res.status}`);
@@ -201,6 +211,143 @@
     }
   }
 
+  // ==================== RECONEXÃO AUTOMÁTICA (queda de internet / servidor reiniciando) ====================
+  const conn = { offline: false, fails: 0, since: 0, needsPush: false, retryTimer: null, tick: null, hideTimer: null, manualBusy: false };
+  const inLiveSession = () => !!(state.roomCode && state.token);
+
+  function ensureConnBanner() {
+    let el = document.getElementById('ol-conn-banner');
+    if (el) return el;
+    el = document.createElement('div');
+    el.id = 'ol-conn-banner';
+    el.className = 'ol-conn-banner';
+    el.hidden = true;
+    el.setAttribute('role', 'alert');
+    el.innerHTML = '<span class="ol-conn-text" id="ol-conn-text"></span><button type="button" class="ol-conn-btn" id="ol-conn-btn">🔄 RECONECTAR AGORA</button>';
+    document.body.appendChild(el);
+    el.querySelector('#ol-conn-btn').addEventListener('click', () => reconnectNow(true));
+    return el;
+  }
+  function showConn(kind, text) {
+    const el = ensureConnBanner();
+    clearTimeout(conn.hideTimer);
+    el.dataset.kind = kind;
+    el.hidden = false;
+    const t = el.querySelector('#ol-conn-text'); if (t) t.textContent = text;
+    const b = el.querySelector('#ol-conn-btn'); if (b) b.hidden = kind !== 'lost';
+  }
+  function hideConn(delay = 0) {
+    clearTimeout(conn.hideTimer);
+    conn.hideTimer = setTimeout(() => { const el = document.getElementById('ol-conn-banner'); if (el) el.hidden = true; }, delay);
+  }
+  function connText() {
+    const secs = Math.max(0, Math.floor((Date.now() - conn.since) / 1000));
+    return `⚠️ Conexão perdida há ${secs}s — sua partida está salva na sala ${state.roomCode || ''}. Tentando reconectar automaticamente...`;
+  }
+  function connFail() {
+    if (!inLiveSession()) return;
+    conn.fails += 1;
+    if (!conn.offline && conn.fails >= 2) {
+      conn.offline = true;
+      conn.since = Date.now();
+      showConn('lost', connText());
+      clearInterval(conn.tick);
+      conn.tick = setInterval(() => { if (conn.offline) showConn('lost', connText()); }, 1000);
+      const hudPing = $('ol-hud-ping'); if (hudPing) hudPing.textContent = '🔴 Sem conexão';
+    }
+  }
+  function connOk() {
+    conn.fails = 0;
+    if (!conn.offline) return;
+    conn.offline = false;
+    clearInterval(conn.tick); conn.tick = null;
+    setTimeout(onReconnected, 0);
+  }
+  async function onReconnected() {
+    showConn('ok', '✅ Reconectado! Sincronizando a partida...');
+    hideConn(2600);
+    try {
+      if (inLiveSession() && (!state.es || state.es.readyState === 2)) connectStream();
+      if (inLiveSession()) {
+        const r = await api('GET', `/api/rooms/${encodeURIComponent(state.roomCode)}`);
+        if (r?.room) onRoomUpdate(r.room, 'room');
+      }
+    } catch {}
+    if (conn.needsPush && state.inMatch) {
+      conn.needsPush = false;
+      state.lastSyncHash = '';
+      try { await pushStateNow('reconnect-resync'); } catch {}
+    }
+    checkServerHealth(true).catch(() => {});
+  }
+  async function reconnectNow(manual = false) {
+    if (conn.manualBusy) return false;
+    conn.manualBusy = true;
+    try {
+      if (!inLiveSession()) {
+        const saved = loadSavedSession();
+        if (saved) { await openLobby(); return true; }
+        return false;
+      }
+      if (manual) showConn('lost', '🔄 Tentando reconectar agora...');
+      const ok = await checkServerHealth(true);
+      if (ok) {
+        const r = await api('GET', `/api/rooms/${encodeURIComponent(state.roomCode)}`);
+        if (r?.room) onRoomUpdate(r.room, 'room');
+        if (!state.es || state.es.readyState === 2) connectStream();
+        if (conn.offline) { conn.fails = 0; conn.offline = false; clearInterval(conn.tick); conn.tick = null; await onReconnected(); }
+        return true;
+      }
+      if (manual) showConn('lost', connText());
+      return false;
+    } catch (err) {
+      if (err?.status === 404) {
+        leaveLocalState();
+        setStatus('A sala não existe mais no servidor (ele pode ter reiniciado). Crie ou entre em uma nova sala.', 'err');
+        hideConn(0);
+        if (typeof showScreen === 'function') showScreen('online-lobby-screen');
+      }
+      return false;
+    } finally {
+      conn.manualBusy = false;
+    }
+  }
+  function schedulePushRetry() {
+    if (conn.retryTimer) return;
+    conn.retryTimer = setTimeout(() => {
+      conn.retryTimer = null;
+      if (state.inMatch && conn.needsPush) pushStateNow('retry-after-failure');
+    }, 3000);
+  }
+  if (typeof window !== 'undefined') {
+    window.addEventListener('offline', () => { if (inLiveSession()) { conn.fails = Math.max(conn.fails, 2); connFail(); } });
+    window.addEventListener('online', () => { if (inLiveSession()) reconnectNow(false); });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && inLiveSession() && (conn.offline || !state.es || state.es.readyState === 2)) reconnectNow(false); });
+  }
+
+  // Selo "PARTIDA EM ANDAMENTO" no botão do menu principal quando há sessão online salva
+  function refreshMenuSessionBadge() {
+    try {
+      const btn = document.getElementById('btn-online-rooms');
+      if (!btn) return;
+      let pill = document.getElementById('menu-online-session-badge');
+      const saved = loadSavedSession();
+      if (saved && saved.serverUrl) {
+        if (!pill) {
+          pill = document.createElement('span');
+          pill.id = 'menu-online-session-badge';
+          pill.className = 'menu-save-pill';
+          btn.appendChild(pill);
+        }
+        pill.textContent = `🔄 VOLTAR À SALA ${saved.roomCode}`;
+        pill.hidden = false;
+        btn.title = 'Clique para reconectar à sua sala online em andamento';
+      } else if (pill) {
+        pill.hidden = true;
+      }
+    } catch {}
+  }
+
   let pollInFlight = false;
   async function pollRoomState() {
     if (pollInFlight || !state.roomCode || !state.token) return;
@@ -257,6 +404,10 @@
     es.onerror = () => {
       const hudPing = $('ol-hud-ping');
       if (hudPing) hudPing.textContent = '🟡 Reconectando...';
+      // Se o navegador desistiu do stream (CLOSED), reabre manualmente; o polling cobre o intervalo.
+      if (es.readyState === 2) {
+        setTimeout(() => { if (inLiveSession() && state.es === es && es.readyState === 2) connectStream(); }, 3000);
+      }
     };
 
     state.pingTimer = setInterval(() => checkServerHealth(true), 15000);
@@ -352,6 +503,10 @@
     state.lastSyncHash = '';
     saveSession();
     if (typeof window.onlineMySeat !== 'undefined') window.onlineMySeat = 0;
+    conn.offline = false; conn.fails = 0; conn.needsPush = false;
+    clearInterval(conn.tick); conn.tick = null;
+    { const cb = document.getElementById('ol-conn-banner'); if (cb) cb.hidden = true; }
+    refreshMenuSessionBadge();
     const bar = $('online-arena-bar');
     if (bar) bar.hidden = true;
     const chatBox = $('online-arena-chat');
@@ -613,6 +768,7 @@
         state.revision = res.revision;
         state.lastAppliedRevision = Math.max(state.lastAppliedRevision, res.revision);
       }
+      conn.needsPush = false;
       if (res?.room) {
         state.room = res.room;
         if (mergedOps.length && res.room.gameState && ticket === syncTicket && eventLabel !== 'combat-reveal') {
@@ -627,6 +783,15 @@
         if (err.data.room.gameState) applyRemoteState(err.data.room.gameState);
       } else {
         console.warn('[BRMATCHED Online] Falha ao sincronizar:', err.message);
+        // Falha de rede: nada pode ser perdido. Libera o hash, devolve as operações pendentes e tenta de novo.
+        state.lastSyncHash = '';
+        if (err.network || !err.status || err.status >= 500) {
+          conn.needsPush = true;
+          if (err.network && mergedOps.length && typeof window.brmOnlineQueueOpponentOp === 'function') {
+            mergedOps.forEach((op) => { try { window.brmOnlineQueueOpponentOp(op); } catch {} });
+          }
+          schedulePushRetry();
+        }
       }
     }
   }
@@ -814,6 +979,11 @@
     }).join('');
   }
 
+  function detectClientProtocol() {
+    const n = (typeof HEROES_DATA !== 'undefined' && Array.isArray(HEROES_DATA)) ? HEROES_DATA.length : 24;
+    return n >= 32 ? 10 : (n >= 28 ? 9 : 8);
+  }
+
   async function refreshPublicRooms(silent = true) {
     if (state.publicListLoading) return;
     const urlInput = $('ol-server-url');
@@ -822,7 +992,7 @@
     const btn = $('ol-public-refresh-btn');
     if (btn && !silent) { btn.disabled = true; btn.textContent = '⏳...'; }
     try {
-      const res = await api('GET', '/api/rooms/public?protocol=8');
+      const res = await api('GET', `/api/rooms/public?protocol=${detectClientProtocol()}`);
       state.publicRooms = Array.isArray(res?.rooms) ? res.rooms : [];
       renderPublicRoomsList(res?.serverNow || Date.now());
     } catch (err) {
@@ -914,7 +1084,7 @@
     try {
       const res = await api('POST', '/api/rooms', {
         playerName: state.playerName,
-        protocolVersion: 8,
+        protocolVersion: detectClientProtocol(),
         isPublic,
         turnTimerSec: Number(state.createTurnTimerSec || 0),
         seriesFormat: state.createSeriesFormat === 'bo3' ? 'bo3' : 'free',
@@ -967,7 +1137,7 @@
         roomCode: code,
         playerName: state.playerName,
         spectate: !!asSpectator,
-        protocolVersion: 8,
+        protocolVersion: detectClientProtocol(),
       });
       stopPublicRoomsPolling();
       state.roomCode = res.roomCode;
@@ -2161,9 +2331,9 @@
           peerSpan.dataset.peer = 'on';
           peerSpan.title = `${oppName} está conectado em tempo real`;
         } else {
-          peerSpan.textContent = `🟡 ${oppName} (reconectando...)`;
+          peerSpan.textContent = `🟡 ${oppName} (reconectando${opp?.offlineSec ? ` há ${opp.offlineSec}s` : ''}...)`;
           peerSpan.dataset.peer = 'off';
-          peerSpan.title = `${oppName} está reconectando ou em modo polling`;
+          peerSpan.title = `${oppName} está reconectando — a partida aguarda até 2 min extras antes de contar AFK`;
         }
       }
     }
@@ -2256,6 +2426,8 @@
     pushStateNow,
     peekOpponentHand,
     isActive: () => state.inMatch && !!state.roomCode,
+    reconnectNow,
+    hasSavedSession: () => !!loadSavedSession(),
     isSpectator: () => !!state.isSpectator,
     getSeat: () => state.seat,
     isApplyingRemote: () => state.applyingRemote,
@@ -2264,6 +2436,8 @@
 
   // Warm-up silencioso do servidor 24h assim que o app abre no Menu Principal
   if (typeof window !== 'undefined' && typeof fetch === 'function') {
+    setTimeout(refreshMenuSessionBadge, 600);
+    setInterval(refreshMenuSessionBadge, 30000);
     setTimeout(() => {
       if (!state.roomCode && state.serverUrl) {
         checkServerHealth(true).catch(() => {});
