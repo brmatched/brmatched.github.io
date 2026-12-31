@@ -11071,7 +11071,8 @@ function updateArenaUI(forceInitNodes = false) {
          }
        } else {
          let extraAliceClass = (piece.isHero && piece.obj.id === 'alice') ? (piece.obj.size === 'BIG' ? 'alice-big' : 'alice-small') : '';
-         const tokenImgSrc = piece.obj.iconImg ? encodeURI(piece.obj.iconImg) : '';
+         const rawTokenIcon = (piece.isTailSpace && piece.obj.id === 't_rex') ? 'LAYOUT/ICONES DOS HEROIS/t rex cauda.png' : piece.obj.iconImg;
+         const tokenImgSrc = rawTokenIcon ? encodeURI(rawTokenIcon) : '';
          const tokenArtHtml = tokenImgSrc
            ? `<img class="token-art-img" src="${tokenImgSrc}" alt="" draggable="false" decoding="async">`
            : (piece.obj.iconFallback || piece.obj.icon || '★');

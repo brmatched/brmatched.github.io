@@ -13,10 +13,10 @@ const PRIMAL_HEROES = [
     passiveTitle: 'LUTADORA GRANDE & TERROR PRÉ-HISTÓRICO',
     passive:
       'Ocupa até 2 espaços conectados no tabuleiro, ataca alvos a até 2 espaços (mesmo por cima de outros lutadores!), ignora setas de sentido único, não usa passagens secretas e compra 1 carta grátis ao final do turno!',
-    icon: assetUrl('/images/beta9/trex-icon.jpg'),
+    icon: assetUrl('/images/beta9/trex-icon.jpg?v=902'),
     promoImg: assetUrl('/images/fighter-trex.jpg?v=901'),
     promoPos: '50% 24%',
-    isWideIcon: true,
+    isWideIcon: false,
     extraIcons: [],
     cards: [
       {

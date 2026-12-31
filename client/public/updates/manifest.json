@@ -1,12 +1,12 @@
 {
   "baseVersion": "7.0.0",
-  "patchVersion": "9.0.1",
-  "publishedAt": "2026-12-31T14:51:54.544Z",
+  "patchVersion": "9.0.2",
+  "publishedAt": "2026-12-31T15:30:24.716Z",
   "requiresFullInstaller": false,
   "installerUrl": "https://brmatched.github.io/downloads",
   "notes": [
-    "🦖 v9.0.1 — Nova Arte Oficial do Menu Principal do Beta 9.0 (PRIMAL)!",
-    "🗺️ Expansão PRIMAL completa: 28 Heróis, 15 Arenas, 840 Cartas PT-BR, Novo Menu Offline/Online e Reconexão Automática."
+    "🦖 v9.0.2 — Novo medalhão circular 1:1 em HD do T-Rex (Cabeça) + medalhão dedicado da Cauda no tabuleiro!",
+    "🎨 Inclui a nova arte oficial do Menu Principal do Beta 9.0 (PRIMAL)."
   ],
   "files": {
     "index.html": {
@@ -166,8 +166,8 @@
     },
     "engine.js": {
       "url": "files/engine.js",
-      "sha256": "e8e856f07f53d963284b76c44f43fd2a22d9979ce926b43dfbf7a1440c4240ad",
-      "size": 721704
+      "sha256": "9577672552cde93a62f3c9a95d4bb8edb6c965db62ac7bfd1ef2152fa314225a",
+      "size": 721838
     },
     "beta5/audio_beta5_sfx.js": {
       "url": "files/beta5/audio_beta5_sfx.js",
@@ -1155,9 +1155,9 @@
       "size": 3073897
     },
     "LAYOUT/ICONES DOS HEROIS/t rex.png": {
-      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_063_layout_icones_dos_herois_t_rex_png.png",
-      "sha256": "95f0c1420443856db22fac7eb19a4b8eba966bb6f98be0d8eef216ffcebd27ac",
-      "size": 3170101
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_095_layout_icones_t_rex_png.png",
+      "sha256": "667e9f73d9a9f46c1055ff19529b0644727c6ac80ae982aa9010ad74705b65e5",
+      "size": 3578124
     },
     "LAYOUT/MAPAS/handarena/recinto do t rex_handarena.png": {
       "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_064_layout_mapas_handarena_recinto_do_t_rex_handarena_png.png",
@@ -1318,6 +1318,11 @@
       "url": "files/beta9/engine_beta9_bridge.js",
       "sha256": "94d62febe6f2b126ae94a63703a8dbedd4330c3e86c2b0635fe37ea3e43c91d3",
       "size": 81092
+    },
+    "LAYOUT/ICONES DOS HEROIS/t rex cauda.png": {
+      "url": "https://github.com/brmatched/brmatched.github.io/releases/download/live-patch-assets-v9.0.0/b9_096_layout_icones_t_rex_cauda_png.png",
+      "sha256": "9f5d7aef311d0d277b077bac264dc0a19d73761531e47f3ea7a1876c1df3d68a",
+      "size": 3322029
     }
   }
 }
